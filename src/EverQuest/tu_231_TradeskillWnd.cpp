@@ -280,8 +280,8 @@ struct Client_guess {
     int Count_guess();
     // EXTERNAL: TITANIUM 0x005EC630 Client_guess::GetChild_guess
     Client_guess* GetChild_guess(int index);
-    // EXTERNAL: TITANIUM 0x005EC760 Client_guess::IsStackable_guess
-    char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 Client_guess::IsStackable
+    char IsStackable();
     char gap_0000_guess[0x48];
     int field_48_guess; // 0x48
 };
@@ -595,7 +595,7 @@ struct Gate_guess {
 };
 
 #define g_gate_guess EQ_GLOBAL(Gate_guess*, 0x00905D24)
-#define g_object_905CE4_guess EQ_GLOBAL(void*, 0x00905CE4)
+#define pinstLocalPlayer EQ_GLOBAL(void*, 0x00905CE4)
 #define pinstCXWndManager_guess EQ_GLOBAL(CXWndManager*, 0x0099D3EC)
 
 // EXTERNAL: TITANIUM 0x0060E450 strcpy
@@ -1065,7 +1065,7 @@ void CTradeskillWndView_guess::MarkHeldIngredients_guess(char* flags_guess, Slot
             if (flags_guess[index] == 0 && *id_guess == client_guess->GetItemId_guess()) {
                 ++depth_guess;
                 flags_guess[index] = 1;
-                if (!client_guess->IsStackable_guess() || client_guess->field_48_guess <= depth_guess) {
+                if (!client_guess->IsStackable() || client_guess->field_48_guess <= depth_guess) {
                     break;
                 }
             }
@@ -1759,7 +1759,7 @@ int CTradeskillWndView_guess::WndNotification_guess(CXWnd* sender_guess, unsigne
             return 0;
         }
         if (sender_guess == (CXWnd*)widget_17C_guess) {
-            do_autoinventory_guess(g_object_905CE4_guess, 0);
+            do_autoinventory_guess(pinstLocalPlayer, 0);
         } else if (sender_guess == (CXWnd*)widget_16C_guess) {
             RequestRecipes_guess();
             return 0;

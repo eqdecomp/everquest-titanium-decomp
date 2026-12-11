@@ -9,8 +9,8 @@
 #include "titanium/opcodes.h"
 
 struct Notification_guess {
-	// EXTERNAL: TITANIUM 0x005B90E0 Notification_guess::SetText_guess
-	void SetText_guess(CXStr text, int flags);
+	// EXTERNAL: TITANIUM 0x005B90E0 Notification_guess::ReplaceSelection_guess
+	void ReplaceSelection_guess(CXStr text, int flags);
 };
 
 #define g_notificationText_guess EQ_ARRAY(char, 0x00641588)
@@ -963,7 +963,7 @@ bool CPetitionQWndView_guess::PlayerNotesAboutToShow_guess() {
 // FUNCTION: TITANIUM 0x00544933
 void CPetitionQWndView_guess::WndNotification_guess(int first, int kind, int third) {
 	if (kind == 6 && notification_015c[0] != 0)
-		notification_015c[0]->SetText_guess(g_notificationText_guess, 1);
+		notification_015c[0]->ReplaceSelection_guess(g_notificationText_guess, 1);
 	WndNotification(first, kind, third);
 	}
 

@@ -1,0 +1,204 @@
+{
+  "function": "Dtor4_005_guess::~Dtor4_005_guess",
+  "original": "0x1003f950",
+  "sources": [
+    "src/Suite/tu_005_vt100BFBB4.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@dtor4_005",
+  "args": [],
+  "ret": "void",
+  "coverage_ok": {"1003FA50-1003FA58": "prev != 0 on the unlinked head only if the list is inconsistent; the original then loops forever too"},
+  "objects": {
+    "dtor4_005": {
+      "size": "0x3b0",
+      "fill": "random",
+      "init": [
+        {"offset": "0x28", "u32": 0},
+        {"offset": "0x60", "u32": 0},
+        {"offset": "0x168", "u32": 1},
+        {"offset": "0x1a0", "u32": "@ring"},
+        {"offset": "0x1c0", "u32": 0},
+        {"offset": "0x1f8", "u32": 0},
+        {"offset": "0x1fc", "u32": 0},
+        {"offset": "0x200", "u32": 0},
+        {"offset": "0x210", "u32": "@sock"},
+        {"offset": "0x364", "u32": 0},
+        {"offset": "0x368", "u32": 0},
+        {"offset": "0x36c", "u32": 0},
+        {"offset": "0x370", "u32": 0}
+      ]
+    },
+    "sock": {
+      "size": "0x40",
+      "fill": "random",
+      "init": [{"offset": "0", "u32": "@sockvt"}]
+    },
+    "sockvt": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@fn_sdel"},
+        {"offset": "0x8", "u32": "@fn_sclose"},
+        {"offset": "0x28", "u32": "@fn_ssleep"}
+      ]
+    },
+    "mgr1": {
+      "size": "0x378",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@mgrvt"}]
+    },
+    "mgrvt": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@fn_madd"},
+        {"offset": "0x4", "u32": "@fn_mrel"}
+      ]
+    },
+    "fn_madd": {"size": "0x4"},
+    "fn_mrel": {"size": "0x4"},
+    "fn_sdel": {"size": "0x4"},
+    "fn_sclose": {"size": "0x4"},
+    "fn_ssleep": {"size": "0x4"},
+    "n1": {
+      "size": "0x30",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 0},
+        {"offset": "0x4", "u32": 0},
+        {"offset": "0x20", "u32": 7}
+      ]
+    },
+    "n2": {
+      "size": "0x30",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 0},
+        {"offset": "0x4", "u32": 0},
+        {"offset": "0x20", "u32": 9}
+      ]
+    },
+    "ring": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@src0"},
+        {"offset": "0x4", "u32": "@src1"},
+        {"offset": "0x8", "u32": "@src2"},
+        {"offset": "0xc", "u32": "@src3"}
+      ]
+    },
+    "src0": {"size": "0x10", "fill": "random", "init": [{"offset": "0x0", "u32": "@dat"}]},
+    "src1": {"size": "0x10", "fill": "random", "init": [{"offset": "0x0", "u32": "@dat"}]},
+    "src2": {"size": "0x10", "fill": "random", "init": [{"offset": "0x0", "u32": "@dat"}]},
+    "src3": {"size": "0x10", "fill": "random", "init": [{"offset": "0x0", "u32": "@dat"}]},
+    "dat": {"size": "0x20", "fill": "random"},
+    "blk0": {"size": "0x8", "fill": "random", "init": [{"offset": "0x0", "u32": "@dat"}]},
+    "blk1": {"size": "0x8", "fill": "random", "init": [{"offset": "0x0", "u32": "@dat"}]},
+    "blk2": {"size": "0x8", "fill": "random", "init": [{"offset": "0x0", "u32": "@dat"}]}
+  },
+  "memory": [],
+  "callees": {
+    "0x1003e520": {"name": "Dtor4_005_guess::Stop_guess", "conv": "thiscall", "args": []},
+    "0x10039980": {"name": "CriticalSection_guess::Enter_guess", "conv": "thiscall", "args": []},
+    "0x10039990": {"name": "CriticalSection_guess::Leave_guess", "conv": "thiscall", "args": []},
+    "0x10039960": {"name": "CriticalSection_guess::~CriticalSection_guess", "conv": "thiscall", "args": []},
+    "0x1003b430": {"name": "Mgr005_guess::WriteData_guess", "conv": "thiscall", "args": ["int", "int"]},
+    "0x1003d770": {"name": "OffsetList_guess::Drain_guess", "conv": "thiscall", "args": []},
+    "0x1003e680": {"name": "List005_guess::Drain_guess", "conv": "thiscall", "args": []},
+    "0x10040e30": {"name": "List005_guess::Unlink_guess", "conv": "thiscall", "args": ["u32"], "ret": "@n1"},
+    "0x1003f850": {"name": "LinkList005_guess::UnlinkDeleteA_guess", "conv": "thiscall", "args": []},
+    "0x1003f8d0": {"name": "LinkList005_guess::UnlinkDeleteB_guess", "conv": "thiscall", "args": []},
+    "0x100989a1": {"name": "_free", "conv": "cdecl", "args": ["u32"]},
+    "@fn_madd": {"conv": "thiscall", "args": []},
+    "@fn_mrel": {"conv": "thiscall", "args": [],
+                 "writes": [{"addr": "@dtor4_005+0x1c0", "hex": "00000000"}]},
+    "@fn_sdel": {"conv": "thiscall", "args": ["int"]},
+    "@fn_sclose": {"conv": "thiscall", "args": []},
+    "@fn_ssleep": {"conv": "thiscall", "args": ["int"]}
+  },
+  "cases": [
+    {
+      "name": "empty lists, socket kept",
+      "args": []
+    },
+    {
+      "name": "one manager on list 1b8",
+      "args": [],
+      "memory": [{"addr": "@dtor4_005", "offset": "0x1c0", "u32": "@mgr1"}]
+    },
+    {
+      "name": "sleep, then delete the socket",
+      "args": [],
+      "memory": [
+        {"addr": "@dtor4_005", "offset": "0x60", "u32": 5},
+        {"addr": "@dtor4_005", "offset": "0x168", "u32": 0}
+      ]
+    },
+    {
+      "name": "ring of two sources",
+      "args": [],
+      "memory": [{"addr": "@dtor4_005", "offset": "0x28", "u32": 2}]
+    },
+    {
+      "name": "three blocks",
+      "args": [],
+      "memory": [
+        {"addr": "@dtor4_005", "offset": "0x1f8", "u32": "@blk0"},
+        {"addr": "@dtor4_005", "offset": "0x1fc", "u32": "@blk1"},
+        {"addr": "@dtor4_005", "offset": "0x200", "u32": "@blk2"}
+      ]
+    },
+    {
+      "name": "two nodes on list 360",
+      "args": [],
+      "memory": [
+        {"addr": "@dtor4_005", "offset": "0x364", "u32": "@n1"},
+        {"addr": "@dtor4_005", "offset": "0x368", "u32": "@n2"},
+        {"addr": "@dtor4_005", "offset": "0x370", "u32": 2},
+        {"addr": "@n1", "offset": "0x4", "u32": "@n2"},
+        {"addr": "@n2", "offset": "0x0", "u32": "@n1"}
+      ]
+    },
+    {
+      "name": "one node on list 360",
+      "args": [],
+      "memory": [
+        {"addr": "@dtor4_005", "offset": "0x364", "u32": "@n1"},
+        {"addr": "@dtor4_005", "offset": "0x368", "u32": "@n1"},
+        {"addr": "@dtor4_005", "offset": "0x370", "u32": 1}
+      ]
+    },
+    {
+      "name": "everything at once",
+      "args": [],
+      "memory": [
+        {"addr": "@dtor4_005", "offset": "0x1c0", "u32": "@mgr1"},
+        {"addr": "@dtor4_005", "offset": "0x60", "u32": 3},
+        {"addr": "@dtor4_005", "offset": "0x168", "u32": 0},
+        {"addr": "@dtor4_005", "offset": "0x28", "u32": 3},
+        {"addr": "@dtor4_005", "offset": "0x1f8", "u32": "@blk0"},
+        {"addr": "@dtor4_005", "offset": "0x364", "u32": "@n1"},
+        {"addr": "@dtor4_005", "offset": "0x368", "u32": "@n2"},
+        {"addr": "@dtor4_005", "offset": "0x370", "u32": 2},
+        {"addr": "@n1", "offset": "0x4", "u32": "@n2"},
+        {"addr": "@n2", "offset": "0x0", "u32": "@n1"}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 260432,
+    "count": 100,
+    "args": [],
+    "memory": [
+      {"addr": "@dtor4_005", "offset": "0x28", "type": "int", "choices": [0, 1, 2, 3, 4]},
+      {"addr": "@dtor4_005", "offset": "0x60", "type": "int", "choices": [0, 1, 5]},
+      {"addr": "@dtor4_005", "offset": "0x168", "type": "int", "choices": [0, 1]},
+      {"addr": "@dtor4_005", "offset": "0x1c0", "type": "ptr", "choices": ["0x0", "@mgr1"]},
+      {"addr": "@dtor4_005", "offset": "0x1f8", "type": "ptr", "choices": ["0x0", "@blk0"]},
+      {"addr": "@dtor4_005", "offset": "0x1fc", "type": "ptr", "choices": ["0x0", "@blk1"]},
+      {"addr": "@dtor4_005", "offset": "0x200", "type": "ptr", "choices": ["0x0", "@blk2"]}
+    ]
+  }
+}

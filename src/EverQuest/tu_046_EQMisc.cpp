@@ -1201,8 +1201,8 @@ struct RefObject_464C94_guess {
     int value_5c_guess;
     // EXTERNAL: TITANIUM 0x005ECD80 RefObject_464C94_guess::SetStackCount_guess
     void SetStackCount_guess(int amount);
-    // EXTERNAL: TITANIUM 0x005EC760 RefObject_464C94_guess::IsStackable_guess
-    char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 RefObject_464C94_guess::IsStackable
+    char IsStackable();
     // EXTERNAL: TITANIUM 0x005EC820 RefObject_464C94_guess::FUN_005ec820_guess
     int FUN_005ec820_guess();
     // EXTERNAL: TITANIUM 0x005ECCC0 RefObject_464C94_guess::GetItemClass_guess
@@ -1233,10 +1233,10 @@ int __cdecl MoveItemQty_guess(RefObject_464C94_guess** firstAddress, RefObject_4
         first->count_048_guess -= amount;
         second->SetStackCount_guess(amount);
     } else {
-        if (first->IsStackable_guess() == 0) {
+        if (first->IsStackable() == 0) {
             return 0;
         }
-        if (second->IsStackable_guess() == 0) {
+        if (second->IsStackable() == 0) {
             return 0;
         }
         if (second->GetItemId_guess() != first->GetItemId_guess()) {
@@ -1266,7 +1266,7 @@ char __cdecl AdjustItemStackCount_guess(RefObject_464C94_guess** objectAddress, 
     if (object == 0) {
         return 0;
     }
-    if (!object->IsStackable_guess()) {
+    if (!object->IsStackable()) {
         return 0;
     }
     int total = object->count_048_guess + amount;
@@ -1282,7 +1282,7 @@ char __cdecl AdjustItemStackCount_guess(RefObject_464C94_guess** objectAddress, 
 
 // SwapCombine (as in the earlier sibling decomp): tops up stack *second from *first up to its capacity; when the from
 // slot `value` is >= 0 and something moved, reports it with OP_MoveItem 0x420F (from, to, count). Only *first is
-// checked with IsStackable_guess, as in the earlier sibling decomp.
+// checked with IsStackable, as in the earlier sibling decomp.
 // FUNCTION: TITANIUM 0x00464D65
 int __cdecl SwapCombine_guess(RefObject_464C94_guess** firstAddress, RefObject_464C94_guess** secondAddress, int value, int data) {
     RefObject_464C94_guess* first = *firstAddress;
@@ -1290,7 +1290,7 @@ int __cdecl SwapCombine_guess(RefObject_464C94_guess** firstAddress, RefObject_4
     if (first == 0 || second == 0) {
         return 0;
     }
-    if (first->IsStackable_guess() == 0) {
+    if (first->IsStackable() == 0) {
         return 0;
     }
     int secondKind = second->GetItemId_guess();
@@ -1540,7 +1540,7 @@ void __cdecl msg_teleport_index_guess(const char* name_guess) {
 #define gFloat65244Upper_guess EQ_GLOBAL(float, 0x00645ECC)
 #define gFloat65244Lower_guess EQ_GLOBAL(float, 0x00645EC8)
 #define gFloat65244Add_guess EQ_GLOBAL(float, 0x00645EC4)
-#define gFloat65244FirstScale_guess EQ_GLOBAL(float, 0x00642650)
+#define g_scaleThreshold_guess EQ_GLOBAL(float, 0x00642650)
 #define gFloat65244SecondScale_guess EQ_GLOBAL(float, 0x00645EC0)
 #define gFloat65244ThirdScale_guess EQ_GLOBAL(float, 0x00644368)
 
@@ -2113,21 +2113,21 @@ struct CommandState_65eb8_guess {
     int GetCount_guess(long value_guess);
 };
 
-#define gCommandState65eb8_guess EQ_GLOBAL(CommandState_65eb8_guess*, 0x00985D90)
+#define g_iterator_guess EQ_GLOBAL(CommandState_65eb8_guess*, 0x00985D90)
 
 // /vplay <n>: plays voice macro n when voice macros are available; usage eqstr 0x1781.
 // FUNCTION: TITANIUM 0x00465EB8
 void __cdecl do_vplay_guess(int unused_guess, char* text_guess) {
     char buffer_guess[0x200];
-    if (gCommandState65eb8_guess->Enabled_guess()) {
+    if (g_iterator_guess->Enabled_guess()) {
         if (text_guess == 0 || *text_guess == '\0') {
             gGlobalContext_guess->SetText_guess(
                 gTextLookup_guess->FindText_guess(0x1781, 0), 0, 1);
         } else {
             GrabFirstWord_guess(text_guess, buffer_guess, 0x32);
             long value_guess = atol(buffer_guess);
-            if (gCommandState65eb8_guess->HasMacro_guess(value_guess)) {
-                gCommandState65eb8_guess->Apply_guess(value_guess, -1);
+            if (g_iterator_guess->HasMacro_guess(value_guess)) {
+                g_iterator_guess->Apply_guess(value_guess, -1);
             }
         }
     }
@@ -3414,7 +3414,7 @@ struct ChatSink_4693b7_guess {
     // EXTERNAL: TITANIUM 0x004F2F8A ChatSink_4693b7_guess::AddChat_guess
     void AddChat_guess(CXStr text_guess, int color_guess);
 };
-#define gChatSink_4693b7_guess EQ_GLOBAL(ChatSink_4693b7_guess*, 0x009917E4)
+#define pinstCChatManager_guess EQ_GLOBAL(ChatSink_4693b7_guess*, 0x009917E4)
 
 // /netstats: ping times and packet loss (1 - ratio, in percent) of the world connection.
 // FUNCTION: TITANIUM 0x004693B7
@@ -3423,27 +3423,27 @@ void __cdecl do_netstats_guess(int unused_guess, char* command_guess) {
     char buffer_guess[120];
 
     gNetConn_4693b7_guess->GetStats_guess(&stats_guess);
-    gChatSink_4693b7_guess->AddChat_guess(CXStr((const char*)EQ_ARRAY(char, 0x0063F53F)), 10);
-    gChatSink_4693b7_guess->AddChat_guess(CXStr("\nPing Times"), 15);
+    pinstCChatManager_guess->AddChat_guess(CXStr((const char*)EQ_ARRAY(char, 0x0063F53F)), 10);
+    pinstCChatManager_guess->AddChat_guess(CXStr("\nPing Times"), 15);
     sprintf(buffer_guess, "&NBSP;&NBSP;&NBSP;master=%ld", stats_guess.master_6c_guess);
-    gChatSink_4693b7_guess->AddChat_guess(CXStr(buffer_guess), 10);
+    pinstCChatManager_guess->AddChat_guess(CXStr(buffer_guess), 10);
     sprintf(buffer_guess, "&NBSP;&NBSP;&NBSP;average=%ld", stats_guess.average_70_guess);
-    gChatSink_4693b7_guess->AddChat_guess(CXStr(buffer_guess), 10);
+    pinstCChatManager_guess->AddChat_guess(CXStr(buffer_guess), 10);
     sprintf(buffer_guess, "&NBSP;&NBSP;&NBSP;low=%ld", stats_guess.low_74_guess);
-    gChatSink_4693b7_guess->AddChat_guess(CXStr(buffer_guess), 10);
+    pinstCChatManager_guess->AddChat_guess(CXStr(buffer_guess), 10);
     sprintf(buffer_guess, "&NBSP;&NBSP;&NBSP;high=%ld", stats_guess.high_78_guess);
-    gChatSink_4693b7_guess->AddChat_guess(CXStr(buffer_guess), 10);
+    pinstCChatManager_guess->AddChat_guess(CXStr(buffer_guess), 10);
     sprintf(buffer_guess, "&NBSP;&NBSP;&NBSP;last=%ld", stats_guess.last_7c_guess);
-    gChatSink_4693b7_guess->AddChat_guess(CXStr(buffer_guess), 10);
+    pinstCChatManager_guess->AddChat_guess(CXStr(buffer_guess), 10);
     sprintf(buffer_guess, "&NBSP;&NBSP;&NBSP;reliable avg=%ld", stats_guess.reliable_80_guess);
-    gChatSink_4693b7_guess->AddChat_guess(CXStr(buffer_guess), 10);
-    gChatSink_4693b7_guess->AddChat_guess(CXStr((const char*)EQ_ARRAY(char, 0x0063F53F)), 10);
-    gChatSink_4693b7_guess->AddChat_guess(CXStr("\nPacket Loss"), 15);
+    pinstCChatManager_guess->AddChat_guess(CXStr(buffer_guess), 10);
+    pinstCChatManager_guess->AddChat_guess(CXStr((const char*)EQ_ARRAY(char, 0x0063F53F)), 10);
+    pinstCChatManager_guess->AddChat_guess(CXStr("\nPacket Loss"), 15);
     sprintf(buffer_guess, "&NBSP;&NBSP;&NBSP;sent=%0.2f%%\n", (1.0f - stats_guess.sent_a8_guess) * 100.0f);
-    gChatSink_4693b7_guess->AddChat_guess(CXStr(buffer_guess), 10);
+    pinstCChatManager_guess->AddChat_guess(CXStr(buffer_guess), 10);
     sprintf(buffer_guess, "&NBSP;&NBSP;&NBSP;rcvd=%0.2f%%\n", (1.0f - stats_guess.rcvd_ac_guess) * 100.0f);
-    gChatSink_4693b7_guess->AddChat_guess(CXStr(buffer_guess), 10);
-    gChatSink_4693b7_guess->AddChat_guess(CXStr((const char*)EQ_ARRAY(char, 0x0063F53F)), 10);
+    pinstCChatManager_guess->AddChat_guess(CXStr(buffer_guess), 10);
+    pinstCChatManager_guess->AddChat_guess(CXStr((const char*)EQ_ARRAY(char, 0x0063F53F)), 10);
 }
 
 // EXTERNAL: TITANIUM 0x0060BEB0 FUN_0060beb0_guess
@@ -3891,7 +3891,7 @@ struct CharFlags_46A265_guess {
 };
 #define gCharFlags_46A265_guess EQ_GLOBAL(CharFlags_46A265_guess*, 0x00905D00)
 #define gPhase_46A265_guess EQ_GLOBAL(int, 0x00923D58)
-#define gLastFlags_46A265_guess EQ_GLOBAL(int, 0x00924954)
+#define g_panelState_guess EQ_GLOBAL(int, 0x00924954)
 #define gTimer_46A265_guess EQ_GLOBAL(int, 0x00923D94)
 
 // /filter: opens the chat filter options.
@@ -3942,8 +3942,8 @@ void __cdecl do_roleplay_guess(Options_46A265_guess* opts_guess, const char* tex
     gCharFlags_46A265_guess->flag_e24_guess = gOptions_46A265_guess->flags_264_guess != 0;
     gTimer_46A265_guess = 5;
     gGlobalContext_guess->SavePC_guess(0, 1, 10);
-    gLastFlags_46A265_guess = gOptions_46A265_guess->flags_264_guess;
-    gGlobalContext_guess->WriteInt_guess(gLastFlags_46A265_guess, "Options", "Anonymous");
+    g_panelState_guess = gOptions_46A265_guess->flags_264_guess;
+    gGlobalContext_guess->WriteInt_guess(g_panelState_guess, "Options", "Anonymous");
     gOptions_46A265_guess->Refresh_guess();
 }
 
@@ -6743,7 +6743,7 @@ struct CommandEntry_471028_guess {
     int flags_guess;
 };
 
-#define gCommandTable_471028_guess EQ_ARRAY(CommandEntry_471028_guess, 0x0078A0C8)
+#define g_commandTable_guess EQ_ARRAY(CommandEntry_471028_guess, 0x0078A0C8)
 
 // EXTERNAL: TITANIUM 0x0046D38D GetCommandText_guess
 const char* __cdecl GetCommandText_guess(CommandEntry_471028_guess* entry_guess);
@@ -6778,8 +6778,8 @@ void __cdecl do_help_guess(void* unused_guess, const char* text_guess) {
     pEverQuest->dsp_chat(
         "--------------------------------------------------------------------------------",
         0x111, 1);
-    for (CommandEntry_471028_guess* entry_guess = gCommandTable_471028_guess;
-         entry_guess < gCommandTable_471028_guess + 336; entry_guess++) {
+    for (CommandEntry_471028_guess* entry_guess = g_commandTable_guess;
+         entry_guess < g_commandTable_guess + 336; entry_guess++) {
         if (entry_guess->category_guess == category_guess) {
             sprintf(buffer_guess, "  %s", GetCommandText_guess(entry_guess));
             pEverQuest->dsp_chat(buffer_guess, 0x111, 1);
@@ -6856,7 +6856,7 @@ struct ModeRoot_47137E_guess
 };
 
 #define gModeRoot_47137E_guess EQ_GLOBAL(ModeRoot_47137E_guess*, 0x00905D00)
-#define gTrackSortType_47137E_guess EQ_GLOBAL(int, 0x00923CAC)
+#define g_trackSortMode_guess EQ_GLOBAL(int, 0x00923CAC)
 
 // /tracksort <normal|distance|consider|rdistance|rconsider>: rangers (class 4) only; saved as
 // [Defaults] TrackSortType and the tracking window resorted.
@@ -6871,33 +6871,33 @@ void __cdecl do_tracksort_guess(int unused_guess, char* text_guess) {
     if (record_guess->mode_119c_guess == 4) {
         if (text_guess[0] == 'N' || text_guess[0] == 'n' ||
             FUN_00574950_guess(text_guess, pStringTable->getString(0x3340, 0)) == 0) {
-            gTrackSortType_47137E_guess = 0;
+            g_trackSortMode_guess = 0;
             pEverQuest->dsp_chat(pStringTable->getString(0x335d, 0));
             FUN_0060beb0_guess("Defaults", "TrackSortType", "NORMAL",
                                ".\\eqclient.ini");
         } else if (text_guess[0] == 'D' || text_guess[0] == 'd' ||
                    FUN_00574950_guess(text_guess, pStringTable->getString(0x3358, 0)) == 0) {
-            gTrackSortType_47137E_guess = 1;
+            g_trackSortMode_guess = 1;
             pEverQuest->dsp_chat(pStringTable->getString(0x335e, 0));
             FUN_0060beb0_guess("Defaults", "TrackSortType", "DISTANCE",
                                ".\\eqclient.ini");
         } else if (text_guess[0] == 'C' || text_guess[0] == 'c' ||
                    FUN_00574950_guess(text_guess, pStringTable->getString(0x3359, 0)) == 0) {
-            gTrackSortType_47137E_guess = 2;
+            g_trackSortMode_guess = 2;
             pEverQuest->dsp_chat(pStringTable->getString(0x335f, 0));
             FUN_0060beb0_guess("Defaults", "TrackSortType", "CONSIDER",
                                ".\\eqclient.ini");
         } else if (((text_guess[0] == 'R' || text_guess[0] == 'r') &&
                     (text_guess[1] == 'D' || text_guess[1] == 'd')) ||
                    FUN_00574950_guess(text_guess, pStringTable->getString(0x335a, 0)) == 0) {
-            gTrackSortType_47137E_guess = 3;
+            g_trackSortMode_guess = 3;
             pEverQuest->dsp_chat(pStringTable->getString(0x3360, 0));
             FUN_0060beb0_guess("Defaults", "TrackSortType", "RDISTANCE",
                                ".\\eqclient.ini");
         } else if (((text_guess[0] == 'R' || text_guess[0] == 'r') &&
                     (text_guess[1] == 'C' || text_guess[1] == 'c')) ||
                    FUN_00574950_guess(text_guess, pStringTable->getString(0x335b, 0)) == 0) {
-            gTrackSortType_47137E_guess = 4;
+            g_trackSortMode_guess = 4;
             pEverQuest->dsp_chat(pStringTable->getString(0x3361, 0));
             FUN_0060beb0_guess("Defaults", "TrackSortType", "RCONSIDER",
                                ".\\eqclient.ini");
@@ -7795,7 +7795,7 @@ struct Player_473216_guess : EQPlayer {
     void ChangePosition_guess(int value_guess);
 };
 #define gLocalPlayer_473216_guess EQ_GLOBAL(Player_473216_guess*, 0x00905CE4)
-#define gFlag_473216_guess EQ_GLOBAL(char, 0x009254F7)
+#define g_magicStandFlag_guess EQ_GLOBAL(char, 0x009254F7)
 #define gDigits_473216_guess EQ_ARRAY(char, 0x0099DB00)
 
 struct PcPrefix_473216_guess {
@@ -7886,7 +7886,7 @@ void __cdecl do_alternateadv_guess(int unused_guess, char* line_guess) {
         if (entry_guess != 0) {
             KeyInfo_473216_guess* key_guess = gKeyLookup_473216_guess->GetKey_guess(entry_guess->key_034_guess);
             if ((key_guess == 0 || key_guess->flag_1fc_guess == 0) &&
-                gLocalPlayer_473216_guess->StandState == 'n' && gFlag_473216_guess != 0) {
+                gLocalPlayer_473216_guess->StandState == 'n' && g_magicStandFlag_guess != 0) {
                 gLocalPlayer_473216_guess->ChangePosition_guess(100);
             }
             packet_guess.type_guess = 0;
@@ -8157,7 +8157,7 @@ struct BookWnd_4730a8_guess {
     // EXTERNAL: TITANIUM 0x00558361 BookWnd_4730a8_guess::SetPage_guess
     void SetPage_guess(int page_guess);
 };
-#define gBookWnd_4730a8_guess EQ_GLOBAL(BookWnd_4730a8_guess*, 0x00850C30)
+#define pinstCSpellBookWnd_guess EQ_GLOBAL(BookWnd_4730a8_guess*, 0x00850C30)
 
 struct Controlled_4730a8_guess {
     char pad_000_guess[0x48];
@@ -8176,14 +8176,14 @@ void __cdecl do_book_guess(int unused_guess, char* text_guess) {
     if (gPcView_4730a8_guess->GetStatus_guess() != 0) {
         return;
     }
-    if (gBookWnd_4730a8_guess->IsActive_guess() && *text_guess == '\0') {
-        gBookWnd_4730a8_guess->Hide_guess();
+    if (pinstCSpellBookWnd_guess->IsActive_guess() && *text_guess == '\0') {
+        pinstCSpellBookWnd_guess->Hide_guess();
         return;
     }
     if (strlen(text_guess) > 0) {
         if (_stricmp(text_guess, pStringTable->getString(0x22b3, 0)) == 0) {
-            if (gBookWnd_4730a8_guess->IsActive_guess()) {
-                gBookWnd_4730a8_guess->Hide_guess();
+            if (pinstCSpellBookWnd_guess->IsActive_guess()) {
+                pinstCSpellBookWnd_guess->Hide_guess();
             }
             return;
         }
@@ -8199,8 +8199,8 @@ void __cdecl do_book_guess(int unused_guess, char* text_guess) {
     if (gLocalPlayer_4730a8_guess->StandState == 'i') {
         return;
     }
-    if (!gBookWnd_4730a8_guess->IsActive_guess()) {
-        gBookWnd_4730a8_guess->Show_guess();
+    if (!pinstCSpellBookWnd_guess->IsActive_guess()) {
+        pinstCSpellBookWnd_guess->Show_guess();
     }
     if (strlen(text_guess) > 0) {
         int page_guess = atol(text_guess) - 1;
@@ -8209,7 +8209,7 @@ void __cdecl do_book_guess(int unused_guess, char* text_guess) {
         } else if (page_guess % 2 != 0) {
             page_guess--;
         }
-        gBookWnd_4730a8_guess->SetPage_guess(page_guess);
+        pinstCSpellBookWnd_guess->SetPage_guess(page_guess);
     }
 }
 
@@ -8764,7 +8764,7 @@ struct NameCheck_474597_guess {
     // EXTERNAL: TITANIUM 0x00439546 NameCheck_474597_guess::Check_guess
     unsigned char Check_guess(int value);
 };
-#define gNameCheck_474597_guess EQ_GLOBAL(NameCheck_474597_guess*, 0x00905D24)
+#define pinstCDisplay EQ_GLOBAL(NameCheck_474597_guess*, 0x00905D24)
 
 struct ActionData_474597_guess {
     char pad_000_guess[0xad];
@@ -8818,7 +8818,7 @@ void __cdecl UpdateLight_guess(Holder_474597_guess* holder_guess) {
         for (int i = 0; i < 0x15; ++i) {
             if (holder_guess->Get_guess(i) != 0) {
                 if (holder_guess->Get_guess(i)->GetItemClass_guess() == 0) {
-                    unsigned char value = gNameCheck_474597_guess->Check_guess(
+                    unsigned char value = pinstCDisplay->Check_guess(
                         holder_guess->Get_guess(i)->Level_guess());
                     if (value > best_guess) {
                         best_guess = value;
@@ -8830,7 +8830,7 @@ void __cdecl UpdateLight_guess(Holder_474597_guess* holder_guess) {
         for (int i = 0x16; i <= 0x1d; ++i) {
             if (holder_guess->Get_guess(i) != 0) {
                 if (holder_guess->Get_guess(i)->GetItemClass_guess() == 0) {
-                    best_guess = gNameCheck_474597_guess->Check_guess(
+                    best_guess = pinstCDisplay->Check_guess(
                         holder_guess->Get_guess(i)->Level_guess());
                     if (holder_guess->Get_guess(i)->Level_guess() >= 9) {
                         if (holder_guess->Get_guess(i)->Level_guess() <= 13) {
@@ -8879,7 +8879,7 @@ void __cdecl AutoEquipItem_guess(Holder_474597_guess* holder_guess,
     if (gNpcNameState_guess->flag_11_guess != 0) {
         return;
     }
-    if (object_guess->IsStackable_guess() != 0) {
+    if (object_guess->IsStackable() != 0) {
         for (index_guess = 0; index_guess <= 0x15; ++index_guess) {
             if (object_guess != 0 &&
                 holder_guess->FitsEquipSlot_guess(index_guess, object_guess) != 0 &&
@@ -9480,7 +9480,7 @@ void __cdecl do_vtell_guess(int unused_guess, const char* text_guess) {
     // Command with an id argument; the reply text goes to the chat window.
     char buffer_guess[0x200];
     TokenPacket_guess packet_guess;
-    if (!gCommandState65eb8_guess->Enabled_guess()) {
+    if (!g_iterator_guess->Enabled_guess()) {
         return;
     }
     if (text_guess == 0 || *text_guess == '\0') {
@@ -9496,14 +9496,14 @@ void __cdecl do_vtell_guess(int unused_guess, const char* text_guess) {
     }
     GrabFirstWord_guess((const char*)rest_guess, buffer_guess, 0x32);
     long id_guess = atol(buffer_guess);
-    if (gCommandState65eb8_guess->HasMacro_guess(id_guess)) {
+    if (g_iterator_guess->HasMacro_guess(id_guess)) {
         packet_guess.type_40_guess = 1;
-        packet_guess.value_84_guess = gCommandState65eb8_guess->GetValue_guess();
+        packet_guess.value_84_guess = g_iterator_guess->GetValue_guess();
         packet_guess.id_88_guess = id_guess;
         SendMessage_guess(&gSendTarget_guess, OP_VoiceMacroIn, &packet_guess, sizeof(packet_guess), 1);
-        gCommandState65eb8_guess->Apply_guess(id_guess, -1);
+        g_iterator_guess->Apply_guess(id_guess, -1);
         build_token_string_PARAM_guess(buffer_guess, 0x1785, packet_guess.text_44_guess,
-                                       (const char*)gCommandState65eb8_guess->GetCount_guess(id_guess),
+                                       (const char*)g_iterator_guess->GetCount_guess(id_guess),
                                        0, 0, 0, 0, 0, 0, 0);
         gGlobalContext_guess->SetText_guess(buffer_guess, 0x101, 1);
     } else {
@@ -9517,7 +9517,7 @@ void __cdecl do_vtell_guess(int unused_guess, const char* text_guess) {
 void __cdecl do_vgroup_guess(int unused_guess, const char* text_guess) {
     char buffer_guess[0x200];
     TokenPacket_guess packet_guess;
-    if (!gCommandState65eb8_guess->Enabled_guess()) {
+    if (!g_iterator_guess->Enabled_guess()) {
         return;
     }
     if (!g_stateHolder_guess->IsInGroup_guess()) {
@@ -9530,14 +9530,14 @@ void __cdecl do_vgroup_guess(int unused_guess, const char* text_guess) {
     }
     GrabFirstWord_guess(text_guess, buffer_guess, 0x32);
     long id_guess = atol(buffer_guess);
-    if (gCommandState65eb8_guess->HasMacro_guess(id_guess)) {
+    if (g_iterator_guess->HasMacro_guess(id_guess)) {
         packet_guess.type_40_guess = 2;
-        packet_guess.value_84_guess = gCommandState65eb8_guess->GetValue_guess();
+        packet_guess.value_84_guess = g_iterator_guess->GetValue_guess();
         packet_guess.id_88_guess = id_guess;
-        gCommandState65eb8_guess->Apply_guess(id_guess, -1);
+        g_iterator_guess->Apply_guess(id_guess, -1);
         EQSendMessage(EQ_ARRAY(char, 0x00905CA0), OP_VoiceMacroIn, &packet_guess, 0x8c, 1);
         build_token_string_PARAM_guess(buffer_guess, 0x1786, packet_guess.text_44_guess,
-                                       (const char*)gCommandState65eb8_guess->GetCount_guess(id_guess),
+                                       (const char*)g_iterator_guess->GetCount_guess(id_guess),
                                        0, 0, 0, 0, 0, 0, 0);
         pEverQuest->dsp_chat(buffer_guess, 0x102, true);
     } else {
@@ -9550,7 +9550,7 @@ void __cdecl do_vgroup_guess(int unused_guess, const char* text_guess) {
 void __cdecl do_vraid_guess(int unused_guess, const char* text_guess) {
     char buffer_guess[0x200];
     TokenPacket_guess packet_guess;
-    if (!gCommandState65eb8_guess->Enabled_guess()) {
+    if (!g_iterator_guess->Enabled_guess()) {
         return;
     }
     if (!g_stateHolder_guess->IsInRaid_guess()) {
@@ -9563,14 +9563,14 @@ void __cdecl do_vraid_guess(int unused_guess, const char* text_guess) {
     }
     GrabFirstWord_guess(text_guess, buffer_guess, 0x32);
     long id_guess = atol(buffer_guess);
-    if (gCommandState65eb8_guess->HasMacro_guess(id_guess)) {
+    if (g_iterator_guess->HasMacro_guess(id_guess)) {
         packet_guess.type_40_guess = 3;
-        packet_guess.value_84_guess = gCommandState65eb8_guess->GetValue_guess();
+        packet_guess.value_84_guess = g_iterator_guess->GetValue_guess();
         packet_guess.id_88_guess = id_guess;
-        gCommandState65eb8_guess->Apply_guess(id_guess, -1);
+        g_iterator_guess->Apply_guess(id_guess, -1);
         EQSendMessage(EQ_ARRAY(char, 0x00905CA0), OP_VoiceMacroIn, &packet_guess, 0x8c, 1);
         build_token_string_PARAM_guess(buffer_guess, 0x1787, packet_guess.text_44_guess,
-                                       (const char*)gCommandState65eb8_guess->GetCount_guess(id_guess),
+                                       (const char*)g_iterator_guess->GetCount_guess(id_guess),
                                        0, 0, 0, 0, 0, 0, 0);
         pEverQuest->dsp_chat(buffer_guess, 0x147, true);
     } else {
@@ -11758,8 +11758,8 @@ struct Node_474BC5_guess {
     Node_474BC5_guess* GetItemId_guess();
     // EXTERNAL: TITANIUM 0x005EC790 Node_474BC5_guess::HasItems_guess
     char HasItems_guess();
-    // EXTERNAL: TITANIUM 0x005ACF60 Node_474BC5_guess::Identity_guess
-    Node_474BC5_guess* Identity_guess();
+    // EXTERNAL: TITANIUM 0x005ACF60 Node_474BC5_guess::GetMode_guess
+    Node_474BC5_guess* GetMode_guess();
     // EXTERNAL: TITANIUM 0x00601F10 Node_474BC5_guess::Matches_guess
     char Matches_guess(Node_474BC5_guess* other_guess);
 };
@@ -11804,7 +11804,7 @@ int __cdecl ContainsMatchingItem_guess(Slots_474BC5_guess* root_guess,
             if (root_guess->data_guess.slots_guess[byteOffset_guess / 4] != 0) {
                 Node_474BC5_guess* slot_guess =
                     root_guess->data_guess.slots_guess[byteOffset_guess / 4];
-                if (slot_guess->Identity_guess()->Matches_guess(node_guess->Identity_guess()))
+                if (slot_guess->GetMode_guess()->Matches_guess(node_guess->GetMode_guess()))
                     return 1;
                 if (root_guess->data_guess.slots_guess[byteOffset_guess / 4]->GetItemClass_guess() == 1) {
                     Node_474BC5_guess* nested_guess =
@@ -11814,8 +11814,8 @@ int __cdecl ContainsMatchingItem_guess(Slots_474BC5_guess* root_guess,
                     if (count_guess > 0) {
                         do {
                             if (nested_guess->At_guess(index_guess) != 0) {
-                                if (nested_guess->At_guess(index_guess)->Identity_guess()->Matches_guess(
-                                        node_guess->Identity_guess()))
+                                if (nested_guess->At_guess(index_guess)->GetMode_guess()->Matches_guess(
+                                        node_guess->GetMode_guess()))
                                     return 1;
                             }
                             ++index_guess;
@@ -12351,7 +12351,7 @@ void __cdecl do_cast_guess(int value_guess, const char* text_guess) {
     }
 }
 
-#define gModeGuess_46a88c_guess EQ_GLOBAL(int, 0x00905D28)
+#define g_tickCampTarget_guess EQ_GLOBAL(int, 0x00905D28)
 
 // /camp [eqstr 0x33CA|0x33CB]: camp mode 1 or 2 (probably desktop or server select), else 0.
 // FUNCTION: TITANIUM 0x0046A88C
@@ -12360,13 +12360,13 @@ void __cdecl do_camp_guess(int unused_guess, const char* text_guess) {
         return;
     }
 
-    gModeGuess_46a88c_guess = 0;
+    g_tickCampTarget_guess = 0;
     if (FUN_00574990_guess(text_guess,
                            gTextLookup_guess->FindText_guess(0x33ca, 0), 4) == 0) {
-        gModeGuess_46a88c_guess = 1;
+        g_tickCampTarget_guess = 1;
     } else if (FUN_00574990_guess(text_guess,
                                   gTextLookup_guess->FindText_guess(0x33cb, 0), 4) == 0) {
-        gModeGuess_46a88c_guess = 2;
+        g_tickCampTarget_guess = 2;
     }
 
     gGlobalContext_guess->PrepareToCamp_guess();

@@ -1,0 +1,161 @@
+{
+  "function": "Vt100BACC0Unpack_guess::Unpack_guess",
+  "original": "0x10018f70",
+  "sources": [
+    "src/eqmain/Login/tu_013.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@vt100bacc0unpack",
+  "args": [
+    {
+      "name": "buf_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "size_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "vt100bacc0unpack": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [
+        {
+          "offset": 0,
+          "u32": "@vtbl"
+        }
+      ]
+    },
+    "vtbl": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {
+          "offset": 12,
+          "u32": "@fn_slot3"
+        }
+      ]
+    },
+    "fn_slot3": {
+      "size": "4",
+      "fill": "zero"
+    },
+    "buf": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "data": {
+      "size": "0x40",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10018ec0": {
+      "name": "ParseHeader_guess",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "ignore"
+      ],
+      "ret": "@data"
+    },
+    "0x10018c50": {
+      "name": "Process_guess",
+      "conv": "thiscall",
+      "args": [
+        "int",
+        "ignore"
+      ],
+      "ret": "arg0"
+    },
+    "0x100186d0": {
+      "name": "AssignString_guess",
+      "conv": "stdcall",
+      "args": [
+        "ptr",
+        "ptr"
+      ],
+      "ret": 5
+    },
+    "@fn_slot3": {
+      "name": "Slot03_guess",
+      "conv": "thiscall",
+      "args": [
+        "u32",
+        "int"
+      ],
+      "ret": 7
+    }
+  },
+  "cases": [
+    {
+      "name": "null buf",
+      "args": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "null data",
+      "args": [
+        "@buf",
+        3
+      ],
+      "callees": {
+        "0x10018ec0": {
+          "name": "ParseHeader_guess",
+          "conv": "thiscall",
+          "args": [
+            "ptr",
+            "ignore"
+          ],
+          "ret": 0
+        }
+      }
+    },
+    {
+      "name": "typical",
+      "args": [
+        "@buf",
+        7
+      ]
+    },
+    {
+      "name": "zero size",
+      "args": [
+        "@buf",
+        0
+      ]
+    },
+    {
+      "name": "negative size",
+      "args": [
+        "@buf",
+        -1
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 102256,
+    "count": 100,
+    "args": [
+      {
+        "choices": [
+          "@buf",
+          0
+        ]
+      },
+      {
+        "range": [
+          -8,
+          64
+        ]
+      }
+    ],
+    "memory": []
+  },
+  "_survivors": "L5948: this else runs only with p + 0xC == 0; a nonzero p would have to be 0xFFFFFFF4, whose reads at p..p+8 need the unmappable top page, while with p == 0 extra_guess is already 0 from the previous int read's else, so the store is equivalent"
+}

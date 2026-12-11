@@ -686,8 +686,8 @@ struct Rows_022_guess : BufferOwner_guess {
 
 // this+0x168
 struct RowHost_022_guess {
-    // EXTERNAL: TITANIUM 0x0059B800 RowHost_022_guess::Fill_guess
-    void Fill_guess(Rows_022_guess* rows_guess);
+    // EXTERNAL: TITANIUM 0x0059B800 RowHost_022_guess::AddLine
+    void AddLine(Rows_022_guess* rows_guess);
 };
 
 struct TimerOwner_022_guess {
@@ -766,7 +766,7 @@ void TimerText_guess::AddAbilityRow_guess(int key_guess) {
 
             // Row data = slot + 0x84, the combat-ability id base tu_146 uses too.
             rows_guess.target_guess = key_guess + 0x84;
-            owner_guess->host_guess->Fill_guess(&rows_guess);
+            owner_guess->host_guess->AddLine(&rows_guess);
         }
     }
 }

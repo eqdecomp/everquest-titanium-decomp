@@ -1,0 +1,75 @@
+{
+  "function": "CParamFrame_guess::CParamFrame_guess",
+  "original": "0x1007e440",
+  "sources": [
+    "src/Suite/tu_077_CParamControl.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@vtbl_100c0d38",
+  "args": [],
+  "ret": "ptr",
+  "objects": {
+    "vtbl_100c0d38": {
+      "size": "0xE8",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x100784e0": {
+      "name": "XMLItem77_guess ctor",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100789d0": {
+      "name": "CParamPoint_guess ctor",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x10078bd0": {
+      "name": "CParamSize_guess ctor",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100467b0": {
+      "name": "ChunkArray77_guess ctor",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100435d0": {
+      "name": "CXStr::operator=(const char*)",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": []
+    },
+    {
+      "name": "zeros",
+      "args": [],
+      "memory": [
+        {"addr": "@vtbl_100c0d38", "offset": "0x8", "u32": 0},
+        {"addr": "@vtbl_100c0d38", "offset": "0x20", "u32": 0},
+        {"addr": "@vtbl_100c0d38", "offset": "0x90", "u32": 0}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 517073,
+    "count": 50,
+    "args": [],
+    "memory": [
+      {"addr": "@vtbl_100c0d38", "offset": "0x90", "type": "int", "choices": [0, 1000, -1, 7]}
+    ]
+  }
+}

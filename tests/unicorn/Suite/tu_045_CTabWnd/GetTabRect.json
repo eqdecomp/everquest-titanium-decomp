@@ -1,0 +1,111 @@
+{
+  "function": "SuiteTabWnd45_guess::GetTabRect",
+  "original": "0x1006bd30",
+  "sources": [
+    "src/Suite/tu_045_CTabWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@wnd",
+  "args": ["ptr", "int"],
+  "ret": "u32",
+  "objects": {
+    "wnd": {"size": "0x150", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@vtbl"},
+      {"offset": "0x11c", "u32": "@owner"},
+      {"offset": "0x120", "u32": "@frame"},
+      {"offset": "0x124", "u32": 4},
+      {"offset": "0x138", "u32": 16}
+    ]},
+    "vtbl": {"size": "0x100", "fill": "random", "init": [
+      {"offset": "0xe4", "u32": "@fn_screenrect"}
+    ]},
+    "owner": {"size": "0x40", "fill": "random", "init": [
+      {"offset": "0x4", "u32": "@pieceA"},
+      {"offset": "0xc", "u32": "@pieceB"}
+    ]},
+    "frame": {"size": "0x30", "fill": "random", "init": [
+      {"offset": "0x4", "u32": "@pieceC"}
+    ]},
+    "pieceA": {"size": "0x30", "fill": "random", "init": [{"offset": "0x24", "u32": 7}]},
+    "pieceB": {"size": "0x30", "fill": "random", "init": [{"offset": "0x24", "u32": 5}]},
+    "pieceC": {"size": "0x30", "fill": "random", "init": [{"offset": "0x24", "u32": 3}]},
+    "out": {"size": "0x10", "fill": "random"},
+    "fn_screenrect": {"size": "0x10"}
+  },
+  "memory": [],
+  "callees": {
+    "0x1006bd10": {
+      "name": "IndexInBounds_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "passthrough": true,
+      "_why": "the original keeps this in ECX across the call (same-file callee); a stub would junk ECX"
+    },
+    "0x1006bc00": {
+      "name": "GetNumTabs_guess",
+      "conv": "thiscall",
+      "args": [],
+      "passthrough": true,
+      "_why": "reads this+0x124; the original keeps ECX across it"
+    },
+    "0x1006bc20": {
+      "name": "GetPageClientRect",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "arg0",
+      "writes": [
+        {"arg": 0, "offset": 0, "hex": "0a000000140000009a0100002c010000", "call": 0},
+        {"arg": 0, "offset": 0, "hex": "820000004600000076020000a4010000", "call": 1}
+      ]
+    },
+    "@fn_screenrect": {
+      "name": "GetScreenRect_guess",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "arg0",
+      "writes": [
+        {"arg": 0, "offset": 0, "hex": "64000000320000005802000090010000"}
+      ]
+    }
+  },
+  "cases": [
+    {"name": "first tab", "args": ["@out", 0]},
+    {"name": "second tab", "args": ["@out", 1]},
+    {"name": "last tab", "args": ["@out", 3]},
+    {"name": "index == count: out of bounds", "args": ["@out", 4]},
+    {"name": "negative index: out of bounds", "args": ["@out", -1]},
+    {"name": "no tabs", "args": ["@out", 0],
+     "memory": [{"addr": "@wnd", "offset": "0x124", "u32": 0}]},
+    {"name": "in bounds, 1 tab", "args": ["@out", 0],
+     "memory": [{"addr": "@wnd", "offset": "0x124", "u32": 1}]},
+    {"name": "uneven division, 3 tabs", "args": ["@out", 1],
+     "memory": [{"addr": "@wnd", "offset": "0x124", "u32": 3}]},
+    {"name": "uneven division, 7 tabs, last", "args": ["@out", 6],
+     "memory": [{"addr": "@wnd", "offset": "0x124", "u32": 7}]},
+    {"name": "negative width (wide pieces)", "args": ["@out", 2],
+     "memory": [{"addr": "@wnd", "offset": "0x124", "u32": 3}, {"addr": "@pieceA", "offset": "0x24", "u32": 900}]},
+    {"name": "page client left differs from screen left by a negative amount", "args": ["@out", 2],
+     "callees": {"0x1006bc20": {
+        "name": "GetPageClientRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+        "writes": [
+          {"arg": 0, "offset": 0, "hex": "0a000000140000009a0100002c010000", "call": 0},
+          {"arg": 0, "offset": 0, "hex": "1e0000000b000000f4010000c8000000", "call": 1}
+        ]}}},
+    {"name": "screen rect with negative origin", "args": ["@out", 1],
+     "callees": {"@fn_screenrect": {
+        "name": "GetScreenRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+        "writes": [{"arg": 0, "offset": 0, "hex": "f6fffffffbffffff0a00000014000000"}]}}}
+  ],
+  "fuzz": {
+    "seed": 441648,
+    "count": 120,
+    "args": [{"choices": ["@out"]}, {"choices": [-2, -1, 0, 1, 2, 3, 4, 5, 6, 8]}],
+    "memory": [
+      {"addr": "@wnd", "offset": "0x124", "type": "int", "choices": [1, 2, 3, 4, 7]},
+      {"addr": "@wnd", "offset": "0x138", "type": "int", "choices": [0, 1, 16, -5, 23]},
+      {"addr": "@pieceA", "offset": "0x24", "type": "int", "choices": [0, 7, 13, 500]},
+      {"addr": "@pieceB", "offset": "0x24", "type": "int", "choices": [0, 5, 11]},
+      {"addr": "@pieceC", "offset": "0x24", "type": "int", "choices": [0, 3, -4, 9]}
+    ]
+  }
+}

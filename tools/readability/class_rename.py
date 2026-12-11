@@ -209,10 +209,53 @@ def plan_class(repo, rel: str, old: str, new: str, *, comments=True) -> TypePlan
         raise Refused(f"{rel}: the rename defines {', '.join(clash)} twice with different bodies (C4005)")
     plan.edits[rel] = edits
     plan.texts[rel] = new_text
-    plan.vas = class_vas(raw, old)
+    imgs = images_of(repo, rel)
+    plan.vas = set().union(*(class_vas(raw, old, R.clients.get(c).token) for c in imgs))
+    if R.clients.shared_tree(rel) is not None:
+        why = shared_member_clash(repo, rel, old, new, imgs)
+        if why:
+            raise Refused(why)
     _plan_class_fixtures(repo, rel, old, new, known, plan)
-    _plan_crt_defaults(repo, old, new, known, plan)
+    for c in imgs:
+        _plan_crt_defaults(repo, old, new, known, plan, c)
     return plan
+
+
+def images_of(repo, rel: str) -> tuple:
+    """The images that compile `rel` (both of a shared tree's; eqmain.dll for src/eqmain/...), else titanium."""
+    return R.owners(repo, rel) or (CLIENT,)
+
+
+_REGS: dict = {}
+
+
+def _registry(repo, client: str):
+    """Registry per (repo, client), built once per process: a class rename changes no function name."""
+    key = (str(Path(repo).resolve()).lower(), client)
+    if key not in _REGS:
+        _REGS[key] = R.build(repo, client)
+    return _REGS[key]
+
+
+def shared_member_clash(repo, rel: str, old: str, new: str, imgs) -> str | None:
+    """A class of a shared source renamed OLD -> NEW: its members become NEW::M. Why not, when an image that compiles
+    the source already names another VA NEW::M (the same rule as rename.py's for a shared tree: one name, one
+    function, in every image), else None."""
+    for c in imgs:
+        reg = _registry(repo, c)
+        mine = {}                                           # member -> this file's VAs of OLD::member
+        for va, e in reg.entries.items():
+            for s_ in e.by("ann") + e.by("external"):
+                u = R.undecorate(s_.name) if s_.name.startswith("?") else s_.name
+                if s_.path == rel and u.startswith(old + "::"):
+                    mine.setdefault(u[len(old) + 2:], set()).add(va)
+        for va, e in reg.entries.items():
+            for s_ in e.by("ann") + e.by("external"):
+                u = R.undecorate(s_.name) if s_.name.startswith("?") else s_.name
+                if u.startswith(new + "::") and u[len(new) + 2:] in mine and va not in mine[u[len(new) + 2:]]:
+                    return (f"{u} is already 0x{va:08X} in {c} ({s_.path}): {rel}'s {old}::{u[len(new) + 2:]} "
+                            "would take another function's name in a shared source")
+    return None
 
 
 def _json_strings(o, path=()):
@@ -319,8 +362,8 @@ def _plan_class_fixtures(repo: Path, rel: str, old: str, new: str, known: set, p
         plan.texts[frel] = new_text
 
 
-def _plan_crt_defaults(repo: Path, old: str, new: str, known: set, plan: TypePlan):
-    crel = R.clients.get(CLIENT).crt_defaults
+def _plan_crt_defaults(repo: Path, old: str, new: str, known: set, plan: TypePlan, client: str = CLIENT):
+    crel = R.clients.get(client).crt_defaults
     p = repo / crel
     if not p.is_file():
         return
@@ -679,7 +722,7 @@ def plan_field(repo, rel: str, cls: str, old: str, new: str, idx: cparse.Index |
             edits.append((t.start, t.end, new, rn.line_of(raw, t.start), "field"))
             fa, f = ty.func_of(k)
             if f is not None and f.body_start in fn_va:
-                vas.add(fn_va[f.body_start])
+                vas.update(fn_va[f.body_start])
     if ambiguous:
         raise Refused(f"{old} is a member of {', '.join(sorted({x.name for x in other_owner})[:3])} too and the base "
                       f"at {rel} line(s) {', '.join(map(str, sorted(set(ambiguous))[:6]))} can't be typed; "
@@ -693,13 +736,13 @@ def plan_field(repo, rel: str, cls: str, old: str, new: str, idx: cparse.Index |
 
 
 def _function_vas(raw: str, funcs) -> dict:
-    """{body_start: VA} of the file's annotated function definitions."""
+    """{body_start: {VAs}} of the file's annotated function definitions (a shared-tree source: one per image)."""
     out = {}
     for f in funcs:
         lead = raw[f.lead:f.start]
         m = list(re.finditer(r"//\s*FUNCTION:\s*\w+\s+0[xX]([0-9a-fA-F]+)", lead))
         if m:
-            out[f.body_start] = int(m[-1].group(1), 16)
+            out[f.body_start] = {int(x.group(1), 16) for x in m}
     return out
 
 

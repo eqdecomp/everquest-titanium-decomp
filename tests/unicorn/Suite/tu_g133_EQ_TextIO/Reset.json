@@ -1,0 +1,186 @@
+{
+  "function": "TextIoBlock5EEA00_guess::Reset_guess",
+  "original": "0x005eea00",
+  "sources": [
+    "src/Suite/tu_g133_EQ_TextIO.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@textioblock5eea00",
+  "args": [],
+  "ret": "void",
+  "objects": {
+    "textioblock5eea00": {
+      "size": "0xc280",
+      "fill": "random",
+      "init": [
+        {"offset": "0xe6c", "u32": 0},
+        {"offset": "0x1144", "u32": 0},
+        {"offset": "0xc278", "u32": 0}
+      ]
+    },
+    "cfree": {
+      "size": "0x20",
+      "fill": "random"
+    },
+    "e1": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [{"offset": "0x10", "u32": "@e2"}]
+    },
+    "e2": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [{"offset": "0x10", "u32": "@e3"}]
+    },
+    "e3": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [{"offset": "0x10", "u32": 0}]
+    },
+    "f1": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [{"offset": "0xc", "u32": "@f2"}]
+    },
+    "f2": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [{"offset": "0xc", "u32": "@f3"}]
+    },
+    "f3": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [{"offset": "0xc", "u32": 0}]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x00576e80": {
+      "name": "CurrentTime_guess",
+      "conv": "cdecl",
+      "args": [],
+      "ret": 12345
+    },
+    "0x005ed940": {
+      "name": "ChainArray5EE5B0::Clear",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x0048f513": {
+      "name": "Chain10::Finish",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x00454f3f": {
+      "name": "ChainArray5EE640::Clear",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x005ecf90": {
+      "name": "Sub5ECF90::Reset",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x005edd70": {
+      "name": "Sub5EDD70::Reset",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x00608b90": {
+      "name": "Sub608B90::Reset",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x00608d40": {
+      "name": "Sub608D40::Reset",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x004647a4": {
+      "name": "Sub4647A4::Reset",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x004b3efa": {
+      "name": "Sub4B3EFA::Reset",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x0060d0d5": {
+      "name": "operator delete",
+      "conv": "cdecl",
+      "args": ["u32"]
+    }
+  },
+  "rewrite_aliases": {"??3@YAXPAX@Z": "0x0060d0d5"},
+  "_survivors": "L1785: j <= 20 writes one extra zero to d[0]'s low byte (already zero) and to the next record's a, or bytes8a8[0] after the last record; the next outer iteration or the bytes8a8 loop zeroes those again, so final memory is identical (equivalent mutant)",
+  "coverage_ok": {
+    "005EEE0E-005EEE0F": "bounds trap: the loop index is in range, so the int3 is unreachable",
+    "005EEE25-005EEE26": "bounds trap: the loop index is in range, so the int3 is unreachable",
+    "005EEE66-005EEE67": "bounds trap: the loop index is in range, so the int3 is unreachable",
+    "005EEE7F-005EEE80": "bounds trap: the loop index is in range, so the int3 is unreachable",
+    "005EEE98-005EEE99": "bounds trap: the loop index is in range, so the int3 is unreachable",
+    "005EEEAF-005EEEB0": "bounds trap: the loop index is in range, so the int3 is unreachable",
+    "005EEEC8-005EEEC9": "bounds trap: the loop index is in range, so the int3 is unreachable"
+  },
+  "cases": [
+    {
+      "name": "lists empty, no block pointer",
+      "args": []
+    },
+    {
+      "name": "block pointer set, freed once",
+      "args": [],
+      "memory": [{"addr": "@textioblock5eea00", "offset": "0xc278", "u32": "@cfree"}]
+    },
+    {
+      "name": "one node in the 0xE6C list",
+      "args": [],
+      "memory": [{"addr": "@textioblock5eea00", "offset": "0xe6c", "u32": "@e3"}]
+    },
+    {
+      "name": "two nodes in the 0xE6C list",
+      "args": [],
+      "memory": [{"addr": "@textioblock5eea00", "offset": "0xe6c", "u32": "@e2"}]
+    },
+    {
+      "name": "three nodes in the 0xE6C list",
+      "args": [],
+      "memory": [{"addr": "@textioblock5eea00", "offset": "0xe6c", "u32": "@e1"}]
+    },
+    {
+      "name": "one node in the 0x1144 list",
+      "args": [],
+      "memory": [{"addr": "@textioblock5eea00", "offset": "0x1144", "u32": "@f3"}]
+    },
+    {
+      "name": "two nodes in the 0x1144 list",
+      "args": [],
+      "memory": [{"addr": "@textioblock5eea00", "offset": "0x1144", "u32": "@f2"}]
+    },
+    {
+      "name": "three nodes in the 0x1144 list",
+      "args": [],
+      "memory": [{"addr": "@textioblock5eea00", "offset": "0x1144", "u32": "@f1"}]
+    },
+    {
+      "name": "both lists and the block pointer",
+      "args": [],
+      "memory": [
+        {"addr": "@textioblock5eea00", "offset": "0xe6c", "u32": "@e1"},
+        {"addr": "@textioblock5eea00", "offset": "0x1144", "u32": "@f1"},
+        {"addr": "@textioblock5eea00", "offset": "0xc278", "u32": "@cfree"}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 6220288,
+    "count": 100,
+    "args": [],
+    "memory": [
+      {"addr": "@textioblock5eea00", "offset": "0xe6c", "type": "ptr", "choices": [0, "@e1", "@e2", "@e3"]},
+      {"addr": "@textioblock5eea00", "offset": "0x1144", "type": "ptr", "choices": [0, "@f1", "@f2", "@f3"]},
+      {"addr": "@textioblock5eea00", "offset": "0xc278", "type": "ptr", "choices": [0, "@cfree"]}
+    ]
+  }
+}

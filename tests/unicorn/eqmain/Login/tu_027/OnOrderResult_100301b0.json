@@ -1,0 +1,260 @@
+{
+  "function": "Login027_guess::OnOrderResult_guess",
+  "original": "0x100301b0",
+  "sources": [
+    "src/eqmain/Login/tu_027.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@login027",
+  "args": [
+    {
+      "name": "success_guess",
+      "type": "char"
+    },
+    {
+      "name": "unused_guess",
+      "type": "int"
+    },
+    {
+      "name": "text_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "expansion_guess",
+      "type": "int"
+    },
+    {
+      "name": "unused2_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "login027": {
+      "size": "0x100",
+      "fill": "random"
+    },
+    "slots": {
+      "size": "0x4",
+      "fill": "zero"
+    },
+    "manager": {
+      "size": "0x4",
+      "fill": "zero"
+    },
+    "textrep": {
+      "size": "0x18",
+      "fill": "zero"
+    },
+    "name": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {
+          "offset": "0x0",
+          "hex": "4b756e61726b00"
+        }
+      ]
+    }
+  },
+  "memory": [
+    {
+      "addr": "0x100f108c",
+      "u32": "@slots"
+    },
+    {
+      "addr": "0x100f1090",
+      "u32": "@manager"
+    },
+    {
+      "addr": "0x102e1d34",
+      "u32": 3
+    }
+  ],
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "??BCXStr@@QBEPADXZ": "0x10043910",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "callees": {
+    "0x10099bb0": {
+      "name": "__chkstk",
+      "probe": true
+    },
+    "0x10007960": {
+      "name": "GetExpansionText",
+      "conv": "thiscall",
+      "args": [
+        "ignore",
+        "int"
+      ],
+      "ret": 0,
+      "writes": [
+        {
+          "arg": 0,
+          "offset": 0,
+          "hex": "00000060"
+        }
+      ]
+    },
+    "0x10043910": {
+      "name": "CXStr_operator_char_ptr",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@name"
+    },
+    "0x10020fd0": {
+      "name": "GrammarError",
+      "conv": "cdecl",
+      "args": [
+        "ptr",
+        "int",
+        "ignore",
+        "int",
+        "cstr",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int",
+        "int"
+      ],
+      "ret": 0,
+      "writes": [
+        {
+          "arg": 2,
+          "offset": 0,
+          "hex": "657870616e73696f6e207465787400"
+        }
+      ]
+    },
+    "0x100433c0": {
+      "name": "CXStr_ctor",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": 0
+    },
+    "0x10014460": {
+      "name": "Attach",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "u32",
+        "int",
+        "u32",
+        "u32",
+        "int"
+      ],
+      "ret": 0
+    },
+    "0x100432c0": {
+      "name": "CXStr_FreeRep",
+      "conv": "thiscall",
+      "args": [
+        "u32"
+      ],
+      "ret": 0
+    },
+    "0x10014a10": {
+      "name": "Detach",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x10099772": {
+      "name": "__security_check_cookie",
+      "conv": "fastcall",
+      "args": [
+        "u32"
+      ],
+      "ret": "keep"
+    }
+  },
+  "cases": [
+    {
+      "name": "success_typical",
+      "args": [
+        1,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "name": "failure_typical",
+      "args": [
+        0,
+        0,
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "name": "success_with_text",
+      "args": [
+        1,
+        0,
+        "@textrep",
+        4,
+        0
+      ]
+    },
+    {
+      "name": "failure_with_text",
+      "args": [
+        0,
+        0,
+        "@textrep",
+        1024,
+        0
+      ]
+    },
+    {
+      "name": "success_null_this",
+      "this": "0x0",
+      "args": [
+        1,
+        0,
+        0,
+        2,
+        0
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 725031,
+    "count": 150,
+    "args": [
+      {
+        "choices": [0, 1, 2, 255]
+      },
+      {},
+      {
+        "choices": [0, "@textrep"]
+      },
+      {
+        "range": [-4, 1024]
+      },
+      {}
+    ],
+    "memory": [
+      {
+        "addr": "@login027",
+        "offset": "0x28",
+        "type": "u32",
+        "choices": [0, 1, 2, 305419896, "0xffffffff"]
+      },
+      {
+        "addr": "0x102e1d34",
+        "type": "int",
+        "choices": [0, 1, 3, "0xffffffff"]
+      }
+    ]
+  }
+}

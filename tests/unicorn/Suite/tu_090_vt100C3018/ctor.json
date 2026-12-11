@@ -1,0 +1,206 @@
+{
+  "function": "CastWnd090_guess::CastWnd090_guess",
+  "original": "0x1008b280",
+  "sources": [
+    "src/Suite/tu_090_vt100C3018.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@castwnd090",
+  "args": [
+    {"name": "style_guess", "type": "int"},
+    {"name": "owner_guess", "type": "ptr"},
+    {"name": "rect_left", "type": "int"},
+    {"name": "rect_top", "type": "int"},
+    {"name": "rect_right", "type": "int"},
+    {"name": "rect_bottom", "type": "int"},
+    {"name": "text_guess", "type": "u32"}
+  ],
+  "ret": "ptr",
+  "objects": {
+    "castwnd090": {
+      "size": "0x204",
+      "fill": "random",
+      "init": [
+        {"offset": "0x3c", "u32": 0},
+        {"offset": "0x40", "u32": 0},
+        {"offset": "0x44", "u32": 200},
+        {"offset": "0x48", "u32": 300}
+      ]
+    },
+    "fn_slot48": {"size": "0x10", "fill": "zero"},
+    "fn_slot61": {"size": "0x10", "fill": "zero"},
+    "owner": {"size": "0x100", "fill": "random"},
+    "strrep": {"size": "0x20", "fill": "random"},
+    "finder": {"size": "0x40", "fill": "random"},
+    "tmpl": {"size": "0x40", "fill": "random"},
+    "vtbl": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        {"offset": "0xc0", "u32": "@fn_slot48"},
+        {"offset": "0xf4", "u32": "@fn_slot61"}
+      ]
+    },
+    "list1": {
+      "size": "0x1a4",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@vtbl"}]
+    },
+    "list2": {
+      "size": "0x1a4",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@vtbl"}]
+    }
+  },
+  "memory": [
+    {"addr": "0x102e2874", "u32": "@finder"}
+  ],
+  "callees": {
+    "0x10089a60": {
+      "name": "WndBase090_guess::WndBase090_guess",
+      "conv": "thiscall",
+      "args": ["int", "ptr", "ignore", "ignore"],
+      "ret": 0
+    },
+    "0x1008aec0": {
+      "name": "KeyedTable090_guess::KeyedTable090_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "keep"
+    },
+    "0x100467b0": {
+      "name": "ChunkIntArray090_guess::ChunkIntArray090_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "keep"
+    },
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": ["@list1", "@list2"]
+    },
+    "0x10061570": {
+      "name": "CListWnd090_guess::CListWnd090_guess",
+      "conv": "thiscall",
+      "args": ["ptr", "u32", "mem:16"],
+      "ret": "this"
+    },
+    "0x100433c0": {
+      "name": "CXStr::CXStr",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": "this"
+    },
+    "0x10059d80": {
+      "name": "TemplateFinder090_guess::FindTemplate_guess",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "@tmpl"
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "0x10061910": {
+      "name": "CListWnd090_guess::AddColumnSimple_guess",
+      "conv": "thiscall",
+      "args": ["ignore", "int", "int", "int"],
+      "ret": 0
+    },
+    "0x10089790": {
+      "name": "ChunkIntArray090_guess::Assure_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": 0
+    },
+    "0x1008a1f0": {
+      "name": "CastWnd090_guess::LayoutPercent_guess",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": 0
+    },
+    "0x10045bc0": {
+      "name": "ChunkIntArray090_guess::~ChunkIntArray090_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "@fn_slot48": {
+      "name": "CListWnd090_guess::Slot48_guess",
+      "conv": "thiscall",
+      "args": ["int", "int"],
+      "ret": 0
+    },
+    "@fn_slot61": {
+      "name": "CListWnd090_guess::Slot61_guess",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993"
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": [1, "@owner", 0, 0, 200, 300, "@strrep"]
+    },
+    {
+      "name": "zero text",
+      "args": [0, "@owner", 0, 0, 0, 0, 0]
+    },
+    {
+      "name": "negative height",
+      "memory": [
+        {"addr": "@castwnd090", "offset": "0x3c", "u32": 0},
+        {"addr": "@castwnd090", "offset": "0x40", "u32": 100},
+        {"addr": "@castwnd090", "offset": "0x44", "u32": 50},
+        {"addr": "@castwnd090", "offset": "0x48", "u32": 30}
+      ],
+      "args": [1, "@owner", 0, 100, 50, 30, "@strrep"]
+    },
+    {
+      "name": "first list allocation fails",
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": [0, "@list2"]}
+      },
+      "args": [1, "@owner", 0, 0, 200, 300, "@strrep"]
+    },
+    {
+      "name": "second list allocation fails",
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@list1", 0]}
+      },
+      "args": [1, "@owner", 0, 0, 200, 300, "@strrep"]
+    },
+    {
+      "name": "both list allocations fail",
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": [0, 0]}
+      },
+      "args": [1, "@owner", 0, 0, 200, 300, "@strrep"]
+    }
+  ],
+  "_coverage": "1008B569-1008B589 and 1008B5A6-1008B5C6 are the enabled-store blocks of the inline ChunkIntArray::Add on the stack pct: the stubbed chunk ctor 0x100467B0 cannot set pct.enabled, so no case reaches them (91.7% of blocks, >= 90% gate)",
+  "_survivors": "L405: 0xc0 -> 0xc1 is equivalent: the next two statements OR in 0x10000 and bit 0, so the stored window style is 0x100c1 either way",
+  "fuzz": {
+    "seed": 569984,
+    "count": 100,
+    "args": [
+      {"range": [-8, 64]},
+      {"choices": ["@owner"]},
+      {"range": [-8, 64]},
+      {"range": [-8, 64]},
+      {"range": [-8, 64]},
+      {"range": [-8, 64]},
+      {"choices": [0, "@strrep"]}
+    ],
+    "memory": [
+      {"addr": "@castwnd090", "offset": "0x3c", "type": "int", "count": 4, "range": [-40, 400]}
+    ]
+  }
+}

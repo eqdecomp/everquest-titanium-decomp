@@ -637,8 +637,8 @@ struct ResultList_guess
     void Reset_guess();
     // EXTERNAL: TITANIUM 0x0059C8D0 ResultList_guess::Add_guess
     void Add_guess(const SearchText_guess* text);
-    // EXTERNAL: TITANIUM 0x0059C360 ResultList_guess::Finish_guess
-    void Finish_guess(int index);
+    // EXTERNAL: TITANIUM 0x0059C360 ResultList_guess::SetChoice
+    void SetChoice(int index);
 };
 
 struct ResultOwner_guess
@@ -2457,14 +2457,14 @@ struct TextSource_guess
     char padding000_guess[0x11c];
     CListWnd* list_guess; // 0x11C
 
-    // EXTERNAL: TITANIUM 0x0059C3A0 TextSource_guess::GetCurChoice_guess
-    int GetCurChoice_guess();
+    // EXTERNAL: TITANIUM 0x0059C3A0 TextSource_guess::GetCurChoice
+    int GetCurChoice();
 
     // EXTERNAL: TITANIUM 0x0059C3B0 TextSource_guess::GetText_guess
     Str_guess GetText_guess();
 
-    // EXTERNAL: TITANIUM 0x0059C360 TextSource_guess::FUN_0059c360_guess
-    void FUN_0059c360_guess(int index);
+    // EXTERNAL: TITANIUM 0x0059C360 TextSource_guess::SetChoice
+    void SetChoice(int index);
 
     // EXTERNAL: TITANIUM 0x0059C390 TextSource_guess::GetCount_guess
     int GetCount_guess();
@@ -2501,7 +2501,7 @@ void CAudioTriggersWindow_guess::ShowSelectedTrigger_guess(bool force)
             CXStr text(EQ_ARRAY(char, 0x0063F53F));
             field17c_guess->Slot63_guess((Str_guess*)&text);
         }
-        source180_guess->FUN_0059c360_guess(0);
+        source180_guess->SetChoice(0);
         list_guess->ClearAllSel();
         enable164_guess->Enabled = 0;
         enable16c_guess->Enabled = 0;
@@ -2534,7 +2534,7 @@ void CAudioTriggersWindow_guess::ShowSelectedTrigger_guess(bool force)
             }
             --count;
         } while (true);
-        source180_guess->FUN_0059c360_guess(count);
+        source180_guess->SetChoice(count);
         list_guess->ClearAllSel();
     }
     int count = list_guess->ItemsCount;
@@ -2601,7 +2601,7 @@ void CAudioTriggersWindow_guess::OnApply_guess()
         {
             TextSource_guess* source = source180_guess;
             CListWnd* list = source->list_guess;
-            KeyTextOwner_guess* item = (KeyTextOwner_guess*)list->GetItemData(source->GetCurChoice_guess());
+            KeyTextOwner_guess* item = (KeyTextOwner_guess*)list->GetItemData(source->GetCurChoice());
             link_guess->soundName_0010_guess = item->text_guess.FUN_00572300_guess();
             link_guess->text_guess = field17c_guess->Slot76_guess().Get_guess();
             ((CListWnd*)list_guess)->SetItemText(index_guess, 0, link_guess->text_guess);
@@ -2891,7 +2891,7 @@ void ResultOwner_guess::FillFolderList_guess()
                 list_guess->Add_guess((SearchText_guess*)values->items_guess[index >> values->shift_guess] + (index & values->mask_guess));
                 if (((SearchText_guess*)values->items_guess[index >> values->shift_guess] + (index & values->mask_guess))->Compare_guess(key, 1) == 0)
                 {
-                    list_guess->Finish_guess(index);
+                    list_guess->SetChoice(index);
                 }
                 ++index;
             } while (index < count);
@@ -2911,7 +2911,7 @@ void CAudioTriggersWindow_guess::OnFolderChange_guess()
         Str_guess text(EQ_ARRAY(char, 0x0063F53F));
         field17c_guess->Slot63_guess(&text);
     }
-    source180_guess->FUN_0059c360_guess(0);
+    source180_guess->SetChoice(0);
     ((TriggerFlags_guess*)enable164_guess)->ready_guess = false;
     ((TriggerFlags_guess*)enable16c_guess)->ready_guess = false;
     ((TriggerFlags_guess*)enable170_guess)->ready_guess = false;

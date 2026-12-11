@@ -210,13 +210,13 @@ bool __cdecl IsValidSpellIndex_guess(int id);
 // EXTERNAL: TITANIUM 0x0049B260 DoSpellEffect_guess
 void __cdecl DoSpellEffect_guess(int a, int b, EQPlayer* c, EQPlayer* d, int e, int f, int g);
 
-#define g_controlled_004BFE0F_guess EQ_GLOBAL(EQPlayer*, 0x00905CE4)
+#define pinstLocalPlayer EQ_GLOBAL(EQPlayer*, 0x00905CE4)
 #define g_localPlayer_004BFE0F_guess EQ_GLOBAL(EQPlayer*, 0x00905CF8)
-#define g_display_004BFE0F_guess EQ_GLOBAL(Display_004BFE0F_guess*, 0x00905D24)
+#define pinstCDisplay EQ_GLOBAL(Display_004BFE0F_guess*, 0x00905D24)
 #define g_985cc8_004BFE0F_guess EQ_GLOBAL(Obj985CC8_004BFE0F_guess*, 0x00985CC8)
 #define g_99e370_004BFE0F_guess EQ_GLOBAL(Obj99E370_004BFE0F_guess*, 0x0099E370)
-#define g_dt_004BFE0F_guess EQ_GLOBAL(float, 0x00924858)
-#define g_autorun_004BFE0F_guess EQ_GLOBAL(unsigned char, 0x00923843)
+#define g_smoothStep_guess EQ_GLOBAL(float, 0x00924858)
+#define g_modeFlagE_guess EQ_GLOBAL(unsigned char, 0x00923843)
 #define g_9237b4_004BFE0F_guess EQ_GLOBAL(unsigned char, 0x009237B4)
 #define g_923798_004BFE0F_guess EQ_GLOBAL(unsigned char, 0x00923798)
 #define g_923d90_004BFE0F_guess EQ_GLOBAL(float, 0x00923D90)
@@ -346,9 +346,9 @@ void __cdecl TransformPassengersToWorldSpace_guess(EQPlayer* pBoat)
             p->Z = z + pBoat->Z;
 
             p->Heading += pBoat->Heading;
-            p->Heading = g_display_004BFE0F_guess->FixHeading_guess(p->Heading);
+            p->Heading = pinstCDisplay->FixHeading_guess(p->Heading);
             p->field_50 += pBoat->field_50;
-            p->field_50 = g_display_004BFE0F_guess->FixHeading_guess(p->field_50);
+            p->field_50 = pinstCDisplay->FixHeading_guess(p->field_50);
 
             float sx = (matrix[1] * p->SpeedY + matrix[4] * p->SpeedX) + matrix[7] * p->SpeedZ;
             float sz = (matrix[2] * p->SpeedY + matrix[5] * p->SpeedX) + matrix[8] * p->SpeedZ;
@@ -410,12 +410,12 @@ void __cdecl process_physics(Player_004BFE0F_guess* pPlayer, Obj2_004BFE0F_guess
         // Time step in 50 ms units, at most 3 per call (the controlled spawn's step is also kept, capped at
         // 12). A rider just copies its mount's position and heading.
         dt = (float)(GetTime_guess() - ai->LastTime_guess) * 0.02f;
-        EQPlayer* pCtl = g_controlled_004BFE0F_guess;
+        EQPlayer* pCtl = pinstLocalPlayer;
         EQPlayer* pMount = ((ActorInfo_004BF9B2_guess*)pCtl->pActorInfo)->pMount_guess;
         if (pPlayer == (pMount ? pMount : pCtl))
-            g_dt_004BFE0F_guess = dt;
-        if (g_dt_004BFE0F_guess > 12.0f)
-            g_dt_004BFE0F_guess = 12.0f;
+            g_smoothStep_guess = dt;
+        if (g_smoothStep_guess > 12.0f)
+            g_smoothStep_guess = 12.0f;
         if (dt > 3.0f)
             dt = 3.0f;
         EQPlayer* pRide = ai->pMount_guess;
@@ -428,14 +428,14 @@ void __cdecl process_physics(Player_004BFE0F_guess* pPlayer, Obj2_004BFE0F_guess
             pPlayer->SpeedY = 0.0f;
             pPlayer->SpeedX = 0.0f;
             pPlayer->SpeedZ = 0.0f;
-            if (pPlayer == g_controlled_004BFE0F_guess && ai->pActor) {
+            if (pPlayer == pinstLocalPlayer && ai->pActor) {
                 ActorInfo_004BF9B2_guess* rideAi = (ActorInfo_004BF9B2_guess*)pRide->pActorInfo;
                 if (rideAi->pActor)
                     pPlayer->field_50 = rideAi->pActor->GetPitch_guess();
             }
             return;
         }
-        if (ai->ecc_guess > 0 && ai->ecc_guess < g_display_004BFE0F_guess->frameTime_f148_guess) {
+        if (ai->ecc_guess > 0 && ai->ecc_guess < pinstCDisplay->frameTime_f148_guess) {
             if (IsValidSpellIndex_guess(ai->ed4_guess))
                 DoSpellEffect_guess(0, g_985cc8_004BFE0F_guess->GetSpell_guess(ai->ed4_guess),
                                    pPlayer, pPlayer, 0, 0, ai->ed0_guess);
@@ -483,15 +483,15 @@ void __cdecl process_physics(Player_004BFE0F_guess* pPlayer, Obj2_004BFE0F_guess
     float accY = 0.0f;
     float accX = 0.0f;
     float accZ = 0.0f;
-    // Strafing for the local player at half run speed: g_autorun_004BFE0F_guess is really the strafe side (1
+    // Strafing for the local player at half run speed: g_modeFlagE_guess is really the strafe side (1
     // turns the heading +128, a quarter circle, else -128).
-    if (g_autorun_004BFE0F_guess && pPlayer == g_localPlayer_004BFE0F_guess
+    if (g_modeFlagE_guess && pPlayer == g_localPlayer_004BFE0F_guess
         && (m->HeadingSpeed_guess == 0.0f || m->SpeedRun == 0.0f)) {
         accX = (g_9237b4_004BFE0F_guess ? pPlayer->RunSpeed : pPlayer->GetWalkSpeed_guess()) * 0.5f;
         if (m->SpeedRun == 0.0f)
             accX = g_923d90_004BFE0F_guess * accX;
-        float heading = g_display_004BFE0F_guess->FixHeading_guess(
-            g_autorun_004BFE0F_guess == 1 ? m->Heading + 128.0f : m->Heading - 128.0f);
+        float heading = pinstCDisplay->FixHeading_guess(
+            g_modeFlagE_guess == 1 ? m->Heading + 128.0f : m->Heading - 128.0f);
         accY = g_trig_004BF9B2_guess->Cos_guess(heading) * accX;
         accX = g_trig_004BF9B2_guess->Sin_guess(heading) * accX;
     }
@@ -617,7 +617,7 @@ void __cdecl process_physics(Player_004BFE0F_guess* pPlayer, Obj2_004BFE0F_guess
                 float floorZ = m->Z - 70.0f;
                 if (floorZ < ai->FloorZ_guess)
                     floorZ = ai->FloorZ_guess;
-                float groundZ = g_display_004BFE0F_guess->FUN_0043d64b_guess(m->Y, m->X, floorZ);
+                float groundZ = pinstCDisplay->FUN_0043d64b_guess(m->Y, m->X, floorZ);
                 if (groundZ == -1e27f)
                     groundZ = ai->FloorZ_guess;
                 float height = m->Z - groundZ;
@@ -722,7 +722,7 @@ void __cdecl process_physics(Player_004BFE0F_guess* pPlayer, Obj2_004BFE0F_guess
             if (ai->SwayPhase_guess > 0x200)
                 ai->SwayPhase_guess = 0;
             float sway = g_trig_004BF9B2_guess->Sin_guess((float)ai->SwayPhase_guess) * ai->SwayAmp_guess;
-            float dir = g_display_004BFE0F_guess->FixHeading_guess(m->Heading + 128.0f);
+            float dir = pinstCDisplay->FixHeading_guess(m->Heading + 128.0f);
             m->Y += g_trig_004BF9B2_guess->Cos_guess(dir) * sway;
             m->X += g_trig_004BF9B2_guess->Sin_guess(dir) * sway;
             ai->SwayPhase_guess += ai->SwayStep_guess;

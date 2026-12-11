@@ -1,0 +1,109 @@
+{
+  "function": "Big132_guess::LoadBandoliers_guess",
+  "original": "0x00605470",
+  "sources": [
+    "src/Suite/tu_g137.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@big132",
+  "args": [
+    {"name": "store", "type": "ptr"},
+    {"name": "section", "type": "cstr"}
+  ],
+  "ret": "void",
+  "objects": {
+    "big132": {"size": "0x5800", "fill": "random"},
+    "store": {"size": "0x40", "fill": "random"},
+    "fmt": {"size": "0x20", "fill": "random"},
+    "text": {"size": "0x80", "fill": "random"}
+  },
+  "memory": [
+    {"addr": "@fmt", "cstr": "SecBandolier%d"},
+    {"addr": "@text", "cstr": "Set^1^2^3^4"}
+  ],
+  "callees": {
+    "0x00571fc0": {"name": "CXStr::operator=", "conv": "thiscall", "args": ["cstr"], "ret": "this"},
+    "0x00572e00": {"name": "CXStr::operator+=", "conv": "thiscall", "args": ["cstr"]},
+    "0x00572300": {"name": "CXStr::operator char*", "conv": "thiscall", "args": [], "ret": "@fmt"},
+    "0x00577000": {
+      "name": "FormatTerm_guess", "conv": "cdecl", "args": ["ignore", "u32", "cstr", "int"],
+      "writes": [
+        {"arg": 0, "offset": 0, "hex": "42616e64303100"},
+        {"arg": 0, "offset": 0, "hex": "42616e64303200", "call": [1, 5, 9]}
+      ]
+    },
+    "0x00609630": {
+      "name": "SuiteTextStore_guess::LookupValue_guess", "conv": "thiscall", "args": ["mem:16"],
+      "ret": ["@text", 0, "@text", "@text", 0]
+    },
+    "0x005769e0": {
+      "name": "CopyArg_guess", "conv": "cdecl", "args": ["ptr", "ignore", "int", "char", "char"],
+      "ret": [4, 6, 1, 9],
+      "writes": [
+        {"arg": 1, "offset": 0, "hex": "48454144455200"},
+        {"arg": 1, "offset": 0, "hex": "5800", "call": [1, 3]},
+        {"arg": 1, "offset": 32, "hex": "a1a2a3a4b1b2b3b4c1"},
+        {"arg": 1, "offset": 104, "hex": "a5a6a7a8b5b6b7b8c2"},
+        {"arg": 1, "offset": 176, "hex": "a9aaabacb9babbbcc3"},
+        {"arg": 1, "offset": 248, "hex": "adaeafb0bdbebfc0c4"}
+      ]
+    },
+    "0x005769a0": {
+      "name": "NextField_guess", "conv": "cdecl", "args": ["ptr", "ignore", "char"],
+      "ret": [2, 3, 5, 7, 11, 1, 4, 6, 8],
+      "writes": [
+        {"arg": 1, "offset": 0, "hex": "313200"},
+        {"arg": 1, "offset": 0, "hex": "3900", "call": [2, 5, 7]}
+      ]
+    },
+    "0x0060e3a3": {
+      "name": "atol", "conv": "cdecl", "args": ["cstr"],
+      "ret": [11, 22, 33, 44, -5, 0, 77, 123456, 9]
+    },
+    "0x00571d00": {"name": "CXStr::FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0}
+  },
+  "cases": [
+    {"name": "mixed", "args": ["@store", "abc"]},
+    {"name": "empty-section", "args": ["@store", ""]},
+    {
+      "name": "format-writes-nothing", "args": ["@store", "abc"],
+      "callees": {
+        "0x00577000": {"name": "FormatTerm_guess", "conv": "cdecl", "args": ["ignore", "u32", "cstr", "int"]}
+      }
+    },
+    {
+      "name": "none-found", "args": ["@store", "abc"],
+      "callees": {
+        "0x00609630": {"name": "SuiteTextStore_guess::LookupValue_guess", "conv": "thiscall", "args": ["mem:16"], "ret": 0}
+      }
+    },
+    {
+      "name": "all-found", "args": ["@store", "xy"],
+      "callees": {
+        "0x00609630": {"name": "SuiteTextStore_guess::LookupValue_guess", "conv": "thiscall", "args": ["mem:16"], "ret": "@text"}
+      }
+    },
+    {
+      "name": "last-only", "args": ["@store", "q"],
+      "callees": {
+        "0x00609630": {"name": "SuiteTextStore_guess::LookupValue_guess", "conv": "thiscall", "args": ["mem:16"],
+          "ret": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "@text"]}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 6313072,
+    "count": 50,
+    "args": [
+      {"choices": ["@store"]},
+      {}
+    ],
+    "memory": [
+      {"addr": "@big132", "offset": "0x3e0c", "type": "u32", "choices": [0, 1, 305419896]}
+    ]
+  },
+  "coverage_ok": {
+    "006055F7-006055F8": "int3 bounds check: the loop index never reaches 20",
+    "00605644-0060564E": "the CXStr rep stays zero: operator= is a stub that cannot write its own this"
+  }
+}

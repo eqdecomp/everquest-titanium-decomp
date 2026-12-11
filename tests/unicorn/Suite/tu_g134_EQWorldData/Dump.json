@@ -1,0 +1,113 @@
+{
+  "function": "CharVBase134_guess::Dump_guess",
+  "original": "0x005fa4a0",
+  "sources": [
+    "src/Suite/tu_g134_EQWorldData.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@charvbase134",
+  "args": [
+    {
+      "name": "buf_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "size_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "charvbase134": {
+      "size": "0x150",
+      "fill": "random"
+    },
+    "buf": {
+      "size": "0x100",
+      "fill": "random"
+    }
+  },
+  "memory": [
+    {"addr": "@charvbase134", "offset": "0x3c", "cstr": "Bob"},
+    {"addr": "@charvbase134", "offset": "0x7c", "cstr": "Smith"},
+    {"addr": "@charvbase134", "offset": "0x9c", "cstr": "Sir"},
+    {"addr": "@charvbase134", "offset": "0xbc", "cstr": "Wagon"},
+    {"addr": "@charvbase134", "offset": "0xc", "cstr": "Common"}
+  ],
+  "callees": {
+    "0x005ebe80": {
+      "name": "FormatNodes",
+      "conv": "thiscall",
+      "args": ["ptr", "int"],
+      "ret": 4
+    },
+    "0x0060d5eb": {
+      "name": "_sprintf",
+      "conv": "cdecl",
+      "args": ["u32", "cstr"],
+      "varargs": "printf",
+      "ret": 3
+    },
+    "0x005ed080": {
+      "name": "AppendCapped",
+      "conv": "cdecl",
+      "args": ["ptr", "mem:4", "cstr", "int"],
+      "writes": [{"arg": 1, "offset": 0, "hex": "1a000000"}]
+    }
+  },
+  "rewrite_aliases": {
+    "_sprintf": "0x0060d5eb"
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": ["@buf", 1]
+    },
+    {
+      "name": "zeros",
+      "args": ["@buf", 0]
+    },
+    {
+      "name": "big size",
+      "args": ["@buf", 4096]
+    }
+  ],
+  "fuzz": {
+    "seed": 6268064,
+    "count": 100,
+    "args": [
+      {
+        "choices": ["@buf"]
+      },
+      {}
+    ],
+    "memory": [
+      {"addr": "@charvbase134", "offset": "0x2c", "type": "float", "range": [-2000, 2000]},
+      {"addr": "@charvbase134", "offset": "0x30", "type": "float", "range": [-2000, 2000]},
+      {"addr": "@charvbase134", "offset": "0x34", "type": "float", "range": [-2000, 2000]},
+      {"addr": "@charvbase134", "offset": "0x38", "type": "float", "range": [0, 360]},
+      {"addr": "@charvbase134", "offset": "0xfc", "type": "char", "range": [-10, 10]},
+      {"addr": "@charvbase134", "offset": "0x100", "type": "int", "range": [0, 5000]},
+      {"addr": "@charvbase134", "offset": "0x104", "type": "u8", "range": [0, 255]},
+      {"addr": "@charvbase134", "offset": "0x108", "type": "int", "range": [0, 65535]},
+      {"addr": "@charvbase134", "offset": "0x10c", "type": "u8", "range": [0, 1]},
+      {"addr": "@charvbase134", "offset": "0x10d", "type": "u8", "range": [0, 1]},
+      {"addr": "@charvbase134", "offset": "0x10e", "type": "u8", "range": [0, 1]},
+      {"addr": "@charvbase134", "offset": "0x110", "type": "int", "range": [0, 100000]},
+      {"addr": "@charvbase134", "offset": "0x114", "type": "int", "range": [0, 100]},
+      {"addr": "@charvbase134", "offset": "0x118", "type": "u8", "range": [0, 1]},
+      {"addr": "@charvbase134", "offset": "0x119", "type": "u8", "range": [0, 1]},
+      {"addr": "@charvbase134", "offset": "0x11a", "type": "u8", "range": [0, 1]},
+      {"addr": "@charvbase134", "offset": "0x11c", "type": "int", "range": [0, 1]},
+      {"addr": "@charvbase134", "offset": "0x120", "type": "u8", "range": [0, 1]},
+      {"addr": "@charvbase134", "offset": "0x121", "type": "u8", "range": [0, 1]},
+      {"addr": "@charvbase134", "offset": "0x122", "type": "u8", "range": [0, 1]},
+      {"addr": "@charvbase134", "offset": "0x124", "type": "int", "range": [0, 50]},
+      {"addr": "@charvbase134", "offset": "0x128", "type": "u8", "range": [0, 1]},
+      {"addr": "@charvbase134", "offset": "0x13c", "type": "int", "range": [0, 100000]},
+      {"addr": "@charvbase134", "offset": "0x140", "type": "int", "range": [0, 100000]},
+      {"addr": "@charvbase134", "offset": "0x144", "type": "int", "range": [0, 100000]},
+      {"addr": "@charvbase134", "offset": "0x148", "type": "int", "range": [0, 100000]}
+    ]
+  }
+}

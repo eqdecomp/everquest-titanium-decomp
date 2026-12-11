@@ -1,0 +1,202 @@
+{
+  "function": "CXWndManager_guess::UpdateHoverWnd_guess",
+  "original": "0x005b0050",
+  "sources": [
+    "src/Suite/tu_024_CXWndManager.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@mgr",
+  "args": [
+    {
+      "name": "flag_guess",
+      "type": "u32"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "mgr": {
+      "size": "0x150",
+      "fill": "random",
+      "init": [
+        {"offset": 0, "u32": "@mgrvtbl"},
+        {"offset": "0x48", "u32": 0},
+        {"offset": "0x84", "u32": 0}
+      ]
+    },
+    "mgrvtbl": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [{"offset": 4, "u32": "@fn_accept"}]
+    },
+    "fn_accept": {"size": "0x10", "fill": "zero"},
+    "wndvtbl": {
+      "size": "0x60",
+      "fill": "zero",
+      "init": [{"offset": "0x3c", "u32": "@fn_hover"}]
+    },
+    "fn_hover": {"size": "0x10", "fill": "zero"},
+    "w1": {
+      "size": "0x40",
+      "fill": "random",
+      "init": [
+        {"offset": 0, "u32": "@wndvtbl"},
+        {"offset": "0x19", "u8": 0}
+      ]
+    },
+    "w2": {
+      "size": "0x40",
+      "fill": "random",
+      "init": [
+        {"offset": 0, "u32": "@wndvtbl"},
+        {"offset": "0x19", "u8": 0}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x005af6a0": {
+      "name": "SetPoint_guess",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "0x005ae730": {
+      "name": "FindWnd_guess",
+      "conv": "thiscall",
+      "args": ["ptr", "ignore"],
+      "ret": "@w1",
+      "writes": [{"arg": 1, "offset": 0, "hex": "09000000"}]
+    },
+    "0x005adf60": {
+      "name": "GetKeyboardFlags_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": [3, 5]
+    },
+    "@fn_accept": {
+      "name": "Mgr_Slot01",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 1
+    },
+    "@fn_hover": {
+      "name": "Wnd_Slot15",
+      "conv": "thiscall",
+      "args": ["ptr", "u32"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "no window, no capture",
+      "args": [1],
+      "callees": {"0x005ae730": {"name": "FindWnd_guess", "conv": "thiscall", "args": ["ptr", "ignore"], "ret": 0,
+                                 "writes": [{"arg": 1, "offset": 0, "hex": "1e000000"}]}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "no window, capture window",
+      "args": [2],
+      "memory": [{"addr": "@mgr", "offset": "0x48", "u32": "@w2"}],
+      "callees": {"0x005ae730": {"name": "FindWnd_guess", "conv": "thiscall", "args": ["ptr", "ignore"], "ret": 0,
+                                 "writes": [{"arg": 1, "offset": 0, "hex": "04000000"}]}},
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "nothing found, code left at its default, capture notified",
+      "args": [2],
+      "memory": [{"addr": "@mgr", "offset": "0x48", "u32": "@w2"}],
+      "callees": {"0x005ae730": {"name": "FindWnd_guess", "conv": "thiscall", "args": ["ptr", "ignore"], "ret": 0}},
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "window, accepted",
+      "args": [3]
+    },
+    {
+      "name": "window, rejected by manager",
+      "args": [3],
+      "callees": {"@fn_accept": {"name": "Mgr_Slot01", "conv": "thiscall", "args": ["ptr"], "ret": 0}}
+    },
+    {
+      "name": "window flag19, code 7 (bad)",
+      "args": [4],
+      "memory": [{"addr": "@w1", "offset": "0x19", "u8": 1}],
+      "callees": {"0x005ae730": {"name": "FindWnd_guess", "conv": "thiscall", "args": ["ptr", "ignore"], "ret": "@w1",
+                                 "writes": [{"arg": 1, "offset": 0, "hex": "07000000"}]}}
+    },
+    {
+      "name": "window flag19, code 8 (ok)",
+      "args": [4],
+      "memory": [{"addr": "@w1", "offset": "0x19", "u8": 1}],
+      "callees": {"0x005ae730": {"name": "FindWnd_guess", "conv": "thiscall", "args": ["ptr", "ignore"], "ret": "@w1",
+                                 "writes": [{"arg": 1, "offset": 0, "hex": "08000000"}]}}
+    },
+    {
+      "name": "window flag19, code 17 (ok)",
+      "args": [4],
+      "memory": [{"addr": "@w1", "offset": "0x19", "u8": 1}],
+      "callees": {"0x005ae730": {"name": "FindWnd_guess", "conv": "thiscall", "args": ["ptr", "ignore"], "ret": "@w1",
+                                 "writes": [{"arg": 1, "offset": 0, "hex": "11000000"}]}}
+    },
+    {
+      "name": "window flag19, code 18 (bad), capture other",
+      "args": [4],
+      "memory": [{"addr": "@w1", "offset": "0x19", "u8": 1},
+                 {"addr": "@mgr", "offset": "0x48", "u32": "@w2"}],
+      "callees": {"0x005ae730": {"name": "FindWnd_guess", "conv": "thiscall", "args": ["ptr", "ignore"], "ret": "@w1",
+                                 "writes": [{"arg": 1, "offset": 0, "hex": "12000000"}]}}
+    },
+    {
+      "name": "window bad flag19 code 18, no capture",
+      "args": [4],
+      "memory": [{"addr": "@w1", "offset": "0x19", "u8": 1}],
+      "callees": {"0x005ae730": {"name": "FindWnd_guess", "conv": "thiscall", "args": ["ptr", "ignore"], "ret": "@w1",
+                                 "writes": [{"arg": 1, "offset": 0, "hex": "12000000"}]}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "capture is the window",
+      "args": [5],
+      "memory": [{"addr": "@mgr", "offset": "0x48", "u32": "@w1"}]
+    },
+    {
+      "name": "capture differs, both notified",
+      "args": [5],
+      "memory": [{"addr": "@mgr", "offset": "0x48", "u32": "@w2"}]
+    },
+    {
+      "name": "state 0x14",
+      "args": [6],
+      "memory": [{"addr": "@mgr", "offset": "0x48", "u32": "@w2"},
+                 {"addr": "@mgr", "offset": "0x84", "u32": 20}]
+    },
+    {
+      "name": "state 0x13 skips notification",
+      "args": [6],
+      "memory": [{"addr": "@mgr", "offset": "0x48", "u32": "@w2"},
+                 {"addr": "@mgr", "offset": "0x84", "u32": 19}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "state 1 skips notification",
+      "args": [6],
+      "memory": [{"addr": "@mgr", "offset": "0x84", "u32": 1}]
+    },
+    {
+      "name": "state 0x15 skips notification",
+      "args": [6],
+      "memory": [{"addr": "@mgr", "offset": "0x84", "u32": 21}]
+    }
+  ],
+  "fuzz": {
+    "seed": 5963856,
+    "count": 100,
+    "args": [{}],
+    "memory": [
+      {"addr": "@mgr", "offset": "0x84", "type": "u32", "choices": [0, 1, 19, 20, 21]},
+      {"addr": "@mgr", "offset": "0x48", "type": "ptr", "choices": [0, "@w1", "@w2"]},
+      {"addr": "@w1", "offset": "0x19", "type": "u8", "choices": [0, 1, 255]}
+    ]
+  }
+}

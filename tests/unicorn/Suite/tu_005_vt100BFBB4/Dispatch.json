@@ -1,0 +1,334 @@
+{
+  "function": "ListOwner005_guess::Dispatch_guess",
+  "original": "0x1003fcb0",
+  "sources": ["src/Suite/tu_005_vt100BFBB4.cpp"],
+  "conv": "thiscall",
+  "this": "@listowner",
+  "args": [{"name": "in", "type": "ptr"}],
+  "ret": "void",
+  "objects": {
+    "listowner": {
+      "size": "0x260",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x10", "u32": "@sink"},
+        {"offset": "0x14", "u32": 5},
+        {"offset": "0x1f8", "u32": "@hasha"},
+        {"offset": "0x1fc", "u32": "@hashb"}
+      ]
+    },
+    "in": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@data"},
+        {"offset": "0x4", "u32": 286331153},
+        {"offset": "0x8", "u32": 572662306},
+        {"offset": "0xc", "u32": 2}
+      ]
+    },
+    "data": {"size": "0x40", "fill": "zero"},
+    "sink": {"size": "0x10", "fill": "zero"},
+    "hasha": {"size": "0x10", "fill": "zero"},
+    "hashb": {"size": "0x10", "fill": "zero"},
+    "pending": {
+      "size": "0x80",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@pvt"}]
+    },
+    "pvt": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [{"offset": "0x4", "u32": "@fn_prel"}]
+    },
+    "fn_prel": {"size": "0x4"},
+    "keyed": {
+      "size": "0x180",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@kvt"}]
+    },
+    "kvt": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [{"offset": "0x4", "u32": "@fn_krel"}]
+    },
+    "fn_krel": {"size": "0x4"},
+    "mgr": {
+      "size": "0x378",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@mvt"}]
+    },
+    "mvt": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [{"offset": "0x4", "u32": "@fn_mrel"}]
+    },
+    "fn_mrel": {"size": "0x4"}
+  },
+  "memory": [
+    {"addr": "0x100d7ce0", "u32": 305419896}
+  ],
+  "callees": {
+    "0x1003e120": {"name": "FUN_1003e120", "conv": "thiscall", "args": ["u32", "u32"], "ret": 0},
+    "0x1003cbd0": {"name": "FUN_1003cbd0", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x1003e200": {"name": "FUN_1003e200", "conv": "thiscall", "args": ["u32"], "ret": "@keyed"},
+    "0x1003d1e0": {"name": "FUN_1003d1e0", "conv": "thiscall", "args": ["u32", "u32"], "ret": "this"},
+    "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": "@mgr"},
+    "0x1003f7f0": {"name": "FUN_1003f7f0", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x1003f1e0": {"name": "FUN_1003f1e0", "conv": "thiscall", "args": ["mem:2", "int", "int", "int"], "ret": 0},
+    "0x1001c550": {"name": "FUN_1001c550", "conv": "cdecl", "args": ["mem:4"], "ret": [305419896, 2271560481]},
+    "0x1003d8a0": {"name": "FUN_1003d8a0", "conv": "thiscall", "args": ["u32"], "ret": 1},
+    "0x1003d810": {"name": "FUN_1003d810", "conv": "thiscall", "args": ["u32", "u32"], "ret": 0},
+    "0x10039980": {"name": "FUN_10039980", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10039990": {"name": "FUN_10039990", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10099772": {"name": "__security_check_cookie", "conv": "fastcall", "args": ["u32"], "ret": "keep"},
+    "@fn_prel": {"conv": "thiscall", "args": [], "ret": 0},
+    "@fn_krel": {"conv": "thiscall", "args": [], "ret": 0},
+    "@fn_mrel": {"conv": "thiscall", "args": [], "ret": 0}
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993"
+  },
+  "_survivors": "L777: the stack starts zeroed and no earlier write in the same run reaches buf[0] before the Enqueue call reads it, so deleting buf[0] = 0 is not observable",
+  "cases": [
+    {
+      "name": "early-return-size2-00-1c",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 2},
+        {"addr": "@data", "offset": "0x1", "u8": 28}
+      ]
+    },
+    {
+      "name": "size3-00-1c-no-branch",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 3},
+        {"addr": "@data", "offset": "0x1", "u8": 28}
+      ]
+    },
+    {
+      "name": "feed-pending-size2-00-05",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 2},
+        {"addr": "@data", "offset": "0x1", "u8": 5}
+      ],
+      "callees": {
+        "0x1003e120": {"name": "FUN_1003e120", "conv": "thiscall", "args": ["u32", "u32"], "ret": "@pending"}
+      }
+    },
+    {
+      "name": "feed-pending-size0",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 0}
+      ],
+      "callees": {
+        "0x1003e120": {"name": "FUN_1003e120", "conv": "thiscall", "args": ["u32", "u32"], "ret": "@pending"}
+      }
+    },
+    {
+      "name": "null-pair-size0-returns",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 0}
+      ]
+    },
+    {
+      "name": "new-mgr-sendplain-release",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 2},
+        {"addr": "@data", "offset": "0x0", "u8": 0},
+        {"addr": "@data", "offset": "0x1", "u8": 1}
+      ]
+    },
+    {
+      "name": "type1-count-at-limit-no-new",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 2},
+        {"addr": "@data", "offset": "0x1", "u8": 1},
+        {"addr": "@listowner", "offset": "0x1d4", "u32": 5}
+      ]
+    },
+    {
+      "name": "type1-no-sink-no-new",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 2},
+        {"addr": "@data", "offset": "0x1", "u8": 1},
+        {"addr": "@listowner", "offset": "0x10", "u32": 0}
+      ]
+    },
+    {
+      "name": "type1-new-fails-null-mgr",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 2},
+        {"addr": "@data", "offset": "0x1", "u8": 1}
+      ],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}
+      }
+    },
+    {
+      "name": "e1-findkey-null",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 6},
+        {"addr": "@data", "offset": "0x0", "u8": 0},
+        {"addr": "@data", "offset": "0x1", "u8": 30},
+        {"addr": "@listowner", "offset": "0x35", "u8": 1}
+      ],
+      "callees": {
+        "0x1003e200": {"name": "FUN_1003e200", "conv": "thiscall", "args": ["u32"], "ret": 0}
+      }
+    },
+    {
+      "name": "e1-success-f68-matches",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 6},
+        {"addr": "@data", "offset": "0x0", "u8": 0},
+        {"addr": "@data", "offset": "0x1", "u8": 30},
+        {"addr": "@listowner", "offset": "0x35", "u8": 1},
+        {"addr": "@keyed", "offset": "0x68", "u32": 286331153},
+        {"addr": "@keyed", "offset": "0x174", "u32": 2271560481}
+      ]
+    },
+    {
+      "name": "e1-success-f36-skips-f68",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 6},
+        {"addr": "@data", "offset": "0x0", "u8": 0},
+        {"addr": "@data", "offset": "0x1", "u8": 30},
+        {"addr": "@listowner", "offset": "0x35", "u8": 1},
+        {"addr": "@listowner", "offset": "0x36", "u8": 1},
+        {"addr": "@keyed", "offset": "0x68", "u32": 0},
+        {"addr": "@keyed", "offset": "0x174", "u32": 2271560481}
+      ]
+    },
+    {
+      "name": "e1-fail-f174-then-enqueue",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 6},
+        {"addr": "@data", "offset": "0x0", "u8": 0},
+        {"addr": "@data", "offset": "0x1", "u8": 30},
+        {"addr": "@listowner", "offset": "0x35", "u8": 1},
+        {"addr": "@listowner", "offset": "0x34", "u8": 1},
+        {"addr": "@keyed", "offset": "0x68", "u32": 286331153},
+        {"addr": "@keyed", "offset": "0x174", "u32": 17}
+      ]
+    },
+    {
+      "name": "e1-fail-f68-no-f36-no-enqueue",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 6},
+        {"addr": "@data", "offset": "0x0", "u8": 0},
+        {"addr": "@data", "offset": "0x1", "u8": 30},
+        {"addr": "@listowner", "offset": "0x35", "u8": 1},
+        {"addr": "@keyed", "offset": "0x68", "u32": 0},
+        {"addr": "@keyed", "offset": "0x174", "u32": 2271560481}
+      ]
+    },
+    {
+      "name": "e2-enqueue-00-02",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 2},
+        {"addr": "@data", "offset": "0x0", "u8": 0},
+        {"addr": "@data", "offset": "0x1", "u8": 2},
+        {"addr": "@listowner", "offset": "0x34", "u8": 1}
+      ]
+    },
+    {
+      "name": "e2-skip-00-1d",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 2},
+        {"addr": "@data", "offset": "0x0", "u8": 0},
+        {"addr": "@data", "offset": "0x1", "u8": 29},
+        {"addr": "@listowner", "offset": "0x34", "u8": 1}
+      ]
+    },
+    {
+      "name": "e2-skip-00-05",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 2},
+        {"addr": "@data", "offset": "0x0", "u8": 0},
+        {"addr": "@data", "offset": "0x1", "u8": 5},
+        {"addr": "@listowner", "offset": "0x34", "u8": 1}
+      ]
+    },
+    {
+      "name": "e2-enqueue-nonzero-first-byte",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 2},
+        {"addr": "@data", "offset": "0x0", "u8": 7},
+        {"addr": "@data", "offset": "0x1", "u8": 29},
+        {"addr": "@listowner", "offset": "0x34", "u8": 1}
+      ]
+    },
+    {
+      "name": "e2-flag-off-no-enqueue",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 2},
+        {"addr": "@data", "offset": "0x0", "u8": 0},
+        {"addr": "@data", "offset": "0x1", "u8": 2}
+      ]
+    },
+    {
+      "name": "f35-needs-zero-first-byte",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 6},
+        {"addr": "@data", "offset": "0x0", "u8": 7},
+        {"addr": "@data", "offset": "0x1", "u8": 30},
+        {"addr": "@listowner", "offset": "0x35", "u8": 1}
+      ]
+    },
+    {
+      "name": "read-operand-bytes-2-to-9",
+      "args": ["@in"],
+      "memory": [
+        {"addr": "@in", "offset": "0xc", "u32": 6},
+        {"addr": "@data", "offset": "0x0", "u8": 0},
+        {"addr": "@data", "offset": "0x1", "u8": 30},
+        {"addr": "@data", "offset": "0x2", "u8": 18},
+        {"addr": "@data", "offset": "0x3", "u8": 52},
+        {"addr": "@data", "offset": "0x4", "u8": 86},
+        {"addr": "@data", "offset": "0x5", "u8": 120},
+        {"addr": "@data", "offset": "0x6", "u8": 135},
+        {"addr": "@data", "offset": "0x7", "u8": 101},
+        {"addr": "@data", "offset": "0x8", "u8": 67},
+        {"addr": "@data", "offset": "0x9", "u8": 33},
+        {"addr": "@listowner", "offset": "0x35", "u8": 1}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 261296,
+    "count": 100,
+    "args": [{"choices": ["@in"]}],
+    "memory": [
+      {"addr": "@in", "offset": "0xc", "type": "u32", "choices": [0, 2, 3, 6]},
+      {"addr": "@data", "offset": "0x0", "type": "u8", "choices": [0, 7]},
+      {"addr": "@data", "offset": "0x1", "type": "u8", "choices": [0, 1, 2, 5, 28, 29, 30]},
+      {"addr": "@listowner", "offset": "0x14", "type": "u32", "choices": [0, 1, 5]},
+      {"addr": "@listowner", "offset": "0x1d4", "type": "u32", "choices": [0, 1, 5]},
+      {"addr": "@listowner", "offset": "0x34", "type": "u8", "choices": [0, 1]},
+      {"addr": "@listowner", "offset": "0x35", "type": "u8", "choices": [0, 1]},
+      {"addr": "@listowner", "offset": "0x36", "type": "u8", "choices": [0, 1]},
+      {"addr": "@keyed", "offset": "0x68", "type": "u32", "choices": [286331153, 0]},
+      {"addr": "@keyed", "offset": "0x174", "type": "u32", "choices": [2271560481, 17]}
+    ]
+  }
+}

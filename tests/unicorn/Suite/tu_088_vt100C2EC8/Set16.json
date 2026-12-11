@@ -1,0 +1,98 @@
+{
+  "function": "ChunkArray88_guess::Set16_guess",
+  "original": "0x10089b60",
+  "sources": [
+    "src/Suite/tu_088_vt100C2EC8.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@chunkarray88",
+  "args": [
+    {
+      "name": "idx_guess",
+      "type": "int"
+    },
+    {
+      "name": "src_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "chunkarray88": {
+      "size": "0x1C",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 4},
+        {"offset": "0x8", "u32": 3},
+        {"offset": "0xC", "u32": 2},
+        {"offset": "0x10", "u32": "@table"},
+        {"offset": "0x18", "u8": 1}
+      ]
+    },
+    "table": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@b0"},
+        {"offset": "0x4", "u32": "@b1"},
+        {"offset": "0x8", "u32": "@b2"},
+        {"offset": "0xC", "u32": "@b3"}
+      ]
+    },
+    "b0": {"size": "0x40", "fill": "random"},
+    "b1": {"size": "0x40", "fill": "random"},
+    "b2": {"size": "0x40", "fill": "random"},
+    "b3": {"size": "0x40", "fill": "random"},
+    "src": {
+      "size": "0x10",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10089860": {
+      "name": "FUN_10089860",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ]
+    }
+  },
+  "cases": [
+    {"name": "negative index", "args": [-1, "@src"]},
+    {"name": "min int", "args": [-2147483648, "@src"]},
+    {"name": "idx 0 count 0 grows", "args": [0, "@src"],
+     "memory": [{"addr": "@chunkarray88", "offset": "0x0", "u32": 0}]},
+    {"name": "idx below count", "args": [3, "@src"]},
+    {"name": "idx equals count grows", "args": [4, "@src"]},
+    {"name": "idx one below count", "args": [3, "@src"],
+     "memory": [{"addr": "@chunkarray88", "offset": "0x0", "u32": 4}]},
+    {"name": "idx last block grows", "args": [15, "@src"]},
+    {"name": "idx middle no grow", "args": [9, "@src"],
+     "memory": [{"addr": "@chunkarray88", "offset": "0x0", "u32": 16}]},
+    {"name": "disabled grows", "args": [6, "@src"],
+     "memory": [{"addr": "@chunkarray88", "offset": "0x18", "u8": 0}]},
+    {"name": "disabled no grow", "args": [1, "@src"],
+     "memory": [{"addr": "@chunkarray88", "offset": "0x18", "u8": 0}]},
+    {"name": "flag other nonzero", "args": [10, "@src"],
+     "memory": [{"addr": "@chunkarray88", "offset": "0x18", "u8": 128}]},
+    {"name": "negative count", "args": [2, "@src"],
+     "memory": [{"addr": "@chunkarray88", "offset": "0x0", "u32": "0xFFFFFFFF"}]}
+  ],
+  "fuzz": {
+    "seed": 564064,
+    "count": 150,
+    "args": [
+      {"range": [-3, 15]},
+      {
+        "choices": [
+          "@src"
+        ]
+      }
+    ],
+    "memory": [
+      {"addr": "@chunkarray88", "offset": "0x0", "type": "int", "range": [-2, 17]},
+      {"addr": "@chunkarray88", "offset": "0x18", "type": "u8", "choices": [0, 1, 255]}
+    ]
+  }
+}

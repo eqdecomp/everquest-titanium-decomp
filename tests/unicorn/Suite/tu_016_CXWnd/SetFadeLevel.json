@@ -1,0 +1,68 @@
+{
+  "function": "SuiteWnd016_guess::SetFadeLevel_guess",
+  "original": "0x1004c820",
+  "sources": [
+    "src/Suite/tu_016_CXWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@suitewnd016",
+  "args": [
+    {
+      "name": "elapsed",
+      "type": "u32"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "suitewnd016": {
+      "size": "0x108",
+      "fill": "random",
+      "init": [
+        {"offset": "0x100", "u8": 200},
+        {"offset": "0x101", "u8": 40},
+        {"offset": "0x104", "u32": 100}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "kernel32.dll!MulDiv": {"name": "MulDiv", "conv": "stdcall", "args": ["int", "int", "int"], "ret": "0x1f3"}
+  },
+  "cases": [
+    {"name": "past_end", "args": [101]},
+    {"name": "far_past_end", "args": ["0x80000000"]},
+    {"name": "at_end", "args": [100]},
+    {"name": "just_before_end", "args": [99]},
+    {"name": "at_threshold", "args": [50]},
+    {"name": "above_threshold", "args": [51]},
+    {"name": "zero", "args": [0]},
+    {"name": "rising", "args": [60], "memory": [
+      {"addr": "@suitewnd016", "offset": "0x100", "u8": 10},
+      {"addr": "@suitewnd016", "offset": "0x101", "u8": 250}
+    ]},
+    {"name": "huge_duration", "args": ["0x80000000"], "memory": [
+      {"addr": "@suitewnd016", "offset": "0x104", "u32": "0x80000001"}
+    ]},
+    {"name": "huge_duration_short", "args": [70], "memory": [
+      {"addr": "@suitewnd016", "offset": "0x104", "u32": "0xFFFFFFFF"}
+    ]},
+    {"name": "zero_duration", "args": [0], "memory": [
+      {"addr": "@suitewnd016", "offset": "0x104", "u32": 0}
+    ]},
+    {"name": "other_ret", "args": [75], "callees": {
+      "kernel32.dll!MulDiv": {"name": "MulDiv", "conv": "stdcall", "args": ["int", "int", "int"], "ret": -7}
+    }}
+  ],
+  "fuzz": {
+    "seed": 313376,
+    "count": 150,
+    "args": [
+      {"choices": [0, 1, 49, 50, 51, 52, 99, 100, 101, 150, 200, 1000, "0x7FFFFFFF", "0x80000000", "0xFFFFFFFF"]}
+    ],
+    "memory": [
+      {"addr": "@suitewnd016", "offset": "0x100", "type": "u8"},
+      {"addr": "@suitewnd016", "offset": "0x101", "type": "u8"},
+      {"addr": "@suitewnd016", "offset": "0x104", "type": "u32", "choices": [0, 1, 50, 51, 99, 100, 101, 200, 1000, "0x80000000", "0xFFFFFFFF"]}
+    ]
+  }
+}

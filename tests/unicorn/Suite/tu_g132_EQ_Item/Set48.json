@@ -1,0 +1,83 @@
+{
+  "function": "Owner132_guess::Set48_guess",
+  "original": "0x005ecd80",
+  "sources": [
+    "src/Suite/tu_g132_EQ_Item.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@owner132",
+  "args": [
+    {
+      "name": "n_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "owner132": {
+      "size": "0x4c",
+      "fill": "random",
+      "init": [{"offset": "0x1c", "u32": "@record"}]
+    },
+    "record": {
+      "size": "0x2c0",
+      "fill": "random",
+      "init": [
+        {"offset": "0xd5", "u8": 0},
+        {"offset": "0x2bc", "u32": 5}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x0060e27f": {
+      "name": "__CxxThrowException@8",
+      "conv": "stdcall",
+      "args": ["mem:4", "u32"],
+      "ret": 0,
+      "noreturn": true
+    },
+    "0x00601ee0": {
+      "name": "ItemRec132_guess::Get2C1_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 1
+    }
+  },
+  "rewrite_aliases": {
+    "__CxxThrowException@8": "0x0060e27f"
+  },
+  "_survivors": "L377: p already holds record (nothing writes it in between); L382: same, p already holds record; L378: record was checked non-null above and 1 is not a readable record, so the repeated check never fires either way; L383: same as L378; L386: n == 1 stores n (1) or the fallback 1, the same value, so >= 1, > 1 and >= 2 cannot be told apart",
+  "rewrite_data_aliases": {"__TI1H": "0x00674BD8"},
+  "coverage_ok": {
+    "005ECDB3-005ECDC5": "second null check of the record: the first check already threw, unreachable",
+    "005ECDD9-005ECDEB": "third null check of the record: the first check already threw, unreachable"
+  },
+  "cases": [
+    {"name": "null record throws", "args": [3], "memory": [{"addr": "@owner132", "offset": "0x1c", "u32": 0}]},
+    {"name": "above max stores max", "args": [6]},
+    {"name": "far above max", "args": [1000]},
+    {"name": "negative max", "args": [-3], "memory": [{"addr": "@record", "offset": "0x2bc", "u32": "0xfffffffb"}]},
+    {"name": "equal to max, stackable", "args": [5]},
+    {"name": "below max, stackable", "args": [2]},
+    {"name": "one, stackable", "args": [1]},
+    {"name": "zero, stackable", "args": [0]},
+    {"name": "negative, stackable", "args": [-4]},
+    {"name": "d5 set", "args": [3], "memory": [{"addr": "@record", "offset": "0xd5", "u8": 1}]},
+    {"name": "d5 high bit", "args": [3], "memory": [{"addr": "@record", "offset": "0xd5", "u8": "0x80"}]},
+    {"name": "not stackable", "args": [3], "callees": {"0x00601ee0": {"ret": 0}}},
+    {"name": "stackable byte only", "args": [3], "callees": {"0x00601ee0": {"ret": "0x100"}}},
+    {"name": "stackable other value", "args": [4], "callees": {"0x00601ee0": {"ret": "0xffffff80"}}}
+  ],
+  "fuzz": {
+    "seed": 6212992,
+    "count": 150,
+    "args": [
+      {"type": "int", "choices": [-2, -1, 0, 1, 2, 4, 5, 6, 7, 100, -2147483648, 2147483647]}
+    ],
+    "memory": [
+      {"addr": "@record", "offset": "0x2bc", "type": "int", "choices": [-1, 0, 1, 2, 5, 6, 100]},
+      {"addr": "@record", "offset": "0xd5", "type": "u8", "choices": [0, 0, 1, 255]}
+    ]
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "function": "CXMLSOMDocument_guess::FieldParseItemOfClass_guess",
+  "original": "0x1008e350",
+  "sources": [
+    "src/Suite/tu_098_CXMLSOMDocument.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@cxmlsomdocument",
+  "args": [
+    {"name": "value_guess", "type": "ptr"},
+    {"name": "second_guess", "type": "ptr"},
+    {"name": "flag_guess", "type": "ptr"}
+  ],
+  "ret": "bool",
+  "objects": {
+    "cxmlsomdocument": {
+      "size": "0x98",
+      "fill": "random",
+      "init": [
+        {"offset": "0x90", "u32": "@table"},
+        {"offset": "0x94", "u32": 0}
+      ]
+    },
+    "table": {"size": "0x80", "fill": "random"},
+    "value": {"size": "0x10", "fill": "random", "init": [{"offset": "0x0", "u32": "0x100d8400"}]},
+    "second": {"size": "0x10", "fill": "random", "init": [{"offset": "0x0", "u32": "0x100d8500"}]},
+    "flag": {"size": "0x10", "fill": "random"}
+  },
+  "memory": [
+    {"addr": "0x100d8100", "size": 64, "fill": "zero"},
+    {"addr": "0x100d8100", "u32": 1},
+    {"addr": "0x100d8200", "size": 64, "fill": "zero"},
+    {"addr": "0x100d8200", "u32": 1},
+    {"addr": "0x100d8300", "size": 64, "fill": "zero"},
+    {"addr": "0x100d8300", "u32": 1},
+    {"addr": "0x100d8400", "size": 64, "fill": "zero"},
+    {"addr": "0x100d8400", "u32": 1},
+    {"addr": "0x100d8414", "cstr": "bad:item"},
+    {"addr": "0x100d8500", "size": 64, "fill": "zero"},
+    {"addr": "0x100d8500", "u32": 1},
+    {"addr": "0x100d8514", "cstr": "def:cls"},
+    {"addr": "0x100d8600", "size": 32, "fill": "zero"},
+    {"addr": "0x100d8608", "u32": 3},
+    {"addr": "0x100d860c", "u32": 9}
+  ],
+  "callees": {
+    "0x1008e1d0": {
+      "name": "FieldParseFallback_guess",
+      "conv": "thiscall",
+      "args": ["ptr", "ptr", "ignore", "ignore"],
+      "ret": 0,
+      "writes": [
+        {"arg": 2, "offset": 0, "hex": "05000000"},
+        {"arg": 3, "offset": 0, "hex": "07000000"}
+      ]
+    },
+    "0x10043910": {
+      "name": "CXStr::operator char*",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "0x100d8414"
+    },
+    "0x10044ed0": {
+      "name": "Format_guess",
+      "conv": "cdecl",
+      "args": ["ignore", "cstr"],
+      "varargs": "printf",
+      "ret": 0,
+      "writes": [{"arg": 0, "offset": 0, "hex": "00810d10"}]
+    },
+    "0x100489d0": {
+      "name": "Error_guess",
+      "conv": "thiscall",
+      "args": ["mem:4"],
+      "ret": "keep"
+    },
+    "0x100461f0": {
+      "name": "SplitColon011_guess",
+      "conv": "stdcall",
+      "args": ["ptr", "ignore", "ignore"],
+      "ret": 1,
+      "writes": [
+        {"arg": 1, "offset": 0, "hex": "00820d10"},
+        {"arg": 2, "offset": 0, "hex": "00830d10"}
+      ]
+    },
+    "0x10043580": {
+      "name": "CXStr::operator=",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": "keep"
+    },
+    "0x10072bc0": {
+      "name": "SomTable098::Find_guess",
+      "conv": "thiscall",
+      "args": ["u32", "u32"],
+      "ret": "0x100d8600"
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": "keep"
+    }
+  },
+  "cases": [
+    {
+      "name": "table null, fallback ok",
+      "args": ["@value", "@second", "@flag"],
+      "memory": [{"addr": "@cxmlsomdocument", "offset": "0x90", "u32": 0}],
+      "callees": {
+        "0x1008e1d0": {
+          "name": "FieldParseFallback_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr", "ignore", "ignore"],
+          "ret": 1,
+          "writes": [
+            {"arg": 2, "offset": 0, "hex": "05000000"},
+            {"arg": 3, "offset": 0, "hex": "07000000"}
+          ]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "table null, fallback fails, message set",
+      "args": ["@value", "@second", "@flag"],
+      "memory": [{"addr": "@cxmlsomdocument", "offset": "0x90", "u32": 0}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "table null, fallback fails, message null",
+      "args": ["@value", "@second", "@flag"],
+      "memory": [{"addr": "@cxmlsomdocument", "offset": "0x90", "u32": 0}],
+      "callees": {
+        "0x10044ed0": {
+          "name": "Format_guess",
+          "conv": "cdecl",
+          "args": ["ignore", "cstr"],
+          "varargs": "printf",
+          "ret": 0
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "split ok, found",
+      "args": ["@value", "@second", "@flag"],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "split ok, cls null, found",
+      "args": ["@value", "@second", "@flag"],
+      "callees": {
+        "0x100461f0": {
+          "name": "SplitColon011_guess",
+          "conv": "stdcall",
+          "args": ["ptr", "ignore", "ignore"],
+          "ret": 1,
+          "writes": [{"arg": 2, "offset": 0, "hex": "00830d10"}]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "split ok, name null, found",
+      "args": ["@value", "@second", "@flag"],
+      "callees": {
+        "0x100461f0": {
+          "name": "SplitColon011_guess",
+          "conv": "stdcall",
+          "args": ["ptr", "ignore", "ignore"],
+          "ret": 1,
+          "writes": [{"arg": 1, "offset": 0, "hex": "00820d10"}]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "split fails, found",
+      "args": ["@value", "@second", "@flag"],
+      "callees": {
+        "0x100461f0": {
+          "name": "SplitColon011_guess",
+          "conv": "stdcall",
+          "args": ["ptr", "ignore", "ignore"],
+          "ret": 0
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "split ok, not found, sub94 null, fallback ok",
+      "args": ["@value", "@second", "@flag"],
+      "callees": {
+        "0x10072bc0": {"name": "SomTable098::Find_guess", "conv": "thiscall", "args": ["u32", "u32"], "ret": 0},
+        "0x1008e1d0": {
+          "name": "FieldParseFallback_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr", "ignore", "ignore"],
+          "ret": 1,
+          "writes": [
+            {"arg": 2, "offset": 0, "hex": "05000000"},
+            {"arg": 3, "offset": 0, "hex": "07000000"}
+          ]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "split ok, not found, sub94 set, fallback ok",
+      "args": ["@value", "@second", "@flag"],
+      "memory": [{"addr": "@cxmlsomdocument", "offset": "0x94", "u32": "0x100d8700"}],
+      "callees": {
+        "0x10072bc0": {"name": "SomTable098::Find_guess", "conv": "thiscall", "args": ["u32", "u32"], "ret": 0},
+        "0x1008e1d0": {
+          "name": "FieldParseFallback_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr", "ignore", "ignore"],
+          "ret": 1,
+          "writes": [
+            {"arg": 2, "offset": 0, "hex": "05000000"},
+            {"arg": 3, "offset": 0, "hex": "07000000"}
+          ]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "split ok, not found, fallback fails, message set",
+      "args": ["@value", "@second", "@flag"],
+      "callees": {
+        "0x10072bc0": {"name": "SomTable098::Find_guess", "conv": "thiscall", "args": ["u32", "u32"], "ret": 0}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "split ok, not found, fallback fails, message null",
+      "args": ["@value", "@second", "@flag"],
+      "callees": {
+        "0x10072bc0": {"name": "SomTable098::Find_guess", "conv": "thiscall", "args": ["u32", "u32"], "ret": 0},
+        "0x10044ed0": {
+          "name": "Format_guess",
+          "conv": "cdecl",
+          "args": ["ignore", "cstr"],
+          "varargs": "printf",
+          "ret": 0
+        }
+      },
+      "expect": {"ret": 0}
+    }
+  ],
+  "fuzz": {
+    "seed": 1008350,
+    "count": 100,
+    "args": [
+      {"choices": ["@value", "@second"]},
+      {"choices": ["@second", "@value"]},
+      {"choices": ["@flag"]}
+    ],
+    "memory": [
+      {"addr": "@cxmlsomdocument", "offset": "0x90", "type": "ptr", "choices": [0, "@table"]},
+      {"addr": "@cxmlsomdocument", "offset": "0x94", "type": "ptr", "choices": [0, "0x100d8700", "@table+0x74"]}
+    ]
+  }
+}

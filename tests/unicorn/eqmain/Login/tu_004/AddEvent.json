@@ -1,0 +1,149 @@
+{
+  "function": "FlowTable_guess::AddEvent_guess",
+  "original": "0x100050b0",
+  "sources": [
+    "src/eqmain/Login/tu_004.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@flowtable",
+  "args": [
+    {"name": "flow_guess", "type": "u32"},
+    {"name": "screen_guess", "type": "u32"},
+    {"name": "event_guess", "type": "u32"},
+    {"name": "name_guess", "type": "u32"},
+    {"name": "next_guess", "type": "u32"},
+    {"name": "action_guess", "type": "u32"},
+    {"name": "data_guess", "type": "u32"}
+  ],
+  "ret": "bool",
+  "objects": {
+    "flowtable": {"size": "0x20", "fill": "random"},
+    "rep_a": {"size": "0x20", "fill": "random"},
+    "rep_b": {"size": "0x20", "fill": "random"},
+    "rep_c": {"size": "0x20", "fill": "random"},
+    "rep_d": {"size": "0x20", "fill": "random"},
+    "newpair": {"size": "0x18", "fill": "random"},
+    "newtable": {"size": "0x14", "fill": "random"},
+    "newgroup": {"size": "0x10", "fill": "random"},
+    "oldpair": {"size": "0x18", "fill": "random"},
+    "oldtable": {"size": "0x14", "fill": "random"},
+    "oldgroup": {"size": "0x10", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10004b40": {"name": "BucketOwner::Find", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x10004c40": {"name": "Finder::Find", "conv": "thiscall", "args": ["ptr", "u32"], "ret": 0},
+    "0x10004d40": {"name": "MapFinder::Find", "conv": "thiscall", "args": ["ptr", "u32"], "ret": 0},
+    "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"],
+                   "ret": ["@newpair", "@newtable", "@newgroup"]},
+    "0x10004eb0": {"name": "StrPairTable::StrPairTable", "conv": "thiscall", "args": [], "ret": "this"},
+    "0x10004e60": {"name": "StrTable::StrTable", "conv": "thiscall", "args": [], "ret": "this"},
+    "0x10043580": {"name": "CXStr::operator=", "conv": "thiscall", "args": ["mem:4"], "ret": "this"},
+    "0x1000a150": {"name": "BucketOwner::Insert", "conv": "thiscall", "args": ["mem:4", "u32"]},
+    "0x100207b0": {"name": "HashCXStr", "conv": "cdecl", "args": ["mem:4", "int"], "ret": 4660},
+    "0x100432c0": {"name": "CXStr::FreeRep", "conv": "thiscall", "args": ["u32"]}
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993",
+    "??4CXStr@@QAEAAU0@ABU0@@Z": "0x10043580",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "cases": [
+    {
+      "name": "typical: all three new",
+      "args": ["@rep_a", "@rep_b", "@rep_c", "@rep_d", "@rep_a", "@rep_b", "@rep_c"],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "zeros: no references",
+      "args": [0, 0, 0, 0, 0, 0, 0],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "pair exists",
+      "args": ["@rep_a", "@rep_b", "@rep_c", "@rep_d", "@rep_a", "@rep_b", "@rep_c"],
+      "callees": {
+        "0x10004b40": {"name": "BucketOwner::Find", "conv": "thiscall", "args": ["u32"], "ret": ["@oldpair"]},
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"],
+                       "ret": ["@newtable", "@newgroup"]}
+      }
+    },
+    {
+      "name": "pair and table exist",
+      "args": ["@rep_a", "@rep_b", "@rep_c", "@rep_d", "@rep_a", "@rep_b", "@rep_c"],
+      "callees": {
+        "0x10004b40": {"name": "BucketOwner::Find", "conv": "thiscall", "args": ["u32"], "ret": ["@oldpair"]},
+        "0x10004c40": {"name": "Finder::Find", "conv": "thiscall", "args": ["ptr", "u32"], "ret": ["@oldtable"]},
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@newgroup"]}
+      }
+    },
+    {
+      "name": "group exists: returns false",
+      "args": ["@rep_a", "@rep_b", "@rep_c", "@rep_d", "@rep_a", "@rep_b", "@rep_c"],
+      "callees": {
+        "0x10004b40": {"name": "BucketOwner::Find", "conv": "thiscall", "args": ["u32"], "ret": ["@oldpair"]},
+        "0x10004c40": {"name": "Finder::Find", "conv": "thiscall", "args": ["ptr", "u32"], "ret": ["@oldtable"]},
+        "0x10004d40": {"name": "MapFinder::Find", "conv": "thiscall", "args": ["ptr", "u32"], "ret": ["@oldgroup"]},
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@newgroup"]}
+      },
+      "expect": {"ret": false}
+    },
+    {
+      "name": "group exists with zero args",
+      "args": [0, 0, 0, 0, 0, 0, 0],
+      "callees": {
+        "0x10004b40": {"name": "BucketOwner::Find", "conv": "thiscall", "args": ["u32"], "ret": ["@oldpair"]},
+        "0x10004c40": {"name": "Finder::Find", "conv": "thiscall", "args": ["ptr", "u32"], "ret": ["@oldtable"]},
+        "0x10004d40": {"name": "MapFinder::Find", "conv": "thiscall", "args": ["ptr", "u32"], "ret": ["@oldgroup"]},
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@newgroup"]}
+      },
+      "expect": {"ret": false}
+    },
+    {
+      "name": "pair new fails (null)",
+      "args": ["@rep_a", "@rep_b", "@rep_c", "@rep_d", "@rep_a", "@rep_b", "@rep_c"],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"],
+                       "ret": [0, "@newtable", "@newgroup"]}
+      }
+    },
+    {
+      "name": "table new fails (null)",
+      "args": ["@rep_a", "@rep_b", "@rep_c", "@rep_d", "@rep_a", "@rep_b", "@rep_c"],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"],
+                       "ret": ["@newpair", 0, "@newgroup"]}
+      }
+    },
+    {
+      "name": "group new fails (null)",
+      "args": ["@rep_a", "@rep_b", "@rep_c", "@rep_d", "@rep_a", "@rep_b", "@rep_c"],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"],
+                       "ret": ["@newpair", "@newtable", 0]}
+      }
+    },
+    {
+      "name": "pair exists, table new, group new fails",
+      "args": ["@rep_a", "@rep_b", "@rep_c", "@rep_d", "@rep_a", "@rep_b", "@rep_c"],
+      "callees": {
+        "0x10004b40": {"name": "BucketOwner::Find", "conv": "thiscall", "args": ["u32"], "ret": ["@oldpair"]},
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@newtable", 0]}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 20656,
+    "count": 150,
+    "args": [
+      {"choices": [0, "@rep_a", "@rep_b", "@rep_c", "@rep_d"]},
+      {"choices": [0, "@rep_a", "@rep_b", "@rep_c", "@rep_d"]},
+      {"choices": [0, "@rep_a", "@rep_b", "@rep_c", "@rep_d"]},
+      {"choices": [0, "@rep_a", "@rep_b", "@rep_c", "@rep_d"]},
+      {"choices": [0, "@rep_a", "@rep_b", "@rep_c", "@rep_d"]},
+      {"choices": [0, "@rep_a", "@rep_b", "@rep_c", "@rep_d"]},
+      {"choices": [0, "@rep_a", "@rep_b", "@rep_c", "@rep_d"]}
+    ],
+    "memory": []
+  }
+}

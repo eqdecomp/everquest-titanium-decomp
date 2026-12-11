@@ -1,0 +1,112 @@
+{
+  "function": "CXWndManager_guess::CXWndManager_guess",
+  "original": "0x10055540",
+  "sources": [
+    "src/Suite/tu_024_CXWndManager.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@cxwndmanager",
+  "args": [
+    {
+      "name": "sidl_guess",
+      "type": "int"
+    },
+    {
+      "name": "b_guess",
+      "type": "int"
+    },
+    {
+      "name": "c_guess",
+      "type": "int"
+    },
+    {
+      "name": "d_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "cxwndmanager": {
+      "size": "0x150",
+      "fill": "random"
+    },
+    "sidl": {
+      "size": "0x268",
+      "fill": "random"
+    }
+  },
+  "memory": [
+    {"addr": "0x102E2898", "u32": "0x11111111"},
+    {"addr": "0x102E289C", "u32": "0x22222222"},
+    {"addr": "0x102E2A44", "u32": "0x33333333"},
+    {"addr": "0x102E2A48", "u32": "0x44444444"},
+    {"addr": "0x102E2874", "u32": "0x55555555"}
+  ],
+  "callees": {
+    "0x10078270": {
+      "name": "WndManagerBlockB8_guess::WndManagerBlockB8_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10051f80": {
+      "name": "WndManagerBlock118_guess::WndManagerBlock118_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": [
+        "u32"
+      ],
+      "ret": "@sidl"
+    },
+    "0x1005c9e0": {
+      "name": "SidlMgr24_guess::SidlMgr24_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@sidl"
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993"
+  },
+  "cases": [
+    {
+      "name": "own sidl manager, new succeeds",
+      "args": [0, 7, 100, 200]
+    },
+    {
+      "name": "own sidl manager, new fails",
+      "args": [0, -5, -1, 2147483647],
+      "callees": {
+        "0x10098993": {
+          "name": "operator_new",
+          "conv": "cdecl",
+          "args": ["u32"],
+          "ret": 0
+        }
+      }
+    },
+    {
+      "name": "given sidl manager",
+      "args": [305419896, 1, 2, 3]
+    },
+    {
+      "name": "given sidl manager, negative",
+      "args": [-1, 0, 0, 0]
+    }
+  ],
+  "_survivors": "L1084: focusWnd_44 already zeroed by its mem-initializer, nothing between reads or writes it, so the second store is unobservable; L1085: same for wnd_48 (the original also stores 0x44/0x48 twice)",
+  "fuzz": {
+    "seed": 349504,
+    "count": 100,
+    "args": [
+      {"choices": [0, 1, -1, 305419896]},
+      {},
+      {},
+      {}
+    ],
+    "memory": []
+  }
+}

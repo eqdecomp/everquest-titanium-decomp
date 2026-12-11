@@ -1,0 +1,84 @@
+{
+  "function": "NetBufferCopy_guess::NetBufferCopy_guess",
+  "original": "0x10040970",
+  "sources": [
+    "src/Suite/tu_005_vt100BFBB4.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@netbuffercopy",
+  "args": [
+    {
+      "name": "src",
+      "type": "ptr"
+    },
+    {
+      "name": "len",
+      "type": "u32"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "netbuffercopy": {
+      "size": "0x20",
+      "fill": "random"
+    },
+    "src": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "dst": {
+      "size": "0x40",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": [
+        "u32"
+      ],
+      "ret": "@dst"
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993",
+    "??_U@YAPAXI@Z": "0x10098993"
+  },
+  "cases": [
+    {
+      "name": "copy_7_bytes",
+      "args": ["@src", 7]
+    },
+    {
+      "name": "copy_8_bytes",
+      "args": ["@src", 8]
+    },
+    {
+      "name": "copy_3_bytes",
+      "args": ["@src", 3]
+    },
+    {
+      "name": "copy_0_bytes",
+      "args": ["@src", 0]
+    },
+    {
+      "name": "null_src",
+      "args": [0, 16]
+    },
+    {
+      "name": "copy_64_bytes",
+      "args": ["@src", 64]
+    }
+  ],
+  "fuzz": {
+    "seed": 264560,
+    "count": 100,
+    "args": [
+      {"choices": ["@src", 0]},
+      {"range": [0, 64]}
+    ],
+    "memory": []
+  }
+}

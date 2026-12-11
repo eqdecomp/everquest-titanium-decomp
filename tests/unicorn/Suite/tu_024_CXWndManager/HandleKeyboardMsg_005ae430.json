@@ -1,0 +1,172 @@
+{
+  "function": "CXWndManager_guess::HandleKeyboardMsg",
+  "original": "0x005ae430",
+  "sources": [
+    "src/Suite/tu_024_CXWndManager.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@mgr",
+  "args": [
+    {"name": "key_guess", "type": "int"},
+    {"name": "down_guess", "type": "int"}
+  ],
+  "ret": "int",
+  "_survivors": "L785: case 0xb8 stores (char)down into key_80; when that byte is nonzero the modifier test after the switch sets handled anyway, and when it is zero the down branch (the only reader of handled) is not taken, so deleting this handled = true cannot be observed",
+  "objects": {
+    "mgr": {
+      "size": "0x150",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@mvt"},
+        {"offset": "0x44", "u32": "@focus"},
+        {"offset": "0x58", "u32": 4},
+        {"offset": "0x5c", "u32": "@items"},
+        {"offset": "0x7c", "u8": 0},
+        {"offset": "0x7d", "u8": 0},
+        {"offset": "0x7e", "u8": 0},
+        {"offset": "0x7f", "u8": 0},
+        {"offset": "0x80", "u8": 0},
+        {"offset": "0x84", "u32": 0}
+      ]
+    },
+    "mvt": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [{"offset": "0x8", "u32": "@fn_usable"}]
+    },
+    "items": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@w1"},
+        {"offset": "0x4", "u32": "@w2"},
+        {"offset": "0x8", "u32": "@focus"},
+        {"offset": "0xc", "u32": "@w3"}
+      ]
+    },
+    "focus": {
+      "size": "0x60",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vt_focus"},
+        {"offset": "0x28", "u32": "@parent"},
+        {"offset": "0x5c", "u8": 1}
+      ]
+    },
+    "parent": {
+      "size": "0x60",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@vt_parent"}]
+    },
+    "w1": {
+      "size": "0x60",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@vt_w1"}, {"offset": "0x5c", "u8": 1}]
+    },
+    "w2": {
+      "size": "0x60",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@vt_w2"}, {"offset": "0x5c", "u8": 1}]
+    },
+    "w3": {
+      "size": "0x60",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@vt_w3"}, {"offset": "0x5c", "u8": 1}]
+    },
+    "vt_focus": {"size": "0x68", "fill": "zero", "init": [{"offset": "0x64", "u32": "@fn_kfocus"}]},
+    "vt_parent": {"size": "0x68", "fill": "zero", "init": [{"offset": "0x64", "u32": "@fn_kparent"}]},
+    "vt_w1": {"size": "0x68", "fill": "zero", "init": [{"offset": "0x64", "u32": "@fn_kw1"}]},
+    "vt_w2": {"size": "0x68", "fill": "zero", "init": [{"offset": "0x64", "u32": "@fn_kw2"}]},
+    "vt_w3": {"size": "0x68", "fill": "zero", "init": [{"offset": "0x64", "u32": "@fn_kw3"}]},
+    "fn_usable": {"size": "0x4", "fill": "zero"},
+    "fn_kfocus": {"size": "0x4", "fill": "zero"},
+    "fn_kparent": {"size": "0x4", "fill": "zero"},
+    "fn_kw1": {"size": "0x4", "fill": "zero"},
+    "fn_kw2": {"size": "0x4", "fill": "zero"},
+    "fn_kw3": {"size": "0x4", "fill": "zero"}
+  },
+  "memory": [],
+  "callees": {
+    "kernel32.dll!GetTickCount": {"name": "GetTickCount", "conv": "stdcall", "args": [], "ret": [12345, 777]},
+    "0x005adf60": {"name": "CXWndManager::GetKeyboardFlags", "conv": "thiscall", "args": [], "ret": [5, 6, 9, 3, 12]},
+    "0x00405492": {"name": "WndList::Fail", "conv": "thiscall", "args": [], "noreturn": true},
+    "@fn_usable": {"name": "CXWndManager::slot2 (usable for keys)", "conv": "thiscall", "args": ["ptr"], "ret": 1},
+    "@fn_kfocus": {"name": "focus HandleKeyboardMsg", "conv": "thiscall", "args": ["int", "int", "int"], "ret": 1},
+    "@fn_kparent": {"name": "parent HandleKeyboardMsg", "conv": "thiscall", "args": ["int", "int", "int"], "ret": 1},
+    "@fn_kw1": {"name": "w1 HandleKeyboardMsg", "conv": "thiscall", "args": ["int", "int", "int"], "ret": 1},
+    "@fn_kw2": {"name": "w2 HandleKeyboardMsg", "conv": "thiscall", "args": ["int", "int", "int"], "ret": 0},
+    "@fn_kw3": {"name": "w3 HandleKeyboardMsg", "conv": "thiscall", "args": ["int", "int", "int"], "ret": 1}
+  },
+  "cases": [
+    {"name": "busy state 5 returns -1", "args": [42, 1], "memory": [{"addr": "@mgr", "offset": "0x84", "u32": 5}], "expect": {"ret": -1}},
+    {"name": "busy state 1", "args": [42, 1], "memory": [{"addr": "@mgr", "offset": "0x84", "u32": 1}]},
+    {"name": "busy state 0x15", "args": [42, 1], "memory": [{"addr": "@mgr", "offset": "0x84", "u32": 21}]},
+    {"name": "busy state 0x13", "args": [42, 1], "memory": [{"addr": "@mgr", "offset": "0x84", "u32": 19}]},
+    {"name": "shift L down", "args": [42, 1]},
+    {"name": "shift R down", "args": [54, 1]},
+    {"name": "shift L up", "args": [42, 0], "memory": [{"addr": "@mgr", "offset": "0x7d", "u8": 1}]},
+    {"name": "ctrl L down", "args": [29, 1]},
+    {"name": "ctrl R down", "args": [157, 1]},
+    {"name": "ctrl up, state 0x14", "args": [29, 0], "memory": [{"addr": "@mgr", "offset": "0x7e", "u8": 1}, {"addr": "@mgr", "offset": "0x84", "u32": 20}]},
+    {"name": "alt R down", "args": [184, 1]},
+    {"name": "alt L down", "args": [56, 1]},
+    {"name": "alt L down, dword 0x100", "args": [56, 256]},
+    {"name": "caps down, off", "args": [58, 1]},
+    {"name": "caps down, on", "args": [58, 1], "memory": [{"addr": "@mgr", "offset": "0x7c", "u8": 1}]},
+    {"name": "caps up", "args": [58, 0], "memory": [{"addr": "@mgr", "offset": "0x7c", "u8": 1}]},
+    {"name": "caps down, low byte 0", "args": [58, 512]},
+    {"name": "plain key down", "args": [16, 1]},
+    {"name": "plain key down, low byte 0", "args": [16, 512]},
+    {"name": "plain key 0x1e down", "args": [30, 1]},
+    {"name": "plain key 0x1c down", "args": [28, 1]},
+    {"name": "plain key 0x9c down", "args": [156, 1]},
+    {"name": "plain key 0x9e down", "args": [158, 1]},
+    {"name": "plain key 0xb7 down", "args": [183, 1]},
+    {"name": "plain key 0xb9 down", "args": [185, 1]},
+    {"name": "plain key 0x2b down", "args": [43, 1]},
+    {"name": "plain key 0x37 down", "args": [55, 1]},
+    {"name": "plain key 0x39 down", "args": [57, 1]},
+    {"name": "plain key 0x3b down", "args": [59, 1]},
+    {"name": "negative key down", "args": [-5, 1]},
+    {"name": "plain key up, state 0x14", "args": [16, 0], "memory": [{"addr": "@mgr", "offset": "0x84", "u32": 20}]},
+    {"name": "plain key up, state 0", "args": [16, 0]},
+    {"name": "plain key down, alt held", "args": [16, 1], "memory": [{"addr": "@mgr", "offset": "0x7f", "u8": 1}]},
+    {"name": "plain key down, altR held", "args": [16, 1], "memory": [{"addr": "@mgr", "offset": "0x80", "u8": 1}]},
+    {"name": "plain key down, ctrl held", "args": [16, 1], "memory": [{"addr": "@mgr", "offset": "0x7e", "u8": 1}]},
+    {"name": "plain key down, shift held only", "args": [16, 1], "memory": [{"addr": "@mgr", "offset": "0x7d", "u8": 1}]},
+    {"name": "focus handles", "args": [16, 1], "callees": {"@fn_kfocus": {"name": "focus HandleKeyboardMsg", "conv": "thiscall", "args": ["int", "int", "int"], "ret": 0}}, "expect": {"ret": 0}},
+    {"name": "parent handles", "args": [16, 1], "callees": {"@fn_kparent": {"name": "parent HandleKeyboardMsg", "conv": "thiscall", "args": ["int", "int", "int"], "ret": 0}}, "expect": {"ret": 0}},
+    {"name": "no parent", "args": [16, 1], "memory": [{"addr": "@focus", "offset": "0x28", "u32": 0}]},
+    {"name": "focus not usable", "args": [16, 1], "callees": {"@fn_usable": {"name": "CXWndManager::slot2 (usable for keys)", "conv": "thiscall", "args": ["ptr"], "ret": [0, 1]}}},
+    {"name": "no focus", "args": [16, 1], "memory": [{"addr": "@mgr", "offset": "0x44", "u32": 0}]},
+    {"name": "nobody handles", "args": [16, 1], "callees": {"@fn_kw2": {"name": "w2 HandleKeyboardMsg", "conv": "thiscall", "args": ["int", "int", "int"], "ret": 1}}, "expect": {"ret": -1}},
+    {"name": "w1 handles only", "args": [16, 1], "callees": {"@fn_kw1": {"name": "w1 HandleKeyboardMsg", "conv": "thiscall", "args": ["int", "int", "int"], "ret": 0}, "@fn_kw2": {"name": "w2 HandleKeyboardMsg", "conv": "thiscall", "args": ["int", "int", "int"], "ret": 7}}, "expect": {"ret": 0}},
+    {"name": "w3 handles only", "args": [16, 1], "callees": {"@fn_kw3": {"name": "w3 HandleKeyboardMsg", "conv": "thiscall", "args": ["int", "int", "int"], "ret": 0}, "@fn_kw2": {"name": "w2 HandleKeyboardMsg", "conv": "thiscall", "args": ["int", "int", "int"], "ret": 1}}, "expect": {"ret": 0}},
+    {"name": "w2 hidden", "args": [16, 1], "memory": [{"addr": "@w2", "offset": "0x5c", "u8": 0}]},
+    {"name": "w2 not usable", "args": [16, 1], "callees": {"@fn_usable": {"name": "CXWndManager::slot2 (usable for keys)", "conv": "thiscall", "args": ["ptr"], "ret": [1, 1, 0, 1]}}},
+    {"name": "empty list", "args": [16, 1], "memory": [{"addr": "@mgr", "offset": "0x58", "u32": 0}]},
+    {"name": "negative count", "args": [16, 1], "memory": [{"addr": "@mgr", "offset": "0x58", "u32": 4294967295}]},
+    {"name": "one item", "args": [16, 1], "memory": [{"addr": "@mgr", "offset": "0x58", "u32": 1}]},
+    {"name": "two items", "args": [16, 1], "memory": [{"addr": "@mgr", "offset": "0x58", "u32": 2}]},
+    {"name": "null items throws", "args": [16, 1], "memory": [{"addr": "@mgr", "offset": "0x5c", "u32": 0}]},
+    {"name": "key up, list walked", "args": [42, 0], "memory": [{"addr": "@mgr", "offset": "0x84", "u32": 20}]}
+  ],
+  "fuzz": {
+    "seed": 347553,
+    "count": 150,
+    "args": [
+      {"choices": [16, 28, 29, 30, 42, 54, 56, 58, 157, 184, 185, 1000]},
+      {"choices": [0, 1, 256, 255]}
+    ],
+    "memory": [
+      {"addr": "@mgr", "offset": "0x84", "type": "u32", "choices": [0, 0, 20, 20, 1, 7]},
+      {"addr": "@mgr", "offset": "0x7c", "type": "u8", "choices": [0, 1], "count": 5},
+      {"addr": "@mgr", "offset": "0x58", "type": "int", "range": [-1, 4]},
+      {"addr": "@mgr", "offset": "0x44", "type": "ptr", "choices": [0, "@focus", "@focus", "@w1"]},
+      {"addr": "@focus", "offset": "0x28", "type": "ptr", "choices": [0, "@parent"]},
+      {"addr": "@w1", "offset": "0x5c", "type": "u8", "choices": [0, 1]},
+      {"addr": "@w2", "offset": "0x5c", "type": "u8", "choices": [0, 1]},
+      {"addr": "@w3", "offset": "0x5c", "type": "u8", "choices": [0, 1]}
+    ]
+  }
+}

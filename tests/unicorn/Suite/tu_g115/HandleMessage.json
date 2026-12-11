@@ -1,0 +1,104 @@
+{
+  "function": "CIMEManager_guess::HandleMessage_guess",
+  "original": "0x005ad310",
+  "sources": [
+    "src/Suite/tu_g115.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@cimemanager",
+  "args": [
+    {"name": "msg", "type": "u32"},
+    {"name": "wParam", "type": "int"},
+    {"name": "lParam", "type": "int"}
+  ],
+  "ret": "int",
+  "objects": {
+    "cimemanager": {
+      "size": "0x24",
+      "fill": "random",
+      "init": [{"offset": "0xc", "u32": "@cell"}, {"offset": "0x21", "u8": 0}]
+    },
+    "cell": {"size": "0x10", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x0060f4ce": {"name": "_iscntrl", "conv": "cdecl", "args": ["int"], "ret": 0},
+    "kernel32.dll!MultiByteToWideChar": {
+      "name": "MultiByteToWideChar", "conv": "stdcall",
+      "args": ["u32", "u32", "mem:2", "int", "ignore", "int"],
+      "ret": 1,
+      "writes": [{"arg": 4, "offset": 0, "hex": "4b010000"}]
+    },
+    "0x005ad070": {"name": "DispatchImeMessage_guess", "conv": "thiscall", "args": ["u32"], "ret": 1},
+    "0x005ad090": {"name": "CheckImeMode_guess", "conv": "thiscall", "args": [], "ret": 1},
+    "0x005acf80": {"name": "InitImeContext_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "0x005ad110": {"name": "UpdateImeCaret_guess", "conv": "thiscall", "args": [], "ret": 1},
+    "0x005ace50": {"name": "CanProcessImeMessage_guess", "conv": "thiscall", "args": [], "ret": 1},
+    "0x005ad140": {"name": "RefreshIme_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "0x005ad0d0": {"name": "ForwardImeFlags_guess", "conv": "thiscall", "args": ["u32"], "ret": 1},
+    "0x005c5190": {
+      "name": "FUN_005c5190", "conv": "thiscall", "args": ["ignore"], "ret": 0,
+      "writes": [{"arg": 0, "offset": 0, "hex": "1100000022000000"}]
+    },
+    "0x005c5210": {"name": "FUN_005c5210", "conv": "thiscall", "args": ["int", "int"], "ret": 0},
+    "0x00604a00": {"name": "FUN_00604a00", "conv": "thiscall", "args": [], "ret": 0}
+  },
+  "rewrite_aliases": {
+    "_iscntrl": "0x0060f4ce"
+  },
+  "cases": [
+    {"name": "wm_50_below", "args": [80, 0, 0]},
+    {"name": "wm_51", "args": [81, 0, 0]},
+    {"name": "wm_52_default", "args": [82, 0, 0]},
+    {"name": "wm_ff_default", "args": [255, 0, 0]},
+    {"name": "wm_100_ret0", "args": [256, 0, 0]},
+    {"name": "wm_101_ret1", "args": [257, 0, 0], "callees": {"0x00604a00": {"name": "FUN_00604a00", "conv": "thiscall", "args": [], "ret": 1}}},
+    {"name": "wm_101_ret2", "args": [257, 0, 0], "callees": {"0x00604a00": {"name": "FUN_00604a00", "conv": "thiscall", "args": [], "ret": 2}}},
+    {"name": "wm_102_flag_set", "args": [258, 65, 0], "memory": [{"addr": "@cimemanager", "offset": "0x21", "u8": 1}]},
+    {"name": "wm_102_cntrl", "args": [258, 9, 0], "callees": {"0x0060f4ce": {"name": "_iscntrl", "conv": "cdecl", "args": ["int"], "ret": 32}}},
+    {"name": "wm_102_ok", "args": [258, 4660, 0]},
+    {"name": "wm_102_fail", "args": [258, 65, 0], "callees": {"0x005ad070": {"name": "FUN_005ad070", "conv": "thiscall", "args": ["u32"], "ret": 0}}},
+    {"name": "wm_103_default", "args": [259, 0, 0]},
+    {"name": "wm_10c_default", "args": [268, 0, 0]},
+    {"name": "wm_10d_ok", "args": [269, 0, 0]},
+    {"name": "wm_10d_fail", "args": [269, 0, 0], "callees": {"0x005ad090": {"name": "FUN_005ad090", "conv": "thiscall", "args": [], "ret": 0}}},
+    {"name": "wm_10e_ok", "args": [270, 0, 0], "memory": [{"addr": "@cimemanager", "offset": "0x21", "u8": 1}]},
+    {"name": "wm_10e_fail", "args": [270, 0, 0], "memory": [{"addr": "@cimemanager", "offset": "0x21", "u8": 1}], "callees": {"0x005ad090": {"name": "FUN_005ad090", "conv": "thiscall", "args": [], "ret": 0}}},
+    {"name": "wm_10f_ok", "args": [271, 0, 77]},
+    {"name": "wm_10f_fail", "args": [271, 0, 77], "callees": {"0x005ad0d0": {"name": "FUN_005ad0d0", "conv": "thiscall", "args": ["u32"], "ret": 0}}},
+    {"name": "wm_110_default", "args": [272, 0, 0]},
+    {"name": "wm_281_default", "args": [641, 3, 0]},
+    {"name": "wm_282_w2", "args": [642, 2, 0]},
+    {"name": "wm_282_w3_ok", "args": [642, 3, 0]},
+    {"name": "wm_282_w3_fail", "args": [642, 3, 0], "callees": {"0x005ace50": {"name": "FUN_005ace50", "conv": "thiscall", "args": [], "ret": 0}}},
+    {"name": "wm_282_w4_ok", "args": [642, 4, 0]},
+    {"name": "wm_282_w4_fail", "args": [642, 4, 0], "callees": {"0x005ace50": {"name": "FUN_005ace50", "conv": "thiscall", "args": [], "ret": 0}}},
+    {"name": "wm_282_w5_ok", "args": [642, 5, 0]},
+    {"name": "wm_282_w5_fail", "args": [642, 5, 0], "callees": {"0x005ad110": {"name": "FUN_005ad110", "conv": "thiscall", "args": [], "ret": 0}}},
+    {"name": "wm_282_w6", "args": [642, 6, 0]},
+    {"name": "wm_282_w8", "args": [642, 8, 0]},
+    {"name": "wm_282_w9", "args": [642, 9, 0]},
+    {"name": "wm_282_wneg", "args": [642, -1, 0]},
+    {"name": "wm_285_default", "args": [645, 0, 0]},
+    {"name": "wm_286", "args": [646, 0, 0]},
+    {"name": "wm_287_default", "args": [647, 0, 0]},
+    {"name": "wm_28f_default", "args": [655, 0, 0]},
+    {"name": "wm_290_ret0", "args": [656, 0, 0]},
+    {"name": "wm_291_ret1", "args": [657, 0, 0], "callees": {"0x00604a00": {"name": "FUN_00604a00", "conv": "thiscall", "args": [], "ret": 1}}},
+    {"name": "wm_292_default", "args": [658, 0, 0]},
+    {"name": "wm_big_default", "args": [4294967295, 0, 0]}
+  ],
+  "_survivors": "L63: c is a copy of wParam, so storing (char)c into wParam's low byte rewrites the byte already there",
+  "fuzz": {
+    "seed": 5952272,
+    "count": 150,
+    "args": [
+      {"choices": [80, 81, 82, 256, 257, 258, 259, 269, 270, 271, 272, 641, 642, 645, 646, 647, 655, 656, 657, 658]},
+      {"choices": [-1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 65, 200, 4660]},
+      {}
+    ],
+    "memory": [
+      {"addr": "@cimemanager", "offset": "0x21", "type": "u8", "choices": [0, 1, 2]}
+    ]
+  }
+}

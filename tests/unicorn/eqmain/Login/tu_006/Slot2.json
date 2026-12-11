@@ -1,0 +1,454 @@
+{
+  "function": "IfaceB_guess::Slot2_guess",
+  "original": "0x1000d0b0",
+  "sources": [
+    "src/eqmain/Login/tu_006.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@login+0x4",
+  "args": [
+    {
+      "name": "a_guess",
+      "type": "int"
+    },
+    {
+      "name": "b_guess",
+      "type": "int"
+    },
+    {
+      "name": "c_guess",
+      "type": "int"
+    },
+    {
+      "name": "name_guess",
+      "type": "cstr"
+    },
+    {
+      "name": "d_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "login": {
+      "size": "0x200",
+      "fill": "random"
+    },
+    "n1": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {
+          "offset": "0x4",
+          "u32": "@n2"
+        }
+      ]
+    },
+    "n2": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {
+          "offset": "0x8",
+          "u32": "@n1"
+        }
+      ]
+    },
+    "loginmgr": {
+      "size": "0x80",
+      "fill": "zero"
+    },
+    "fn2": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "handler": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {
+          "offset": "0x4",
+          "u32": "@vtbl"
+        }
+      ]
+    },
+    "vtbl": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {
+          "offset": "0x8",
+          "u32": "@fn2"
+        }
+      ]
+    }
+  },
+  "memory": [
+    {
+      "addr": "@login",
+      "offset": "0x1a8",
+      "u32": "@n1"
+    },
+    {
+      "addr": "0x100f1090",
+      "u32": "@loginmgr"
+    }
+  ],
+  "callees": {
+    "0x100433c0": {
+      "name": "CXStr_ctor_guess",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": "keep"
+    },
+    "0x1000a900": {
+      "name": "FUN_1000a900",
+      "conv": "thiscall",
+      "args": [
+        "ignore"
+      ],
+      "ret": [
+        1
+      ]
+    },
+    "0x1000bec0": {
+      "name": "FUN_1000bec0",
+      "conv": "thiscall",
+      "args": [
+        "ignore"
+      ],
+      "ret": [
+        1
+      ]
+    },
+    "0x100450d0": {
+      "name": "FUN_100450d0",
+      "conv": "thiscall",
+      "args": [
+        "ignore",
+        "int"
+      ],
+      "ret": [
+        1
+      ]
+    },
+    "0x100432c0": {
+      "name": "FUN_100432c0",
+      "conv": "thiscall",
+      "args": [
+        "u32"
+      ],
+      "ret": "keep"
+    },
+    "0x100435d0": {
+      "name": "FUN_100435d0",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": "keep"
+    },
+    "0x1000c6f0": {
+      "name": "FUN_1000c6f0",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ],
+      "ret": "keep"
+    },
+    "0x1000bd10": {
+      "name": "FUN_1000bd10",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ],
+      "ret": "keep"
+    },
+    "0x10014b60": {
+      "name": "FUN_10014b60",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@handler"
+    },
+    "??0CXStr@@QAE@PBD@Z": {
+      "name": "CXStr_ctor_guess",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": "keep"
+    },
+    "??4CXStr@@QAEAAU0@PBD@Z": {
+      "name": "CXStr_assign_guess",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": "keep"
+    },
+    "CXStr::FreeRep": {
+      "name": "CXStr_FreeRep_guess",
+      "conv": "thiscall",
+      "args": [
+        "u32"
+      ],
+      "ret": "keep"
+    },
+    "CXStrCompare_guess::Compare_guess": {
+      "name": "CXStrCompare_guess",
+      "conv": "thiscall",
+      "args": [
+        "ignore",
+        "int"
+      ],
+      "ret": [
+        1
+      ]
+    },
+    "LoginBig_guess::Check_guess": {
+      "name": "LoginBig_Check_guess",
+      "conv": "thiscall",
+      "args": [
+        "ignore"
+      ],
+      "ret": [
+        1
+      ]
+    },
+    "LoginMgr_guess::GetHandler_guess": {
+      "name": "LoginMgr_GetHandler_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@handler"
+    },
+    "@fn2": {
+      "name": "handler_slot2_guess",
+      "conv": "thiscall",
+      "args": [
+        "int",
+        "int",
+        "int",
+        "ptr",
+        "int"
+      ],
+      "ret": "keep"
+    }
+  },
+  "_survivors": "L3634: the Cur == 0 branch of the cursor step is dead (Step runs only on the node Cur points at: Reset sets Cur = First, and each Step leaves Cur == the returned node), so its Cur store cannot be observed; L3635: same dead branch, the Prev store; L3637: same dead branch, the ret copy",
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "??4CXStr@@QAEAAU0@PBD@Z": "0x100435d0",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "coverage_ok": {
+    "1000D1CF-1000D1E7": "dead: Step runs only on the node Cur points at (Reset sets Cur = First, and each Step returns Cur->Next), so the Cur == 0 branch never runs"
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": [
+        1,
+        1,
+        1,
+        "abc",
+        1
+      ]
+    },
+    {
+      "name": "zeros",
+      "args": [
+        0,
+        0,
+        0,
+        "",
+        0
+      ]
+    },
+    {
+      "name": "name_null",
+      "args": [
+        1,
+        2,
+        -4,
+        "0x0",
+        3
+      ]
+    },
+    {
+      "name": "m4_empty_list",
+      "args": [
+        1,
+        2,
+        -4,
+        "abc",
+        3
+      ],
+      "memory": [
+        {
+          "addr": "@login",
+          "offset": "0x1a8",
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "name": "check_false",
+      "args": [
+        1,
+        2,
+        -4,
+        "abc",
+        3
+      ],
+      "callees": {
+        "0x1000a900": {
+          "name": "FUN_1000a900",
+          "conv": "thiscall",
+          "args": [
+            "ignore"
+          ],
+          "ret": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "get_zero_returns",
+      "args": [
+        1,
+        2,
+        -4,
+        "abc",
+        3
+      ],
+      "callees": {
+        "0x1000bec0": {
+          "name": "FUN_1000bec0",
+          "conv": "thiscall",
+          "args": [
+            "ignore"
+          ],
+          "ret": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "get_negative_returns",
+      "args": [
+        1,
+        2,
+        -4,
+        "abc",
+        3
+      ],
+      "callees": {
+        "0x1000bec0": {
+          "name": "FUN_1000bec0",
+          "conv": "thiscall",
+          "args": [
+            "ignore"
+          ],
+          "ret": [
+            -1
+          ]
+        }
+      }
+    },
+    {
+      "name": "match_first_node",
+      "args": [
+        1,
+        2,
+        -4,
+        "abc",
+        3
+      ],
+      "callees": {
+        "0x100450d0": {
+          "name": "FUN_100450d0",
+          "conv": "thiscall",
+          "args": [
+            "ignore",
+            "int"
+          ],
+          "ret": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "match_second_node",
+      "args": [
+        1,
+        2,
+        -4,
+        "abc",
+        3
+      ],
+      "callees": {
+        "0x100450d0": {
+          "name": "FUN_100450d0",
+          "conv": "thiscall",
+          "args": [
+            "ignore",
+            "int"
+          ],
+          "ret": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "handler_null",
+      "args": [
+        1,
+        2,
+        -4,
+        "abc",
+        3
+      ],
+      "callees": {
+        "0x10014b60": {
+          "name": "FUN_10014b60",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 0
+        }
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 53424,
+    "count": 100,
+    "args": [
+      {},
+      {},
+      {
+        "choices": [
+          -4,
+          0,
+          1,
+          -3
+        ]
+      },
+      {
+        "choices": [
+          "abc",
+          "",
+          "0x0",
+          "Kunark"
+        ]
+      },
+      {}
+    ],
+    "memory": []
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "function": "LoginScreen_guess::TextfieldWalk_guess",
+  "original": "0x10035260",
+  "sources": [
+    "src/eqmain/Login/tu_030.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loginscreen",
+  "args": [
+    {"name": "root_guess", "type": "ptr"}
+  ],
+  "ret": "void",
+  "objects": {
+    "loginscreen": {
+      "size": "0x190",
+      "fill": "random",
+      "init": [{"offset": "0x28", "u32": 0}]
+    },
+    "root": {"size": "0x20", "fill": "random"},
+    "node1": {"size": "0x10", "fill": "random"},
+    "node2": {"size": "0x10", "fill": "random"},
+    "node3": {"size": "0x10", "fill": "random"},
+    "call": {"size": "0x10", "fill": "random"},
+    "attr1": {"size": "0x4", "fill": "random", "init": [{"offset": "0", "u32": "@rep1"}]},
+    "rep1": {"size": "0x18", "fill": "random", "init": [{"offset": "0", "u32": 1}]},
+    "attr0": {"size": "0x4", "fill": "random", "init": [{"offset": "0", "u32": 0}]},
+    "attr2": {"size": "0x4", "fill": "random", "init": [{"offset": "0", "u32": "@rep2"}]},
+    "rep2": {"size": "0x18", "fill": "random", "init": [{"offset": "0", "u32": 1}]}
+  },
+  "memory": [],
+  "coverage_ok": {
+    "10035345-1003534F": "the outer CXStr is only default-constructed to null and never assigned, so its FreeRep branch cannot be taken"
+  },
+  "rewrite_inline": ["??0CXStr@@QAE@ABU0@@Z"],
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@ABU0@@Z": null,
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "callees": {
+    "0x10021270": {"name": "XmlList_First", "conv": "thiscall", "args": [], "ret": "@node1"},
+    "0x100212a0": {"name": "XmlList_Next", "conv": "thiscall", "args": [], "ret": ["@node2", "@node3", 0]},
+    "0x10043f70": {"name": "XmlNode_IsType", "conv": "thiscall", "args": ["cstr"], "ret": [1, 1, 1]},
+    "0x100433c0": {"name": "CXStr_ctor", "conv": "thiscall", "args": ["cstr"], "ret": "keep"},
+    "0x10021150": {"name": "XmlNode_Attr", "conv": "thiscall", "args": ["ignore"], "ret": ["@attr1", "@attr0", "@attr2"]},
+    "0x10066840": {"name": "TextCall_Start", "conv": "thiscall", "args": ["mem:4", "u32", "u32"], "ret": 0},
+    "0x100432c0": {"name": "CXStr_FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0}
+  },
+  "cases": [
+    {
+      "name": "null list: nothing happens",
+      "args": [0]
+    },
+    {
+      "name": "empty list: First returns null",
+      "args": ["@root"],
+      "callees": {
+        "0x10021270": {"name": "XmlList_First", "conv": "thiscall", "args": [], "ret": 0}
+      }
+    },
+    {
+      "name": "first node is not a textfield",
+      "args": ["@root"],
+      "callees": {
+        "0x10021270": {"name": "XmlList_First", "conv": "thiscall", "args": [], "ret": "@node1"},
+        "0x100212a0": {"name": "XmlList_Next", "conv": "thiscall", "args": [], "ret": 0},
+        "0x10043f70": {"name": "XmlNode_IsType", "conv": "thiscall", "args": ["cstr"], "ret": 0}
+      }
+    },
+    {
+      "name": "textfield but no text control",
+      "args": ["@root"],
+      "memory": [{"addr": "@loginscreen", "offset": "0x28", "u32": 0}],
+      "callees": {
+        "0x10021270": {"name": "XmlList_First", "conv": "thiscall", "args": [], "ret": "@node1"},
+        "0x100212a0": {"name": "XmlList_Next", "conv": "thiscall", "args": [], "ret": 0},
+        "0x10043f70": {"name": "XmlNode_IsType", "conv": "thiscall", "args": ["cstr"], "ret": 1}
+      }
+    },
+    {
+      "name": "textfield with nonempty text",
+      "args": ["@root"],
+      "memory": [{"addr": "@loginscreen", "offset": "0x28", "u32": "@call"}],
+      "callees": {
+        "0x10021270": {"name": "XmlList_First", "conv": "thiscall", "args": [], "ret": "@node1"},
+        "0x100212a0": {"name": "XmlList_Next", "conv": "thiscall", "args": [], "ret": 0},
+        "0x10043f70": {"name": "XmlNode_IsType", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+        "0x10021150": {"name": "XmlNode_Attr", "conv": "thiscall", "args": ["ignore"], "ret": "@attr1"}
+      }
+    },
+    {
+      "name": "textfield with empty text: no incref, no free",
+      "args": ["@root"],
+      "memory": [{"addr": "@loginscreen", "offset": "0x28", "u32": "@call"}],
+      "callees": {
+        "0x10021270": {"name": "XmlList_First", "conv": "thiscall", "args": [], "ret": "@node1"},
+        "0x100212a0": {"name": "XmlList_Next", "conv": "thiscall", "args": [], "ret": 0},
+        "0x10043f70": {"name": "XmlNode_IsType", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+        "0x10021150": {"name": "XmlNode_Attr", "conv": "thiscall", "args": ["ignore"], "ret": "@attr0"}
+      }
+    },
+    {
+      "name": "two nodes, first is a textfield",
+      "args": ["@root"],
+      "memory": [{"addr": "@loginscreen", "offset": "0x28", "u32": "@call"}],
+      "callees": {
+        "0x10021270": {"name": "XmlList_First", "conv": "thiscall", "args": [], "ret": "@node1"},
+        "0x100212a0": {"name": "XmlList_Next", "conv": "thiscall", "args": [], "ret": ["@node2", 0]},
+        "0x10043f70": {"name": "XmlNode_IsType", "conv": "thiscall", "args": ["cstr"], "ret": [1, 0]},
+        "0x10021150": {"name": "XmlNode_Attr", "conv": "thiscall", "args": ["ignore"], "ret": "@attr1"}
+      }
+    },
+    {
+      "name": "two nodes, second is a textfield",
+      "args": ["@root"],
+      "memory": [{"addr": "@loginscreen", "offset": "0x28", "u32": "@call"}],
+      "callees": {
+        "0x10021270": {"name": "XmlList_First", "conv": "thiscall", "args": [], "ret": "@node1"},
+        "0x100212a0": {"name": "XmlList_Next", "conv": "thiscall", "args": [], "ret": ["@node2", 0]},
+        "0x10043f70": {"name": "XmlNode_IsType", "conv": "thiscall", "args": ["cstr"], "ret": [0, 1]},
+        "0x10021150": {"name": "XmlNode_Attr", "conv": "thiscall", "args": ["ignore"], "ret": "@attr2"}
+      }
+    },
+    {
+      "name": "empty text then nonempty text",
+      "args": ["@root"],
+      "memory": [{"addr": "@loginscreen", "offset": "0x28", "u32": "@call"}],
+      "callees": {
+        "0x10021270": {"name": "XmlList_First", "conv": "thiscall", "args": [], "ret": "@node1"},
+        "0x100212a0": {"name": "XmlList_Next", "conv": "thiscall", "args": [], "ret": ["@node2", 0]},
+        "0x10043f70": {"name": "XmlNode_IsType", "conv": "thiscall", "args": ["cstr"], "ret": [1, 1]},
+        "0x10021150": {"name": "XmlNode_Attr", "conv": "thiscall", "args": ["ignore"], "ret": ["@attr0", "@attr1"]}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 217696,
+    "count": 120,
+    "args": [
+      {"choices": [0, "@root"]}
+    ],
+    "memory": [
+      {"addr": "@loginscreen", "offset": "0x28", "type": "u32", "choices": [0, "@call"]},
+      {"addr": "@attr1", "offset": "0", "type": "u32", "choices": [0, "@rep1"]},
+      {"addr": "@attr0", "offset": "0", "type": "u32", "choices": [0]},
+      {"addr": "@attr2", "offset": "0", "type": "u32", "choices": [0, "@rep2"]},
+      {"addr": "@rep1", "offset": "0", "type": "u32", "choices": [1, 2]},
+      {"addr": "@rep2", "offset": "0", "type": "u32", "choices": [1, 2]}
+    ]
+  }
+}

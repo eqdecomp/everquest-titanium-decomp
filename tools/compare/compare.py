@@ -307,7 +307,12 @@ def resolve_data(orig: list[str], rew: list[str], o_side: Side, r_side: Side) ->
                 continue
             for (rk, sz), ov in zip(keys, m.groups()):
                 rva, ova, sz = int(rk, 16), int(ov, 16), int(sz)
-                s_r, s_o = _cstr(r_side.img, rva), _cstr(o_side.img, ova)
+                # A memory operand (`dword ptr [R:..]`: fld/fmul/mov of a __real@ or other constant) reads `sz`
+                # bytes: compare those. Only an address used as a value (push offset, lea, mov reg, imm) is
+                # compared as a C string: a float's bytes can look like text (0.9f = "fff?") and the original's
+                # next item may follow it with no terminator.
+                read = re.search(r"ptr \[[^\]]*" + re.escape(f"R:{rk}:{sz}"), r) is not None
+                s_r, s_o = (None, None) if read else (_cstr(r_side.img, rva), _cstr(o_side.img, ova))
                 if s_r is not None and s_o is not None:
                     same = s_r == s_o
                     if not same:
@@ -520,10 +525,20 @@ def function_starts(ws: Workspace, client: str, repo: Path) -> set:
     return starts - set(load_fragments(repo))
 
 
-def special_span_ranges(repo: Path, name: str) -> list[tuple[int, int | None]]:
-    """Address ranges named `name` in the repo's optional per-client span table."""
-    path = Path(repo) / "tests" / "unicorn" / "spans.json"
+def spans_path(repo: Path, client: str) -> Path:
+    """The client's span table: tests/unicorn/spans.json (primary image) or tests/unicorn/<prefix>/spans.json."""
+    return clients.get(client).tests_dir(repo) / "spans.json"
+
+
+def special_span_ranges(repo: Path, name: str, client: str = "titanium") -> list[tuple[int, int | None]]:
+    """Address ranges named `name` in the client's optional span table (one whose "client" differs is ignored)."""
+    path = spans_path(repo, client)
     if not path.is_file():
+        return []
+    try:
+        if json.loads(path.read_text(encoding="utf-8")).get("client", client) != client:
+            return []
+    except (OSError, ValueError):
         return []
     try:
         rows = json.loads(path.read_text(encoding="utf-8")).get("spans", [])
@@ -619,8 +634,8 @@ def listing_lines(src: Path, ws: Workspace, repo: Path, out_dir: Path, client: s
     d.mkdir(parents=True, exist_ok=True)
     lst, obj = d / (src.stem + ".asm"), d / (src.stem + ".obj")
     vc6 = source_toolchain_dir(src, ws.toolchain(client))
-    cmd = [str(vc6 / "Bin" / "CL.EXE")] + cflags_for(src) + [f"/I{repo / 'include'}", "/FAs", f"/Fa{lst}",
-                                                             f"/Fo{obj}", str(src)]
+    cmd = [str(vc6 / "Bin" / "CL.EXE")] + cflags_for(src, client=client) + [f"/I{repo / 'include'}"] + \
+        [f"/I{d}" for d in ws.sdk_includes(client)] + ["/FAs", f"/Fa{lst}", f"/Fo{obj}", str(src)]
     if subprocess.run(cmd, env=toolchain_env(vc6), capture_output=True).returncode:
         return {}
     want = _listing_path_key(str(src.resolve()))
@@ -647,7 +662,7 @@ def build_images(repo: Path, ws: Workspace, sources, out_dir: Path, log=print, l
     """-> ({source: (dll, map)}, {source: error}). All sources in one DLL (cross-file calls resolve, like the
     hook DLL); when that fails, one DLL per source, so one broken file only loses its own functions. `link`:
     extra sources linked into every DLL (the defaults' "link", e.g. the client's own __ftol)."""
-    inc = [repo / "include"]
+    inc = [repo / "include", *ws.sdk_includes(client)]
     link = [x for x in link if x not in sources]
     tag = hashlib.sha1("|".join(sorted(str(s) for s in sources)).encode()).hexdigest()[:8]
     if len({Path(s).stem.lower() for s in list(sources) + link}) == len(sources) + len(link):
@@ -767,6 +782,9 @@ def compare_sources(repo: Path, sources, client="trilogy", out_dir=None, aliases
 # --- match mode: COFF objects built with EQD_MATCH ------------------------------------------------------------
 
 _EQ_MACRO = re.compile(r"\bEQ_(CDECL_CPP|STDCALL_CPP|CDECL|STDCALL|THISCALL|FASTCALL|METHOD|GLOBAL|ARRAY)\s*\(")
+# include/suite/suite.h: SUITE_GLOBAL(type, eqgame VA, eqmain VA), SUITE_ARRAY: a shared-tree global, one address
+# per image (the build's /DEQD_IMAGE_<TOKEN> picks one); both VAs are data symbols of every build of the source.
+_SUITE_MACRO = re.compile(r"\bSUITE_(GLOBAL|ARRAY)\s*\(")
 # `// EXTERNAL: <CLIENT> <va> <name>` (eqd_unicorn/externs.py): its VA token counts as a function VA too, except a
 # vftable's (`??_7Class@@6B@`), which is data: no eqd_fn_ declaration, a new vftable leaves the shared header alone.
 _EXTERNAL_MARKER = re.compile(r"^[ \t]*//[ \t]*EXTERNAL:[ \t]*\w+[ \t]+(0[xX][0-9a-fA-F]+)[ \t]+(?!\?\?_7)\S", re.M)
@@ -820,16 +838,51 @@ def _symbols_in(f: Path, repo: Path, fns: set, data: set, problems: list) -> Non
                 problems.append(f"{rel}: EQ_{m.group(1)}(..., {va}) is not a hex VA")
             continue
         (data if m.group(1) in ("GLOBAL", "ARRAY") else fns).add(va)
+    for m in _SUITE_MACRO.finditer(text):
+        args = _macro_args(text, m.end())
+        for va in args[1:3]:
+            if re.fullmatch(r"0[xX][0-9a-fA-F]+", va):
+                data.add(va)
+            elif va == "0":
+                # an address the tool does not know (write 0, the runner fills it in when the twin
+                # tables know it): declared, so the file still builds for that image and only the functions that
+                # use it differ (suite_wave_h: an undeclared eqd_va_0 failed the whole eqgame build of tu_100)
+                data.add("0")
+            elif not re.fullmatch(r"[A-Za-z_]\w*", va):
+                rel = f.relative_to(repo).as_posix() if f.is_relative_to(repo) else f.name
+                problems.append(f"{rel}: SUITE_{m.group(1)}(..., {va}) is not a hex VA")
 
 
-def match_symbols_for(repo: Path, src: Path, shared=None) -> tuple[set, set]:
+def foreign_include_dirs(repo: Path, client: str | None, shared: bool = False) -> list:
+    """include/<prefix>/ folders of the repo's other images (eqgame.exe's TUs must not see eqmain's headers).
+    `shared`: for a shared-tree source (clients.SharedTree), every image's include/<prefix>/ folder, so the
+    source sees the same declarations whichever image it is built for (eqmain's ~100 extra declarations
+    must not make the eqmain build of a Suite file differ from its eqgame build)."""
+    if not client:
+        return []
+    me = clients.get(client)
+    if shared:
+        return [Path(repo) / "include" / c.prefix for c in clients.of_repo(me.repo) if c.prefix]
+    # and the shared trees' header folders (include/suite): their markers' VAs would add declarations to every
+    # TU of the image (three eqgame giants moved by 0.002-0.005 when include/suite appeared)
+    trees = sorted({t.include for t in clients.SHARED_TREES if t.include})
+    return [Path(repo) / "include" / c.prefix for c in clients.of_repo(me.repo)
+            if c.prefix and c.prefix != me.prefix and c.id != client] + [Path(repo) / "include" / d for d in trees]
+
+
+def match_symbols_for(repo: Path, src: Path, shared=None, client: str | None = None,
+                      tree: bool = False) -> tuple[set, set]:
     """The EQD_MATCH symbols one source needs: those of the repo's include/ headers (`shared`, computed once)
     plus its own. The shared all-repo header made a source's code depend on how many unrelated declarations
-    the other sources had added (0x0053D265 in tu_192 broke with +1 or +2 declarations, matched with +3)."""
+    the other sources had added (0x0053D265 in tu_192 broke with +1 or +2 declarations, matched with +3).
+    With `client`, the include/<prefix>/ headers of the repo's other images are left out (eqmain's
+    markers added ~100 declarations to every eqgame TU and moved two eqgame listings)."""
     if shared is None:
         shared = (set(), set())
+        skip = [d.resolve() for d in foreign_include_dirs(repo, client, tree)]
         for p in (repo / "include").rglob("*"):
-            if p.suffix.lower() in (".h", ".c", ".cpp") and p.is_file() and p.name != "eqaddr.h":
+            if p.suffix.lower() in (".h", ".c", ".cpp") and p.is_file() and p.name != "eqaddr.h" \
+                    and not any(d in p.resolve().parents for d in skip):
                 _symbols_in(p, repo, shared[0], shared[1], [])
     fns, data = set(shared[0]), set(shared[1])
     if Path(src).is_file():
@@ -882,10 +935,11 @@ def compile_match_obj(ws: Workspace, repo: Path, src: Path, out_dir: Path, heade
     repo source `src` is a copy of (permute's candidates), for the image's default flags and folder rules.
     `name`: the object file name (default match_obj_name)."""
     obj = out_dir / (name or match_obj_name(repo, src))
-    flags = cflags_for(src, like=like)
+    flags = cflags_for(src, like=like, client=client)
     vc6 = source_toolchain_dir(src, ws.toolchain(client), like)
     cmd = [str(vc6 / "Bin" / "CL.EXE")] + flags + ["/DEQD_MATCH", f"/FI{header}",
-                                                  f"/I{repo / 'include'}", f"/Fo{obj}", str(src)]
+                                                  f"/I{repo / 'include'}",
+                                                  *(f"/I{d}" for d in ws.sdk_includes(client)), f"/Fo{obj}", str(src)]
     with compile_guard():
         p = subprocess.run(cmd, env=toolchain_env(vc6), capture_output=True, text=True, errors="replace",
                            cwd=out_dir)
@@ -906,7 +960,7 @@ class MatchContext:
         self.starts = function_starts(self.ws, client, self.repo)
         self.sizes = fixture_sizes(self.repo, client)
         self.libnames = library_names(self.ws, client)
-        self.funclet_ranges = special_span_ranges(self.repo, "eh_funclet")
+        self.funclet_ranges = special_span_ranges(self.repo, "eh_funclet", client)
         self.o_side.funcs = {s: f"F:{s:x}" for s in self.starts
                              if not any(lo <= s and (hi is None or s < hi)
                                         for lo, hi in self.funclet_ranges)}
@@ -933,7 +987,8 @@ class MatchContext:
             log(f"compare --match: {pr}")
         self.header = self.out_dir / "eqd_match_syms.h"
         write_match_header(self.header, fns, data)
-        self._shared_syms = match_symbols_for(self.repo, self.repo / "-", None)
+        self._shared_syms = match_symbols_for(self.repo, self.repo / "-", None, client)
+        self._tree_syms = None          # the same for shared-tree sources (header_for), made when first needed
         self.log = log
 
     def header_for(self, src: Path) -> Path:
@@ -942,6 +997,10 @@ class MatchContext:
         shared = getattr(self, "_shared_syms", None)
         if shared is None:
             return self.header
+        if clients.shared_tree(Path(src)) is not None:    # one view for every image of the tree
+            if getattr(self, "_tree_syms", None) is None:
+                self._tree_syms = match_symbols_for(self.repo, self.repo / "-", None, self.client, tree=True)
+            shared = self._tree_syms
         fns, data = match_symbols_for(self.repo, Path(src), shared)
         d = self.out_dir / "syms"
         d.mkdir(parents=True, exist_ok=True)
@@ -1089,11 +1148,14 @@ class MatchContext:
                     img.imports[addr] = self.imp_by_name[nm]
                 continue
             own_marker = addr in lk.externs and sym in ext and clients.get(getattr(self, "client", "")).local_types
-            if xtu is not None and addr in lk.externs and sym in xtu and not own_marker:
+            # With xtu, another TU's annotation keys a symbol only by its decorated name, also a function this
+            # object defines (an inline COMDAT): by undecorated name, the inline CXStr::CXStr() would take the
+            # VA of the annotated CXStr::CXStr(const char*), and only when that TU is compared in the same run.
+            if xtu is not None and sym in xtu and not own_marker:
                 r_side.funcs[addr] = f"F:{xtu[sym]:x}"
             elif addr in lk.externs and sym in ext:
                 r_side.funcs[addr] = f"F:{ext[sym]:x}"
-            elif u in by_name and len(by_name[u]) == 1 and (xtu is None or addr not in lk.externs):
+            elif u in by_name and len(by_name[u]) == 1 and xtu is None:
                 r_side.funcs[addr] = f"F:{next(iter(by_name[u])):x}"
             elif sym in self.aliases:
                 r_side.funcs[addr] = f"F:{self.aliases[sym]:x}"
@@ -1143,25 +1205,12 @@ class MatchContext:
         reference there; `extra`: the reverse, a client address the rewrite has as a plain number, or a
         number Ghidra took for an address) and resolve to the same client address where the rewrite's
         side names one (`value_differs`). `ok`: all of that, with status `identical`."""
-        import coff
         if not tobj.is_file():
             return {"ok": False, "status": "missing"}
         try:
-            t = coff.parse(tobj)
-            placement = coff.delinked_placement(t)
-            t_lk = coff.link(t, placement)
+            _t, _placement, t_lk, timg, bad_bytes = overlay_delinked(self.o_side.img, tobj)
         except (ValueError, OSError, struct.error) as e:
             return {"ok": False, "status": "error", "error": str(e)}
-        img = self.o_side.img
-        timg = Image(img.name, img.base, bytearray(img.data), img.preferred_base, img.imports, img.symbols,
-                     img.by_name, img.code_ranges)
-        bad_bytes = []
-        for k, at in placement.items():
-            n = len(t.sections[k - 1].data)
-            new = bytes(t_lk.data[at - t_lk.base:at - t_lk.base + n])
-            old = img.read(at, n)
-            bad_bytes += [at + i for i in range(n) if new[i] != old[i]]
-            timg.data[at - img.base:at - img.base + n] = new
         t_side = Side(timg, funcs=self.o_side.funcs)
         try:
             tres = compare_function(t_side, r_side, va, r_entry, frozenset(self.starts - {va}), r_stops,
@@ -1204,6 +1253,83 @@ class MatchContext:
             return val
         m = re.fullmatch(r"F:([0-9a-f]+)", r_side.funcs.get(val, ""))
         return int(m.group(1), 16) if m else None
+
+
+def overlay_delinked(img, tobj: Path):
+    """A delinked object (ghidra/scripts/delink.py, delink_pe.py) linked at its own VA (coff.delinked_placement)
+    and laid over a copy of the original image. -> (Obj, placement, Linked, the overlaid Image, VAs of the bytes
+    that differ from the original). Raises ValueError/OSError/struct.error on an unreadable object."""
+    import coff
+    t = coff.parse(tobj)
+    placement = coff.delinked_placement(t)
+    t_lk = coff.link(t, placement)
+    timg = Image(img.name, img.base, bytearray(img.data), img.preferred_base, img.imports, img.symbols,
+                 img.by_name, img.code_ranges)
+    bad_bytes = []
+    for k, at in placement.items():
+        n = len(t.sections[k - 1].data)
+        new = bytes(t_lk.data[at - t_lk.base:at - t_lk.base + n])
+        old = img.read(at, n)
+        bad_bytes += [at + i for i in range(n) if new[i] != old[i]]
+        timg.data[at - img.base:at - img.base + n] = new
+    return t, placement, t_lk, timg, bad_bytes
+
+
+def target_selfcheck(repo: Path, client: str, target, only_va=None, log=print) -> list[dict]:
+    """--target-obj without sources (`--target-selfcheck`): each delinked object against the original alone.
+    Per object: `bytes_ok` (linked at its VA it gives the original's bytes), `status` (the original's function
+    compared with itself overlaid by the object: must be identical, i.e. the extent decodes the same), and for
+    a client with a `.reloc` table (a DLL) `unrelocated` (an entry inside a placed section that is no DIR32
+    relocation of the object) and `no_reloc_entry` (a DIR32 relocation the table lacks). `ok`: all clean."""
+    repo = Path(repo).resolve()
+    ws = Workspace(repo)
+    o_side = Side(load_pe(ws.binary(client)))
+    starts = function_starts(ws, client, repo)
+    o_side.funcs = {s: f"F:{s:x}" for s in starts}
+    sizes = fixture_sizes(repo, client)
+    img_relocs = set(o_side.img.relocs)
+    tpath = Path(target)
+    objs = sorted(tpath.glob("*.obj")) if tpath.is_dir() else [tpath]
+    out = []
+    for p in objs:
+        try:
+            va = int(p.stem, 16)
+        except ValueError:
+            continue
+        if only_va is not None and va != only_va:
+            continue
+        row = {"va": f"0x{va:08X}"}
+        try:
+            t, placement, t_lk, timg, bad = overlay_delinked(o_side.img, p)
+        except (ValueError, OSError, struct.error) as e:
+            out.append(dict(row, ok=False, status="error", error=str(e)))
+            continue
+        row["bytes_ok"] = not bad
+        if bad:
+            row["bad_bytes"] = [f"{x:#010x}" for x in bad[:8]]
+        try:
+            stops = frozenset((starts | {va}) - {va})
+            tres = compare_function(Side(timg, funcs=o_side.funcs), o_side, va, va, stops, stops, sizes.get(va))
+            row["status"] = match_status(tres)
+            if row["status"] != "identical":
+                row["first_diff"] = tres.first_diff or tres.byte_diff
+        except Exception as e:                      # noqa: BLE001
+            row["status"], row["error"] = "error", f"{type(e).__name__}: {e}"
+        if img_relocs:
+            dir32 = set(t_lk.reloc_target) - t_lk.rel32
+            inside = set()
+            for k, at in placement.items():
+                n = len(t.sections[k - 1].data)
+                inside |= {f for f in range(at, at + n - 3) if f in img_relocs}
+            row["relocs"] = len(dir32)
+            if inside - dir32:
+                row["unrelocated"] = [f"{x:#x}" for x in sorted(inside - dir32)]
+            if dir32 - img_relocs:
+                row["no_reloc_entry"] = [f"{x:#x}" for x in sorted(dir32 - img_relocs)]
+        row["ok"] = (row["bytes_ok"] and row["status"] == "identical" and "unrelocated" not in row
+                     and "no_reloc_entry" not in row)
+        out.append(row)
+    return out
 
 
 def compare_match(repo: Path, sources, client="trilogy", out_dir=None, aliases=None, only_va=None,
@@ -1434,13 +1560,34 @@ def main(argv=None) -> int:
     ap.add_argument("--nearmiss", help="match mode: write functions with 1..5 differing instructions here")
     ap.add_argument("--target-obj", help="match mode: also check each function against its delinked object "
                                          "(a folder of <VA>.obj from ghidra/scripts/delink.py, or one .obj)")
+    ap.add_argument("--target-selfcheck", action="store_true", help="no sources: check every --target-obj object "
+                    "against the original alone (bytes, extent, and the .reloc table of a DLL); exit 1 on a failure")
     ap.add_argument("--fragment-audit", action="store_true", help="prove <repo>/tests/unicorn/fragments.json "
                     "against the binary and list every extent it changes (no compile); exit 1 on a problem")
     ap.add_argument("--queue", help="--fragment-audit: queue whose tested entries must not change "
                                     "(default <repo>/<the client's queue>)")
     a = ap.parse_args(argv)
+    os.environ["EQD_IMAGE"] = a.client      # a shared-tree source builds for this image (vc6.build_image)
     if a.fragment_audit:
         return fragment_audit(Path(a.repo).resolve(), a.client, a.queue)
+    if a.target_selfcheck:
+        if not a.target_obj:
+            ap.error("--target-selfcheck needs --target-obj")
+        rows = target_selfcheck(Path(a.repo), a.client, a.target_obj, int(a.va, 16) if a.va else None)
+        fails = [r for r in rows if not r["ok"]]
+        for r in fails:
+            print(f"{r['va']}  " + ", ".join(f"{k} {v}" for k, v in r.items() if k not in ("va", "ok")))
+        why: dict = {}
+        for r in fails:
+            for k in ("bytes_ok", "status", "unrelocated", "no_reloc_entry", "error"):
+                if (k == "bytes_ok" and not r.get(k, True)) or (k == "status" and r.get(k) != "identical") \
+                        or (k not in ("bytes_ok", "status") and r.get(k)):
+                    why[k] = why.get(k, 0) + 1
+        print(f"target-obj self-check: {len(rows) - len(fails)}/{len(rows)} pass, {len(fails)} fail"
+              + (f" ({', '.join(f'{k} {v}' for k, v in sorted(why.items()))})" if why else ""))
+        if a.json:
+            Path(a.json).write_text(json.dumps({"selfcheck": rows}, indent=1), encoding="utf-8")
+        return 1 if fails else 0
     if a.baseline and (not a.match or not a.json):
         ap.error("--baseline requires --match and --json")
     for spec in a.size:
@@ -1458,7 +1605,7 @@ def main(argv=None) -> int:
     if a.baseline:
         ws = Workspace(repo)
         export = ws.build / "export" / a.client / "functions.json"
-        spans_file = Path(a.spans) if a.spans else repo / "tests" / "unicorn" / "spans.json"
+        spans_file = Path(a.spans) if a.spans else spans_path(repo, a.client)
         try:
             export_data = json.loads(export.read_text(encoding="utf-8"))
             span_data = json.loads(spans_file.read_text(encoding="utf-8"))

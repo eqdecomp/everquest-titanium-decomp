@@ -25,6 +25,7 @@ static. Thunks are not redirected: a call to a thunk stays a call to the thunk's
 Read-only on the project: the relocation table synthesizer and the renames run in one transaction that is
 rolled back after the export; nothing is saved. Refuses to start while the project is open elsewhere.
 Needs the extension in the 12.1.3 user extensions (README.md); PyGhidra loads user extensions itself.
+A DLL client has its relocations in `.reloc`: use compare\delink_pe.py instead (no Ghidra, no guesses).
 """
 import argparse
 import json

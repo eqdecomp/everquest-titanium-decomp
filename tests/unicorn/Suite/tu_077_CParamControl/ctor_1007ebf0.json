@@ -1,0 +1,65 @@
+{
+  "function": "CParamListbox_guess::CParamListbox_guess",
+  "original": "0x1007ebf0",
+  "sources": [
+    "src/Suite/tu_077_CParamControl.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@vtbl_100c24b4",
+  "args": [],
+  "ret": "ptr",
+  "objects": {
+    "vtbl_100c24b4": {
+      "size": "0x124",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x1007eb70": {
+      "name": "CParamControl_guess::CParamControl_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@vtbl_100c24b4"
+    },
+    "0x100467b0": {
+      "name": "SegmentTableE8_guess::SegmentTableE8_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100435d0": {
+      "name": "CXStr::operator=",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "random_fill",
+      "args": []
+    },
+    {
+      "name": "preset_fields",
+      "args": [],
+      "memory": [
+        {"addr": "@vtbl_100c24b4", "offset": "0x0", "u32": 305419896},
+        {"addr": "@vtbl_100c24b4", "offset": "0x8", "u32": 7},
+        {"addr": "@vtbl_100c24b4", "offset": "0x104", "u32": 4294967295},
+        {"addr": "@vtbl_100c24b4", "offset": "0x14", "u32": 123}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 519152,
+    "count": 50,
+    "args": [],
+    "memory": [
+      {"addr": "@vtbl_100c24b4", "offset": "0x8", "type": "int", "choices": [0, 22, -1]},
+      {"addr": "@vtbl_100c24b4", "offset": "0x104", "type": "int", "choices": [0, 1, -1, 305419896]}
+    ]
+  }
+}

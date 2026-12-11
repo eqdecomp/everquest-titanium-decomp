@@ -1,0 +1,90 @@
+{
+  "function": "Vt100C2EC8_88_guess::Layout88_guess",
+  "original": "0x10089bd0",
+  "sources": [
+    "src/Suite/tu_088_vt100C2EC8.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@wnd",
+  "args": [
+    {
+      "name": "src_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "_survivors": "L184: `>` vs `>=` in the clamp is equivalent: when w == rem both forms leave w equal to rem",
+  "objects": {
+    "vtbl": {"size": "0x200", "fill": "random",
+             "init": [{"offset": "0xe0", "u32": "@getclient"}, {"offset": "0x120", "u32": "@refresh"}]},
+    "getclient": {"size": "0x10", "fill": "zero"},
+    "refresh": {"size": "0x10", "fill": "zero"},
+    "kid0": {"size": "0x10", "fill": "random"},
+    "kid1": {"size": "0x10", "fill": "random"},
+    "kid2": {"size": "0x10", "fill": "random"},
+    "kid3": {"size": "0x10", "fill": "random"},
+    "kch0": {"size": "0x8", "fill": "random",
+             "init": [{"offset": 0, "u32": "@kid0"}, {"offset": 4, "u32": "@kid1"}]},
+    "kch1": {"size": "0x8", "fill": "random",
+             "init": [{"offset": 0, "u32": "@kid2"}, {"offset": 4, "u32": "@kid3"}]},
+    "kbuckets": {"size": "0x8", "fill": "random",
+                 "init": [{"offset": 0, "u32": "@kch0"}, {"offset": 4, "u32": "@kch1"}]},
+    "wnd": {"size": "0x1a0", "fill": "random",
+            "init": [{"offset": 0, "u32": "@vtbl"},
+                     {"offset": "0x15c", "u32": 4},
+                     {"offset": "0x160", "u32": 3},
+                     {"offset": "0x168", "u32": 1},
+                     {"offset": "0x16c", "u32": 1},
+                     {"offset": "0x170", "u32": "@kbuckets"},
+                     {"offset": "0x17c", "u32": 2}]},
+    "sch0": {"size": "0x8", "fill": "random",
+             "init": [{"offset": 0, "u32": 30}, {"offset": 4, "u32": "0xffffffff"}]},
+    "sch1": {"size": "0x8", "fill": "random",
+             "init": [{"offset": 0, "u32": 1000}, {"offset": 4, "u32": 7}]},
+    "sbuckets": {"size": "0x8", "fill": "random",
+                 "init": [{"offset": 0, "u32": "@sch0"}, {"offset": 4, "u32": "@sch1"}]},
+    "src": {"size": "0x1c", "fill": "random",
+            "init": [{"offset": 0, "u32": 3},
+                     {"offset": 8, "u32": 1},
+                     {"offset": "0xc", "u32": 1},
+                     {"offset": "0x10", "u32": "@sbuckets"}]}
+  },
+  "memory": [],
+  "callees": {
+    "@refresh": {"name": "Refresh88_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "@getclient": {"name": "GetClientRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+                   "writes": [{"arg": 0, "offset": 0, "hex": "05000000000000003101000000000000"}]},
+    "0x1004d1f0": {"name": "GetRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+                   "writes": [{"arg": 0, "offset": 0, "hex": "0a00000014000000320000003c000000"}]},
+    "0x1009a4b4": {"name": "__ftol2", "conv": "cdecl", "args": [], "passthrough": true},
+    "0x1004f350": {"name": "SetRect_guess", "conv": "thiscall", "args": ["mem:16"], "ret": 0}
+  },
+  "cases": [
+    {"name": "three children, src covers all (width, -1, clamp)", "args": ["@src"]},
+    {"name": "empty loop", "args": ["@src"], "memory": [{"addr": "@wnd", "offset": "0x160", "u32": 0}]},
+    {"name": "negative count", "args": ["@src"], "memory": [{"addr": "@wnd", "offset": "0x160", "u32": "0xffffffff"}]},
+    {"name": "src empty: computed shares", "args": ["@src"], "memory": [{"addr": "@src", "offset": 0, "u32": 0}]},
+    {"name": "src shorter than children", "args": ["@src"], "memory": [{"addr": "@src", "offset": 0, "u32": 2}]},
+    {"name": "four children, src one", "args": ["@src"],
+     "memory": [{"addr": "@wnd", "offset": "0x160", "u32": 4}, {"addr": "@src", "offset": 0, "u32": 1}]},
+    {"name": "width equals remaining", "args": ["@src"],
+     "memory": [{"addr": "@sch0", "offset": 0, "u32": 292}]},
+    {"name": "width one over remaining", "args": ["@src"],
+     "memory": [{"addr": "@sch0", "offset": 0, "u32": 293}]},
+    {"name": "no space left", "args": ["@src"],
+     "memory": [{"addr": "@wnd", "offset": "0x17c", "u32": 100}, {"addr": "@src", "offset": 0, "u32": 0}]}
+  ],
+  "fuzz": {
+    "seed": 564176,
+    "count": 150,
+    "args": [{"choices": ["@src"]}],
+    "memory": [
+      {"addr": "@wnd", "offset": "0x160", "type": "int", "range": [-1, 4]},
+      {"addr": "@wnd", "offset": "0x15c", "type": "int", "range": [-3, 40]},
+      {"addr": "@wnd", "offset": "0x17c", "type": "int", "range": [0, 12]},
+      {"addr": "@src", "offset": 0, "type": "int", "range": [-1, 5]},
+      {"addr": "@sch0", "type": "int", "count": 2, "choices": [-1, 0, 1, 5, 50, 291, 292, 293, 1000]},
+      {"addr": "@sch1", "type": "int", "count": 2, "choices": [-1, 0, 1, 5, 50, 291, 292, 293, 1000]}
+    ]
+  }
+}

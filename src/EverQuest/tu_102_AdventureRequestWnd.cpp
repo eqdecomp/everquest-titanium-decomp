@@ -12,8 +12,8 @@ struct Base_guess {
 };
 
 struct CComboWnd_guess {
-    // EXTERNAL: TITANIUM 0x0059C360 CComboWnd_guess::SetCurSel_guess
-    void SetCurSel_guess(int index);
+    // EXTERNAL: TITANIUM 0x0059C360 CComboWnd_guess::SetChoice
+    void SetChoice(int index);
     // EXTERNAL: TITANIUM 0x0059C330 CComboWnd_guess::SetColors_guess
     void SetColors_guess(int a, int b, int c);
 };
@@ -85,11 +85,11 @@ CAdventureRequestWnd_guess::CAdventureRequestWnd_guess(CXWnd* parent)
         acceptButton_190 = ((CSidlScreenWnd*)this)->GetChildItem("AdvRqst_AcceptButton");
         declineButton_194 = ((CSidlScreenWnd*)this)->GetChildItem("AdvRqst_DeclineButton");
         if (riskCombo_168 != 0) {
-            riskCombo_168->SetCurSel_guess(0);
+            riskCombo_168->SetChoice(0);
             riskCombo_168->SetColors_guess(-1, 0xffffff00, 0xff808080);
         }
         if (typeCombo_16c != 0) {
-            typeCombo_16c->SetCurSel_guess(0);
+            typeCombo_16c->SetChoice(0);
             typeCombo_16c->SetColors_guess(-1, 0xffffff00, 0xff808080);
         }
     }

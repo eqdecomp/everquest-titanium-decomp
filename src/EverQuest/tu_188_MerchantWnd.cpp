@@ -11,10 +11,10 @@
 
 #define g_FUN_00537096_global_guess EQ_GLOBAL(int, 0x00905D10)
 #define g_FUN_005370be_spawn_guess EQ_GLOBAL(Spawn_guess*, 0x00905D10)
-#define g_FUN_005370be_spawn2_guess EQ_GLOBAL(Spawn_guess*, 0x00905CE4)
+#define pinstLocalPlayer EQ_GLOBAL(Spawn_guess*, 0x00905CE4)
 #define g_FUN_005370be_connection_guess EQ_GLOBAL(MessageConnection_guess, 0x00905CA0)
 #define g_FUN_005370be_message_guess EQ_GLOBAL(int, 0x00923D94)
-#define g_FUN_005370be_state_guess EQ_GLOBAL(int, 0x00905D04)
+#define pinstTarget EQ_GLOBAL(int, 0x00905D04)
 #define g_FUN_005370be_reset_guess EQ_GLOBAL(int, 0x009248D4)
 #define g_FUN_0044a617_object_guess EQ_GLOBAL(FUN_0044a617_owner_guess*, 0x00851390)
 #define g_FUN_004a1350_object_guess EQ_GLOBAL(FUN_004a1350_owner_guess*, 0x00988DF0)
@@ -70,8 +70,8 @@ struct Spell_guess {
     char pad_004_guess[0x44];
     int count_048_guess;
 
-    // EXTERNAL: TITANIUM 0x005EC760 Spell_guess::IsStackable_guess
-    char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 Spell_guess::IsStackable
+    char IsStackable();
     // EXTERNAL: TITANIUM 0x005ECCC0 Spell_guess::GetItemClass_guess
     int GetItemClass_guess();
     // EXTERNAL: TITANIUM 0x005ECC30 Spell_guess::FUN_005ecc30_guess
@@ -149,8 +149,8 @@ struct FUN_005372d8_target_guess {
     int IsReady_guess(int value_guess);
     // EXTERNAL: TITANIUM 0x005ECCC0 FUN_005372d8_target_guess::GetItemClass_guess
     int GetItemClass_guess();
-    // EXTERNAL: TITANIUM 0x005EC760 FUN_005372d8_target_guess::IsStackable_guess
-    char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 FUN_005372d8_target_guess::IsStackable
+    char IsStackable();
     // EXTERNAL: TITANIUM 0x005E0EC0 FUN_005372d8_target_guess::GetTextValue_guess
     int GetTextValue_guess();
 };
@@ -210,8 +210,8 @@ struct Buff_guess {
     int FUN_005dfcf0_guess();
     // EXTERNAL: TITANIUM 0x005E0EC0 Buff_guess::FUN_005e0ec0_guess
     char* FUN_005e0ec0_guess();
-    // EXTERNAL: TITANIUM 0x005EC760 Buff_guess::IsStackable_guess
-    char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 Buff_guess::IsStackable
+    char IsStackable();
     // EXTERNAL: TITANIUM 0x005ECD80 Buff_guess::SetStackCount_guess
     void SetStackCount_guess(int value_guess);
     // EXTERNAL: TITANIUM 0x005E0F30 Buff_guess::GetItemId_guess
@@ -735,19 +735,19 @@ char CMerchantWndView_guess::Deactivate_guess() {
             int data_guess[5];
             data_guess[0] = 4;
             data_guess[1] = g_FUN_005370be_spawn_guess->value_guess;
-            data_guess[2] = g_FUN_005370be_spawn2_guess->value_guess;
+            data_guess[2] = pinstLocalPlayer->value_guess;
             EQSendMessage(&g_FUN_005370be_connection_guess, OP_Trader,
                          data_guess, 0x14, 1);
         } else {
             int data_guess[2];
             data_guess[0] = g_FUN_005370be_spawn_guess->value_guess;
-            data_guess[1] = g_FUN_005370be_spawn2_guess->value_guess;
+            data_guess[1] = pinstLocalPlayer->value_guess;
             EQSendMessage(&g_FUN_005370be_connection_guess, OP_ShopEnd,
                          data_guess, 8, 1);
         }
         g_FUN_005370be_spawn_guess = 0;
     }
-    g_FUN_005370be_state_guess = 0;
+    pinstTarget = 0;
     g_FUN_005370be_reset_guess = 0;
     pinstCInvSlotMgr_guess->SetSelection_guess(0);
     return 1;
@@ -849,7 +849,7 @@ int CMerchantWndPriceView_guess::DisplayBuyOrSellPrice(
         }
     }
     if (target_guess->GetItemClass_guess() == 0 &&
-        target_guess->IsStackable_guess() != 0) {
+        target_guess->IsStackable() != 0) {
         FUN_0046da4a_guess(
             buffer_guess, format_true_guess,
             g_FUN_004a1350_object_guess->GetText_guess(
@@ -933,7 +933,7 @@ void CMerchantWndView_guess::AddMerchantItem_guess(Buff_guess* buff_guess) {
     if (buff_guess == 0) {
         return;
     }
-    if (buff_guess->IsStackable_guess()) {
+    if (buff_guess->IsStackable()) {
         buff_guess->SetStackCount_guess(1);
     }
     if (buff_guess->GetItemId_guess() == 0) {
@@ -1076,7 +1076,7 @@ void CMerchantWnd_guess::OnProcessFrame_guess() {
             if (g_FUN_005370be_spawn_guess != 0) {
                 float distance_guess = g_merchantTimer_guess->PlayerDistance_guess(
                     g_FUN_005370be_spawn_guess,
-                    g_FUN_005370be_spawn2_guess, 0.0f);
+                    pinstLocalPlayer, 0.0f);
                 if (distance_guess <= 20.0f) {
                     if (window_guess->field_2ac == 0 ||
                         *window_guess->field_2ac == zero_guess) {
@@ -1145,7 +1145,7 @@ void CMerchantWndView_guess::HandleSell_guess(int value_guess) {
         return;
     }
     int count_guess;
-    if (spell_guess->IsStackable_guess()) {
+    if (spell_guess->IsStackable()) {
         count_guess = spell_guess->count_048_guess;
     } else {
         count_guess = 1;
@@ -1430,7 +1430,7 @@ void CMerchantWndView_guess::RequestBuyItem(int value_guess) {
         } else {
             Msg221e_0053826a_guess msg221e_guess;
             msg221e_guess.value_00_guess = g_FUN_005370be_spawn_guess->value_guess;
-            msg221e_guess.value2_04_guess = g_FUN_005370be_spawn2_guess->value_guess;
+            msg221e_guess.value2_04_guess = pinstLocalPlayer->value_guess;
             msg221e_guess.x_08_guess = link_guess->target_guess->x_80_guess;
             msg221e_guess.y_0c_guess = link_guess->target_guess->y_84_guess;
             msg221e_guess.value_10_guess = value_guess;
@@ -1542,7 +1542,7 @@ void CMerchantWndView_guess::FinishSellingItem_guess(Msg_005384e2_guess* msg_gue
                     }
                 }
             }
-            if (g_pcView_guess->GetFirst_guess(msg_guess->slot_04_guess)->IsStackable_guess()) {
+            if (g_pcView_guess->GetFirst_guess(msg_guess->slot_04_guess)->IsStackable()) {
                 Spell_guess* out_guess = 0;
                 MoveItemQty_guess(g_pcView_guess->FUN_00434777_guess(msg_guess->slot_04_guess),
                                    &out_guess, value_guess, 0, &value_guess);
@@ -1560,7 +1560,7 @@ void CMerchantWndView_guess::FinishSellingItem_guess(Msg_005384e2_guess* msg_gue
             }
             int slot_guess = msg_guess->slot_04_guess;
             if (slot_guess < InvSlot_EquipmentCount) {
-                g_FUN_005370be_spawn2_guess->FUN_0048083a_guess(
+                pinstLocalPlayer->FUN_0048083a_guess(
                     GetTextureSlot_guess(slot_guess), g_emptyText_005384e2_guess, 0);
             }
             UpdateLight_guess(g_pcView_guess);
@@ -1596,7 +1596,7 @@ void CMerchantWndView_guess::FinishSellingItem_guess(Msg_005384e2_guess* msg_gue
                 g_FUN_005372d8_player_guess->clock_c280_guess.FUN_0041a3c5_guess(msg_guess->money_0c_guess);
                 g_FUN_0044a617_object_guess->WavePlay_guess(0x8a, 0);
                 pEverQuest->dsp_chat(buffer_guess, 0x114, 1);
-                if (bag_guess->FUN_005ec630_guess(sub_index_guess)->IsStackable_guess()) {
+                if (bag_guess->FUN_005ec630_guess(sub_index_guess)->IsStackable()) {
                     Spell_guess* out_guess = 0;
                     MoveItemQty_guess(bag_guess->FUN_005ec650_guess(sub_index_guess),
                                        &out_guess, value_guess, 0, &value_guess);
@@ -1674,8 +1674,8 @@ void CMerchantWndView_guess::HandleBuy_guess(int value_guess) {
             for (int i = 0; i < list_guess->FUN_005ecc30_guess(); i++) {
                 if (list_guess->FUN_005ec630_guess(i) == 0) {
                     missing_guess = true;
-                } else if (((Spell_guess*)list_guess->FUN_005ec630_guess(i))->IsStackable_guess() &&
-                           spell_guess->IsStackable_guess()) {
+                } else if (((Spell_guess*)list_guess->FUN_005ec630_guess(i))->IsStackable() &&
+                           spell_guess->IsStackable()) {
                     if (((Spell_guess*)list_guess->FUN_005ec630_guess(i))->GetItemId_guess() ==
                         spell_guess->GetItemId_guess()) {
                         int count_value_guess = ((Spell_guess*)list_guess->FUN_005ec630_guess(i))->count_048_guess;
@@ -1686,8 +1686,8 @@ void CMerchantWndView_guess::HandleBuy_guess(int value_guess) {
                     }
                 }
             }
-        } else if (g_pcView_guess->GetFirst_guess(slot_guess)->IsStackable_guess() &&
-                   spell_guess->IsStackable_guess()) {
+        } else if (g_pcView_guess->GetFirst_guess(slot_guess)->IsStackable() &&
+                   spell_guess->IsStackable()) {
             if (g_pcView_guess->GetFirst_guess(slot_guess)->GetItemId_guess() ==
                 spell_guess->GetItemId_guess()) {
                 int count_value_guess = g_pcView_guess->GetFirst_guess(slot_guess)->count_048_guess;
@@ -1706,7 +1706,7 @@ void CMerchantWndView_guess::HandleBuy_guess(int value_guess) {
         pEverQuest->dsp_chat(buffer_guess, 0x111, 1);
     } else {
         int count_guess;
-        if (spell_guess->IsStackable_guess()) {
+        if (spell_guess->IsStackable()) {
             count_guess = spell_guess->FUN_005ecd50_guess();
         } else {
             count_guess = 1;

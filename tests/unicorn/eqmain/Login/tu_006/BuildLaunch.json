@@ -1,0 +1,360 @@
+{
+  "function": "LoginBig_guess::BuildLaunch_guess",
+  "original": "0x10009c10",
+  "sources": [
+    "src/eqmain/Login/tu_006.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loginbig",
+  "args": [
+    {"name": "out_guess", "type": "ptr"}
+  ],
+  "ret": "void",
+  "objects": {
+    "loginbig": {
+      "size": "0x338",
+      "fill": "zero"
+    },
+    "result": {
+      "size": "0x4",
+      "fill": "zero"
+    }
+  },
+  "memory": [
+    {"addr": "0x100D8000", "u32": 1},
+    {"addr": "0x100D8004", "u32": 256},
+    {"addr": "0x100D8008", "u32": 20},
+    {"addr": "0x100D800c", "u32": 0},
+    {"addr": "0x100D8010", "u32": 0},
+    {"addr": "0x100D8014", "cstr": "C:\\IE\\IEXPLORE.EXE"}
+  ],
+  "callees": {
+    "advapi32.dll!RegOpenKeyExA": {
+      "name": "RegOpenKeyExA",
+      "conv": "stdcall",
+      "args": ["ptr", "cstr", "u32", "u32", "ignore"],
+      "ret": 0,
+      "writes": [
+        {"arg": 4, "offset": 0, "hex": "78563412"}
+      ]
+    },
+    "advapi32.dll!RegQueryValueExA": {
+      "name": "RegQueryValueExA",
+      "conv": "stdcall",
+      "args": ["ptr", "cstr", "u32", "u32", "ignore", "mem:4"],
+      "ret": 0,
+      "writes": [
+        {"arg": 4, "offset": 0, "hex": "433a5c49455c494558504c4f52452e45584500"}
+      ]
+    },
+    "0x100435d0": {
+      "name": "CXStr::operator=(const char*)",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": "this",
+      "writes": [
+        {"arg": 0, "offset": -32, "hex": "00800d10"}
+      ]
+    },
+    "0x100433c0": {
+      "name": "CXStr::CXStr(const char*)",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": "this"
+    },
+    "0x10044ef0": {
+      "name": "FindExt_guess",
+      "conv": "thiscall",
+      "args": ["ignore", "ignore"],
+      "ret": [0],
+      "writes": [
+        {"arg": 0, "offset": 0, "hex": "00800d10"}
+      ]
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "0x10001040": {
+      "name": "Left_guess",
+      "conv": "thiscall",
+      "args": ["ignore", "int"],
+      "ret": "arg0",
+      "writes": [
+        {"arg": 0, "offset": 0, "hex": "00800d10"}
+      ]
+    },
+    "0x10043580": {
+      "name": "CXStr::operator=(const CXStr&)",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "keep"
+    },
+    "0x10042a30": {
+      "name": "GetChar_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": [120]
+    },
+    "0x10043670": {
+      "name": "Strip_guess",
+      "conv": "thiscall",
+      "args": ["char"],
+      "ret": 0
+    },
+    "0x100434c0": {
+      "name": "CXStr::CXStr(const wchar_t*)",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "this"
+    },
+    "advapi32.dll!RegCloseKey": {
+      "name": "RegCloseKey",
+      "conv": "stdcall",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "0x10099772": {
+      "name": "__security_check_cookie",
+      "conv": "fastcall",
+      "args": [],
+      "ret": "keep"
+    }
+  },
+  "rewrite_aliases": {
+    "??4CXStr@@QAEAAU0@PBD@Z": "0x100435d0",
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "??4CXStr@@QAEAAU0@ABU0@@Z": "0x10043580",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "cases": [
+    {
+      "name": "path without extension",
+      "args": ["@result"]
+    },
+    {
+      "name": "key missing",
+      "args": ["@result"],
+      "callees": {
+        "advapi32.dll!RegOpenKeyExA": {
+          "name": "RegOpenKeyExA",
+          "conv": "stdcall",
+          "args": ["ptr", "cstr", "u32", "u32", "ignore"],
+          "ret": 1
+        },
+        "0x10043580": {
+          "name": "CXStr::operator=(const CXStr&)",
+          "conv": "thiscall",
+          "args": ["ignore"],
+          "ret": "keep",
+          "writes": [
+            {"arg": 0, "offset": 0, "hex": "00800d10"},
+            {"arg": 0, "offset": -12, "hex": "00800d10"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "null command",
+      "args": ["@result"],
+      "callees": {
+        "0x100435d0": {
+          "name": "CXStr::operator=(const char*)",
+          "conv": "thiscall",
+          "args": ["cstr"],
+          "ret": "this",
+          "writes": [
+            {"arg": 0, "offset": -32, "hex": "00000000"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "zero length command",
+      "args": ["@result"],
+      "memory": [
+        {"addr": "0x100D8008", "u32": 0}
+      ]
+    },
+    {
+      "name": "found with null command",
+      "args": ["@result"],
+      "callees": {
+        "0x10044ef0": {
+          "name": "FindExt_guess",
+          "conv": "thiscall",
+          "args": ["ignore", "ignore"],
+          "ret": [1],
+          "writes": [
+            {"arg": 0, "offset": 0, "hex": "00800d10"}
+          ]
+        },
+        "0x100435d0": {
+          "name": "CXStr::operator=(const char*)",
+          "conv": "thiscall",
+          "args": ["cstr"],
+          "ret": "this",
+          "writes": [
+            {"arg": 0, "offset": -32, "hex": "00000000"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "found with zero length command",
+      "args": ["@result"],
+      "memory": [
+        {"addr": "0x100D8008", "u32": 0}
+      ],
+      "callees": {
+        "0x10044ef0": {
+          "name": "FindExt_guess",
+          "conv": "thiscall",
+          "args": ["ignore", "ignore"],
+          "ret": [1],
+          "writes": [
+            {"arg": 0, "offset": 0, "hex": "00800d10"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "found with one-character command",
+      "args": ["@result"],
+      "memory": [
+        {"addr": "0x100D8008", "u32": 1}
+      ],
+      "callees": {
+        "0x10044ef0": {
+          "name": "FindExt_guess",
+          "conv": "thiscall",
+          "args": ["ignore", "ignore"],
+          "ret": [1],
+          "writes": [
+            {"arg": 0, "offset": 0, "hex": "00800d10"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "first extension found and unquoted",
+      "args": ["@result"],
+      "callees": {
+        "0x10044ef0": {
+          "name": "FindExt_guess",
+          "conv": "thiscall",
+          "args": ["ignore", "ignore"],
+          "ret": [1],
+          "writes": [
+            {"arg": 0, "offset": 0, "hex": "00800d10"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "first extension found, trailing quote only",
+      "args": ["@result"],
+      "callees": {
+        "0x10044ef0": {
+          "name": "FindExt_guess",
+          "conv": "thiscall",
+          "args": ["ignore", "ignore"],
+          "ret": [1],
+          "writes": [
+            {"arg": 0, "offset": 0, "hex": "00800d10"}
+          ]
+        },
+        "0x10042a30": {
+          "name": "GetChar_guess",
+          "conv": "thiscall",
+          "args": ["int"],
+          "ret": [34, 120, 34]
+        }
+      }
+    },
+    {
+      "name": "first extension found, both quotes",
+      "args": ["@result"],
+      "callees": {
+        "0x10044ef0": {
+          "name": "FindExt_guess",
+          "conv": "thiscall",
+          "args": ["ignore", "ignore"],
+          "ret": [1],
+          "writes": [
+            {"arg": 0, "offset": 0, "hex": "00800d10"}
+          ]
+        },
+        "0x10042a30": {
+          "name": "GetChar_guess",
+          "conv": "thiscall",
+          "args": ["int"],
+          "ret": [34, 34]
+        }
+      }
+    },
+    {
+      "name": "second extension found",
+      "args": ["@result"],
+      "callees": {
+        "0x10044ef0": {
+          "name": "FindExt_guess",
+          "conv": "thiscall",
+          "args": ["ignore", "ignore"],
+          "ret": [0, 1],
+          "writes": [
+            {"arg": 0, "offset": 0, "hex": "00800d10"},
+            {"arg": 1, "offset": 0, "hex": "05000000", "call": 1}
+          ]
+        }
+      }
+    },
+    {
+      "name": "second extension found, trailing quote only",
+      "args": ["@result"],
+      "callees": {
+        "0x10044ef0": {
+          "name": "FindExt_guess",
+          "conv": "thiscall",
+          "args": ["ignore", "ignore"],
+          "ret": [0, 1],
+          "writes": [
+            {"arg": 0, "offset": 0, "hex": "00800d10"},
+            {"arg": 1, "offset": 0, "hex": "05000000", "call": 1}
+          ]
+        },
+        "0x10042a30": {
+          "name": "GetChar_guess",
+          "conv": "thiscall",
+          "args": ["int"],
+          "ret": [34, 120, 34]
+        }
+      }
+    },
+    {
+      "name": "query reports an error",
+      "args": ["@result"],
+      "callees": {
+        "advapi32.dll!RegQueryValueExA": {
+          "name": "RegQueryValueExA",
+          "conv": "stdcall",
+          "args": ["ptr", "cstr", "u32", "u32", "ignore", "mem:4"],
+          "ret": 5,
+          "writes": [
+            {"arg": 4, "offset": 0, "hex": "433a5c49455c494558504c4f52452e45584500"}
+          ]
+        }
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 39952,
+    "count": 100,
+    "args": [
+      {"choices": ["@result"]}
+    ],
+    "memory": []
+  }
+}

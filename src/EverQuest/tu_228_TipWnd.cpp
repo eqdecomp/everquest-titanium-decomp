@@ -152,8 +152,8 @@ struct OptionsWindow_guess {
     void AddContextTip_guess(int value);
     // EXTERNAL: TITANIUM 0x0059DD30 OptionsWindow_guess::isReady_guess
     char isReady_guess();
-    // EXTERNAL: TITANIUM 0x005A05F0 OptionsWindow_guess::showSelectedTip_guess
-    void showSelectedTip_guess();
+    // EXTERNAL: TITANIUM 0x005A05F0 OptionsWindow_guess::Right
+    void Right();
     // EXTERNAL: TITANIUM 0x005644D6 OptionsWindow_guess::~OptionsWindow_guess
     ~OptionsWindow_guess();
     char selectTip_guess(int value, char allowDisabled);
@@ -204,8 +204,8 @@ struct TipContainer_guess {
 };
 
 struct CComboWnd_guess {
-    // EXTERNAL: TITANIUM 0x0059C360 CComboWnd_guess::select_guess
-    void select_guess(int index_guess);
+    // EXTERNAL: TITANIUM 0x0059C360 CComboWnd_guess::SetChoice
+    void SetChoice(int index_guess);
     // EXTERNAL: TITANIUM 0x0059C3E0 CComboWnd_guess::reset_guess
     void reset_guess();
     // EXTERNAL: TITANIUM 0x0059C8D0 CComboWnd_guess::add_guess
@@ -459,8 +459,8 @@ void Owner_guess::FreeTips_guess()
     allocations_guess.reset_guess();
 }
 
-// EXTERNAL: TITANIUM 0x0059C3A0 GetTipOwner_guess
-int __cdecl GetTipOwner_guess();
+// EXTERNAL: TITANIUM 0x0059C3A0 GetCurChoice
+int __cdecl GetCurChoice();
 
 extern "C" int __cdecl rand(void);
 
@@ -513,7 +513,7 @@ void HelpTips_guess::ShowHistoryEntry_guess(int index_guess)
 
     int pageIndex_guess = *(int*)categoryIndexes_guess.at_guess(index_guess);
     if (selector_guess != 0)
-        selector_guess->select_guess(index_guess);
+        selector_guess->SetChoice(index_guess);
     current_guess = pageIndex_guess;
 
     if (container_guess != 0) {
@@ -641,7 +641,7 @@ int OptionsWindow_guess::WndNotification_guess(CXWnd* sender, int msg, const cha
                     EQ_ARRAY(SettingsEntry_guess, 0x007948E4)[selectedEntry].name_guess);
             }
         } else if (sender == historyButton_guess) {
-            ((HelpTips_guess*)this)->ShowHistoryEntry_guess(GetTipOwner_guess());
+            ((HelpTips_guess*)this)->ShowHistoryEntry_guess(GetCurChoice());
         }
     } else if (msg == 1000 && pinstCTicketWnd_guess != 0) {
         // No length check: a link over about 250 characters overruns `path`.
@@ -692,7 +692,7 @@ char OptionsWindow_guess::selectTip_guess(int value, char allowDisabled)
             return 0;
         AddContextTip_guess(value);
         if (isReady_guess() == 0)
-            showSelectedTip_guess();
+            Right();
     }
     UpdateCheckBoxes_guess();
     slot48_guess(1, 1);

@@ -1,0 +1,128 @@
+{
+  "function": "Suite136Rec_guess::Load_guess",
+  "original": "0x00602030",
+  "sources": [
+    "src/Suite/tu_g136.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@suite136rec",
+  "args": [
+    {
+      "name": "input_guess",
+      "type": "cstr"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "suite136rec": {
+      "size": "0x2C4",
+      "fill": "random"
+    }
+  },
+  "memory": [
+    {"addr": "0x0079AC74", "u32": 3141592653}
+  ],
+  "callees": {
+    "0x004905f3": {
+      "name": "ParseByteToken",
+      "conv": "cdecl",
+      "args": ["ptr", "ptr", "int"],
+      "ret": 5
+    },
+    "0x005769e0": {
+      "name": "ReadText",
+      "conv": "cdecl",
+      "args": ["ptr", "ptr", "int", "int", "int"],
+      "ret": [7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79],
+      "writes": [
+        {"arg": 1, "offset": 0, "hex": "3100", "call": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]}
+      ]
+    },
+    "0x004b2056": {
+      "name": "ParseLong",
+      "conv": "cdecl",
+      "args": ["ptr", "ptr", "int"],
+      "ret": 3,
+      "writes": [
+        {"arg": 1, "offset": 0, "hex": "bfc3d4e5", "call": 47},
+        {"arg": 1, "offset": 0, "hex": "c0c3d4e5", "call": 48},
+        {"arg": 1, "offset": 0, "hex": "c1c3d4e5", "call": 49},
+        {"arg": 1, "offset": 0, "hex": "c2c3d4e5", "call": 50},
+        {"arg": 1, "offset": 0, "hex": "c3c3d4e5", "call": 51},
+        {"arg": 1, "offset": 0, "hex": "dcc3d4e5", "call": 76},
+        {"arg": 1, "offset": 0, "hex": "ddc3d4e5", "call": 77},
+        {"arg": 1, "offset": 0, "hex": "dec3d4e5", "call": 78},
+        {"arg": 1, "offset": 0, "hex": "dfc3d4e5", "call": 79},
+        {"arg": 1, "offset": 0, "hex": "e0c3d4e5", "call": 80},
+        {"arg": 1, "offset": 0, "hex": "e1c3d4e5", "call": 81},
+        {"arg": 1, "offset": 0, "hex": "e2c3d4e5", "call": 82},
+        {"arg": 1, "offset": 0, "hex": "e3c3d4e5", "call": 83},
+        {"arg": 1, "offset": 0, "hex": "e4c3d4e5", "call": 84},
+        {"arg": 1, "offset": 0, "hex": "e5c3d4e5", "call": 85},
+        {"arg": 1, "offset": 0, "hex": "e6c3d4e5", "call": 86},
+        {"arg": 1, "offset": 0, "hex": "e7c3d4e5", "call": 87},
+        {"arg": 1, "offset": 0, "hex": "e8c3d4e5", "call": 88},
+        {"arg": 1, "offset": 0, "hex": "e9c3d4e5", "call": 89},
+        {"arg": 1, "offset": 0, "hex": "eac3d4e5", "call": 90},
+        {"arg": 1, "offset": 0, "hex": "ebc3d4e5", "call": 91},
+        {"arg": 1, "offset": 0, "hex": "ecc3d4e5", "call": 92},
+        {"arg": 1, "offset": 0, "hex": "edc3d4e5", "call": 93},
+        {"arg": 1, "offset": 0, "hex": "eec3d4e5", "call": 94},
+        {"arg": 1, "offset": 0, "hex": "efc3d4e5", "call": 95},
+        {"arg": 1, "offset": 0, "hex": "f0c3d4e5", "call": 96},
+        {"arg": 1, "offset": 0, "hex": "f1c3d4e5", "call": 97},
+        {"arg": 1, "offset": 0, "hex": "f2c3d4e5", "call": 98},
+        {"arg": 1, "offset": 0, "hex": "f3c3d4e5", "call": 99},
+        {"arg": 1, "offset": 0, "hex": "f4c3d4e5", "call": 100}
+      ]
+    },
+    "0x00408e74": {
+      "name": "ParseBoolField",
+      "conv": "cdecl",
+      "args": ["ptr", "ptr", "int"],
+      "ret": 2
+    },
+    "0x00447496": {
+      "name": "ParseFloat",
+      "conv": "cdecl",
+      "args": ["ptr", "ptr", "int"],
+      "ret": 4
+    },
+    "0x0060e3a3": {
+      "name": "atoi",
+      "conv": "cdecl",
+      "args": ["cstr"],
+      "ret": [0, 1, 0, 5, -1, 0, 2, 0, 1, 1, 0, 0, 3, 0]
+    }
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": ["abc"]
+    },
+    {
+      "name": "flags_inverted",
+      "args": ["x"],
+      "callees": {
+        "0x0060e3a3": {
+          "name": "atoi",
+          "conv": "cdecl",
+          "args": ["cstr"],
+          "ret": [7, 0, 1, 0, 0, -3, 0, 9, 0, 0, 1, 1, 0, 1]
+        }
+      }
+    },
+    {
+      "name": "zeros",
+      "args": [""]
+    }
+  ],
+  "fuzz": {
+    "seed": 6299696,
+    "count": 60,
+    "args": [
+      {}
+    ],
+    "memory": []
+  }
+}

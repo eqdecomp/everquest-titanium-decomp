@@ -1,0 +1,145 @@
+{
+  "function": "ListOwnerA_guess::Add_guess",
+  "original": "0x1003dfb0",
+  "sources": [
+    "src/Suite/tu_004_vt100BFBC0.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@owner",
+  "args": [
+    {
+      "name": "node",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "owner": {
+      "size": "0x264",
+      "fill": "random",
+      "init": [
+        {"offset": "0x1c0", "u32": 0},
+        {"offset": "0x1c8", "u32": "0x20"},
+        {"offset": "0x1d4", "u32": 3},
+        {"offset": "0x1f8", "u32": "@hash_a"},
+        {"offset": "0x1fc", "u32": "@hash_b"}
+      ]
+    },
+    "node": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"},
+        {"offset": "0x68", "u32": "0x12345678"},
+        {"offset": "0x6c", "u32": "0x9abcdef0"},
+        {"offset": "0x90", "u32": "0x00c0ffee"}
+      ]
+    },
+    "tail": {
+      "size": "0x100",
+      "fill": "random"
+    },
+    "vtbl": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@fn_slot0"}]
+    },
+    "fn_slot0": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "hash_a": {
+      "size": "0x10",
+      "fill": "random"
+    },
+    "hash_b": {
+      "size": "0x10",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10039980": {
+      "name": "Lock_Enter",
+      "conv": "thiscall",
+      "args": []
+    },
+    "@fn_slot0": {
+      "name": "ListItem_Slot0",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x1003d810": {
+      "name": "HmapTable_Insert",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "u32"
+      ]
+    },
+    "0x1003d970": {
+      "name": "Hmap_Insert",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "u32"
+      ]
+    },
+    "0x10039990": {
+      "name": "Lock_Leave",
+      "conv": "thiscall",
+      "args": []
+    }
+  },
+  "cases": [
+    {
+      "name": "empty_list_sets_head",
+      "args": ["@node"]
+    },
+    {
+      "name": "tail_links_to_node",
+      "args": ["@node"],
+      "memory": [
+        {"addr": "@owner", "offset": "0x1c0", "u32": "@tail"}
+      ]
+    },
+    {
+      "name": "tail_other_link_offset_high_bit_keys",
+      "args": ["@node"],
+      "memory": [
+        {"addr": "@owner", "offset": "0x1c0", "u32": "@tail"},
+        {"addr": "@owner", "offset": "0x1c8", "u32": "0x40"},
+        {"addr": "@node", "offset": "0x68", "u32": "0x80000001"},
+        {"addr": "@node", "offset": "0x6c", "u32": "0x00000003"}
+      ]
+    },
+    {
+      "name": "equal_keys_hash_zero",
+      "args": ["@node"],
+      "memory": [
+        {"addr": "@node", "offset": "0x68", "u32": "0xffffffff"},
+        {"addr": "@node", "offset": "0x6c", "u32": "0xffffffff"},
+        {"addr": "@owner", "offset": "0x1d4", "u32": "0xffffffff"}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 253872,
+    "count": 150,
+    "args": [
+      {
+        "choices": [
+          "@node"
+        ]
+      }
+    ],
+    "memory": [
+      {"addr": "@owner", "offset": "0x1c0", "type": "u32", "choices": [0, "@tail"]},
+      {"addr": "@owner", "offset": "0x1c8", "type": "u32", "choices": [8, 32, 64, 160, 200]},
+      {"addr": "@owner", "offset": "0x1d4", "type": "int", "choices": [0, 1, 7, -1, 1000]},
+      {"addr": "@node", "offset": "0x68", "type": "u32", "choices": [0, 1, 2147483647, 2147483648, 4294967295, 305419896]},
+      {"addr": "@node", "offset": "0x6c", "type": "u32", "choices": [0, 1, 2147483648, 4294967295, 2596069104]},
+      {"addr": "@node", "offset": "0x90", "type": "u32", "choices": [0, 5, 4294967295, 12648430]}
+    ]
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "function": "EditView047_guess::ReplaceSelection_guess",
+  "original": "0x1006e760",
+  "sources": [
+    "src/Suite/tu_047_CEditWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@editview047",
+  "args": [
+    {
+      "name": "text_guess",
+      "type": "u32"
+    },
+    {
+      "name": "flag_guess",
+      "type": "char"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "editview047": {
+      "size": "0x400",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x28", "u32": "@notify"},
+        {"offset": "0x74", "u32": "@text074"},
+        {"offset": "0x120", "u32": 2},
+        {"offset": "0x124", "u32": 4},
+        {"offset": "0x130", "u32": "@text130"},
+        {"offset": "0x308", "u32": 5},
+        {"offset": "0x348", "u32": 3}
+      ]
+    },
+    "notify": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@vtbl_notify"}]
+    },
+    "vtbl_notify": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [{"offset": "0x80", "u32": "@fn_notify"}]
+    },
+    "fn_notify": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "text130": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x4", "u32": 32},
+        {"offset": "0x8", "u32": 5},
+        {"offset": "0x14", "cstr": "hello"}
+      ]
+    },
+    "text074": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x4", "u32": 32},
+        {"offset": "0x8", "u32": 5},
+        {"offset": "0x14", "cstr": "world"}
+      ]
+    },
+    "textarg": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x4", "u32": 32},
+        {"offset": "0x8", "u32": 3},
+        {"offset": "0x14", "cstr": "abc"}
+      ]
+    },
+    "textempty": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x4", "u32": 32},
+        {"offset": "0x8", "u32": 0}
+      ]
+    },
+    "textbuf": {
+      "size": "0x40",
+      "fill": "zero"
+    },
+    "newbuf": {
+      "size": "0x40",
+      "fill": "zero"
+    }
+  },
+  "callees": {
+    "0x1006d540": {
+      "name": "FilterInputStr_guess",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": 0
+    },
+    "0x1006d760": {
+      "name": "ConvertIndexPrintableToTagged_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "passthrough": true
+    },
+    "0x1006d7b0": {
+      "name": "TagAdjust_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "passthrough": true
+    },
+    "0x1006e200": {
+      "name": "ParseTags_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x10044320": {
+      "name": "CXStr::Append_guess",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": 0
+    },
+    "0x10001040": {
+      "name": "CXStr::Left_guess",
+      "conv": "thiscall",
+      "args": ["ignore", "int"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "00030060"}]
+    },
+    "0x10057770": {
+      "name": "CXStr::Mid_guess",
+      "conv": "thiscall",
+      "args": ["ignore", "int", "int"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "40030060"}]
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep_guess",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "0x10043580": {
+      "name": "CXStr::operator=_guess",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "keep"
+    },
+    "0x100435d0": {
+      "name": "CXStr::operator=_cstr_guess",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": "keep"
+    },
+    "0x10042ac0": {
+      "name": "CXStr::GetEncoding_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100438e0": {
+      "name": "CXStr::SetEncoding_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": 0
+    },
+    "0x10043910": {
+      "name": "CXStr::c_str_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@textbuf"
+    },
+    "0x10043cf0": {
+      "name": "CXStr::SetChar_guess",
+      "conv": "thiscall",
+      "args": ["int", "int"],
+      "ret": 0
+    },
+    "0x10042a70": {
+      "name": "CXStr::GetUnicode_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": [65, 97, 48, 65, 66]
+    },
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": "@newbuf"
+    },
+    "0x100989a1": {
+      "name": "operator_delete",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "0x10022a90": {
+      "name": "TerminateTag_guess",
+      "conv": "cdecl",
+      "args": ["u32", "int"],
+      "ret": 0
+    },
+    "0x1009aa06": {
+      "name": "towlower",
+      "conv": "cdecl",
+      "args": ["int"],
+      "ret": "arg0"
+    },
+    "0x1009a962": {
+      "name": "towupper",
+      "conv": "cdecl",
+      "args": ["int"],
+      "ret": "arg0"
+    },
+    "@fn_notify": {
+      "name": "Notify_guess",
+      "conv": "thiscall",
+      "args": ["u32", "int", "int"],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993",
+    "_towlower": "0x1009aa06",
+    "_towupper": "0x1009a962"
+  },
+  "cases": [
+    {
+      "name": "early_return",
+      "args": ["@textarg", 1],
+      "memory": [{"addr": "@editview047", "offset": "0x64", "u32": 2097152}]
+    },
+    {
+      "name": "else_flag",
+      "args": ["@textarg", 1]
+    },
+    {
+      "name": "flags_low_bit",
+      "args": ["@textarg", 1],
+      "memory": [{"addr": "@editview047", "offset": "0x64", "u32": 1}]
+    },
+    {
+      "name": "else_noflag",
+      "args": ["@textarg", 0]
+    },
+    {
+      "name": "else_over_max",
+      "args": ["@textarg", 0],
+      "memory": [{"addr": "@editview047", "offset": "0x128", "u32": 4}]
+    },
+    {
+      "name": "eq_len_append",
+      "args": ["@textarg", 0],
+      "memory": [{"addr": "@editview047", "offset": "0x120", "u32": 5}]
+    },
+    {
+      "name": "eq_len_over",
+      "args": ["@textarg", 0],
+      "memory": [
+        {"addr": "@editview047", "offset": "0x120", "u32": 5},
+        {"addr": "@editview047", "offset": "0x128", "u32": 6}
+      ]
+    },
+    {
+      "name": "eq_len_text130_null",
+      "args": ["@textarg", 0],
+      "memory": [
+        {"addr": "@editview047", "offset": "0x120", "u32": 5},
+        {"addr": "@editview047", "offset": "0x130", "u32": 0}
+      ]
+    },
+    {
+      "name": "text_arg_null",
+      "args": [0, 1]
+    },
+    {
+      "name": "left_null",
+      "args": ["@textarg", 0],
+      "callees": {
+        "0x10001040": {
+          "name": "CXStr::Left_guess",
+          "conv": "thiscall",
+          "args": ["ignore", "int"],
+          "ret": "arg0",
+          "writes": [{"arg": 0, "offset": 0, "hex": "00000000"}]
+        }
+      }
+    },
+    {
+      "name": "maxtag_cut",
+      "args": ["@textarg", 0],
+      "memory": [{"addr": "@editview047", "offset": "0x12c", "u32": 4}]
+    },
+    {
+      "name": "maxtag_keep",
+      "args": ["@textarg", 0],
+      "memory": [{"addr": "@editview047", "offset": "0x12c", "u32": 10}]
+    },
+    {
+      "name": "mode_fold_flag",
+      "args": ["@textarg", 1],
+      "memory": [{"addr": "@editview047", "offset": "0x230", "u32": 1}]
+    },
+    {
+      "name": "mode_fold_noflag",
+      "args": ["@textarg", 0],
+      "memory": [{"addr": "@editview047", "offset": "0x230", "u32": 1}]
+    },
+    {
+      "name": "mode_digit_flag",
+      "args": ["@textarg", 1],
+      "memory": [{"addr": "@editview047", "offset": "0x230", "u32": 3}]
+    },
+    {
+      "name": "no_notify",
+      "args": ["@textarg", 0],
+      "memory": [{"addr": "@editview047", "offset": "0x28", "u32": 0}]
+    },
+    {
+      "name": "tags_present",
+      "args": ["@textarg", 0],
+      "memory": [
+        {"addr": "@editview047", "offset": "0x224", "u32": 2},
+        {"addr": "@editview047", "offset": "0x134", "u32": 1},
+        {"addr": "@editview047", "offset": "0x138", "u32": 3},
+        {"addr": "@editview047", "offset": "0x15c", "u32": 3},
+        {"addr": "@editview047", "offset": "0x160", "u32": 6},
+        {"addr": "@editview047", "offset": "0x1d4", "u32": 0},
+        {"addr": "@editview047", "offset": "0x1d8", "u32": 1},
+        {"addr": "@editview047", "offset": "0x1ac", "u32": 0},
+        {"addr": "@editview047", "offset": "0x1b0", "u32": 2}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 452448,
+    "count": 120,
+    "args": [
+      {"choices": [0, "@textarg", "@textempty"]},
+      {"choices": [0, 1]}
+    ],
+    "memory": [
+      {"addr": "@editview047", "offset": "0x64", "type": "u32", "choices": [0, 0, 0, 2097152, 1, 256]},
+      {"addr": "@editview047", "offset": "0x120", "type": "int", "choices": [0, 1, 2, 3, 4, 5, 6]},
+      {"addr": "@editview047", "offset": "0x124", "type": "int", "choices": [0, 1, 2, 3, 4, 5, 6]},
+      {"addr": "@editview047", "offset": "0x128", "type": "int", "choices": [-1, 0, 2, 4, 6, 100]},
+      {"addr": "@editview047", "offset": "0x12c", "type": "int", "choices": [-1, 0, 2, 4, 10]},
+      {"addr": "@editview047", "offset": "0x230", "type": "int", "choices": [0, 1, 2, 3, 4]},
+      {"addr": "@editview047", "offset": "0x28", "type": "ptr", "choices": ["@notify", 0]},
+      {"addr": "@editview047", "offset": "0x74", "type": "ptr", "choices": ["@text074", "@textempty", 0]},
+      {"addr": "@editview047", "offset": "0x130", "type": "ptr", "choices": ["@text130", "@textempty", 0]},
+      {"addr": "@text074", "offset": "0x8", "type": "int", "choices": [0, 3, 5, 6]},
+      {"addr": "@text130", "offset": "0x8", "type": "int", "choices": [0, 2, 5, 7]},
+      {"addr": "@editview047", "offset": "0x224", "type": "int", "choices": [0, 1, 2]},
+      {"addr": "@editview047", "offset": "0x134", "type": "int", "choices": [0, 1, 2, 3, 4, 5, 6], "count": 3},
+      {"addr": "@editview047", "offset": "0x15c", "type": "int", "choices": [0, 2, 4, 6, 8, 10], "count": 3},
+      {"addr": "@editview047", "offset": "0x1d4", "type": "int", "choices": [0], "count": 2}
+    ]
+  }
+}

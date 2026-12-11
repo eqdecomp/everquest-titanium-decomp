@@ -1,0 +1,134 @@
+{
+  "function": "CIMEManager_guess::OnIMEMessage_guess",
+  "original": "0x10054650",
+  "sources": [
+    "src/Suite/tu_023_CIMEManager.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@cimemanager",
+  "args": [
+    {"name": "msg_guess", "type": "u32"},
+    {"name": "wparam_guess", "type": "int"},
+    {"name": "lparam_guess", "type": "u32"}
+  ],
+  "ret": "int",
+  "objects": {
+    "cimemanager": {
+      "size": "0x24",
+      "fill": "random",
+      "init": [
+        {"offset": "0xc", "u32": "@cell"},
+        {"offset": "0x21", "u8": 0}
+      ]
+    },
+    "cell": {"size": "0x20", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x1009a2cb": {"name": "_iscntrl", "conv": "cdecl", "args": ["int"], "ret": 0},
+    "kernel32.dll!MultiByteToWideChar": {
+      "name": "MultiByteToWideChar",
+      "conv": "stdcall",
+      "args": ["u32", "u32", "mem:2", "int", "ignore", "int"],
+      "ret": 1,
+      "writes": [{"arg": 4, "offset": 0, "hex": "4130"}]
+    },
+    "0x100543b0": {"name": "DispatchImeMessage_guess", "conv": "thiscall", "args": ["u32"], "ret": 1},
+    "0x100543d0": {"name": "CheckImeMode_guess", "conv": "thiscall", "args": [], "ret": 1},
+    "0x100542c0": {"name": "InitImeContext_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10054450": {"name": "UpdateImeCaret_guess", "conv": "thiscall", "args": [], "ret": 1},
+    "0x10054190": {"name": "CanProcessImeMessage_guess", "conv": "thiscall", "args": [], "ret": 1},
+    "0x10054480": {"name": "RefreshIme_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10054410": {"name": "ForwardImeFlags_guess", "conv": "thiscall", "args": ["u32"], "ret": 1},
+    "0x10077400": {
+      "name": "FUN_10077400",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": 0,
+      "writes": [{"arg": 0, "offset": 0, "hex": "0500000007000000"}]
+    },
+    "0x10077480": {"name": "FUN_10077480", "conv": "thiscall", "args": ["int", "int"], "ret": 0},
+    "0x10040800": {"name": "FUN_10040800", "conv": "thiscall", "args": [], "ret": 0}
+  },
+  "_survivors": "L182: the byte store writes (BYTE)wparam into wparam's own low byte, which already holds it; deleting it changes nothing",
+  "rewrite_aliases": {
+    "_iscntrl": "0x1009a2cb"
+  },
+  "cases": [
+    {"name": "0x50 below table", "args": ["0x50", 3, 7], "expect": {"ret": 1}},
+    {"name": "0x51", "args": ["0x51", 3, 7], "expect": {"ret": 1}},
+    {"name": "0x52 default", "args": ["0x52", 3, 7], "expect": {"ret": 1}},
+    {"name": "0xff default", "args": ["0xff", 3, 7], "expect": {"ret": 1}},
+    {"name": "0x100 keydown handled", "args": ["0x100", 3, 7],
+     "callees": {"0x10040800": {"name": "FUN_10040800", "conv": "thiscall", "args": [], "ret": 1}}, "expect": {"ret": 0}},
+    {"name": "0x100 keydown not handled", "args": ["0x100", 3, 7], "expect": {"ret": 1}},
+    {"name": "0x101 ret 2", "args": ["0x101", 3, 7],
+     "callees": {"0x10040800": {"name": "FUN_10040800", "conv": "thiscall", "args": [], "ret": 2}}, "expect": {"ret": 1}},
+    {"name": "0x101 handled", "args": ["0x101", 3, 7],
+     "callees": {"0x10040800": {"name": "FUN_10040800", "conv": "thiscall", "args": [], "ret": 1}}, "expect": {"ret": 0}},
+    {"name": "0x102 composing", "args": ["0x102", "0x41", 7],
+     "memory": [{"addr": "@cimemanager", "offset": "0x21", "u8": 1}], "expect": {"ret": 1}},
+    {"name": "0x102 cntrl", "args": ["0x102", "0x0d", 7],
+     "callees": {"0x1009a2cb": {"name": "_iscntrl", "conv": "cdecl", "args": ["int"], "ret": 32}}, "expect": {"ret": 0}},
+    {"name": "0x102 char ok", "args": ["0x102", "0x1c1", 7], "expect": {"ret": 1}},
+    {"name": "0x102 char ok high", "args": ["0x102", "-61", 7], "expect": {"ret": 1}},
+    {"name": "0x102 char fails", "args": ["0x102", "0x41", 7],
+     "callees": {"0x100543b0": {"name": "FUN_100543b0", "conv": "thiscall", "args": ["u32"], "ret": 0}}, "expect": {"ret": 0}},
+    {"name": "0x103 default", "args": ["0x103", 3, 7], "expect": {"ret": 1}},
+    {"name": "0x10c default", "args": ["0x10c", 3, 7], "expect": {"ret": 1}},
+    {"name": "0x10d ok", "args": ["0x10d", 3, 7], "expect": {"ret": 1}},
+    {"name": "0x10d fails", "args": ["0x10d", 3, 7],
+     "callees": {"0x100543d0": {"name": "FUN_100543d0", "conv": "thiscall", "args": [], "ret": 0}}, "expect": {"ret": 0}},
+    {"name": "0x10e ok", "args": ["0x10e", 3, 7],
+     "memory": [{"addr": "@cimemanager", "offset": "0x21", "u8": 1}], "expect": {"ret": 1}},
+    {"name": "0x10e fails", "args": ["0x10e", 3, 7],
+     "memory": [{"addr": "@cimemanager", "offset": "0x21", "u8": 1}],
+     "callees": {"0x100543d0": {"name": "FUN_100543d0", "conv": "thiscall", "args": [], "ret": 0}}, "expect": {"ret": 0}},
+    {"name": "0x10f ok", "args": ["0x10f", 3, "0x12345678"], "expect": {"ret": 1}},
+    {"name": "0x10f fails", "args": ["0x10f", 3, "0x12345678"],
+     "callees": {"0x10054410": {"name": "FUN_10054410", "conv": "thiscall", "args": ["u32"], "ret": 0}}, "expect": {"ret": 0}},
+    {"name": "0x110", "args": ["0x110", 3, 7], "expect": {"ret": 1}},
+    {"name": "0x281", "args": ["0x281", 3, 7], "expect": {"ret": 1}},
+    {"name": "0x282 wp 2", "args": ["0x282", 2, 7], "expect": {"ret": 1}},
+    {"name": "0x282 wp 3 ok", "args": ["0x282", 3, 7], "expect": {"ret": 1}},
+    {"name": "0x282 wp 3 fail", "args": ["0x282", 3, 7],
+     "callees": {"0x10054190": {"name": "FUN_10054190", "conv": "thiscall", "args": [], "ret": 0}}, "expect": {"ret": 0}},
+    {"name": "0x282 wp 4 ok", "args": ["0x282", 4, 7], "expect": {"ret": 1}},
+    {"name": "0x282 wp 4 fail", "args": ["0x282", 4, 7],
+     "callees": {"0x10054190": {"name": "FUN_10054190", "conv": "thiscall", "args": [], "ret": 0}}, "expect": {"ret": 0}},
+    {"name": "0x282 wp 5 ok", "args": ["0x282", 5, 7], "expect": {"ret": 1}},
+    {"name": "0x282 wp 5 fail", "args": ["0x282", 5, 7],
+     "callees": {"0x10054450": {"name": "FUN_10054450", "conv": "thiscall", "args": [], "ret": 0}}, "expect": {"ret": 0}},
+    {"name": "0x282 wp 6", "args": ["0x282", 6, 7], "expect": {"ret": 1}},
+    {"name": "0x282 wp 7", "args": ["0x282", 7, 7], "expect": {"ret": 1}},
+    {"name": "0x282 wp 8", "args": ["0x282", 8, 7], "expect": {"ret": 1}},
+    {"name": "0x282 wp 9", "args": ["0x282", 9, 7], "expect": {"ret": 1}},
+    {"name": "0x282 wp -1", "args": ["0x282", -1, 7], "expect": {"ret": 1}},
+    {"name": "0x283", "args": ["0x283", 3, 7], "expect": {"ret": 1}},
+    {"name": "0x285", "args": ["0x285", 3, 7], "expect": {"ret": 1}},
+    {"name": "0x286", "args": ["0x286", 3, 7], "expect": {"ret": 0}},
+    {"name": "0x287", "args": ["0x287", 3, 7], "expect": {"ret": 1}},
+    {"name": "0x28f", "args": ["0x28f", 3, 7], "expect": {"ret": 1}},
+    {"name": "0x290 handled", "args": ["0x290", 3, 7],
+     "callees": {"0x10040800": {"name": "FUN_10040800", "conv": "thiscall", "args": [], "ret": 1}}, "expect": {"ret": 0}},
+    {"name": "0x291 not handled", "args": ["0x291", 3, 7], "expect": {"ret": 1}},
+    {"name": "0x291 handled", "args": ["0x291", 3, 7],
+     "callees": {"0x10040800": {"name": "FUN_10040800", "conv": "thiscall", "args": [], "ret": 1}}, "expect": {"ret": 0}},
+    {"name": "0x292", "args": ["0x292", 3, 7], "expect": {"ret": 1}},
+    {"name": "huge msg", "args": ["0xffffffff", 3, 7], "expect": {"ret": 1}},
+    {"name": "zero msg", "args": [0, 0, 0], "expect": {"ret": 1}}
+  ],
+  "fuzz": {
+    "seed": 345680,
+    "count": 150,
+    "args": [
+      {"choices": ["0x50", "0x51", "0x52", "0x100", "0x101", "0x102", "0x10c", "0x10d", "0x10e", "0x10f", "0x110",
+                   "0x281", "0x282", "0x283", "0x286", "0x287", "0x28f", "0x290", "0x291", "0x292"]},
+      {"range": [-2, 12]},
+      {}
+    ],
+    "memory": [
+      {"addr": "@cimemanager", "offset": "0x21", "type": "u8", "choices": [0, 1]}
+    ]
+  }
+}

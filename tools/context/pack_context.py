@@ -98,8 +98,8 @@ def repo_of(ws, client):
 
 IMAGE_NOTE = """- This function is in **{program}** ({title}), image base 0x{base:08X}, not eqgame.exe: its rewrite goes
   under `src/{prefix}/`, its fixture under `tests/unicorn/{prefix}/`, annotated `// FUNCTION: {token} 0x...`.
-  The structs in `include/trilogy/` are shared with eqgame.exe; addresses (globals, functions) are this image's
-  own: put the address macros for them in the source file, never in `include/trilogy/`."""
+  The structs in `include/{include}/` are shared with eqgame.exe; addresses (globals, functions) are this image's
+  own: put the address macros for them in the source file, never in `include/{include}/`."""
 
 HEX8 = re.compile(r"^[0-9A-Fa-f]{8}$")
 ABS_REF = re.compile(r"\[0x([0-9a-fA-F]{1,8})\]")
@@ -1378,7 +1378,7 @@ def build_bundle(ex, hdr, queue, addr, similar=None, k_similar=5, prior=True, mi
     reg = registry().get(client)
     if reg.prefix:
         w(IMAGE_NOTE.format(program=Path(reg.binary or client).name, title=reg.title, base=reg.base,
-                            prefix=reg.prefix, token=reg.token))
+                            prefix=reg.prefix, token=reg.token, include=reg.include))
     w("")
     w("Expected annotation for this function:\n")
     w("```cpp")

@@ -200,10 +200,10 @@ struct BugTypeList_guess {
     void Reset_guess();
     // EXTERNAL: TITANIUM 0x0059C8D0 BugTypeList_guess::Add_guess
     void Add_guess(const CXStr& text);
-    // EXTERNAL: TITANIUM 0x0059C360 BugTypeList_guess::Finish_guess
-    void Finish_guess(int index);
-    // EXTERNAL: TITANIUM 0x0059C3A0 BugTypeList_guess::GetCurChoice_guess
-    int GetCurChoice_guess();
+    // EXTERNAL: TITANIUM 0x0059C360 BugTypeList_guess::SetChoice
+    void SetChoice(int index);
+    // EXTERNAL: TITANIUM 0x0059C3A0 BugTypeList_guess::GetCurChoice
+    int GetCurChoice();
 };
 
 struct BugTypeEntry_guess {
@@ -339,7 +339,7 @@ struct EverQuestText_guess {
     char* Store_guess(const char* text);
 };
 #define g_everQuest_guess EQ_GLOBAL(EverQuestText_guess*, 0x00988DF0)
-#define g_flag_9254ee_guess EQ_GLOBAL(char, 0x009254EE)
+#define g_sendSystemInfo_guess EQ_GLOBAL(char, 0x009254EE)
 
 // Location button: copies the player's position (+0x30-+0x38) into LocX/Y/Z and the heading (+0x4C)
 // into +0x1A4 for the report.
@@ -417,7 +417,7 @@ BugReportWnd_guess::BugReportWnd_guess(CXWnd* parent)
                     selected = i;
                 }
             }
-            interface_194->Finish_guess(selected);
+            interface_194->SetChoice(selected);
         }
         if (interface_174 != 0) {
             ((CStmlWnd*)interface_174)->SetSTMLText(
@@ -483,7 +483,7 @@ void BugReportWnd_guess::SendBugReport_guess(bool flag) {
         int bugIdx = 0;
         if (interface_194 != 0) {
             // The selected row's category id, then that id's name: rows and ids need not match.
-            bugIdx = g_bugTypes_guess[interface_194->GetCurChoice_guess()].categoryId_0000_guess;
+            bugIdx = g_bugTypes_guess[interface_194->GetCurChoice()].categoryId_0000_guess;
         }
         strcpy(pkt.bugType_000, pStringTable->getString(g_bugTypes_guess[bugIdx].nameId_004, 0));
         pkt.x_120 = 0.0f;
@@ -557,7 +557,7 @@ void BugReportWnd_guess::SendBugReport_guess(bool flag) {
 int BugReportWnd_guess::WndNotification(CXWnd* sender, unsigned int message, void* data) {
     if (message == 1) {
         if (sender == (CXWnd*)interface_194) {
-            int sel = interface_194->GetCurChoice_guess();
+            int sel = interface_194->GetCurChoice();
             if (interface_174 != 0) {
                 ((CStmlWnd*)interface_174)->SetSTMLText(
                     pStringTable->getString(g_bugTypes_guess[sel].promptId_008, 0), 1, 0);
@@ -591,7 +591,7 @@ int BugReportWnd_guess::WndNotification(CXWnd* sender, unsigned int message, voi
                 interface_188->Slot63_guess(EQ_ARRAY(char, 0x0063F53F));
             }
         } else if (sender == (CXWnd*)interface_190) {
-            if (g_flag_9254ee_guess == 1) {
+            if (g_sendSystemInfo_guess == 1) {
                 SendBugReport_guess(true);
             } else {
                 pConfirmationDialogPool_guess->Activate(

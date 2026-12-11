@@ -109,8 +109,8 @@ struct Unknown_004B244F_guess {
 };
 
 struct Unknown_0059DBF0_guess {
-    // EXTERNAL: TITANIUM 0x0059DBF0 Unknown_0059DBF0_guess::SetValues_guess
-    void SetValues_guess(int first_guess, int second_guess);
+    // EXTERNAL: TITANIUM 0x0059DBF0 Unknown_0059DBF0_guess::SetKeyTooltip
+    void SetKeyTooltip(int first_guess, int second_guess);
 };
 
 struct Unknown_004F8A3B_guess {
@@ -188,7 +188,7 @@ void Unknown_004F8A3B_guess::UpdateKeyTooltips_guess() {
                 first_guess = g_004F8A3B_manager_guess->GetObject_guess(index_guess)->GetValue_guess();
                 second_guess = g_004F8A3B_manager_guess->GetObject_guess(index_guess)->GetValue_guess();
             }
-            slots_guess[i]->SetValues_guess(first_guess, second_guess);
+            slots_guess[i]->SetKeyTooltip(first_guess, second_guess);
         }
     }
 }
@@ -559,7 +559,7 @@ struct Unknown_004F9A56_source_guess {
     int field_148_guess;
 };
 
-#define g_004F9A56_source_guess EQ_GLOBAL(Unknown_004F9A56_source_guess*, 0x00905D24)
+#define pinstCDisplay EQ_GLOBAL(Unknown_004F9A56_source_guess*, 0x00905D24)
 
 // EXTERNAL: TITANIUM 0x00652EA0 ??_7CCombatAbilityWnd_guess@@6B@
 struct CCombatAbilityWnd_guess : CSidlScreenWndBase {
@@ -862,7 +862,7 @@ void CCombatAbilityWnd_guess::Setup_guess() {
     field_1ac_guess = -1;
     handle_1a4 = -1;
     field_190_guess = 0;
-    field_1a8_guess = g_004F9A56_source_guess->field_148_guess;
+    field_1a8_guess = pinstCDisplay->field_148_guess;
     Unknown_004F9A56_child_guess** slot_guess = &child_15c_guess;
     if (*slot_guess != 0) {
         (*slot_guess)->flag_60_guess = 0;

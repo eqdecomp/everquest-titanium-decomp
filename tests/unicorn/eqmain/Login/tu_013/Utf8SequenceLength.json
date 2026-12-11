@@ -1,0 +1,356 @@
+{
+  "function": "Utf8SequenceLength_guess",
+  "original": "0x100228f0",
+  "sources": [
+    "src/eqmain/Login/tu_013.cpp"
+  ],
+  "conv": "cdecl",
+  "args": [
+    {
+      "name": "text_guess",
+      "type": "cstr"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "text": {
+      "size": "0x100",
+      "fill": "zero"
+    }
+  },
+  "memory": [
+    {
+      "addr": "0x100D414C",
+      "hex": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+    }
+  ],
+  "callees": {},
+  "cases": [
+    {
+      "name": "ascii_letter",
+      "args": ["@text"],
+      "memory": [{"addr": "@text", "hex": "41 00"}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "ascii_zero",
+      "args": ["@text"],
+      "memory": [{"addr": "@text", "hex": "00"}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "ascii_7f",
+      "args": ["@text"],
+      "memory": [{"addr": "@text", "hex": "7f 00"}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "table_zero",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "c0 00"},
+        {"addr": "0x100D414C", "offset": "0x0", "u8": 0}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "table_one",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "c0 00"},
+        {"addr": "0x100D414C", "offset": "0x0", "u8": 1}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "not_a_lead",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "80 00"},
+        {"addr": "0x100D414C", "offset": "0x0", "u8": 2}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "not_a_lead_bf",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "bf 00"},
+        {"addr": "0x100D414C", "offset": "0xf", "u8": 2}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "two_valid",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "c2 80 00"},
+        {"addr": "0x100D414C", "offset": "0x0", "u8": 2}
+      ],
+      "expect": {"ret": 2}
+    },
+    {
+      "name": "two_valid_cont_bf",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "c2 bf 00"},
+        {"addr": "0x100D414C", "offset": "0x0", "u8": 2}
+      ],
+      "expect": {"ret": 2}
+    },
+    {
+      "name": "two_bad_continuation",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "c2 41 00"},
+        {"addr": "0x100D414C", "offset": "0x0", "u8": 2}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "two_terminator",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "c2 00"},
+        {"addr": "0x100D414C", "offset": "0x0", "u8": 2}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "two_continuation_is_lead",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "c2 c0 00"},
+        {"addr": "0x100D414C", "offset": "0x0", "u8": 2}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "two_continuation_is_ascii",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "c2 7f 00"},
+        {"addr": "0x100D414C", "offset": "0x0", "u8": 2}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "two_overlong",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "e0 80 00"},
+        {"addr": "0x100D414C", "offset": "0x8", "u8": 2}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "index_two",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "c8 80 00"},
+        {"addr": "0x100D414C", "offset": "0x2", "u8": 2}
+      ],
+      "expect": {"ret": 2}
+    },
+    {
+      "name": "index_three",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "cf 80 00"},
+        {"addr": "0x100D414C", "offset": "0x3", "u8": 2}
+      ],
+      "expect": {"ret": 2}
+    },
+    {
+      "name": "index_seven",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "df 80 00"},
+        {"addr": "0x100D414C", "offset": "0x7", "u8": 2}
+      ],
+      "expect": {"ret": 2}
+    },
+    {
+      "name": "boundary_c0_two",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "c0 80 00"},
+        {"addr": "0x100D414C", "offset": "0x0", "u8": 2}
+      ],
+      "expect": {"ret": 2}
+    },
+    {
+      "name": "three_valid",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "e1 80 80 00"},
+        {"addr": "0x100D414C", "offset": "0x8", "u8": 3}
+      ],
+      "expect": {"ret": 3}
+    },
+    {
+      "name": "three_bad_second",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "e1 41 80 00"},
+        {"addr": "0x100D414C", "offset": "0x8", "u8": 3}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "three_bad_third",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "e1 80 41 00"},
+        {"addr": "0x100D414C", "offset": "0x8", "u8": 3}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "three_overlong",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "f0 80 80 00"},
+        {"addr": "0x100D414C", "offset": "0xc", "u8": 3}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "four_valid",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "f1 80 80 80 00"},
+        {"addr": "0x100D414C", "offset": "0xc", "u8": 4}
+      ],
+      "expect": {"ret": 4}
+    },
+    {
+      "name": "four_bad_fourth",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "f1 80 80 41 00"},
+        {"addr": "0x100D414C", "offset": "0xc", "u8": 4}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "four_overlong",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "f8 80 80 80 00"},
+        {"addr": "0x100D414C", "offset": "0xe", "u8": 4}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "five_valid",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "f9 80 80 80 80 00"},
+        {"addr": "0x100D414C", "offset": "0xe", "u8": 5}
+      ],
+      "expect": {"ret": 5}
+    },
+    {
+      "name": "five_overlong",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "fc 80 80 80 80 00"},
+        {"addr": "0x100D414C", "offset": "0xf", "u8": 5}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "six_valid",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "fd 80 80 80 80 80 00"},
+        {"addr": "0x100D414C", "offset": "0xf", "u8": 6}
+      ],
+      "expect": {"ret": 6}
+    },
+    {
+      "name": "six_overlong",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "fe 80 80 80 80 80 00"},
+        {"addr": "0x100D414C", "offset": "0xf", "u8": 6}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "seven_valid",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "fe 80 80 80 80 80 80 00"},
+        {"addr": "0x100D414C", "offset": "0xf", "u8": 7}
+      ],
+      "expect": {"ret": 7}
+    },
+    {
+      "name": "seven_overlong",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "ff 80 80 80 80 80 80 00"},
+        {"addr": "0x100D414C", "offset": "0xf", "u8": 7}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "negative_len",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "c0 00"},
+        {"addr": "0x100D414C", "offset": "0x0", "u8": 255}
+      ],
+      "expect": {"ret": -1}
+    },
+    {
+      "name": "negative_len_mask_bit",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "c0 00"},
+        {"addr": "0x100D414C", "offset": "0x0", "u8": 128}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "large_len_nine",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "c2 80 80 80 80 80 80 80 80 00"},
+        {"addr": "0x100D414C", "offset": "0x0", "u8": 9}
+      ],
+      "expect": {"ret": 9}
+    },
+    {
+      "name": "large_len_nine_bad",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "c2 80 80 80 41 00"},
+        {"addr": "0x100D414C", "offset": "0x0", "u8": 9}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "large_len_nine_short",
+      "args": ["@text"],
+      "memory": [
+        {"addr": "@text", "hex": "c2 80 00"},
+        {"addr": "0x100D414C", "offset": "0x0", "u8": 9}
+      ],
+      "expect": {"ret": 0}
+    }
+  ],
+  "fuzz": {
+    "seed": 141552,
+    "count": 150,
+    "args": [
+      {"choices": ["@text"]}
+    ],
+    "memory": [
+      {"addr": "0x100D414C", "size": 16},
+      {"addr": "@text", "size": 64}
+    ]
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "function": "UdpPacketSender_guess::WriteData_guess",
+  "original": "0x1003b430",
+  "sources": [
+    "src/Suite/tu_003_vt100BFB98.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@udppacketsender",
+  "args": [
+    {"name": "value_guess", "type": "int"},
+    {"name": "kind_guess", "type": "int"}
+  ],
+  "ret": "void",
+  "objects": {
+    "udppacketsender": {
+      "size": "0x380",
+      "fill": "random",
+      "init": [{"offset": "0x8c", "u32": "@host"}]
+    },
+    "host": {
+      "size": "0x2c8",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@hostvt"}, {"offset": "0x210", "u32": "@clock"}]
+    },
+    "hostvt": {
+      "size": "0x10",
+      "init": [{"offset": "0x0", "u32": "@fn_begin"}, {"offset": "0x4", "u32": "@fn_end"}]
+    },
+    "clock": {
+      "size": "0x8",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@clockvt"}]
+    },
+    "clockvt": {
+      "size": "0x30",
+      "init": [{"offset": "0x2c", "u32": "@fn_clock"}]
+    },
+    "fn_begin": {"size": "0x4"},
+    "fn_end": {"size": "0x4"},
+    "fn_clock": {"size": "0x4"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10039980": {"name": "CriticalSection_Enter", "conv": "thiscall", "args": []},
+    "0x10039990": {"name": "CriticalSection_Leave", "conv": "thiscall", "args": []},
+    "0x1003b0f0": {"name": "FlushSendBuffer", "conv": "thiscall", "args": []},
+    "0x1003ad60": {"name": "Poke", "conv": "thiscall", "args": ["ptr", "int", "int"]},
+    "0x1003e080": {"name": "Fn1E080", "conv": "thiscall", "args": ["ptr"]},
+    "0x1003b1c0": {"name": "SendPair", "conv": "thiscall", "args": ["int", "int"]},
+    "0x1003ed90": {"name": "Fn1ED90", "conv": "thiscall", "args": ["ptr"]},
+    "0x1003f670": {"name": "Fn1F670", "conv": "thiscall", "args": ["ptr"]},
+    "@fn_clock": {"name": "clock_Clock", "conv": "thiscall", "args": [], "ret": 287454020, "ret_edx": 1432778632},
+    "@fn_begin": {"name": "host_Begin", "conv": "thiscall", "args": []},
+    "@fn_end": {"name": "host_End", "conv": "thiscall", "args": []}
+  },
+  "cases": [
+    {
+      "name": "value>0 state=1 busy=0 host: Poke then Fn1E080",
+      "args": [5, 1],
+      "memory": [
+        {"addr": "@udppacketsender", "offset": "0x84", "u32": 1},
+        {"addr": "@udppacketsender", "offset": "0x1f8", "u8": 0},
+        {"addr": "@udppacketsender", "offset": "0x158", "u32": 7},
+        {"addr": "@udppacketsender", "offset": "0x161", "u8": 0}
+      ]
+    },
+    {
+      "name": "value>0 state=3 busy=1: no Poke, no Fn1E080",
+      "args": [5, 1],
+      "memory": [
+        {"addr": "@udppacketsender", "offset": "0x84", "u32": 3},
+        {"addr": "@udppacketsender", "offset": "0x1f8", "u8": 1},
+        {"addr": "@udppacketsender", "offset": "0x158", "u32": 7},
+        {"addr": "@udppacketsender", "offset": "0x161", "u8": 0}
+      ]
+    },
+    {
+      "name": "value>0 state=2 busy=0 kind=4",
+      "args": [3, 4],
+      "memory": [
+        {"addr": "@udppacketsender", "offset": "0x84", "u32": 2},
+        {"addr": "@udppacketsender", "offset": "0x1f8", "u8": 0},
+        {"addr": "@udppacketsender", "offset": "0x158", "u32": 7},
+        {"addr": "@udppacketsender", "offset": "0x161", "u8": 1}
+      ]
+    },
+    {
+      "name": "value>0 state=1 busy=1 (no Poke, Fn1E080 runs)",
+      "args": [5, 2],
+      "memory": [
+        {"addr": "@udppacketsender", "offset": "0x84", "u32": 1},
+        {"addr": "@udppacketsender", "offset": "0x1f8", "u8": 1},
+        {"addr": "@udppacketsender", "offset": "0x158", "u32": 7},
+        {"addr": "@udppacketsender", "offset": "0x161", "u8": 0}
+      ]
+    },
+    {
+      "name": "field158 zero takes kind; value<=0 state=1 SendPair",
+      "args": [0, 6],
+      "memory": [
+        {"addr": "@udppacketsender", "offset": "0x84", "u32": 1},
+        {"addr": "@udppacketsender", "offset": "0x1f8", "u8": 0},
+        {"addr": "@udppacketsender", "offset": "0x158", "u32": 0},
+        {"addr": "@udppacketsender", "offset": "0x161", "u8": 0}
+      ]
+    },
+    {
+      "name": "value<=0 state=1 kind=4: SendPair, Fn1ED90 only",
+      "args": [0, 4],
+      "memory": [
+        {"addr": "@udppacketsender", "offset": "0x84", "u32": 1},
+        {"addr": "@udppacketsender", "offset": "0x1f8", "u8": 0},
+        {"addr": "@udppacketsender", "offset": "0x158", "u32": 7},
+        {"addr": "@udppacketsender", "offset": "0x161", "u8": 0}
+      ]
+    },
+    {
+      "name": "value<=0 state=3 flag161=1: no SendPair",
+      "args": [-2, 0],
+      "memory": [
+        {"addr": "@udppacketsender", "offset": "0x84", "u32": 3},
+        {"addr": "@udppacketsender", "offset": "0x1f8", "u8": 0},
+        {"addr": "@udppacketsender", "offset": "0x158", "u32": 7},
+        {"addr": "@udppacketsender", "offset": "0x161", "u8": 1}
+      ]
+    },
+    {
+      "name": "value<=0 state=3 flag161=0 kind=4: SendPair, Fn1ED90 only",
+      "args": [0, 4],
+      "memory": [
+        {"addr": "@udppacketsender", "offset": "0x84", "u32": 3},
+        {"addr": "@udppacketsender", "offset": "0x1f8", "u8": 0},
+        {"addr": "@udppacketsender", "offset": "0x158", "u32": 7},
+        {"addr": "@udppacketsender", "offset": "0x161", "u8": 0}
+      ]
+    },
+    {
+      "name": "value<=0 state=2: no SendPair, full bracket",
+      "args": [0, 2],
+      "memory": [
+        {"addr": "@udppacketsender", "offset": "0x84", "u32": 2},
+        {"addr": "@udppacketsender", "offset": "0x1f8", "u8": 0},
+        {"addr": "@udppacketsender", "offset": "0x158", "u32": 7},
+        {"addr": "@udppacketsender", "offset": "0x161", "u8": 0}
+      ]
+    },
+    {
+      "name": "state=0 zeroes value: else branch, no SendPair",
+      "args": [9, 1],
+      "memory": [
+        {"addr": "@udppacketsender", "offset": "0x84", "u32": 0},
+        {"addr": "@udppacketsender", "offset": "0x1f8", "u8": 0},
+        {"addr": "@udppacketsender", "offset": "0x158", "u32": 7},
+        {"addr": "@udppacketsender", "offset": "0x161", "u8": 0}
+      ]
+    },
+    {
+      "name": "host null: field158 still set, nothing else",
+      "args": [5, 1],
+      "memory": [
+        {"addr": "@udppacketsender", "offset": "0x8c", "u32": 0},
+        {"addr": "@udppacketsender", "offset": "0x84", "u32": 1},
+        {"addr": "@udppacketsender", "offset": "0x1f8", "u8": 0},
+        {"addr": "@udppacketsender", "offset": "0x158", "u32": 0},
+        {"addr": "@udppacketsender", "offset": "0x161", "u8": 0}
+      ]
+    },
+    {
+      "name": "host null, value<=0 state=1: nothing",
+      "args": [0, 1],
+      "memory": [
+        {"addr": "@udppacketsender", "offset": "0x8c", "u32": 0},
+        {"addr": "@udppacketsender", "offset": "0x84", "u32": 1},
+        {"addr": "@udppacketsender", "offset": "0x1f8", "u8": 0},
+        {"addr": "@udppacketsender", "offset": "0x158", "u32": 7},
+        {"addr": "@udppacketsender", "offset": "0x161", "u8": 0}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 242736,
+    "count": 200,
+    "args": [
+      {"range": [-4, 9]},
+      {"choices": [0, 1, 2, 3, 4, 6]}
+    ],
+    "memory": [
+      {"addr": "@udppacketsender", "offset": "0x84", "type": "int", "choices": [0, 1, 2, 3]},
+      {"addr": "@udppacketsender", "offset": "0x8c", "type": "ptr", "choices": ["@host", "0x0"], "p": 0.9},
+      {"addr": "@udppacketsender", "offset": "0x158", "type": "int", "choices": [0, 3, 7]},
+      {"addr": "@udppacketsender", "offset": "0x161", "type": "u8", "choices": [0, 1]},
+      {"addr": "@udppacketsender", "offset": "0x1f8", "type": "u8", "choices": [0, 1]}
+    ]
+  }
+}

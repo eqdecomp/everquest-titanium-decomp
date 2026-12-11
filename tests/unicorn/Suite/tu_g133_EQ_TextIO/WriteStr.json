@@ -1,0 +1,96 @@
+{
+  "function": "Sink5F2DC0_guess::WriteStr_guess",
+  "original": "0x005f2dc0",
+  "sources": [
+    "src/Suite/tu_g133_EQ_TextIO.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@sink",
+  "args": [
+    {
+      "name": "s_guess",
+      "type": "cstr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "sink": {
+      "size": "0x14",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 3},
+        {"offset": "0x4", "u32": "@buf"},
+        {"offset": "0x10", "u32": 7}
+      ]
+    },
+    "buf": {
+      "size": "0x200",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x005ec030": {
+      "name": "Reserve",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ]
+    },
+    "0x005ec4d0": {
+      "name": "Write",
+      "conv": "thiscall",
+      "args": [
+        "mem:1",
+        "int"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": ["abc"]
+    },
+    {
+      "name": "empty",
+      "args": [""]
+    },
+    {
+      "name": "one_char_len0",
+      "args": ["Z"],
+      "memory": [{"addr": "@sink", "offset": "0x0", "u32": 0}]
+    },
+    {
+      "name": "closed_len_neg1",
+      "args": ["hello"],
+      "memory": [{"addr": "@sink", "offset": "0x0", "u32": "0xFFFFFFFF"}]
+    },
+    {
+      "name": "closed_len_min",
+      "args": ["xy"],
+      "memory": [{"addr": "@sink", "offset": "0x0", "u32": "0x80000000"}]
+    },
+    {
+      "name": "null_buffer",
+      "args": ["hello"],
+      "memory": [{"addr": "@sink", "offset": "0x4", "u32": 0}]
+    },
+    {
+      "name": "high_bit_chars",
+      "args": ["ÿ\u0080a"],
+      "memory": [{"addr": "@sink", "offset": "0x0", "u32": 10}]
+    }
+  ],
+  "fuzz": {
+    "seed": 6237632,
+    "count": 150,
+    "args": [
+      {"choices": ["", "a", "ab", "hello world", "The quick brown fox", "été", "0123456789abcdef0123456789"]}
+    ],
+    "memory": [
+      {"addr": "@sink", "offset": "0x0", "type": "int", "choices": [-100, -1, 0, 1, 2, 17, 63, 200]},
+      {"addr": "@sink", "offset": "0x4", "type": "ptr", "choices": ["@buf", 0], "p": 0.2},
+      {"addr": "@sink", "offset": "0x10", "type": "int", "range": [-5, 1000]}
+    ]
+  }
+}

@@ -67,10 +67,10 @@ struct Child_guess {
     char padding1_guess[0x1e];
     int state_guess;
 
-    // EXTERNAL: TITANIUM 0x0059C3A0 Child_guess::GetCurChoice_guess
-    int GetCurChoice_guess();
-    // EXTERNAL: TITANIUM 0x0059C360 Child_guess::Action_guess
-    void Action_guess(int value);
+    // EXTERNAL: TITANIUM 0x0059C3A0 Child_guess::GetCurChoice
+    int GetCurChoice();
+    // EXTERNAL: TITANIUM 0x0059C360 Child_guess::SetChoice
+    void SetChoice(int value);
 };
 
 struct Clock_guess {
@@ -382,10 +382,10 @@ void CAdventureStatsWnd_guess::AdventureRequestWndNotification_guess(int callbac
             int first_guess = 1;
             int second_guess = 0;
             if (auxiliary_guess != 0) {
-                first_guess = auxiliary_guess->GetCurChoice_guess() + 1;
+                first_guess = auxiliary_guess->GetCurChoice() + 1;
             }
             if (child_guess != 0) {
-                second_guess = child_guess->GetCurChoice_guess();
+                second_guess = child_guess->GetCurChoice();
             }
             g_eventHub_guess.RequestAdventure_guess(first_guess, second_guess);
         } else if (callback_guess == (int)third_callback_guess) {
@@ -514,10 +514,10 @@ void CAdventureRequestWnd_guess::ClearStates_guess() {
         ((CallInterface_guess*)unused_guess)->Slot63_guess(&string_guess);
     }
     if (third_state_guess != 0) {
-        third_state_guess->Action_guess(0);
+        third_state_guess->SetChoice(0);
     }
     if (fourth_state_guess != 0) {
-        fourth_state_guess->Action_guess(0);
+        fourth_state_guess->SetChoice(0);
     }
     if (sixth_state_guess != 0) {
         Str_guess string_guess(g_defaultString_guess);
@@ -551,7 +551,7 @@ void CAdventureRequestWnd_guess::OnShow_guess() {
 // FUNCTION: TITANIUM 0x004D6AA3
 void CAdventureStatsWnd_guess::AdventureRequestSetRiskLevel_guess(int value) {
     if (auxiliary_guess != 0) {
-        auxiliary_guess->Action_guess(value - 1);
+        auxiliary_guess->SetChoice(value - 1);
     }
 }
 
@@ -560,7 +560,7 @@ void CAdventureStatsWnd_guess::AdventureRequestSetRiskLevel_guess(int value) {
 // FUNCTION: TITANIUM 0x004D6ABB
 void CAdventureStatsWnd_guess::AdventureRequestSetAdventureTypeChoice_guess(int value) {
     if (child_guess != 0) {
-        return child_guess->Action_guess(value);
+        return child_guess->SetChoice(value);
     }
 }
 

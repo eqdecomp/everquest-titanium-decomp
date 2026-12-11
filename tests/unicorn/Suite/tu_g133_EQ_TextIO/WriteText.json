@@ -1,0 +1,1259 @@
+{
+  "function": "ProfileTail5EEEE0_guess::WriteText_guess",
+  "original": "0x005eeee0",
+  "sources": [
+    "src/Suite/tu_g133_EQ_TextIO.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@profile+0xC284",
+  "args": [
+    {
+      "name": "out_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "arg_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "profile": {
+      "size": "0xC284",
+      "fill": "zero"
+    },
+    "out": {
+      "size": "0x10000",
+      "fill": "zero"
+    },
+    "vbtable": {
+      "size": "8",
+      "fill": "zero",
+      "init": [
+        {
+          "offset": "0x4",
+          "u32": "0xC27C"
+        }
+      ]
+    },
+    "completedText": {
+      "size": "8",
+      "fill": "zero",
+      "init": [
+        {
+          "offset": "0x0",
+          "cstr": "1,2"
+        }
+      ]
+    },
+    "report": {
+      "size": "8",
+      "fill": "zero",
+      "init": [
+        {
+          "offset": "0x0",
+          "cstr": "oops"
+        }
+      ]
+    }
+  },
+  "memory": [
+    {
+      "addr": "@profile",
+      "offset": "0x8",
+      "u32": "@vbtable"
+    }
+  ],
+  "callees": {
+    "0x005fa4a0": {
+      "name": "FUN_005fa4a0",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "int"
+      ],
+      "ret": 0
+    },
+    "0x0060d5eb": {
+      "name": "_sprintf",
+      "conv": "cdecl",
+      "args": [
+        "ptr",
+        "cstr"
+      ],
+      "varargs": "printf",
+      "ret": 4
+    },
+    "0x005ed080": {
+      "name": "FUN_005ed080",
+      "conv": "cdecl",
+      "args": [
+        "ptr",
+        "ignore",
+        "ptr",
+        "int"
+      ]
+    },
+    "0x00571e00": {
+      "name": "CXStr::CXStr",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": "this"
+    },
+    "0x006220e9": {
+      "name": "__itoa",
+      "conv": "cdecl",
+      "args": [
+        "int",
+        "ptr",
+        "int"
+      ],
+      "ret": "arg1"
+    },
+    "0x00572e00": {
+      "name": "CXStr::operator+=",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": "this"
+    },
+    "0x00572060": {
+      "name": "CXStr::AppendChar",
+      "conv": "thiscall",
+      "args": [
+        "char"
+      ],
+      "ret": "this"
+    },
+    "0x00572300": {
+      "name": "CXStr::operator char*",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@completedText"
+    },
+    "0x00576e80": {
+      "name": "CurrentTime_guess",
+      "conv": "cdecl",
+      "args": [],
+      "ret": [
+        1000
+      ]
+    },
+    "0x00571d00": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ],
+      "ret": 0
+    }
+  },
+  "coverage_ok": {    "005EFA3D-005EFA3E": "bounds check that cannot fire: base is below 0x804 on every iteration",
+    "005EFA55-005EFA56": "bounds check that cannot fire: base is below 0x804 on every iteration",
+    "005EFA7E-005EFA7F": "bounds check that cannot fire: base is below 0x804 on every iteration",
+    "005EFAB8-005EFAB9": "bounds check that cannot fire: base is below 0x804 on every iteration",
+    "005EFAEF-005EFAF0": "bounds check that cannot fire: base is below 0x804 on every iteration",
+    "005EFB09-005EFB0A": "bounds check that cannot fire: base is below 0x804 on every iteration",
+    "005F05A1-005F05AB": "inlined ~CXStr FreeRep branch: the scripted CXStr ctor leaves Ptr null, so the branch cannot be taken"
+  },
+  "cases": [
+    {
+      "name": "empty",
+      "args": [
+        "@out",
+        1
+      ]
+    },
+    {
+      "name": "full",
+      "args": [
+        "@out",
+        1
+      ],
+      "objects": {
+        "pvpHeads": {
+          "size": "0x10",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x4",
+              "u32": "@pvp1"
+            },
+            {
+              "offset": "0x8",
+              "u32": "@pvp3"
+            }
+          ]
+        },
+        "pvp1": {
+          "size": "0x60",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "cstr": "kill1"
+            },
+            {
+              "offset": "0x40",
+              "u32": 41
+            },
+            {
+              "offset": "0x44",
+              "u32": 42
+            },
+            {
+              "offset": "0x48",
+              "u32": 43
+            },
+            {
+              "offset": "0x4C",
+              "u32": 44
+            },
+            {
+              "offset": "0x50",
+              "u32": 45
+            },
+            {
+              "offset": "0x54",
+              "u32": 46
+            },
+            {
+              "offset": "0x58",
+              "u32": 5
+            },
+            {
+              "offset": "0x5C",
+              "u32": "@pvp2"
+            }
+          ]
+        },
+        "pvp2": {
+          "size": "0x60",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "cstr": "kill2"
+            },
+            {
+              "offset": "0x40",
+              "u32": 51
+            },
+            {
+              "offset": "0x44",
+              "u32": 52
+            },
+            {
+              "offset": "0x48",
+              "u32": 53
+            },
+            {
+              "offset": "0x4C",
+              "u32": 54
+            },
+            {
+              "offset": "0x50",
+              "u32": 55
+            },
+            {
+              "offset": "0x54",
+              "u32": 56
+            },
+            {
+              "offset": "0x58",
+              "u32": 5
+            },
+            {
+              "offset": "0x5C",
+              "u32": 0
+            }
+          ]
+        },
+        "pvp3": {
+          "size": "0x60",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "cstr": "kill3"
+            },
+            {
+              "offset": "0x40",
+              "u32": 61
+            },
+            {
+              "offset": "0x44",
+              "u32": 62
+            },
+            {
+              "offset": "0x48",
+              "u32": 63
+            },
+            {
+              "offset": "0x4C",
+              "u32": 64
+            },
+            {
+              "offset": "0x50",
+              "u32": 65
+            },
+            {
+              "offset": "0x54",
+              "u32": 66
+            },
+            {
+              "offset": "0x58",
+              "u32": 6
+            },
+            {
+              "offset": "0x5C",
+              "u32": 0
+            }
+          ]
+        },
+        "recipeHeads": {
+          "size": "0x10",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x4",
+              "u32": "@recipeA"
+            },
+            {
+              "offset": "0x8",
+              "u32": "@recipeB"
+            }
+          ]
+        },
+        "recipeA": {
+          "size": "0xC",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 101
+            },
+            {
+              "offset": "0x4",
+              "u32": 5
+            },
+            {
+              "offset": "0x8",
+              "u32": "@recipeC"
+            }
+          ]
+        },
+        "recipeC": {
+          "size": "0xC",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 102
+            },
+            {
+              "offset": "0x4",
+              "u32": 5
+            },
+            {
+              "offset": "0x8",
+              "u32": 0
+            }
+          ]
+        },
+        "recipeB": {
+          "size": "0xC",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 103
+            },
+            {
+              "offset": "0x4",
+              "u32": 6
+            },
+            {
+              "offset": "0x8",
+              "u32": 0
+            }
+          ]
+        },
+        "nonrepHeads": {
+          "size": "0x8",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x4",
+              "u32": "@nonrep1"
+            }
+          ]
+        },
+        "nonrep1": {
+          "size": "0xC",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 201
+            },
+            {
+              "offset": "0x4",
+              "u32": 3
+            },
+            {
+              "offset": "0x8",
+              "u32": 0
+            }
+          ]
+        },
+        "completedHeads": {
+          "size": "0xC",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": "@comp1"
+            }
+          ]
+        },
+        "comp1": {
+          "size": "0xC",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 301
+            },
+            {
+              "offset": "0x4",
+              "u32": 3
+            },
+            {
+              "offset": "0x8",
+              "u32": "@comp2"
+            }
+          ]
+        },
+        "comp2": {
+          "size": "0xC",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 302
+            },
+            {
+              "offset": "0x4",
+              "u32": 3
+            },
+            {
+              "offset": "0x8",
+              "u32": 0
+            }
+          ]
+        },
+        "zoneHeads": {
+          "size": "0x8",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x4",
+              "u32": "@zone1"
+            }
+          ]
+        },
+        "zone1": {
+          "size": "0x10",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 401
+            },
+            {
+              "offset": "0x4",
+              "u32": 42
+            },
+            {
+              "offset": "0x8",
+              "u32": 3
+            },
+            {
+              "offset": "0xC",
+              "u32": 0
+            }
+          ]
+        },
+        "event1": {
+          "size": "0x14",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 601
+            },
+            {
+              "offset": "0x4",
+              "u32": 2000
+            },
+            {
+              "offset": "0x8",
+              "u32": 602
+            },
+            {
+              "offset": "0xC",
+              "u32": 603
+            },
+            {
+              "offset": "0x10",
+              "u32": "@event2"
+            }
+          ]
+        },
+        "event2": {
+          "size": "0x14",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 611
+            },
+            {
+              "offset": "0x4",
+              "u32": 500
+            },
+            {
+              "offset": "0x8",
+              "u32": 612
+            },
+            {
+              "offset": "0xC",
+              "u32": 613
+            },
+            {
+              "offset": "0x10",
+              "u32": 0
+            }
+          ]
+        },
+        "replay1": {
+          "size": "0x10",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 701
+            },
+            {
+              "offset": "0x8",
+              "u32": 2000
+            },
+            {
+              "offset": "0xC",
+              "u32": "@replay2"
+            }
+          ]
+        },
+        "replay2": {
+          "size": "0x10",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 711
+            },
+            {
+              "offset": "0x8",
+              "u32": 500
+            },
+            {
+              "offset": "0xC",
+              "u32": 0
+            }
+          ]
+        },
+        "progHeads": {
+          "size": "0x8",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x4",
+              "u32": "@prog1"
+            }
+          ]
+        },
+        "prog1": {
+          "size": "0x18",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 501
+            },
+            {
+              "offset": "0x8",
+              "f64": 2.5
+            },
+            {
+              "offset": "0x10",
+              "u32": 3
+            },
+            {
+              "offset": "0x14",
+              "u32": "@prog2"
+            }
+          ]
+        },
+        "prog2": {
+          "size": "0x18",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 502
+            },
+            {
+              "offset": "0x8",
+              "f64": -1.5
+            },
+            {
+              "offset": "0x10",
+              "u32": 3
+            },
+            {
+              "offset": "0x14",
+              "u32": 0
+            }
+          ]
+        }
+      },
+      "memory": [
+        {
+          "addr": "@profile",
+          "offset": "0x10",
+          "size": "0x28",
+          "fill": "random"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x38",
+          "u32": 111
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x3C",
+          "u32": 222
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x40",
+          "size": "0x14",
+          "fill": "random"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x54",
+          "size": "0x50",
+          "fill": "random"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xA4",
+          "u32": 333
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xA8",
+          "u32": 444
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xAC",
+          "size": "0x14",
+          "fill": "random"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xC0",
+          "size": "0x50",
+          "fill": "random"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x83C",
+          "u32": 555
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x840",
+          "u32": 666
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x844",
+          "size": "0x14",
+          "fill": "random"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x858",
+          "size": "0x50",
+          "fill": "random"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x8A8",
+          "size": "0x320",
+          "fill": "random"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xBF0",
+          "size": "0x100",
+          "fill": "random"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xE08",
+          "size": "0x64",
+          "fill": "random"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xE70",
+          "size": "0x108",
+          "fill": "random"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xF78",
+          "u32": "@pvpHeads"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xF7C",
+          "u32": 4
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xF80",
+          "u32": 5
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xF88",
+          "size": "0x40",
+          "fill": "random"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xFC8",
+          "cstr": "srv"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xDD8",
+          "u32": "@recipeHeads"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xDDC",
+          "u32": 4
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xDE8",
+          "u32": "@nonrepHeads"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xDEC",
+          "u32": 2
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xDF8",
+          "u32": "@completedHeads"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xDFC",
+          "u32": 3
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xDC8",
+          "u32": "@zoneHeads"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xDCC",
+          "u32": 2
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xDD0",
+          "u32": 7
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xE6C",
+          "u32": "@event1"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x1144",
+          "u32": "@replay1"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xFE8",
+          "size": "0x60",
+          "fill": "random"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x1048",
+          "size": "0x7C",
+          "fill": "random"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x10D0",
+          "u32": 777
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x1148",
+          "size": "0x258",
+          "fill": "random"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x1A08",
+          "size": "0x5C",
+          "fill": "random"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x1A20",
+          "u8": 1
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x1A21",
+          "u8": 0
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x1A22",
+          "u8": 1
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x1A23",
+          "u8": 0
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x261C",
+          "cstr": "bank"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0x743C",
+          "cstr": "alt"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xC25C",
+          "size": "0x18",
+          "fill": "random"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xC264",
+          "u32": "@progHeads"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xC268",
+          "u32": 2
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xC274",
+          "u8": 1
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xC278",
+          "u32": "@report"
+        }
+      ]
+    },
+    {
+      "name": "buckets",
+      "args": [
+        "@out",
+        1
+      ],
+      "objects": {
+        "nonrepHeads": {
+          "size": "0x18",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x4",
+              "u32": "@nrA"
+            },
+            {
+              "offset": "0xC",
+              "u32": "@nrB"
+            }
+          ]
+        },
+        "nrA": {
+          "size": "0xC",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 210
+            },
+            {
+              "offset": "0x4",
+              "u32": 7
+            },
+            {
+              "offset": "0x8",
+              "u32": 0
+            }
+          ]
+        },
+        "nrB": {
+          "size": "0xC",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 211
+            },
+            {
+              "offset": "0x4",
+              "u32": 9
+            },
+            {
+              "offset": "0x8",
+              "u32": 0
+            }
+          ]
+        },
+        "completedHeads": {
+          "size": "0x14",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x4",
+              "u32": "@cmpA"
+            },
+            {
+              "offset": "0xC",
+              "u32": "@cmpB"
+            }
+          ]
+        },
+        "cmpA": {
+          "size": "0xC",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 310
+            },
+            {
+              "offset": "0x4",
+              "u32": 6
+            },
+            {
+              "offset": "0x8",
+              "u32": 0
+            }
+          ]
+        },
+        "cmpB": {
+          "size": "0xC",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 311
+            },
+            {
+              "offset": "0x4",
+              "u32": 8
+            },
+            {
+              "offset": "0x8",
+              "u32": 0
+            }
+          ]
+        },
+        "zoneHeads": {
+          "size": "0x14",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x4",
+              "u32": "@zoneA"
+            },
+            {
+              "offset": "0xC",
+              "u32": "@zoneB"
+            }
+          ]
+        },
+        "zoneA": {
+          "size": "0x10",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 410
+            },
+            {
+              "offset": "0x4",
+              "u32": 1
+            },
+            {
+              "offset": "0x8",
+              "u32": 6
+            },
+            {
+              "offset": "0xC",
+              "u32": 0
+            }
+          ]
+        },
+        "zoneB": {
+          "size": "0x10",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 411
+            },
+            {
+              "offset": "0x4",
+              "u32": 2
+            },
+            {
+              "offset": "0x8",
+              "u32": 8
+            },
+            {
+              "offset": "0xC",
+              "u32": 0
+            }
+          ]
+        },
+        "progHeads": {
+          "size": "0x14",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x4",
+              "u32": "@progA"
+            },
+            {
+              "offset": "0xC",
+              "u32": "@progB"
+            }
+          ]
+        },
+        "progA": {
+          "size": "0x18",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 510
+            },
+            {
+              "offset": "0x8",
+              "f64": 2.5
+            },
+            {
+              "offset": "0x10",
+              "u32": 6
+            },
+            {
+              "offset": "0x14",
+              "u32": 0
+            }
+          ]
+        },
+        "progB": {
+          "size": "0x18",
+          "fill": "zero",
+          "init": [
+            {
+              "offset": "0x0",
+              "u32": 511
+            },
+            {
+              "offset": "0x8",
+              "f64": 3.5
+            },
+            {
+              "offset": "0x10",
+              "u32": 8
+            },
+            {
+              "offset": "0x14",
+              "u32": 0
+            }
+          ]
+        }
+      },
+      "memory": [
+        {
+          "addr": "@profile",
+          "offset": "0xDE8",
+          "u32": "@nonrepHeads"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xDEC",
+          "u32": 6
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xDF8",
+          "u32": "@completedHeads"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xDFC",
+          "u32": 5
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xDC8",
+          "u32": "@zoneHeads"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xDCC",
+          "u32": 5
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xC264",
+          "u32": "@progHeads"
+        },
+        {
+          "addr": "@profile",
+          "offset": "0xC268",
+          "u32": 5
+        }
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 6221536,
+    "count": 60,
+    "args": [
+      {
+        "choices": [
+          "@out"
+        ]
+      },
+      {}
+    ],
+    "memory": [
+      {
+        "addr": "@profile",
+        "offset": "0x38",
+        "type": "u32",
+        "choices": [
+          0,
+          1
+        ]
+      },
+      {
+        "addr": "@profile",
+        "offset": "0xF7C",
+        "type": "int",
+        "choices": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "addr": "@profile",
+        "offset": "0xDDC",
+        "type": "int",
+        "choices": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "addr": "@profile",
+        "offset": "0xDEC",
+        "type": "int",
+        "choices": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "addr": "@profile",
+        "offset": "0xDFC",
+        "type": "int",
+        "choices": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "addr": "@profile",
+        "offset": "0xDCC",
+        "type": "int",
+        "choices": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "addr": "@profile",
+        "offset": "0xC268",
+        "type": "int",
+        "choices": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "addr": "@profile",
+        "offset": "0xC274",
+        "type": "u8",
+        "choices": [
+          0,
+          1
+        ]
+      }
+    ]
+  }
+}

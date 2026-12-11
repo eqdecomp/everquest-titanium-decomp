@@ -1,0 +1,45 @@
+{
+  "function": "SuiteDrawAll016_guess::DrawChildren_guess",
+  "original": "0x10050650",
+  "sources": [
+    "src/Suite/tu_016_CXWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@wnd",
+  "args": [],
+  "ret": "int",
+  "objects": {
+    "wnd": {"size": "0x100", "fill": "random", "init": [{"offset": "0x5e", "u8": 0}]},
+    "c1": {"size": "0x100", "fill": "random"},
+    "c2": {"size": "0x100", "fill": "random"},
+    "c3": {"size": "0x100", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x1004caa0": {"name": "CXWnd::GetFirstChildWnd", "conv": "thiscall", "args": [], "ret": "@c1"},
+    "0x10050520": {"name": "CXWnd::DoAllDrawing", "conv": "thiscall", "args": [], "ret": 0},
+    "0x1004f6f0": {"name": "CXWnd::GetNextSib", "conv": "thiscall", "args": ["ptr"], "ret": ["@c2", "@c3", 0]}
+  },
+  "cases": [
+    {"name": "skip flag set", "memory": [{"addr": "@wnd", "offset": "0x5e", "u8": 1}]},
+    {"name": "skip flag 0x80", "memory": [{"addr": "@wnd", "offset": "0x5e", "u8": 128}]},
+    {"name": "no children", "callees": {"0x1004caa0": {"name": "CXWnd::GetFirstChildWnd", "conv": "thiscall", "args": [], "ret": 0}}},
+    {"name": "three children all draw 0"},
+    {"name": "three children draw positive",
+     "callees": {"0x10050520": {"name": "CXWnd::DoAllDrawing", "conv": "thiscall", "args": [], "ret": [1, "0x7fffffff", 5]}}},
+    {"name": "one child ok",
+     "callees": {"0x1004f6f0": {"name": "CXWnd::GetNextSib", "conv": "thiscall", "args": ["ptr"], "ret": 0}}},
+    {"name": "first child fails -1",
+     "callees": {"0x10050520": {"name": "CXWnd::DoAllDrawing", "conv": "thiscall", "args": [], "ret": -1}}},
+    {"name": "second child fails min int",
+     "callees": {"0x10050520": {"name": "CXWnd::DoAllDrawing", "conv": "thiscall", "args": [], "ret": [0, "0x80000000", 0]}}},
+    {"name": "last child fails -5",
+     "callees": {"0x10050520": {"name": "CXWnd::DoAllDrawing", "conv": "thiscall", "args": [], "ret": [0, 0, -5]}}}
+  ],
+  "fuzz": {
+    "seed": 329296,
+    "count": 100,
+    "args": [],
+    "memory": [{"addr": "@wnd", "offset": "0x5e", "type": "u8", "choices": [0, 0, 0, 1, 255]}]
+  }
+}

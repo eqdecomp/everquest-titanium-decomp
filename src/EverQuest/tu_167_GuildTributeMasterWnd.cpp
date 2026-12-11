@@ -263,9 +263,9 @@ int __cdecl CompareTributeCostThenName_guess(const void*, const void*);
 extern "C" void __cdecl qsort(void*, unsigned int, unsigned int, Compare_00511_guess);
 
 #define g_lookup_00511_guess EQ_GLOBAL(Lookup_00511_guess, 0x00850350)
-#define g_selectionData_005117cb_guess EQ_GLOBAL(SelectionData_005117cb_guess*, 0x00905ce4)
+#define pinstLocalPlayer EQ_GLOBAL(SelectionData_005117cb_guess*, 0x00905ce4)
 #define g_selectionLookup_005117cb_guess EQ_GLOBAL(SelectionLookup_005117cb_guess, 0x00905d38)
-#define g_flagByte_00511f40_guess EQ_GLOBAL(unsigned char, 0x0091D6EE)
+#define g_byteEE_guess EQ_GLOBAL(unsigned char, 0x0091D6EE)
 
 // EXTERNAL: TITANIUM 0x0046DA4A FormatText_00511_guess
 void __cdecl FormatText_00511_guess(char* output, int id, const char* first, const char* second);
@@ -334,8 +334,8 @@ struct Source_00511af8_guess {
     int HasValue_guess(int index);
     // EXTERNAL: TITANIUM 0x005E1080 Source_00511af8_guess::GetLimit_guess
     int GetLimit_guess();
-    // EXTERNAL: TITANIUM 0x005EC760 Source_00511af8_guess::IsStackable_guess
-    bool IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 Source_00511af8_guess::IsStackable
+    bool IsStackable();
     // EXTERNAL: TITANIUM 0x005EC630 Source_00511af8_guess::GetChild_guess
     Source_00511af8_guess* GetChild_guess(int index);
     // EXTERNAL: TITANIUM 0x005EC650 Source_00511af8_guess::GetChildSlot_guess
@@ -691,8 +691,8 @@ void Object_005117c3_guess::SetFlag_guess() {
 // FUNCTION: TITANIUM 0x005117CB
 void Object_005117c3_guess::SetSelectionState_guess() {
     unsigned char value = 0;
-    if (g_selectionData_005117cb_guess->state_288_guess != -1) {
-        Result_005117cb_guess* result = g_selectionLookup_005117cb_guess.Find_guess(&g_selectionData_005117cb_guess->name_0120_guess);
+    if (pinstLocalPlayer->state_288_guess != -1) {
+        Result_005117cb_guess* result = g_selectionLookup_005117cb_guess.Find_guess(&pinstLocalPlayer->name_0120_guess);
         if (result != 0) {
             value = result->value_264_guess;
         }
@@ -753,7 +753,7 @@ bool Object_005117c3_guess::LeaveMaster_guess() {
 
     g_benefitStatus_00511_guess = 10;
     g_alertSink_00511af8_guess->SavePC_guess(0, 1, 0x14);
-    if (g_flagByte_00511f40_guess != 0) {
+    if (g_byteEE_guess != 0) {
         int* destination = packet.values_018_guess + 2;
         int* source = g_benefitValues_00511_guess + 1;
         do {
@@ -932,11 +932,11 @@ void Object_005117c3_guess::UpdateButtons_guess() {
         Container_00511_guess* list = &container_1a0_guess;
         for (int i = 0; i < list->count_guess; ++i) {
             if (*list->At_guess(i) != 0) {
-                int selected = g_selectionData_005117cb_guess->state_27c_guess;
+                int selected = pinstLocalPlayer->state_27c_guess;
                 Record_00511_guess* record = g_lookup_00511_guess.Find_guess((*list->At_guess(i))->key_04c_guess);
                 int last = record->count_guess - 1;
                 unsigned char usable = ((*list->At_guess(i))->position_050_guess < last) & (selected > 0);
-                usable &= g_flagByte_00511f40_guess;
+                usable &= g_byteEE_guess;
                 unsigned long color = usable ? 0xFFFFFFFF : 0xFFC0C0C0;
                 for (int j = 0; j < 4; ++j) {
                     state_164_guess->SetCell_guess(i, j, color);
@@ -948,7 +948,7 @@ void Object_005117c3_guess::UpdateButtons_guess() {
         }
     }
     if (state_160_guess != 0) {
-        flag_1c6_guess = (g_selectionData_005117cb_guess->state_27c_guess > 0 && state_160_guess->GetIndex_guess() != -1 && g_flagByte_00511f40_guess != 0) ? 1 : 0;
+        flag_1c6_guess = (pinstLocalPlayer->state_27c_guess > 0 && state_160_guess->GetIndex_guess() != -1 && g_byteEE_guess != 0) ? 1 : 0;
     }
     if (out_178_guess != 0) {
         out_178_guess->value_05d_guess = flag_1c6_guess;
@@ -1147,7 +1147,7 @@ int Report_00511af8_guess::WndNotification_guess(void* sender, unsigned int mess
     if (message == 1) {
         if (sender == state_188_guess) {
             bool enabled = true;
-            if (g_flagByte_00511f40_guess != 0) {
+            if (g_byteEE_guess != 0) {
                 BenefitPacket_00511_guess packet;
                 int* destination = packet.values_018_guess + 2;
                 int* source = g_benefitValues_00511_guess + 1;
@@ -1159,7 +1159,7 @@ int Report_00511af8_guess::WndNotification_guess(void* sender, unsigned int mess
                 } while ((int)source < (int)(g_benefitValues_00511_guess + 5));
                 packet.value_014_guess = g_benefitConnection_00511_guess->spawnId_0258_guess;
                 EQSendMessage(EQ_ARRAY(char, 0x00905CA0), OP_GuildSaveActiveTributes, &packet, 0x30, 1);
-                enabled = g_flagByte_00511f40_guess == 0;
+                enabled = g_byteEE_guess == 0;
             }
             StatusPacket_00512862_guess packet;
             packet.enabled_000_guess = enabled;
@@ -1176,7 +1176,7 @@ int Report_00511af8_guess::WndNotification_guess(void* sender, unsigned int mess
                 g_lookup_00511_guess.DonateGuildTributePlatinum_guess(fallbackCount_1d4_guess);
             } else if (source_1cc_guess != 0 && *source_1cc_guess != 0) {
                 Source_00511af8_guess* source = *source_1cc_guess;
-                if (!source->IsStackable_guess()) {
+                if (!source->IsStackable()) {
                     g_lookup_00511_guess.SendGuildTributeDonateItem_guess(state_1c8_guess, 1);
                 } else {
                     const Pair_00512862_guess& value = output_170_guess->GetPair_guess();
@@ -1201,22 +1201,22 @@ int Report_00511af8_guess::WndNotification_guess(void* sender, unsigned int mess
                 first, second, 1);
             return HandleOther_guess(sender, message, data);
         } else if (sender == out_178_guess) {
-            if (g_flagByte_00511f40_guess != 0) {
+            if (g_byteEE_guess != 0) {
                 object->ClearSelection_guess();
             } else {
                 pEverQuest->dsp_chat(pStringTable->getString(0x1791, 0), 0x0f, 1);
             }
         } else if (sender == out_174_guess) {
-            if (g_flagByte_00511f40_guess != 0) {
+            if (g_byteEE_guess != 0) {
                 object->UpdateSelection_guess();
             } else {
                 pEverQuest->dsp_chat(pStringTable->getString(0x1791, 0), 0x0f, 1);
             }
         } else if (sender == sink_180_guess) {
             NotificationPacket_00512862_guess packet;
-            packet.value_000_guess = g_selectionData_005117cb_guess->state_288_guess;
+            packet.value_000_guess = pinstLocalPlayer->state_288_guess;
             packet.value_004_guess = sink_180_guess->value_128_guess;
-            CopyInfo_00512862_guess(packet.data_008_guess, &g_selectionData_005117cb_guess->name_0120_guess);
+            CopyInfo_00512862_guess(packet.data_008_guess, &pinstLocalPlayer->name_0120_guess);
             packet.value_04c_guess = g_benefitConnection_00511_guess->spawnId_0258_guess;
             EQSendMessage(EQ_ARRAY(char, 0x00905CA0), OP_GuildOptInOut, &packet, 0x50, 1);
         } else {
@@ -1238,7 +1238,7 @@ int Report_00511af8_guess::WndNotification_guess(void* sender, unsigned int mess
         }
     // 4: a double click on a list row (probably) upgrades or downgrades it.
     } else if (message == 4) {
-        if (g_flagByte_00511f40_guess == 0) {
+        if (g_byteEE_guess == 0) {
             pEverQuest->dsp_chat(pStringTable->getString(0x1791, 0), 0x0f, 1);
         } else if (sender == state_160_guess && flag_1c6_guess != 0) {
             object->ClearSelection_guess();
@@ -1384,7 +1384,7 @@ struct UpdateClock_00512fe5_guess {
 };
 
 #define g_entry_00512fe5_guess EQ_GLOBAL(WorldEntry_00512fe5_guess*, 0x00905D10)
-#define g_clock_00512fe5_guess EQ_GLOBAL(UpdateClock_00512fe5_guess*, 0x00905D24)
+#define pinstCDisplay EQ_GLOBAL(UpdateClock_00512fe5_guess*, 0x00905D24)
 #define g_resetCounter_00512fe5_guess EQ_GLOBAL(int, 0x009248D4)
 
 // It needs the NPC's class (+0x252) to be '@'
@@ -1393,7 +1393,7 @@ struct UpdateClock_00512fe5_guess {
 bool Report_00511af8_guess::OpenForMaster_guess() {
     bool active = (g_lookup_00511_guess.Check_guess() && value_124_guess != 0);
     if (g_entry_00512fe5_guess != 0 && g_entry_00512fe5_guess->code_252_guess == '@') {
-        if (g_clock_00512fe5_guess->PlayerDistance_guess(g_entry_00512fe5_guess, g_selectionData_005117cb_guess, 1.0f) > 20.0f) {
+        if (pinstCDisplay->PlayerDistance_guess(g_entry_00512fe5_guess, pinstLocalPlayer, 1.0f) > 20.0f) {
             active = false;
         }
     } else {
@@ -1447,9 +1447,9 @@ void Object_005117c3_guess::ProcessFrame_guess() {
         if (flag_1b4_guess != 0) {
             Rebuild_guess();
         }
-        if (((Clock_00513107_guess*)g_clock_00512fe5_guess)->tick_148_guess >= limit_1d8_guess) {
+        if (((Clock_00513107_guess*)pinstCDisplay)->tick_148_guess >= limit_1d8_guess) {
             if (state_188_guess != 0) {
-                if (g_flagByte_00511f40_guess != 0) {
+                if (g_byteEE_guess != 0) {
                     CXStr text(pStringTable->getString(0x1790, 0));
                     state_188_guess->Slot63_guess(text);
                 } else {
@@ -1458,9 +1458,9 @@ void Object_005117c3_guess::ProcessFrame_guess() {
                 }
                 ((CXWnd*)state_188_guess)->Enabled = ((Char_00513107_guess*)pCharData)->value_e10_guess > 0;
             }
-            limit_1d8_guess = ((Clock_00513107_guess*)g_clock_00512fe5_guess)->tick_148_guess + 500;
+            limit_1d8_guess = ((Clock_00513107_guess*)pinstCDisplay)->tick_148_guess + 500;
             if (g_entry_00512fe5_guess == 0 ||
-                (g_clock_00512fe5_guess->PlayerDistance_guess(g_entry_00512fe5_guess, g_selectionData_005117cb_guess, 0.0f) > 20.0f &&
+                (pinstCDisplay->PlayerDistance_guess(g_entry_00512fe5_guess, pinstLocalPlayer, 0.0f) > 20.0f &&
                  g_9248d0_00513107_guess == 0)) {
                 ((Panel_00511_guess*)this)->Slot34_guess();
             }

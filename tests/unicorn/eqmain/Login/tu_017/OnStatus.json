@@ -1,0 +1,295 @@
+{
+  "function": "LoginCallback_guess::OnStatus_guess",
+  "original": "0x1002acd0",
+  "sources": [
+    "src/eqmain/Login/tu_017.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@logincallback",
+  "args": [
+    {
+      "name": "flag",
+      "type": "char"
+    }
+  ],
+  "ret": "bool",
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "??4CXStr@@QAEAAU0@PBD@Z": "0x100435d0",
+    "??BCXStr@@QBEPADXZ": "0x10043910",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0",
+    "?getString@StringTable@@QAEPADKPA_N@Z": "0x10022260"
+  },
+  "coverage_ok": {
+    "1002ADA2-1002ADAC": "CXStr ctor stub cannot write its this (writes only address stack args), so each local's Ptr stays 0 and the FreeRep call after it never runs",
+    "1002AE21-1002AE2B": "same as above: the second temporary's FreeRep call needs a non-null Ptr the stub cannot set",
+    "1002AEA0-1002AEAA": "same as above: the third temporary's FreeRep call needs a non-null Ptr the stub cannot set",
+    "1002AF4A-1002AF64": "same as above: the Attach copy AddRefs the message CXStr only when the ctor stub left it non-null",
+    "1002AF8A-1002AF94": "same as above: the message CXStr's FreeRep call needs a non-null Ptr the stub cannot set",
+    "1002AFA8-1002AFB2": "same as above: the help CXStr's FreeRep call needs a non-null Ptr the stub cannot set",
+    "1002AFC6-1002AFD0": "same as above: the downtime CXStr's FreeRep call needs a non-null Ptr the stub cannot set",
+    "1002AFE3-1002AFED": "same as above: the status CXStr's FreeRep call needs a non-null Ptr the stub cannot set",
+    "1002B004-1002B00E": "same as above: the url CXStr's FreeRep call needs a non-null Ptr the stub cannot set"
+  },
+  "objects": {
+    "state": {
+      "size": "0x198",
+      "fill": "random"
+    },
+    "mgr": {
+      "size": "0x20",
+      "fill": "random"
+    },
+    "logincallback": {
+      "size": "0x100",
+      "fill": "random"
+    },
+    "statusText": {
+      "size": "0x40",
+      "fill": "zero"
+    },
+    "urlText": {
+      "size": "0x40",
+      "fill": "zero"
+    },
+    "msgText": {
+      "size": "0x40",
+      "fill": "zero"
+    }
+  },
+  "memory": [
+    {
+      "addr": "0x100f1084",
+      "u32": "@state"
+    },
+    {
+      "addr": "0x100f1090",
+      "u32": "@mgr"
+    },
+    {
+      "addr": "0x102e1d34",
+      "u32": 4
+    },
+    {
+      "addr": "@statusText",
+      "cstr": "status page"
+    },
+    {
+      "addr": "@urlText",
+      "cstr": "http://example/url"
+    },
+    {
+      "addr": "@msgText",
+      "cstr": "formatted message"
+    }
+  ],
+  "callees": {
+    "0x10014a10": {
+      "name": "Reset_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "keep"
+    },
+    "0x10022260": {
+      "name": "getString_guess",
+      "conv": "thiscall",
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "ret": "@statusText"
+    },
+    "0x1001bb30": {
+      "name": "GetText_guess",
+      "conv": "thiscall",
+      "args": [
+        "cstr",
+        "cstr",
+        "cstr",
+        "bool"
+      ],
+      "ret": "@urlText"
+    },
+    "0x100433c0": {
+      "name": "CXStr_ctor_guess",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": "keep"
+    },
+    "0x10061ce0": {
+      "name": "FormatLink_guess",
+      "conv": "cdecl",
+      "args": [
+        "ignore",
+        "int",
+        "ptr",
+        "ptr"
+      ],
+      "ret": "keep"
+    },
+    "0x100432c0": {
+      "name": "FreeRep_guess",
+      "conv": "thiscall",
+      "args": [
+        "u32"
+      ],
+      "ret": "keep"
+    },
+    "0x100435d0": {
+      "name": "CXStr_assign_guess",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": "keep"
+    },
+    "0x10043910": {
+      "name": "CXStr_charptr_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x10020fd0": {
+      "name": "GrammarError_guess",
+      "conv": "cdecl",
+      "args": [
+        "ptr",
+        "int",
+        "ignore",
+        "int",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "ret": "@msgText"
+    },
+    "0x10014460": {
+      "name": "Attach_guess",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "ptr",
+        "int",
+        "ptr",
+        "ptr",
+        "int"
+      ],
+      "ret": "keep"
+    },
+    "0x1002a980": {
+      "name": "SetState_guess",
+      "conv": "thiscall",
+      "args": [
+        "char"
+      ],
+      "ret": "keep"
+    },
+    "0x10099772": {
+      "name": "__security_check_cookie",
+      "conv": "cdecl",
+      "args": [],
+      "ret": "keep"
+    }
+  },
+  "cases": [
+    {
+      "name": "full",
+      "args": [
+        1
+      ],
+      "memory": [
+        {
+          "addr": "@state",
+          "offset": "0x194",
+          "u32": 2
+        }
+      ]
+    },
+    {
+      "name": "zeroflag",
+      "args": [
+        0
+      ],
+      "memory": [
+        {
+          "addr": "@state",
+          "offset": "0x194",
+          "u32": 2
+        }
+      ]
+    },
+    {
+      "name": "state0",
+      "args": [
+        1
+      ],
+      "memory": [
+        {
+          "addr": "@state",
+          "offset": "0x194",
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "name": "state1",
+      "args": [
+        1
+      ],
+      "memory": [
+        {
+          "addr": "@state",
+          "offset": "0x194",
+          "u32": 1
+        }
+      ]
+    },
+    {
+      "name": "state3",
+      "args": [
+        1
+      ],
+      "memory": [
+        {
+          "addr": "@state",
+          "offset": "0x194",
+          "u32": 3
+        }
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 175312,
+    "count": 100,
+    "args": [
+      {
+        "range": [
+          0,
+          255
+        ]
+      }
+    ],
+    "memory": [
+      {
+        "addr": "@state",
+        "offset": "0x194",
+        "type": "int",
+        "choices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  }
+}

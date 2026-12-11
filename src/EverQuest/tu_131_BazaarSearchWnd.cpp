@@ -87,8 +87,8 @@ struct ConfigItem_guess : ConfigVTablePrefix_guess
 
 struct ConfigMap_guess
 {
-	// EXTERNAL: TITANIUM 0x0059C3A0 ConfigMap_guess::GetCurChoice_guess
-	int GetCurChoice_guess();
+	// EXTERNAL: TITANIUM 0x0059C3A0 ConfigMap_guess::GetCurChoice
+	int GetCurChoice();
 	// EXTERNAL: TITANIUM 0x0059C3B0 ConfigMap_guess::GetText_guess
 	CXStr GetText_guess();
 };
@@ -283,12 +283,12 @@ struct ComboWnd_guess : CXWnd {
     void SetColors_guess(int a, unsigned int b, unsigned int c);
     // EXTERNAL: TITANIUM 0x0059C8D0 ComboWnd_guess::AddString_guess
     void AddString_guess(const CXStr& text);
-    // EXTERNAL: TITANIUM 0x0059C360 ComboWnd_guess::Select_guess
-    void Select_guess(int index);
+    // EXTERNAL: TITANIUM 0x0059C360 ComboWnd_guess::SetChoice
+    void SetChoice(int index);
     // EXTERNAL: TITANIUM 0x0059C3E0 ComboWnd_guess::Clear_guess
     void Clear_guess();
-    // EXTERNAL: TITANIUM 0x0059C3A0 ComboWnd_guess::GetCurChoice_guess
-    int GetCurChoice_guess();
+    // EXTERNAL: TITANIUM 0x0059C3A0 ComboWnd_guess::GetCurChoice
+    int GetCurChoice();
     // EXTERNAL: TITANIUM 0x0059C390 ComboWnd_guess::Count_guess
     int Count_guess();
 };
@@ -525,7 +525,7 @@ BazaarSearchWnd_guess::BazaarSearchWnd_guess(CXWnd* parent) : CSidlScreenWndBase
         if (playersCombo_3d3c != 0) {
             playersCombo_3d3c->SetColors_guess(-1, 0xffffff00, 0xff808080);
             playersCombo_3d3c->AddString_guess(pStringTable->getString(0x1a63, 0));
-            playersCombo_3d3c->Select_guess(0);
+            playersCombo_3d3c->SetChoice(0);
         }
         if (hideTradersButton_3cf8 != 0) {
             hideTradersButton_3cf8->SetCheck(((CEverQuestView_guess*)pEverQuest)->Find_guess("BazaarSearchWnd", "HideTraders", 0, 1));
@@ -540,7 +540,7 @@ BazaarSearchWnd_guess::BazaarSearchWnd_guess(CXWnd* parent) : CSidlScreenWndBase
                 itemTypeCombo_3d38->AddString_guess(pStringTable->getString(((SearchEntry_guess*)entry)->id_guess, 0));
                 entry += sizeof(SearchEntry_guess);
             } while (entry < (int)EQ_ARRAY(SearchEntry_guess, 0x006506F0));
-            itemTypeCombo_3d38->Select_guess(0);
+            itemTypeCombo_3d38->SetChoice(0);
         }
         if (classSlotCombo_3d34 != 0) {
             classSlotCombo_3d34->SetColors_guess(-1, 0xffffff00, 0xff808080);
@@ -550,7 +550,7 @@ BazaarSearchWnd_guess::BazaarSearchWnd_guess(CXWnd* parent) : CSidlScreenWndBase
                 classSlotCombo_3d34->AddString_guess(pStringTable->getString(((SearchEntry_guess*)entry)->id_guess, 0));
                 entry += sizeof(SearchEntry_guess);
             } while (entry < (int)EQ_ARRAY(SearchEntry_guess, 0x00650950));
-            classSlotCombo_3d34->Select_guess(0);
+            classSlotCombo_3d34->SetChoice(0);
         }
         if (raceSlotCombo_3d30 != 0) {
             raceSlotCombo_3d30->SetColors_guess(-1, 0xffffff00, 0xff808080);
@@ -560,7 +560,7 @@ BazaarSearchWnd_guess::BazaarSearchWnd_guess(CXWnd* parent) : CSidlScreenWndBase
                 raceSlotCombo_3d30->AddString_guess(g_stringDb_guess->GetString_guess(((SearchEntry_guess*)entry)->id_guess, 0xb, 0));
                 entry += sizeof(SearchEntry_guess);
             } while (entry < (int)EQ_ARRAY(SearchEntry_guess, 0x0065088C));
-            raceSlotCombo_3d30->Select_guess(0);
+            raceSlotCombo_3d30->SetChoice(0);
         }
         if (statSlotCombo_3d2c != 0) {
             statSlotCombo_3d2c->SetColors_guess(-1, 0xffffff00, 0xff808080);
@@ -570,7 +570,7 @@ BazaarSearchWnd_guess::BazaarSearchWnd_guess(CXWnd* parent) : CSidlScreenWndBase
                 statSlotCombo_3d2c->AddString_guess(pStringTable->getString(((SearchEntry_guess*)entry)->id_guess, 0));
                 entry += sizeof(SearchEntry_guess);
             } while (entry < (int)EQ_ARRAY(SearchEntry_guess, 0x00650A4C));
-            statSlotCombo_3d2c->Select_guess(0);
+            statSlotCombo_3d2c->SetChoice(0);
         }
         if (itemSlotCombo_3d28 != 0) {
             itemSlotCombo_3d28->SetColors_guess(-1, 0xffffff00, 0xff808080);
@@ -580,7 +580,7 @@ BazaarSearchWnd_guess::BazaarSearchWnd_guess(CXWnd* parent) : CSidlScreenWndBase
                 itemSlotCombo_3d28->AddString_guess(pStringTable->getString(((SearchEntry_guess*)entry)->id_guess, 0));
                 entry += sizeof(SearchEntry_guess);
             } while (entry < (int)EQ_ARRAY(SearchEntry_guess, 0x006507D4));
-            itemSlotCombo_3d28->Select_guess(0);
+            itemSlotCombo_3d28->SetChoice(0);
         }
         ((ListWnd_guess*)itemList_3ce0)->SetColors(-1, 0xffffff00, 0xff808080);
         ((ListWnd_guess*)itemList_3ce0)->SetColumnJustification(0, 0);
@@ -666,7 +666,7 @@ void BazaarSearchWnd_guess::UpdatePlayerList_guess()
 			CXStr all("All Traders");
 			playersCombo_3d3c->AddString_guess(all);
 		}
-		playersCombo_3d3c->Select_guess(0);
+		playersCombo_3d3c->SetChoice(0);
 		count = 0;
 		if (strlen(names[0]) > 0)
 		{
@@ -784,9 +784,9 @@ void BazaarSearchWnd_guess::UpdateButtons_guess()
 		CXStr value = ((TextWnd_guess*)itemNameInput_3d40)->GetText_guess();
 		textLength = value.Ptr != 0 ? value.Ptr->length : 0;
 	}
-	if (itemSlotCombo_3d28->GetCurChoice_guess() > 0 || statSlotCombo_3d2c->GetCurChoice_guess() > 0 ||
-		raceSlotCombo_3d30->GetCurChoice_guess() > 0 || classSlotCombo_3d34->GetCurChoice_guess() > 0 ||
-		playersCombo_3d3c->GetCurChoice_guess() > 0 || itemTypeCombo_3d38->GetCurChoice_guess() > 0 || textLength > 1)
+	if (itemSlotCombo_3d28->GetCurChoice() > 0 || statSlotCombo_3d2c->GetCurChoice() > 0 ||
+		raceSlotCombo_3d30->GetCurChoice() > 0 || classSlotCombo_3d34->GetCurChoice() > 0 ||
+		playersCombo_3d3c->GetCurChoice() > 0 || itemTypeCombo_3d38->GetCurChoice() > 0 || textLength > 1)
 	{
 		changed = 1;
 		if (maxPriceInput_3d44 != 0 && minPriceInput_3d48 != 0)
@@ -885,19 +885,19 @@ void StateOwner_guess::SendSearch_guess()
 		strcpy(initialText, item_3d40_guess->GetText_guess());
 	}
 
-	if (map_3d30_guess->GetCurChoice_guess() != 0)
-		setting3 = g_setting_table_6507d4_guess[map_3d30_guess->GetCurChoice_guess() * 3];
-	if (map_3d34_guess->GetCurChoice_guess() != 0)
-		setting2 = g_setting_table_65088c_guess[map_3d34_guess->GetCurChoice_guess() * 3];
-	if (map_3d2c_guess->GetCurChoice_guess() != 0)
+	if (map_3d30_guess->GetCurChoice() != 0)
+		setting3 = g_setting_table_6507d4_guess[map_3d30_guess->GetCurChoice() * 3];
+	if (map_3d34_guess->GetCurChoice() != 0)
+		setting2 = g_setting_table_65088c_guess[map_3d34_guess->GetCurChoice() * 3];
+	if (map_3d2c_guess->GetCurChoice() != 0)
 	{
-		setting4 = g_setting_table_65094c_guess[map_3d2c_guess->GetCurChoice_guess() * 3];
+		setting4 = g_setting_table_65094c_guess[map_3d2c_guess->GetCurChoice() * 3];
 		root_3ce0_guess->SetOption_guess(3, map_3d2c_guess->GetText_guess());
 	}
-	if (map_3d28_guess->GetCurChoice_guess() != 0)
-		setting5 = g_setting_table_6506ec_guess[map_3d28_guess->GetCurChoice_guess() * 3];
-	if (map_3d38_guess->GetCurChoice_guess() != 0)
-		setting6 = g_setting_table_65056c_guess[map_3d38_guess->GetCurChoice_guess() * 3];
+	if (map_3d28_guess->GetCurChoice() != 0)
+		setting5 = g_setting_table_6506ec_guess[map_3d28_guess->GetCurChoice() * 3];
+	if (map_3d38_guess->GetCurChoice() != 0)
+		setting6 = g_setting_table_65056c_guess[map_3d38_guess->GetCurChoice() * 3];
 
 	if (item_3d44_guess != 0)
 	{
@@ -1213,17 +1213,17 @@ int BazaarSearchWnd_guess::WndNotification_guess(CXWnd* sender, unsigned int mes
 			if (itemNameInput_3d40 != 0)
 				((WindowVt_guess*)itemNameInput_3d40)->SetWindowText_guess(EQ_ARRAY(char, 0x0063F53F));
 			if (playersCombo_3d3c != 0)
-				playersCombo_3d3c->Select_guess(0);
+				playersCombo_3d3c->SetChoice(0);
 			if (itemTypeCombo_3d38 != 0)
-				itemTypeCombo_3d38->Select_guess(0);
+				itemTypeCombo_3d38->SetChoice(0);
 			if (classSlotCombo_3d34 != 0)
-				classSlotCombo_3d34->Select_guess(0);
+				classSlotCombo_3d34->SetChoice(0);
 			if (raceSlotCombo_3d30 != 0)
-				raceSlotCombo_3d30->Select_guess(0);
+				raceSlotCombo_3d30->SetChoice(0);
 			if (statSlotCombo_3d2c != 0)
-				statSlotCombo_3d2c->Select_guess(0);
+				statSlotCombo_3d2c->SetChoice(0);
 			if (itemSlotCombo_3d28 != 0)
-				itemSlotCombo_3d28->Select_guess(0);
+				itemSlotCombo_3d28->SetChoice(0);
 			if (maxPriceInput_3d44 != 0)
 				((WindowVt_guess*)maxPriceInput_3d44)->SetWindowText_guess("9999999");
 			if (minPriceInput_3d48 != 0)

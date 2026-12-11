@@ -1,0 +1,80 @@
+{
+  "function": "SuiteModeHost_guess::SetPos_guess",
+  "original": "0x00609dc0",
+  "sources": [
+    "src/Suite/tu_099_vt100C3344.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@suitemodehost",
+  "args": [
+    {
+      "name": "x",
+      "type": "int"
+    },
+    {
+      "name": "y",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "suitemodehost": {
+      "size": "0x830",
+      "fill": "random"
+    },
+    "device": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [{"offset": 0, "u32": "@vtbl"}]
+    },
+    "vtbl": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x10", "u32": "@fn_width"},
+        {"offset": "0x14", "u32": "@fn_height"}
+      ]
+    },
+    "fn_width": {"size": "0x10", "fill": "zero"},
+    "fn_height": {"size": "0x10", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "0x0099E364", "u32": "@device"}
+  ],
+  "callees": {
+    "@fn_width": {"name": "GetWidth_guess", "conv": "thiscall", "args": [], "ret": 640},
+    "@fn_height": {"name": "GetHeight_guess", "conv": "thiscall", "args": [], "ret": 480}
+  },
+  "cases": [
+    {"name": "inside", "args": [1, 1]},
+    {"name": "zeros", "args": [0, 0]},
+    {"name": "x_last", "args": [639, 10]},
+    {"name": "x_edge", "args": [640, 10]},
+    {"name": "x_over", "args": [5000, 10]},
+    {"name": "y_last", "args": [10, 479]},
+    {"name": "y_edge", "args": [10, 480]},
+    {"name": "y_over", "args": [10, 9000]},
+    {"name": "both_over", "args": [700, 500]},
+    {"name": "negative", "args": [-5, -7]},
+    {"name": "x_neg_y_edge", "args": [-1, 480]},
+    {"name": "small_screen", "args": [3, 2],
+     "callees": {
+       "@fn_width": {"name": "GetWidth_guess", "conv": "thiscall", "args": [], "ret": 3},
+       "@fn_height": {"name": "GetHeight_guess", "conv": "thiscall", "args": [], "ret": 3}
+     }},
+    {"name": "negative_screen", "args": [-10, -20],
+     "callees": {
+       "@fn_width": {"name": "GetWidth_guess", "conv": "thiscall", "args": [], "ret": -10},
+       "@fn_height": {"name": "GetHeight_guess", "conv": "thiscall", "args": [], "ret": -19}
+     }}
+  ],
+  "fuzz": {
+    "seed": 6331840,
+    "count": 150,
+    "args": [
+      {"range": [-50, 700]},
+      {"range": [-50, 550]}
+    ],
+    "memory": []
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "function": "LoginTextWnd_guess::Echo_guess",
+  "original": "0x10026ec0",
+  "sources": [
+    "src/eqmain/Login/tu_015.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loginwnd",
+  "args": [],
+  "ret": "void",
+  "coverage_ok": {
+    "10026F70-10026F7A": "CXStr ctor stub cannot write its this, so the text temporary's Ptr stays 0 and its FreeRep path never runs",
+    "10026FC1-10026FCB": "same: the message temporary's Ptr stays 0, so its FreeRep path never runs"
+  },
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "??BCXStr@@QBEPADXZ": "0x10043910",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0",
+    "?SetFocus@CXWnd@@QAEPAU1@XZ": "0x1004e640",
+    "?getString@StringTable@@QAEPADKPA_N@Z": "0x10022260"
+  },
+  "objects": {
+    "loginwnd": {
+      "size": "0x224",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x1a4", "u32": "@editwnd"},
+        {"offset": "0x1fc", "u32": 0}
+      ]
+    },
+    "editwnd": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@editvt"}
+      ]
+    },
+    "editvt": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [
+        {"offset": "0xfc", "u32": "@fn_slot63"}
+      ]
+    },
+    "rep": {"size": "0x18", "fill": "zero"},
+    "msgtext": {"size": "0x20", "fill": "zero", "init": [{"offset": "0x0", "cstr": "echo message"}]},
+    "strtext": {"size": "0x20", "fill": "zero", "init": [{"offset": "0x0", "cstr": "pending text"}]},
+    "fmttext": {"size": "0x20", "fill": "zero", "init": [{"offset": "0x0", "cstr": "formatted text"}]},
+    "fn_slot63": {"size": "0x1", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "0x102e1d34", "u32": 7}
+  ],
+  "callees": {
+    "0x10022260": {
+      "name": "StringTable::getString",
+      "conv": "thiscall",
+      "args": ["u32", "ptr"],
+      "ret": "@msgtext",
+      "writes": [{"arg": 1, "offset": 0, "hex": "01"}]
+    },
+    "0x100433c0": {
+      "name": "CXStr::CXStr(const char*)",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": "this"
+    },
+    "0x10043910": {
+      "name": "CXStr::operator char*",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@strtext"
+    },
+    "0x10021060": {
+      "name": "FormatText",
+      "conv": "cdecl",
+      "args": ["ptr", "int", "ptr", "int", "int", "cstr", "cstr"],
+      "ret": "@fmttext"
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "0x1004e640": {
+      "name": "CXWnd::SetFocus",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "keep"
+    },
+    "@fn_slot63": {
+      "name": "Slot63",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "found edit pending rep",
+      "args": [],
+      "memory": [{"addr": "@loginwnd", "offset": "0x1fc", "u32": "@rep"}]
+    },
+    {
+      "name": "found edit empty pending",
+      "args": []
+    },
+    {
+      "name": "found no edit",
+      "args": [],
+      "memory": [{"addr": "@loginwnd", "offset": "0x1a4", "u32": 0}]
+    },
+    {
+      "name": "not found edit empty pending",
+      "args": [],
+      "callees": {
+        "0x10022260": {"name": "getString", "conv": "thiscall", "args": ["u32", "ptr"],
+          "ret": "@msgtext", "writes": [{"arg": 1, "offset": 0, "hex": "00"}]}
+      }
+    },
+    {
+      "name": "not found edit pending rep",
+      "args": [],
+      "memory": [{"addr": "@loginwnd", "offset": "0x1fc", "u32": "@rep"}],
+      "callees": {
+        "0x10022260": {"name": "getString", "conv": "thiscall", "args": ["u32", "ptr"],
+          "ret": "@msgtext", "writes": [{"arg": 1, "offset": 0, "hex": "00"}]}
+      }
+    },
+    {
+      "name": "not found no edit",
+      "args": [],
+      "memory": [{"addr": "@loginwnd", "offset": "0x1a4", "u32": 0}],
+      "callees": {
+        "0x10022260": {"name": "getString", "conv": "thiscall", "args": ["u32", "ptr"],
+          "ret": "@msgtext", "writes": [{"arg": 1, "offset": 0, "hex": "00"}]}
+      }
+    },
+    {
+      "name": "slot63 clears edit before setfocus",
+      "args": [],
+      "callees": {
+        "@fn_slot63": {"name": "Slot63", "conv": "thiscall", "args": ["ptr"], "ret": 0,
+          "writes": [{"addr": "@loginwnd", "offset": 420, "hex": "00000000"}]}
+      }
+    },
+    {
+      "name": "slot63 clears pending before dtor",
+      "args": [],
+      "memory": [{"addr": "@loginwnd", "offset": "0x1fc", "u32": "@rep"}],
+      "callees": {
+        "@fn_slot63": {"name": "Slot63", "conv": "thiscall", "args": ["ptr"], "ret": 0,
+          "writes": [{"addr": "@loginwnd", "offset": 508, "hex": "00000000"}]}
+      }
+    },
+    {
+      "name": "kind zero",
+      "args": [],
+      "memory": [{"addr": "0x102e1d34", "u32": 0}]
+    },
+    {
+      "name": "kind negative",
+      "args": [],
+      "memory": [{"addr": "0x102e1d34", "u32": "0xffffffff"}]
+    },
+    {
+      "name": "kind large",
+      "args": [],
+      "memory": [{"addr": "0x102e1d34", "u32": "0x7fffffff"}]
+    }
+  ],
+  "fuzz": {
+    "seed": 10026,
+    "count": 150,
+    "args": [],
+    "memory": [
+      {"addr": "@loginwnd", "offset": "0x1a4", "type": "ptr", "choices": [0, "@editwnd"]},
+      {"addr": "@loginwnd", "offset": "0x1fc", "type": "ptr", "choices": [0, "@rep"]},
+      {"addr": "0x102e1d34", "type": "int", "choices": [0, 1, 7, -1, 200, "0x7fffffff"]}
+    ]
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "function": "Array28_guess::ReallocateForCount_guess",
+  "original": "0x10060ae0",
+  "sources": [
+    "src/Suite/tu_037_CListWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@array28",
+  "args": [
+    {
+      "name": "newCount_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "array28": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": "0x00", "u32": 2},
+        {"offset": "0x04", "u32": "@rows+4"},
+        {"offset": "0x08", "u32": 10},
+        {"offset": "0x0c", "u8": 0}
+      ]
+    },
+    "rows": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x00", "u32": 2},
+        {"offset": "0x14", "u32": "0x11111111"},
+        {"offset": "0x18", "u32": "0x22222222"},
+        {"offset": "0x1c", "u8": 1},
+        {"offset": "0x1d", "u8": 0},
+        {"offset": "0x30", "u32": "0x33333333"},
+        {"offset": "0x34", "u32": "0x44444444"},
+        {"offset": "0x38", "u8": 0},
+        {"offset": "0x39", "u8": 1}
+      ]
+    },
+    "fresh": {
+      "size": "0x800",
+      "fill": "zero"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": [
+        "u32"
+      ],
+      "ret": "@fresh"
+    },
+    "0x10099845": {
+      "name": "`eh_vector_constructor_iterator'",
+      "conv": "stdcall",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "ret": 0
+    },
+    "0x1005f450": {
+      "name": "FUN_1005f450",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ],
+      "passthrough": true
+    },
+    "0x10098a04": {
+      "name": "`eh_vector_destructor_iterator'",
+      "conv": "stdcall",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "ret": 0
+    },
+    "0x100989a1": {
+      "name": "_free",
+      "conv": "cdecl",
+      "args": [
+        "u32"
+      ],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993",
+    "??_U@YAPAXI@Z": "0x10098993",
+    "??_V@YAXPAX@Z": "0x100989a1"
+  },
+  "rewrite_data_aliases": {
+    "??0Array28Row_guess@@QAE@XZ": "0x1005f640",
+    "??1Array28Row_guess@@QAE@XZ": "0x1005f700"
+  },
+  "cases": [
+    {
+      "name": "zero request leaves the array alone",
+      "args": [
+        0
+      ]
+    },
+    {
+      "name": "fits below capacity",
+      "args": [
+        3
+      ]
+    },
+    {
+      "name": "equal to capacity keeps the rows",
+      "args": [
+        10
+      ]
+    },
+    {
+      "name": "grows past capacity and copies two rows",
+      "args": [
+        11
+      ]
+    },
+    {
+      "name": "grows past capacity with no rows",
+      "args": [
+        12
+      ],
+      "memory": [
+        {"addr": "@array28", "offset": "0x04", "u32": 0}
+      ]
+    },
+    {
+      "name": "null rows with spare capacity",
+      "args": [
+        1
+      ],
+      "memory": [
+        {"addr": "@array28", "offset": "0x04", "u32": 0}
+      ]
+    },
+    {
+      "name": "grows with a zero count",
+      "args": [
+        11
+      ],
+      "memory": [
+        {"addr": "@array28", "offset": "0x00", "u32": 0}
+      ]
+    },
+    {
+      "name": "allocation fails, old rows freed",
+      "args": [
+        11
+      ],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}
+      }
+    },
+    {
+      "name": "allocation fails, no old rows",
+      "args": [
+        7
+      ],
+      "memory": [
+        {"addr": "@array28", "offset": "0x04", "u32": 0}
+      ],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}
+      }
+    },
+    {
+      "name": "growth leaves the flag byte alone",
+      "args": [
+        12
+      ],
+      "memory": [
+        {"addr": "@array28", "offset": "0x0c", "u8": 1}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 37010,
+    "count": 200,
+    "args": [
+      {
+        "range": [0, 30]
+      }
+    ],
+    "memory": [
+      {"addr": "@array28", "offset": "0x00", "type": "u32", "range": [0, 6]},
+      {"addr": "@array28", "offset": "0x04", "type": "u32", "choices": [0, "@rows+4"]},
+      {"addr": "@array28", "offset": "0x08", "type": "u32", "range": [0, 40]},
+      {"addr": "@rows", "offset": "0x00", "type": "u32", "range": [0, 6]},
+      {"addr": "@rows", "offset": "0x14", "type": "u32"},
+      {"addr": "@rows", "offset": "0x18", "type": "u32"},
+      {"addr": "@rows", "offset": "0x1c", "type": "u8", "range": [0, 1]},
+      {"addr": "@rows", "offset": "0x1d", "type": "u8", "range": [0, 1]},
+      {"addr": "@rows", "offset": "0x30", "type": "u32"},
+      {"addr": "@rows", "offset": "0x34", "type": "u32"},
+      {"addr": "@rows", "offset": "0x38", "type": "u8", "range": [0, 1]},
+      {"addr": "@rows", "offset": "0x39", "type": "u8", "range": [0, 1]}
+    ]
+  }
+}

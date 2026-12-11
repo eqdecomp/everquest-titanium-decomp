@@ -1,0 +1,386 @@
+{
+  "function": "NewsFile_guess",
+  "original": "0x10020de0",
+  "sources": [
+    "src/eqmain/Login/tu_013.cpp"
+  ],
+  "conv": "cdecl",
+  "args": [
+    {
+      "name": "title_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "path_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "suffix_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "bool",
+  "objects": {
+    "title": {
+      "size": "0x4",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@titleRep"}
+      ]
+    },
+    "path": {
+      "size": "0x4",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@pathRep"}
+      ]
+    },
+    "titleRep": {
+      "size": "0x80",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x4", "u32": 128},
+        {"offset": "0x8", "u32": 11}
+      ]
+    },
+    "pathRep": {
+      "size": "0x80",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x4", "u32": 128},
+        {"offset": "0x8", "u32": 4}
+      ]
+    },
+    "suffixRep": {
+      "size": "0x80",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x4", "u32": 128},
+        {"offset": "0x8", "u32": 1}
+      ]
+    }
+  },
+  "memory": [
+    {"addr": "@titleRep", "offset": "0x14", "cstr": "hello world"},
+    {"addr": "@pathRep", "offset": "0x14", "cstr": "news"},
+    {"addr": "@suffixRep", "offset": "0x14", "cstr": " "},
+    {"addr": "0x100bb0e8", "cstr": "\""}
+  ],
+  "rewrite_inline": [
+    "??1CXStr@@QAE@XZ",
+    "?Clear_guess@CXStrClear_guess@@QAEXXZ"
+  ],
+  "rewrite_aliases": {
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0",
+    "??4CXStr@@QAEAAU0@ABU0@@Z": "0x10043580",
+    "??4CXStr@@QAEAAU0@PBD@Z": "0x100435d0"
+  },
+  "callees": {
+    "0x10044ef0": {
+      "name": "CXStr::Find",
+      "conv": "thiscall",
+      "args": ["ptr", "ptr"],
+      "ret": [0],
+      "writes": [
+        {"arg": 1, "offset": 0, "hex": "00000000", "call": 0}
+      ]
+    },
+    "0x10043740": {
+      "name": "CXStr::Delete",
+      "conv": "thiscall",
+      "args": ["int", "int"],
+      "ret": 0
+    },
+    "0x10042a30": {
+      "name": "CXStr::GetChar",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": [97]
+    },
+    "0x100435d0": {
+      "name": "CXStr::operator=(const char*)",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": 0
+    },
+    "0x10043580": {
+      "name": "CXStr::operator=(const CXStr&)",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "0x10019380": {
+      "name": "CXStr::Clear",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x10001040": {
+      "name": "CXStr::Left",
+      "conv": "thiscall",
+      "args": ["ptr", "int"],
+      "ret": "arg0"
+    },
+    "0x10004920": {
+      "name": "CXStr::Right",
+      "conv": "thiscall",
+      "args": ["ptr", "int"],
+      "ret": "arg0"
+    }
+  },
+  "cases": [
+    {
+      "name": "null title",
+      "args": [0, "@path", "@suffixRep"],
+      "expect": {"ret": false}
+    },
+    {
+      "name": "title pointer null",
+      "args": ["@title", "@path", "@suffixRep"],
+      "memory": [
+        {"addr": "@title", "offset": "0x0", "u32": 0}
+      ],
+      "expect": {"ret": false}
+    },
+    {
+      "name": "empty title",
+      "args": ["@title", "@path", "@suffixRep"],
+      "memory": [
+        {"addr": "@titleRep", "offset": "0x8", "u32": 0}
+      ],
+      "expect": {"ret": false}
+    },
+    {
+      "name": "null suffix takes whole text",
+      "args": ["@title", "@path", 0],
+      "callees": {
+        "0x10044ef0": {
+          "name": "CXStr::Find",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0, 0]
+        }
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "token split",
+      "args": ["@title", "@path", "@suffixRep"],
+      "callees": {
+        "0x10044ef0": {
+          "name": "CXStr::Find",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0, 1],
+          "writes": [
+            {"arg": 1, "offset": 0, "hex": "03000000", "call": 1}
+          ]
+        }
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "leading separators deleted",
+      "args": ["@title", "@path", "@suffixRep"],
+      "callees": {
+        "0x10044ef0": {
+          "name": "CXStr::Find",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [1, 1, 0, 0],
+          "writes": [
+            {"arg": 1, "offset": 0, "hex": "00000000", "call": [0, 1]}
+          ]
+        }
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "position not at start",
+      "args": ["@title", "@path", "@suffixRep"],
+      "callees": {
+        "0x10044ef0": {
+          "name": "CXStr::Find",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0, 1],
+          "writes": [
+            {"arg": 1, "offset": 0, "hex": "05000000", "call": [0, 1]}
+          ]
+        }
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "quoted token closed",
+      "args": ["@title", "@path", "@suffixRep"],
+      "callees": {
+        "0x10044ef0": {
+          "name": "CXStr::Find",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0, 1],
+          "writes": [
+            {"arg": 1, "offset": 0, "hex": "02000000", "call": 1}
+          ]
+        },
+        "0x10042a30": {
+          "name": "CXStr::GetChar",
+          "conv": "thiscall",
+          "args": ["int"],
+          "ret": [34, 34]
+        }
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "quoted token unclosed",
+      "args": ["@title", "@path", "@suffixRep"],
+      "callees": {
+        "0x10044ef0": {
+          "name": "CXStr::Find",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0, 1],
+          "writes": [
+            {"arg": 1, "offset": 0, "hex": "02000000", "call": 1}
+          ]
+        },
+        "0x10042a30": {
+          "name": "CXStr::GetChar",
+          "conv": "thiscall",
+          "args": ["int"],
+          "ret": [34, 65]
+        }
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "no token copies whole text",
+      "args": ["@title", "@path", "@suffixRep"],
+      "callees": {
+        "0x10044ef0": {
+          "name": "CXStr::Find",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0, 0]
+        }
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "no token empty path",
+      "args": ["@title", "@path", "@suffixRep"],
+      "callees": {
+        "0x10044ef0": {
+          "name": "CXStr::Find",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0, 0]
+        }
+      },
+      "memory": [
+        {"addr": "@pathRep", "offset": "0x8", "u32": 0}
+      ],
+      "expect": {"ret": false}
+    },
+    {
+      "name": "no token null path",
+      "args": ["@title", "@path", "@suffixRep"],
+      "callees": {
+        "0x10044ef0": {
+          "name": "CXStr::Find",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0, 0]
+        }
+      },
+      "memory": [
+        {"addr": "@path", "offset": "0x0", "u32": 0}
+      ],
+      "expect": {"ret": false}
+    },
+    {
+      "name": "quoted with empty path",
+      "args": ["@title", "@path", "@suffixRep"],
+      "callees": {
+        "0x10044ef0": {
+          "name": "CXStr::Find",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0, 0]
+        },
+        "0x10042a30": {
+          "name": "CXStr::GetChar",
+          "conv": "thiscall",
+          "args": ["int"],
+          "ret": [34]
+        }
+      },
+      "memory": [
+        {"addr": "@pathRep", "offset": "0x8", "u32": 0}
+      ],
+      "expect": {"ret": false}
+    },
+    {
+      "name": "token at full length",
+      "args": ["@title", "@path", "@suffixRep"],
+      "callees": {
+        "0x10044ef0": {
+          "name": "CXStr::Find",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0, 1],
+          "writes": [
+            {"arg": 1, "offset": 0, "hex": "0b000000", "call": 1}
+          ]
+        }
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "negative title length",
+      "args": ["@title", "@path", "@suffixRep"],
+      "memory": [
+        {"addr": "@titleRep", "offset": "0x8", "u32": 4294967295}
+      ],
+      "callees": {
+        "0x10044ef0": {
+          "name": "CXStr::Find",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0, 1],
+          "writes": [
+            {"arg": 1, "offset": 0, "hex": "01000000", "call": 1}
+          ]
+        }
+      },
+      "expect": {"ret": true}
+    }
+  ],
+  "fuzz": {
+    "seed": 200112,
+    "count": 120,
+    "args": [
+      {"choices": [0, "@title"]},
+      {"choices": ["@path"]},
+      {"choices": [0, "@suffixRep"]}
+    ],
+    "memory": [
+      {"addr": "@title", "offset": "0x0", "type": "ptr", "choices": ["@titleRep", 0]},
+      {"addr": "@path", "offset": "0x0", "type": "ptr", "choices": ["@pathRep", 0]},
+      {"addr": "@titleRep", "offset": "0x8", "type": "u32", "choices": [0, 1, 5, 11, 4294967295]},
+      {"addr": "@pathRep", "offset": "0x8", "type": "u32", "choices": [0, 1, 4, 4294967295]},
+      {"addr": "@suffixRep", "offset": "0x8", "type": "u32", "choices": [0, 1, 4]}
+    ]
+  }
+}

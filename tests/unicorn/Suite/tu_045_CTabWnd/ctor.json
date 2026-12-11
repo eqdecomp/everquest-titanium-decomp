@@ -1,0 +1,79 @@
+{
+  "function": "SuiteTabDtor45_guess::SuiteTabDtor45_guess",
+  "original": "0x1006c8c0",
+  "sources": ["src/Suite/tu_045_CTabWnd.cpp"],
+  "conv": "thiscall",
+  "this": "@suitetabdtor45",
+  "args": [
+    {"name": "parent_guess", "type": "ptr"},
+    {"name": "id_guess", "type": "int"},
+    {"name": "rect_guess", "type": "ptr"},
+    {"name": "info_guess", "type": "ptr"}
+  ],
+  "ret": "ptr",
+  "objects": {
+    "suitetabdtor45": {"size": "0x160", "fill": "random",
+                       "init": [{"offset": "0x68", "u32": "@font"}, {"offset": "0xdc", "u32": "@blocks"}]},
+    "parent": {"size": "0x100", "fill": "random"},
+    "rect": {"size": "0x10", "fill": "random"},
+    "info": {"size": "0x88", "fill": "random", "init": [{"offset": "0x70", "u32": "@items"}]},
+    "items": {"size": "0x10", "fill": "random",
+              "init": [{"offset": "0x0", "u32": "@child_a"}, {"offset": "0x4", "u32": "@child_b"}]},
+    "child_a": {"size": "0x20", "fill": "random"},
+    "child_b": {"size": "0x20", "fill": "random"},
+    "font": {"size": "0x20", "fill": "random"},
+    "sidl": {"size": "0x20", "fill": "random"},
+    "blocks": {"size": "0x10", "fill": "random",
+               "init": [{"offset": "0x0", "u32": "@chunk"}, {"offset": "0x4", "u32": "@chunk"}]},
+    "chunk": {"size": "0x40", "fill": "random"}
+  },
+  "memory": [
+    {"addr": "0x102E2874", "u32": "@sidl"},
+    {"addr": "@suitetabdtor45", "offset": "0xcc", "u32": 0},
+    {"addr": "@suitetabdtor45", "offset": "0xd4", "u32": 3},
+    {"addr": "@suitetabdtor45", "offset": "0xd8", "u32": 2},
+    {"addr": "@suitetabdtor45", "offset": "0xe4", "u8": 1},
+    {"addr": "@info", "offset": "0x6c", "u32": 2},
+    {"addr": "@info", "offset": "0x74", "u32": 2},
+    {"addr": "@info", "offset": "0x7c", "u32": 100},
+    {"addr": "@info", "offset": "0x80", "u32": 200}
+  ],
+  "callees": {
+    "0x10050740": {"name": "CXWndBase_ctor", "conv": "thiscall", "args": ["u32", "int", "u32", "u32", "u32", "u32"], "ret": "keep"},
+    "0x10089790": {"name": "Assure", "conv": "thiscall", "args": ["int"]},
+    "0x10051380": {"name": "Height", "conv": "thiscall", "args": [], "ret": 12},
+    "0x1006c730": {"name": "UpdatePage", "conv": "thiscall", "args": []},
+    "0x10059200": {"name": "FindChildPiece", "conv": "thiscall", "args": ["ptr", "ptr"], "ret": [4096, 8192]},
+    "0x1006c7b0": {"name": "InsertPage", "conv": "thiscall", "args": ["u32", "u32"]},
+    "0x10003550": {"name": "Fail", "conv": "thiscall", "args": [], "noreturn": true}
+  },
+  "cases": [
+    {"name": "typical", "args": ["@parent", 1, "@rect", "@info"]},
+    {"name": "null parent", "args": [0, 1, "@rect", "@info"]},
+    {"name": "no items", "args": ["@parent", 0, "@rect", "@info"],
+     "memory": [{"addr": "@info", "offset": "0x6c", "u32": 0}]},
+    {"name": "list count 5 (second chunk)", "args": ["@parent", 1, "@rect", "@info"],
+     "memory": [{"addr": "@suitetabdtor45", "offset": "0xcc", "u32": 5}]},
+    {"name": "list count -1 (no add)", "args": ["@parent", 1, "@rect", "@info"],
+     "memory": [{"addr": "@suitetabdtor45", "offset": "0xcc", "u32": -1}]},
+    {"name": "list not growable", "args": ["@parent", 1, "@rect", "@info"],
+     "memory": [{"addr": "@suitetabdtor45", "offset": "0xe4", "u8": 0}]},
+    {"name": "no item array (At fails)", "args": ["@parent", 1, "@rect", "@info"],
+     "memory": [{"addr": "@info", "offset": "0x70", "u32": 0}]}
+  ],
+  "fuzz": {
+    "seed": 444608,
+    "count": 100,
+    "args": [
+      {"choices": ["@parent", 0]},
+      {"range": [-2, 4]},
+      {"choices": ["@rect"]},
+      {"choices": ["@info"]}
+    ],
+    "memory": [
+      {"addr": "@suitetabdtor45", "offset": "0xcc", "type": "int", "range": [-2, 9]},
+      {"addr": "@suitetabdtor45", "offset": "0xe4", "type": "u8", "choices": [0, 1]},
+      {"addr": "@info", "offset": "0x6c", "type": "int", "range": [0, 4]}
+    ]
+  }
+}

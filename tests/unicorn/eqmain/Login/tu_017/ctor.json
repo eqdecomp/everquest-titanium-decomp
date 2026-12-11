@@ -1,0 +1,242 @@
+{
+  "function": "LoginConnectWnd_guess::LoginConnectWnd_guess",
+  "original": "0x1002a490",
+  "sources": [
+    "src/eqmain/Login/tu_017.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loginwnd",
+  "args": [
+    { "name": "parent_guess", "type": "ptr" },
+    { "name": "name_guess", "type": "ptr" },
+    { "name": "unused_guess", "type": "int" }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "loginwnd": {
+      "size": "0x1b0",
+      "fill": "random",
+      "init": [{ "offset": "0x124", "u32": 1 }]
+    },
+    "parent": {
+      "size": "0x40",
+      "fill": "zero"
+    },
+    "childUsername": {
+      "size": "0x80",
+      "fill": "random",
+      "init": [{ "offset": "0x64", "u32": 1 }, { "offset": "0x5d", "u8": 170 }]
+    },
+    "childPassword": {
+      "size": "0x80",
+      "fill": "random",
+      "init": [{ "offset": "0x64", "u32": 1 }, { "offset": "0x5d", "u8": 170 }]
+    },
+    "childConnect": {
+      "size": "0x80",
+      "fill": "random",
+      "init": [{ "offset": "0x64", "u32": 1 }, { "offset": "0x5d", "u8": 170 }]
+    },
+    "childQuick": {
+      "size": "0x80",
+      "fill": "random",
+      "init": [{ "offset": "0x64", "u32": 1 }, { "offset": "0x5d", "u8": 170 }]
+    },
+    "childChat": {
+      "size": "0x80",
+      "fill": "random",
+      "init": [{ "offset": "0x64", "u32": 1 }, { "offset": "0x5d", "u8": 170 }]
+    },
+    "childCancel": {
+      "size": "0x80",
+      "fill": "random",
+      "init": [{ "offset": "0x64", "u32": 1 }, { "offset": "0x5d", "u8": 170 }]
+    },
+    "childLabel": {
+      "size": "0x80",
+      "fill": "random",
+      "init": [{ "offset": "0x64", "u32": 1 }, { "offset": "0x5d", "u8": 170 }]
+    },
+    "repGlobal": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [{ "offset": "0x0", "u32": 1 }, { "offset": "0x8", "u32": 4 }]
+    },
+    "repName": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [{ "offset": "0x0", "u32": 1 }, { "offset": "0x8", "u32": 4 }]
+    }
+  },
+  "memory": [
+    { "addr": "0x102e22a0", "u32": "@repGlobal" },
+    { "addr": "@repName", "offset": "0x14", "cstr": "name" }
+  ],
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "??0CXStr@@QAE@ABU0@@Z": "0x10001010",
+    "??4CXStr@@QAEAAU0@PBD@Z": "0x100435d0",
+    "??4CXStr@@QAEAAU0@ABU0@@Z": "0x10043580",
+    "??BCXStr@@QBEPADXZ": "0x10043910",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0",
+    "?CreateChildrenFromSidl@CSidlScreenWnd@@QAEXXZ": "0x10052df0",
+    "?GetChildItem@CSidlScreenWnd@@QAEPAUCXWnd@@ABUCXStr@@@Z": "0x10052930"
+  },
+  "callees": {
+    "0x10043910": {
+      "name": "CXStrCharPtr",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@repName+0x14"
+    },
+    "0x100433c0": {
+      "name": "CXStrCtor",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": "keep"
+    },
+    "0x10035f30": {
+      "name": "LoginPageCtor",
+      "conv": "thiscall",
+      "args": ["ptr", "ignore", "ignore", "ignore"],
+      "ret": "keep"
+    },
+    "0x100435d0": {
+      "name": "CXStrAssignCStr",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": "keep"
+    },
+    "0x10052df0": {
+      "name": "CreateChildrenFromSidl",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x10052930": {
+      "name": "GetChildItem",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": [
+        "@childUsername", "@childPassword", "@childConnect", "@childQuick",
+        "@childChat", "@childCancel", "@childLabel"
+      ]
+    },
+    "0x100432c0": {
+      "name": "FreeRep",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": "keep"
+    },
+    "0x10035f10": {
+      "name": "AddPage",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "0x1002a450": {
+      "name": "GetWindowText",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "arg0"
+    },
+    "0x10043580": {
+      "name": "CXStrAssign",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "keep"
+    }
+  },
+  "cases": [
+    {
+      "name": "full",
+      "args": ["@parent", "@repName", 1]
+    },
+    {
+      "name": "no-sidlpiece",
+      "args": ["@parent", "@repName", 1],
+      "memory": [{ "addr": "@loginwnd", "offset": "0x124", "u32": 0 }]
+    },
+    {
+      "name": "null-children",
+      "args": ["@parent", "@repName", 1],
+      "callees": {
+        "0x10052930": { "name": "GetChildItem", "conv": "thiscall", "args": ["ignore"], "ret": 0 }
+      }
+    },
+    {
+      "name": "only-password",
+      "args": ["@parent", "@repName", 1],
+      "callees": {
+        "0x10052930": {
+          "name": "GetChildItem",
+          "conv": "thiscall",
+          "args": ["ignore"],
+          "ret": [0, "@childPassword", 0, 0, 0, 0, 0]
+        }
+      }
+    },
+    {
+      "name": "only-quick",
+      "args": ["@parent", "@repName", 1],
+      "callees": {
+        "0x10052930": {
+          "name": "GetChildItem",
+          "conv": "thiscall",
+          "args": ["ignore"],
+          "ret": [0, 0, 0, "@childQuick", 0, 0, 0]
+        }
+      }
+    },
+    {
+      "name": "parent-null",
+      "args": [0, "@repName", 1]
+    },
+    {
+      "name": "global-null",
+      "args": ["@parent", "@repName", 1],
+      "memory": [{ "addr": "0x102e22a0", "u32": 0 }]
+    },
+    {
+      "name": "name-null",
+      "args": ["@parent", 0, 1]
+    },
+    {
+      "name": "all-zero",
+      "args": [0, 0, 0],
+      "memory": [
+        { "addr": "0x102e22a0", "u32": 0 },
+        { "addr": "@loginwnd", "offset": "0x124", "u32": 0 }
+      ]
+    },
+    {
+      "name": "windowstyle-preset",
+      "args": ["@parent", "@repName", 1],
+      "memory": [{ "addr": "@childPassword", "offset": "0x64", "u32": 4294967295 }]
+    },
+    {
+      "name": "child-fields-preset",
+      "args": ["@parent", "@repName", 1],
+      "memory": [
+        { "addr": "@childQuick", "offset": "0x5d", "u8": 255 },
+        { "addr": "@childQuick", "offset": "0x64", "u32": 2147483648 }
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 173211,
+    "count": 120,
+    "args": [
+      { "choices": [0, "@parent"] },
+      { "choices": [0, "@repName"] },
+      {}
+    ],
+    "memory": [
+      { "addr": "@loginwnd", "offset": "0x124", "type": "u32", "choices": [0, 1] },
+      { "addr": "0x102e22a0", "type": "ptr", "choices": [0, "@repGlobal"] },
+      { "addr": "@repGlobal", "offset": "0x0", "type": "u32", "choices": [0, 1, 5] },
+      { "addr": "@repName", "offset": "0x0", "type": "u32", "choices": [0, 1, 5] },
+      { "addr": "@childQuick", "offset": "0x5d", "type": "u8", "choices": [0, 1, 255] }
+    ]
+  }
+}

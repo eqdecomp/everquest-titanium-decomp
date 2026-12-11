@@ -1,0 +1,106 @@
+{
+  "function": "ServerListWnd_guess::Rebuild_guess",
+  "original": "0x10028e90",
+  "sources": [
+    "src/eqmain/Login/tu_015.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@wnd",
+  "args": [],
+  "ret": "void",
+  "objects": {
+    "wnd": {"size": "0x1e0", "fill": "random",
+            "init": [{"offset": "0x198", "u32": "@list"}]},
+    "list": {"size": "0x200", "fill": "random",
+             "init": [{"offset": 0, "u32": "@vtbl"},
+                      {"offset": "0x10c", "u32": 50},
+                      {"offset": "0x11c", "u32": 3}]},
+    "vtbl": {"size": "0x140", "fill": "zero",
+             "init": [{"offset": "0x100", "u32": "@fn_scroll"},
+                      {"offset": "0x130", "u32": "@fn_refresh"}]},
+    "fn_scroll": {"size": 16, "fill": "zero"},
+    "fn_refresh": {"size": 16, "fill": "zero"},
+    "mgr": {"size": "0x40", "fill": "random"},
+    "table": {"size": "0x40", "fill": "random"},
+    "ea1": {"size": "0x10", "fill": "random"},
+    "ea2": {"size": "0x10", "fill": "random"},
+    "eb1": {"size": "0x10", "fill": "random"},
+    "ec1": {"size": "0x10", "fill": "random"},
+    "ec2": {"size": "0x10", "fill": "random"},
+    "ec3": {"size": "0x10", "fill": "random"}
+  },
+  "memory": [
+    {"addr": "0x100F1088", "u32": 1},
+    {"addr": "0x100F108C", "u32": "@mgr"},
+    {"addr": "0x100F3000", "size": 80, "fill": "zero"},
+    {"addr": "0x100F3000", "u32": "@ea1"}, {"addr": "0x100F3004", "u32": "0x100F300c"},
+    {"addr": "0x100F300c", "u32": "@ea2"}, {"addr": "0x100F3014", "u32": "0x100F3000"},
+    {"addr": "0x100F3018", "u32": "@eb1"},
+    {"addr": "0x100F3024", "u32": "@ec1"}, {"addr": "0x100F3028", "u32": "0x100F3030"},
+    {"addr": "0x100F3030", "u32": "@ec2"}, {"addr": "0x100F3034", "u32": "0x100F303c"}, {"addr": "0x100F3038", "u32": "0x100F3024"},
+    {"addr": "0x100F303c", "u32": "@ec3"}, {"addr": "0x100F3044", "u32": "0x100F3030"}
+  ],
+  "rewrite_aliases": {
+    "?Sort_guess@NameSorter_guess@@QAEXPAUNameTable_guess@@PAUEntryList_guess@@11@Z": "0x100285b0",
+    "?GetItemText@CListWnd@@QBE?AUCXStr@@HH@Z": "0x1005d930",
+    "?AddString@CListWnd@@QAEHABUCXStr@@KIPBUCTextureAnimation@@@Z": "0x100612d0",
+    "??4CXStr@@QAEAAU0@ABU0@@Z": "0x10043580",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0",
+    "??3@YAXPAX@Z": "0x100989a1"
+  },
+  "coverage_ok": {
+    "10029015-1002902B": "list Next with a null cursor: the walk only calls Next on a non-null cursor",
+    "10029093-100290A9": "same, second list",
+    "10029113-10029129": "same, third list",
+    "10029232-1002923C": "top string non-null: only CXStr::operator= (stubbed) can set it, and a stub cannot write through ECX"
+  },
+  "callees": {
+    "0x1005e4a0": {"name": "GetItemHeight", "conv": "thiscall", "args": ["int"], "ret": [20, 30, 40, 7]},
+    "0x1005d930": {"name": "GetItemText", "conv": "thiscall", "args": ["ignore", "int", "int"], "ret": "arg0",
+                   "writes": [{"arg": 0, "offset": 0, "hex": "00500000"}]},
+    "0x10043580": {"name": "CXStr::operator=", "conv": "thiscall", "args": ["ignore"], "ret": "this"},
+    "0x100432c0": {"name": "CXStr::FreeRep", "conv": "thiscall", "args": ["u32"]},
+    "0x100078f0": {"name": "Mgr::Get", "conv": "thiscall", "args": [], "ret": "@table"},
+    "0x100285b0": {"name": "Sort", "conv": "thiscall", "args": ["u32", "ignore", "ignore", "ignore"],
+                   "writes": [{"arg": 1, "offset": 0, "hex": "00300F10"},
+                              {"arg": 2, "offset": 0, "hex": "18300F10"},
+                              {"arg": 3, "offset": 0, "hex": "24300F10"}]},
+    "0x100612d0": {"name": "AddString", "conv": "thiscall", "args": ["u32", "u32", "u32", "u32"], "ret": 0},
+    "0x100450d0": {"name": "CXStr::Cmp", "conv": "thiscall", "args": ["ignore", "int"], "ret": [1, 1, 0, 1]},
+    "@fn_scroll": {"name": "SetScroll", "conv": "thiscall", "args": ["int"]},
+    "@fn_refresh": {"name": "Refresh", "conv": "thiscall", "args": []},
+    "0x100989a1": {"name": "operator delete", "conv": "cdecl", "args": ["u32"]}
+  },
+  "cases": [
+    {"name": "typical: top found at 2, match at line 2"},
+    {"name": "null list", "memory": [{"addr": "@wnd", "offset": "0x198", "u32": 0}]},
+    {"name": "not ready", "memory": [{"addr": "0x100F1088", "u32": 0}]},
+    {"name": "no lines", "memory": [{"addr": "@list", "offset": "0x11c", "u32": 0}]},
+    {"name": "scroll never passed", "memory": [{"addr": "@list", "offset": "0x10c", "u32": 1000}]},
+    {"name": "scroll zero: first line", "memory": [{"addr": "@list", "offset": "0x10c", "u32": 0}]},
+    {"name": "scroll 19 vs 20", "memory": [{"addr": "@list", "offset": "0x10c", "u32": 19}]},
+    {"name": "scroll 20 vs 20", "memory": [{"addr": "@list", "offset": "0x10c", "u32": 20}]},
+    {"name": "no match: scroll 0",
+     "callees": {"0x100450d0": {"name": "CXStr::Cmp", "conv": "thiscall", "args": ["ignore", "int"], "ret": 1}}},
+    {"name": "match at line 0",
+     "callees": {"0x100450d0": {"name": "CXStr::Cmp", "conv": "thiscall", "args": ["ignore", "int"], "ret": 0}}},
+    {"name": "empty lists",
+     "callees": {"0x100285b0": {"name": "Sort", "conv": "thiscall", "args": ["u32", "ignore", "ignore", "ignore"]}}},
+    {"name": "only second list",
+     "callees": {"0x100285b0": {"name": "Sort", "conv": "thiscall", "args": ["u32", "ignore", "ignore", "ignore"],
+                                "writes": [{"arg": 2, "offset": 0, "hex": "24300F10"}]}}},
+    {"name": "text rep null",
+     "callees": {"0x1005d930": {"name": "GetItemText", "conv": "thiscall", "args": ["ignore", "int", "int"], "ret": "arg0",
+                                "writes": [{"arg": 0, "offset": 0, "hex": "00000000"}]}}}
+  ],
+  "fuzz": {
+    "seed": 167568,
+    "count": 100,
+    "args": [],
+    "memory": [
+      {"addr": "@list", "offset": "0x10c", "type": "int", "range": [-5, 120]},
+      {"addr": "@list", "offset": "0x11c", "type": "int", "range": [-1, 6]},
+      {"addr": "0x100F1088", "type": "int", "choices": [0, 1, 7]}
+    ]
+  }
+}

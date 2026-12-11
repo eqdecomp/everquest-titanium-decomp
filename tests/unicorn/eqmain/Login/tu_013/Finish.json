@@ -1,0 +1,360 @@
+{
+  "function": "Vt100BACC0_guess::Finish_guess",
+  "original": "0x10018e10",
+  "sources": [
+    "src/eqmain/Login/tu_013.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@vt100bacc0",
+  "args": [
+    {
+      "name": "dest_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "size_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "vt100bacc0": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0xc",
+          "u8": 1
+        }
+      ]
+    },
+    "dest": {
+      "size": "0x1000",
+      "fill": "random",
+      "init": [
+        {
+          "offset": 6,
+          "u8": 85
+        }
+      ]
+    }
+  },
+  "memory": [
+    {
+      "addr": "0x100d40ec",
+      "u16": 12
+    },
+    {
+      "addr": "0x102e1d2c",
+      "u32": 0
+    },
+    {
+      "addr": "0x100f98a8",
+      "size": "0x40",
+      "fill": "zero"
+    }
+  ],
+  "callees": {
+    "0x1008f840": {
+      "name": "Uncompress_guess",
+      "conv": "cdecl",
+      "args": [
+        "ptr",
+        "ignore",
+        "ptr",
+        "u32"
+      ],
+      "ret": 0,
+      "writes": [
+        {
+          "arg": 1,
+          "offset": 0,
+          "hex": "08000000"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "mode one expands",
+      "args": ["@dest", 20],
+      "expect": {"ret": 20}
+    },
+    {
+      "name": "base zero expands",
+      "args": ["@dest", 8],
+      "memory": [
+        {"addr": "0x100d40ec", "u16": 0}
+      ],
+      "callees": {
+        "0x1008f840": {
+          "name": "Uncompress_guess",
+          "conv": "cdecl",
+          "args": ["ptr", "ignore", "ptr", "u32"],
+          "ret": 0,
+          "writes": [
+            {"arg": 1, "offset": 0, "hex": "04000000"}
+          ]
+        }
+      },
+      "expect": {"ret": 4}
+    },
+    {
+      "name": "base sixteen empty output",
+      "args": ["@dest", 20],
+      "memory": [
+        {"addr": "0x100d40ec", "u16": 16}
+      ],
+      "callees": {
+        "0x1008f840": {
+          "name": "Uncompress_guess",
+          "conv": "cdecl",
+          "args": ["ptr", "ignore", "ptr", "u32"],
+          "ret": 0,
+          "writes": [
+            {"arg": 1, "offset": 0, "hex": "00000000"}
+          ]
+        }
+      },
+      "expect": {"ret": 16}
+    },
+    {
+      "name": "uncompress fails",
+      "args": ["@dest", 20],
+      "callees": {
+        "0x1008f840": {
+          "name": "Uncompress_guess",
+          "conv": "cdecl",
+          "args": ["ptr", "ignore", "ptr", "u32"],
+          "ret": 1,
+          "writes": [
+            {"arg": 1, "offset": 0, "hex": "08000000"}
+          ]
+        }
+      },
+      "expect": {"ret": 20}
+    },
+    {
+      "name": "uncompress fails at base zero",
+      "args": ["@dest", 7],
+      "memory": [
+        {"addr": "0x100d40ec", "u16": 0}
+      ],
+      "callees": {
+        "0x1008f840": {
+          "name": "Uncompress_guess",
+          "conv": "cdecl",
+          "args": ["ptr", "ignore", "ptr", "u32"],
+          "ret": 1,
+          "writes": [
+            {"arg": 1, "offset": 0, "hex": "08000000"}
+          ]
+        }
+      },
+      "expect": {"ret": 7}
+    },
+    {
+      "name": "mode zero",
+      "args": ["@dest", 20],
+      "memory": [
+        {"addr": "@vt100bacc0", "offset": "0xc", "u8": 0}
+      ],
+      "expect": {"ret": 20}
+    },
+    {
+      "name": "mode two",
+      "args": ["@dest", 20],
+      "memory": [
+        {"addr": "@vt100bacc0", "offset": "0xc", "u8": 2}
+      ],
+      "expect": {"ret": 20}
+    },
+    {
+      "name": "mode 255 above zero limit",
+      "args": ["@dest", 20],
+      "memory": [
+        {"addr": "@vt100bacc0", "offset": "0xc", "u8": 255},
+        {"addr": "0x102e1d2c", "u32": 0}
+      ],
+      "expect": {"ret": 20}
+    },
+    {
+      "name": "mode 255 above one limit",
+      "args": ["@dest", 20],
+      "memory": [
+        {"addr": "@vt100bacc0", "offset": "0xc", "u8": 255},
+        {"addr": "0x102e1d2c", "u32": 1}
+      ],
+      "expect": {"ret": 20}
+    },
+    {
+      "name": "limit raises zero to one",
+      "args": ["@dest", 20],
+      "memory": [
+        {"addr": "@vt100bacc0", "offset": "0xc", "u8": 0},
+        {"addr": "0x102e1d2c", "u32": 1}
+      ],
+      "expect": {"ret": 20}
+    },
+    {
+      "name": "limit raises zero to two",
+      "args": ["@dest", 20],
+      "memory": [
+        {"addr": "@vt100bacc0", "offset": "0xc", "u8": 0},
+        {"addr": "0x102e1d2c", "u32": 2}
+      ],
+      "expect": {"ret": 20}
+    },
+    {
+      "name": "limit five",
+      "args": ["@dest", 20],
+      "memory": [
+        {"addr": "@vt100bacc0", "offset": "0xc", "u8": 0},
+        {"addr": "0x102e1d2c", "u32": 5}
+      ],
+      "expect": {"ret": 20}
+    },
+    {
+      "name": "field below limit",
+      "args": ["@dest", 20],
+      "memory": [
+        {"addr": "@vt100bacc0", "offset": "0xc", "u8": 11},
+        {"addr": "0x102e1d2c", "u32": 12}
+      ],
+      "expect": {"ret": 20}
+    },
+    {
+      "name": "field equal limit",
+      "args": ["@dest", 20],
+      "memory": [
+        {"addr": "@vt100bacc0", "offset": "0xc", "u8": 12},
+        {"addr": "0x102e1d2c", "u32": 12}
+      ],
+      "expect": {"ret": 20}
+    },
+    {
+      "name": "field above limit",
+      "args": ["@dest", 20],
+      "memory": [
+        {"addr": "@vt100bacc0", "offset": "0xc", "u8": 13},
+        {"addr": "0x102e1d2c", "u32": 12}
+      ],
+      "expect": {"ret": 20}
+    },
+    {
+      "name": "limit above field one",
+      "args": ["@dest", 20],
+      "memory": [
+        {"addr": "@vt100bacc0", "offset": "0xc", "u8": 1},
+        {"addr": "0x102e1d2c", "u32": 300}
+      ],
+      "expect": {"ret": 20}
+    },
+    {
+      "name": "negative limit",
+      "args": ["@dest", 20],
+      "memory": [
+        {"addr": "@vt100bacc0", "offset": "0xc", "u8": 2},
+        {"addr": "0x102e1d2c", "u32": 4294967295}
+      ],
+      "expect": {"ret": 20}
+    },
+    {
+      "name": "null dest",
+      "args": [0, 20],
+      "expect": {"ret": 20}
+    },
+    {
+      "name": "null dest mode zero",
+      "args": [0, 20],
+      "memory": [
+        {"addr": "@vt100bacc0", "offset": "0xc", "u8": 0}
+      ],
+      "expect": {"ret": 20}
+    },
+    {
+      "name": "negative size",
+      "args": ["@dest", -5],
+      "expect": {"ret": 20}
+    },
+    {
+      "name": "size zero base zero",
+      "args": ["@dest", 0],
+      "memory": [
+        {"addr": "0x100d40ec", "u16": 0}
+      ],
+      "expect": {"ret": 8}
+    },
+    {
+      "name": "large size",
+      "args": ["@dest", 2147483647],
+      "expect": {"ret": 20}
+    }
+  ],
+  "_survivors": [
+    "L5916: at mode_guess == g_minLevel_guess both sides of <= assign g_minLevel_guess, so < and <= are indistinguishable",
+    "L5923: the Uncompress stub always overwrites outLen, so the initial 2000000 and its +/-1 mutants are never observable"
+  ],
+  "fuzz": {
+    "seed": 101904,
+    "count": 150,
+    "args": [
+      {
+        "choices": [
+          0,
+          "@dest"
+        ]
+      },
+      {
+        "range": [
+          -16,
+          32
+        ]
+      }
+    ],
+    "memory": [
+      {
+        "addr": "@vt100bacc0",
+        "offset": "0xc",
+        "type": "u8",
+        "choices": [
+          0,
+          1,
+          2,
+          3,
+          127,
+          128,
+          255
+        ]
+      },
+      {
+        "addr": "0x102e1d2c",
+        "type": "int",
+        "choices": [
+          -1,
+          0,
+          1,
+          2,
+          127,
+          200,
+          300
+        ]
+      },
+      {
+        "addr": "0x100d40ec",
+        "type": "u16",
+        "choices": [
+          0,
+          1,
+          3,
+          4,
+          11,
+          12,
+          13,
+          16,
+          64
+        ]
+      }
+    ]
+  }
+}

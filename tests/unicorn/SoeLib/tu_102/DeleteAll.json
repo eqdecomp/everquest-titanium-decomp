@@ -1,0 +1,121 @@
+{
+  "function": "SectionMap102_guess::DeleteAll_guess",
+  "original": "0x10097be0",
+  "sources": [
+    "src/SoeLib/tu_102.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@map",
+  "args": [],
+  "ret": "void",
+  "objects": {
+    "map": {
+      "size": "0x48",
+      "fill": "random",
+      "init": [
+        {"offset": "0x3c", "u32": "@tbl"},
+        {"offset": "0x40", "u32": 6}
+      ]
+    },
+    "tbl": {
+      "size": "0x18",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@na"},
+        {"offset": "0x4", "u32": "@nb"},
+        {"offset": "0x8", "u32": 0},
+        {"offset": "0xc", "u32": "@nd"},
+        {"offset": "0x10", "u32": 0},
+        {"offset": "0x14", "u32": "@ne"}
+      ]
+    },
+    "na": {"size": "0xc", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@sa"}, {"offset": "0x4", "u32": 0}, {"offset": "0x8", "u32": 0}]},
+    "nb": {"size": "0xc", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@sb"}, {"offset": "0x4", "u32": 1}, {"offset": "0x8", "u32": "@nc"}]},
+    "nc": {"size": "0xc", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@sc"}, {"offset": "0x4", "u32": 2}, {"offset": "0x8", "u32": 0}]},
+    "nd": {"size": "0xc", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@sd"}, {"offset": "0x4", "u32": 3}, {"offset": "0x8", "u32": 0}]},
+    "ne": {"size": "0xc", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@se"}, {"offset": "0x4", "u32": 5}, {"offset": "0x8", "u32": 0}]},
+    "sa": {"size": "0x58", "fill": "random"},
+    "sb": {"size": "0x58", "fill": "random"},
+    "sc": {"size": "0x58", "fill": "random"},
+    "sd": {"size": "0x58", "fill": "random"},
+    "se": {"size": "0x58", "fill": "random"},
+    "s1": {"size": "0x8", "fill": "zero", "init": [{"offset": "0x0", "cstr": "aBz"}]},
+    "s0": {"size": "0x4", "fill": "zero"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10043910": {
+      "name": "CXStr::operator const char*",
+      "conv": "thiscall",
+      "args": [],
+      "ret": ["@s1", "@s0", "@s1"]
+    },
+    "0x1009bd71": {
+      "name": "_toupper",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": [65, 66, "0x7fffffff", 90, -5, 67]
+    },
+    "0x10097370": {
+      "name": "RemoveByKey",
+      "conv": "thiscall",
+      "args": ["ptr", "u32"],
+      "ret": 0
+    },
+    "0x100978d0": {
+      "name": "~NamedHashOwner",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x100989a1": {
+      "name": "_free",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {
+    "_toupper": "0x1009bd71"
+  },
+  "cases": [
+    {"name": "table walk: chain next, search found after gaps, search guard at end", "args": []},
+    {"name": "empty table count 0", "args": [], "memory": [{"addr": "@map", "offset": "0x40", "u32": 0}]},
+    {"name": "negative count", "args": [], "memory": [{"addr": "@map", "offset": "0x40", "u32": "0xfffffffe"}]},
+    {"name": "all buckets null", "args": [], "memory": [
+      {"addr": "@tbl", "offset": "0x0", "u32": 0}, {"addr": "@tbl", "offset": "0x4", "u32": 0},
+      {"addr": "@tbl", "offset": "0xc", "u32": 0}, {"addr": "@tbl", "offset": "0x14", "u32": 0}]},
+    {"name": "search runs out (count 5, last node at 3)", "args": [], "memory": [
+      {"addr": "@map", "offset": "0x40", "u32": 5}]},
+    {"name": "count 1: one node, search guard", "args": [], "memory": [
+      {"addr": "@map", "offset": "0x40", "u32": 1}]},
+    {"name": "first bucket empty, null section skips delete", "args": [], "memory": [
+      {"addr": "@tbl", "offset": "0x0", "u32": 0},
+      {"addr": "@nc", "offset": "0x0", "u32": 0}]},
+    {"name": "large ids keep their bucket (id = bucket + 6k)", "args": [], "memory": [
+      {"addr": "@na", "offset": "0x4", "u32": 36}, {"addr": "@nb", "offset": "0x4", "u32": "0xfffffffd"},
+      {"addr": "@nc", "offset": "0x4", "u32": 7}, {"addr": "@nd", "offset": "0x4", "u32": 9}]},
+    {"name": "all empty strings", "args": [], "callees": {
+      "0x10043910": {"name": "CXStr::operator const char*", "conv": "thiscall", "args": [], "ret": "@s0"}}}
+  ],
+  "fuzz": {
+    "seed": 621536,
+    "count": 120,
+    "args": [],
+    "memory": [
+      {"addr": "@map", "offset": "0x40", "type": "int", "choices": [0, 1, 3, 4, 5, 6, -1]},
+      {"addr": "@tbl", "offset": "0x0", "type": "ptr", "choices": [0, "@na"]},
+      {"addr": "@tbl", "offset": "0x4", "type": "ptr", "choices": [0, "@nb"]},
+      {"addr": "@tbl", "offset": "0x8", "type": "ptr", "choices": [0, "@nc"]},
+      {"addr": "@tbl", "offset": "0xc", "type": "ptr", "choices": [0, "@nd"]},
+      {"addr": "@tbl", "offset": "0x14", "type": "ptr", "choices": [0, "@ne"]},
+      {"addr": "@nb", "offset": "0x8", "type": "ptr", "choices": [0, "@nc"]},
+      {"addr": "@na", "offset": "0x0", "type": "ptr", "choices": [0, "@sa"]},
+      {"addr": "@s1", "type": "u8", "count": 3, "choices": [0, 1, 97, 128, 255]}
+    ]
+  }
+}

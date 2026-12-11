@@ -1,0 +1,184 @@
+{
+  "function": "WndOwner_guess::GenerateScreensFromXml_guess",
+  "original": "0x10015c20",
+  "sources": [
+    "src/eqmain/Login/tu_009.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@wndowner",
+  "args": [],
+  "ret": "bool",
+  "objects": {
+    "wndowner": {
+      "size": "0x80",
+      "fill": "random",
+      "init": [
+        {"offset": "0x48", "u32": "@xmllist"}
+      ]
+    },
+    "xmllist": {"size": "0x20", "fill": "random"},
+    "node1": {"size": "0x20", "fill": "random"},
+    "node2": {"size": "0x20", "fill": "random"},
+    "name1_obj": {"size": "0x4", "fill": "random", "init": [{"offset": "0", "u32": "@name1_rep"}]},
+    "name1_rep": {"size": "0x18", "fill": "random", "init": [{"offset": "0", "u32": 1}, {"offset": "0x8", "u32": 3}]},
+    "type1_obj": {"size": "0x4", "fill": "random", "init": [{"offset": "0", "u32": "@type1_rep"}]},
+    "type1_rep": {"size": "0x18", "fill": "random", "init": [{"offset": "0", "u32": 1}, {"offset": "0x8", "u32": 4}]},
+    "name2_obj": {"size": "0x4", "fill": "random", "init": [{"offset": "0", "u32": "@name2_rep"}]},
+    "name2_rep": {"size": "0x18", "fill": "random", "init": [{"offset": "0", "u32": 1}, {"offset": "0x8", "u32": 5}]},
+    "type2_obj": {"size": "0x4", "fill": "random", "init": [{"offset": "0", "u32": "@type2_rep"}]},
+    "type2_rep": {"size": "0x18", "fill": "random", "init": [{"offset": "0", "u32": 1}, {"offset": "0x8", "u32": 6}]},
+    "logname": {"size": "0x20", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "0x100d3200", "u32": 1},
+    {"addr": "0x100f1080", "u32": "@logname"},
+    {"addr": "@logname", "cstr": "LoginViewManager"}
+  ],
+  "rewrite_inline": ["??0CXStr@@QAE@ABU0@@Z"],
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@ABU0@@Z": null,
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "callees": {
+    "0x10021410": {"name": "XmlList_First", "conv": "thiscall", "args": [], "ret": "@node1"},
+    "0x10021440": {"name": "XmlList_Next", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10021150": {"name": "XmlNode_GetAttr", "conv": "thiscall", "args": ["ignore"], "ret": ["@name1_obj", "@type1_obj"]},
+    "0x10021300": {"name": "XmlNode_GetInt", "conv": "thiscall", "args": ["ignore"], "ret": 7},
+    "0x100433c0": {"name": "CXStr_ctor", "conv": "thiscall", "args": ["cstr"], "ret": "keep"},
+    "0x10043580": {"name": "CXStr_assign", "conv": "thiscall", "args": ["u32"], "passthrough": true},
+    "0x100432c0": {"name": "CXStr_FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x10015160": {"name": "WndOwner_Create", "conv": "thiscall", "args": ["u32", "u32", "int"], "ret": 1},
+    "0x1001d3a0": {"name": "WriteFatalLog", "conv": "cdecl", "args": ["ptr", "cstr", "cstr"], "varargs": "printf"},
+    "0x10099a2e": {"name": "exit", "conv": "cdecl", "args": ["int"], "noreturn": true}
+  },
+  "cases": [
+    {
+      "name": "null_list",
+      "args": [],
+      "memory": [{"addr": "@wndowner", "offset": "0x48", "u32": 0}],
+      "expect": {"ret": false}
+    },
+    {
+      "name": "empty_list",
+      "args": [],
+      "callees": {
+        "0x10021410": {"name": "XmlList_First", "conv": "thiscall", "args": [], "ret": 0}
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "typical_create",
+      "args": [],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "name_null_pointer",
+      "args": [],
+      "memory": [{"addr": "@name1_obj", "offset": "0", "u32": 0}],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "name_length_zero",
+      "args": [],
+      "memory": [{"addr": "@name1_rep", "offset": "0x8", "u32": 0}],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "type_null_pointer",
+      "args": [],
+      "memory": [{"addr": "@type1_obj", "offset": "0", "u32": 0}],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "type_length_zero",
+      "args": [],
+      "memory": [{"addr": "@type1_rep", "offset": "0x8", "u32": 0}],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "view_type_zero_skips_create",
+      "args": [],
+      "memory": [{"addr": "0x100d3200", "u32": 0}],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "view_type_two_exits",
+      "args": [],
+      "memory": [{"addr": "0x100d3200", "u32": 2}]
+    },
+    {
+      "name": "view_type_minus_one_exits",
+      "args": [],
+      "memory": [{"addr": "0x100d3200", "u32": "0xffffffff"}]
+    },
+    {
+      "name": "view_type_two_but_name_empty_no_error",
+      "args": [],
+      "memory": [
+        {"addr": "0x100d3200", "u32": 2},
+        {"addr": "@name1_obj", "offset": "0", "u32": 0}
+      ],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "two_nodes_both_created",
+      "args": [],
+      "callees": {
+        "0x10021410": {"name": "XmlList_First", "conv": "thiscall", "args": [], "ret": "@node1"},
+        "0x10021440": {"name": "XmlList_Next", "conv": "thiscall", "args": [], "ret": ["@node2", 0]},
+        "0x10021150": {"name": "XmlNode_GetAttr", "conv": "thiscall", "args": ["ignore"], "ret": ["@name1_obj", "@type1_obj", "@name2_obj", "@type2_obj"]},
+        "0x10021300": {"name": "XmlNode_GetInt", "conv": "thiscall", "args": ["ignore"], "ret": [7, 9]}
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "two_nodes_second_name_null",
+      "args": [],
+      "callees": {
+        "0x10021410": {"name": "XmlList_First", "conv": "thiscall", "args": [], "ret": "@node1"},
+        "0x10021440": {"name": "XmlList_Next", "conv": "thiscall", "args": [], "ret": ["@node2", 0]},
+        "0x10021150": {"name": "XmlNode_GetAttr", "conv": "thiscall", "args": ["ignore"], "ret": ["@name1_obj", "@type1_obj", "@name2_obj", "@type2_obj"]},
+        "0x10021300": {"name": "XmlNode_GetInt", "conv": "thiscall", "args": ["ignore"], "ret": [7, 9]}
+      },
+      "memory": [{"addr": "@name2_obj", "offset": "0", "u32": 0}],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "two_nodes_first_skipped",
+      "args": [],
+      "callees": {
+        "0x10021410": {"name": "XmlList_First", "conv": "thiscall", "args": [], "ret": "@node1"},
+        "0x10021440": {"name": "XmlList_Next", "conv": "thiscall", "args": [], "ret": ["@node2", 0]},
+        "0x10021150": {"name": "XmlNode_GetAttr", "conv": "thiscall", "args": ["ignore"], "ret": ["@name1_obj", "@type1_obj", "@name2_obj", "@type2_obj"]},
+        "0x10021300": {"name": "XmlNode_GetInt", "conv": "thiscall", "args": ["ignore"], "ret": [7, 9]}
+      },
+      "memory": [{"addr": "@name1_obj", "offset": "0", "u32": 0}],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "two_nodes_view_flips_to_two_on_first_create",
+      "args": [],
+      "callees": {
+        "0x10021410": {"name": "XmlList_First", "conv": "thiscall", "args": [], "ret": "@node1"},
+        "0x10021440": {"name": "XmlList_Next", "conv": "thiscall", "args": [], "ret": ["@node2", 0]},
+        "0x10021150": {"name": "XmlNode_GetAttr", "conv": "thiscall", "args": ["ignore"], "ret": ["@name1_obj", "@type1_obj", "@name2_obj", "@type2_obj"]},
+        "0x10021300": {"name": "XmlNode_GetInt", "conv": "thiscall", "args": ["ignore"], "ret": [7, 9]},
+        "0x10015160": {"name": "WndOwner_Create", "conv": "thiscall", "args": ["u32", "u32", "int"], "ret": 1, "writes": [{"addr": "0x100d3200", "hex": "02000000", "call": 0}]}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 20241120,
+    "count": 200,
+    "args": [],
+    "memory": [
+      {"addr": "@wndowner", "offset": "0x48", "type": "ptr", "choices": [0, "@xmllist"]},
+      {"addr": "0x100d3200", "type": "int", "choices": [0, 1, 1, 2, -1]},
+      {"addr": "@name1_obj", "offset": "0", "type": "ptr", "choices": [0, "@name1_rep"]},
+      {"addr": "@name1_rep", "offset": "0x8", "type": "int", "choices": [0, 1, 3]},
+      {"addr": "@type1_obj", "offset": "0", "type": "ptr", "choices": [0, "@type1_rep"]},
+      {"addr": "@type1_rep", "offset": "0x8", "type": "int", "choices": [0, 2]}
+    ]
+  }
+}

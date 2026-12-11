@@ -1,0 +1,251 @@
+{
+  "function": "SuiteReaderRef577_guess::Read_guess",
+  "original": "0x00577b00",
+  "sources": [
+    "src/SoeLib/tu_g109_CXWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@ref",
+  "args": [
+    {
+      "name": "dest_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "count_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "int",
+  "max_insns": 5000000,
+  "_ignore_writes_why": "trace file slots hold a pointer to each image's own packfs.cpp literal; the line slots and the count stay compared",
+  "ignore_writes": [["0x0099cc50", "0x0099cc54"], ["0x0099cc58", "0x0099cc5c"], ["0x0099cc60", "0x0099cc64"],
+                    ["0x0099cc68", "0x0099cc6c"], ["0x0099cc70", "0x0099cc74"], ["0x0099cc78", "0x0099cc7c"],
+                    ["0x0099cc80", "0x0099cc84"], ["0x0099cc88", "0x0099cc8c"], ["0x0099cc90", "0x0099cc94"],
+                    ["0x0099ce40", "0x0099ce44"], ["0x0099ce48", "0x0099ce4c"]],
+  "objects": {
+    "ref": {
+      "size": "0x4",
+      "init": [{"offset": 0, "u32": "@reader"}]
+    },
+    "reader": {
+      "size": "0x10100",
+      "fill": "random",
+      "init": [
+        {"offset": 0, "u32": "@vtbl"},
+        {"offset": "0x10008", "u32": "0x1000"},
+        {"offset": "0x1000c", "u32": "0x10"},
+        {"offset": "0x10010", "u32": "0x100"},
+        {"offset": "0x10018", "u32": "@nameobj"}
+      ]
+    },
+    "vtbl": {
+      "size": "0x4",
+      "init": [{"offset": 0, "u32": "@fn_next"}]
+    },
+    "nameobj": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": 8, "u32": "@name"},
+        {"offset": "0xc", "u32": 8}
+      ]
+    },
+    "name": {
+      "size": "0x10",
+      "init": [{"offset": 0, "cstr": "pack.pfs"}]
+    },
+    "fn_next": {
+      "size": "0x10"
+    },
+    "dest": {
+      "size": "0x20000",
+      "fill": "random"
+    }
+  },
+  "memory": [
+    {"addr": "0x0099ce70", "u8": 1},
+    {"addr": "0x0099ce50", "u32": 5},
+    {"addr": "0x0099cc50", "size": 512, "fill": "zero"}
+  ],
+  "callees": {
+    "@fn_next": {
+      "name": "NextBlock",
+      "conv": "thiscall",
+      "args": [],
+      "ret": [8193, 65537, 8192, 65536]
+    },
+    "0x00577560": {
+      "name": "SuiteError577_guess",
+      "conv": "cdecl",
+      "args": [
+        "bool",
+        "cstr",
+        "ptr"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "size equals taken: nothing to read",
+      "args": ["@dest", 16],
+      "memory": [{"addr": "@reader", "offset": "0x10008", "u32": "0x10"}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "size equals taken, negative count",
+      "args": ["@dest", -1],
+      "memory": [{"addr": "@reader", "offset": "0x10008", "u32": "0x10"}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "size below taken",
+      "args": ["@dest", 16],
+      "memory": [{"addr": "@reader", "offset": "0x10008", "u32": "0x8"}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "size one above taken",
+      "args": ["@dest", 16],
+      "memory": [{"addr": "@reader", "offset": "0x10008", "u32": "0x11"}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "count zero",
+      "args": ["@dest", 0],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "big, fits in buffer",
+      "args": ["@dest", 64],
+      "expect": {"ret": 64}
+    },
+    {
+      "name": "count clamped to avail",
+      "args": ["@dest", 256],
+      "memory": [{"addr": "@reader", "offset": "0x10008", "u32": "0x40"}],
+      "expect": {"ret": 48}
+    },
+    {
+      "name": "count equals avail",
+      "args": ["@dest", 48],
+      "memory": [{"addr": "@reader", "offset": "0x10008", "u32": "0x40"}],
+      "expect": {"ret": 48}
+    },
+    {
+      "name": "small, count equals space",
+      "args": ["@dest", 16],
+      "memory": [{"addr": "0x0099ce70", "u8": 0},
+                 {"addr": "@reader", "offset": "0x10010", "u32": "0x1ff0"}],
+      "expect": {"ret": 16}
+    },
+    {
+      "name": "small, crosses buffer end, ret 0x2001",
+      "args": ["@dest", 48],
+      "memory": [{"addr": "0x0099ce70", "u8": 0},
+                 {"addr": "@reader", "offset": "0x10010", "u32": "0x1ff0"}],
+      "expect": {"ret": 48}
+    },
+    {
+      "name": "small, three refills",
+      "args": ["@dest", "0x4010"],
+      "memory": [{"addr": "0x0099ce70", "u8": 0},
+                 {"addr": "@reader", "offset": "0x10008", "u32": "0x20000"},
+                 {"addr": "@reader", "offset": "0x10010", "u32": "0x1ff8"}],
+      "expect": {"ret": "0x4010"}
+    },
+    {
+      "name": "big, two refills",
+      "args": ["@dest", "0x10010"],
+      "memory": [{"addr": "@reader", "offset": "0x10008", "u32": "0x20000"},
+                 {"addr": "@reader", "offset": "0x10010", "u32": "0xfff8"}],
+      "expect": {"ret": "0x10010"}
+    },
+    {
+      "name": "big, crosses end, null name object",
+      "args": ["@dest", 32],
+      "memory": [{"addr": "@reader", "offset": "0x10010", "u32": "0xfff8"},
+                 {"addr": "@reader", "offset": "0x10018", "u32": 0}]
+    },
+    {
+      "name": "big, crosses end, empty name",
+      "args": ["@dest", 32],
+      "memory": [{"addr": "@reader", "offset": "0x10010", "u32": "0xfff8"},
+                 {"addr": "@nameobj", "offset": "0xc", "u32": 0}]
+    },
+    {
+      "name": "big, trace full",
+      "args": ["@dest", 32],
+      "memory": [{"addr": "@reader", "offset": "0x10010", "u32": "0xfff8"},
+                 {"addr": "0x0099ce50", "u32": "0x40"}]
+    },
+    {
+      "name": "big, trace last slot",
+      "args": ["@dest", 32],
+      "memory": [{"addr": "@reader", "offset": "0x10010", "u32": "0xfff8"},
+                 {"addr": "0x0099ce50", "u32": "0x3f"}]
+    },
+    {
+      "name": "small, null name object",
+      "args": ["@dest", 32],
+      "memory": [{"addr": "0x0099ce70", "u8": 0},
+                 {"addr": "@reader", "offset": "0x10010", "u32": "0x1ff8"},
+                 {"addr": "@reader", "offset": "0x10018", "u32": 0}]
+    },
+    {
+      "name": "small, empty name",
+      "args": ["@dest", 32],
+      "memory": [{"addr": "0x0099ce70", "u8": 0},
+                 {"addr": "@reader", "offset": "0x10010", "u32": "0x1ff8"},
+                 {"addr": "@nameobj", "offset": "0xc", "u32": 0}]
+    },
+    {
+      "name": "small, trace full",
+      "args": ["@dest", 32],
+      "memory": [{"addr": "0x0099ce70", "u8": 0},
+                 {"addr": "@reader", "offset": "0x10010", "u32": "0x1ff8"},
+                 {"addr": "0x0099ce50", "u32": "0x40"}]
+    },
+    {
+      "name": "small, trace last slot",
+      "args": ["@dest", 32],
+      "memory": [{"addr": "0x0099ce70", "u8": 0},
+                 {"addr": "@reader", "offset": "0x10010", "u32": "0x1ff8"},
+                 {"addr": "0x0099ce50", "u32": "0x3f"}]
+    },
+    {
+      "name": "mode 2 counts as small, cursor at limit",
+      "args": ["@dest", 16],
+      "memory": [{"addr": "0x0099ce70", "u8": 2},
+                 {"addr": "@reader", "offset": "0x10010", "u32": "0x2000"}],
+      "expect": {"ret": 16}
+    },
+    {
+      "name": "big, cursor at limit",
+      "args": ["@dest", 16],
+      "memory": [{"addr": "@reader", "offset": "0x10010", "u32": "0x10000"}],
+      "expect": {"ret": 16}
+    }
+  ],
+  "fuzz": {
+    "seed": 5733120,
+    "count": 150,
+    "args": [
+      {
+        "choices": [
+          "@dest"
+        ]
+      },
+      {"range": [0, 160]}
+    ],
+    "memory": [
+      {"addr": "0x0099ce70", "type": "u8", "choices": [0, 1, 2]},
+      {"addr": "0x0099ce50", "type": "u32", "choices": [0, 5, 63, 64, 65]},
+      {"addr": "@reader", "offset": "0x10008", "type": "u32", "choices": [0, 16, 32, 64, 4096, 131072]},
+      {"addr": "@reader", "offset": "0x1000c", "type": "u32", "range": [0, 64]},
+      {"addr": "@reader", "offset": "0x10010", "type": "u32", "choices": [0, 256, 8176, 8191, 8192, 65520, 65535, 65536]},
+      {"addr": "@reader", "offset": "0x10018", "type": "u32", "choices": ["@nameobj", 0]},
+      {"addr": "@nameobj", "offset": "0xc", "type": "u32", "choices": [0, 1, 8]}
+    ]
+  }
+}

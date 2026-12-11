@@ -1,0 +1,287 @@
+{
+  "function": "Vt100BAD28_guess::Receive_guess",
+  "original": "0x1001ccc0",
+  "sources": [
+    "src/eqmain/Login/tu_013.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@vt100bad28",
+  "args": [
+    {
+      "name": "kind_guess",
+      "type": "int"
+    },
+    {
+      "name": "data_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "length_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "vt100bad28": {
+      "size": "0x434",
+      "fill": "zero"
+    },
+    "data": {
+      "size": "0x400",
+      "fill": "zero"
+    },
+    "listener": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {
+          "offset": 0,
+          "u32": "@listenervtbl"
+        }
+      ]
+    },
+    "listenervtbl": {
+      "size": "0xc",
+      "fill": "random",
+      "init": [
+        {
+          "offset": 0,
+          "u32": "@fn_connected"
+        },
+        {
+          "offset": 4,
+          "u32": "@fn_info"
+        },
+        {
+          "offset": 8,
+          "u32": "@fn_message"
+        }
+      ]
+    },
+    "fn_connected": {
+      "size": "4",
+      "fill": "zero"
+    },
+    "fn_info": {
+      "size": "4",
+      "fill": "zero"
+    },
+    "fn_message": {
+      "size": "4",
+      "fill": "zero"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x1001cc40": {
+      "name": "Vt100BAD28_guess::SendAll_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "@fn_connected": {
+      "name": "LoginListener_guess::Connected_guess",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ],
+      "ret": 0
+    },
+    "@fn_info": {
+      "name": "LoginListener_guess::Info_guess",
+      "conv": "thiscall",
+      "args": [
+        "int",
+        "int",
+        "cstr",
+        "cstr",
+        "int",
+        "cstr"
+      ],
+      "ret": 0
+    },
+    "@fn_message": {
+      "name": "LoginListener_guess::Message_guess",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "connected_flag0",
+      "args": [0, "@data", 8],
+      "memory": [
+        {"addr": "@vt100bad28", "offset": "0x04", "u32": "@listener"},
+        {"addr": "@data", "offset": 0, "u8": 1},
+        {"addr": "@data", "offset": 1, "u8": 0}
+      ]
+    },
+    {
+      "name": "connected_flag1",
+      "args": [1, "@data", 8],
+      "memory": [
+        {"addr": "@vt100bad28", "offset": "0x04", "u32": "@listener"},
+        {"addr": "@data", "offset": 0, "u8": 1},
+        {"addr": "@data", "offset": 1, "u8": 1}
+      ]
+    },
+    {
+      "name": "connected_flag2",
+      "args": [2, "@data", 8],
+      "memory": [
+        {"addr": "@vt100bad28", "offset": "0x04", "u32": "@listener"},
+        {"addr": "@data", "offset": 0, "u8": 1},
+        {"addr": "@data", "offset": 1, "u8": 2}
+      ]
+    },
+    {
+      "name": "connected_flag0_nolistener",
+      "args": [3, "@data", 8],
+      "memory": [
+        {"addr": "@data", "offset": 0, "u8": 1},
+        {"addr": "@data", "offset": 1, "u8": 0}
+      ]
+    },
+    {
+      "name": "connected_flag255_nolistener",
+      "args": [4, "@data", 8],
+      "memory": [
+        {"addr": "@data", "offset": 0, "u8": 1},
+        {"addr": "@data", "offset": 1, "u8": 255}
+      ]
+    },
+    {
+      "name": "info",
+      "args": [5, "@data", 24],
+      "memory": [
+        {"addr": "@vt100bad28", "offset": "0x04", "u32": "@listener"},
+        {"addr": "@data", "offset": 0, "u8": 2},
+        {"addr": "@data", "offset": 1, "hex": "01020304"},
+        {"addr": "@data", "offset": 5, "hex": "05060708"},
+        {"addr": "@data", "offset": 9, "hex": "090a0b0c"},
+        {"addr": "@data", "offset": 13, "cstr": "abc"},
+        {"addr": "@data", "offset": 17, "cstr": "de"},
+        {"addr": "@data", "offset": 20, "cstr": "fg"}
+      ]
+    },
+    {
+      "name": "info_empty_strings",
+      "args": [6, "@data", 24],
+      "memory": [
+        {"addr": "@vt100bad28", "offset": "0x04", "u32": "@listener"},
+        {"addr": "@data", "offset": 0, "u8": 2}
+      ]
+    },
+    {
+      "name": "info_nolistener",
+      "args": [7, "@data", 24],
+      "memory": [
+        {"addr": "@data", "offset": 0, "u8": 2},
+        {"addr": "@data", "offset": 1, "hex": "ffffffff"}
+      ]
+    },
+    {
+      "name": "info_long_strings",
+      "args": [8, "@data", 256],
+      "memory": [
+        {"addr": "@vt100bad28", "offset": "0x04", "u32": "@listener"},
+        {"addr": "@data", "offset": 0, "u8": 2},
+        {"addr": "@data", "offset": 1, "hex": "10203040"},
+        {"addr": "@data", "offset": 5, "hex": "50607080"},
+        {"addr": "@data", "offset": 9, "hex": "90a0b0c0"},
+        {"addr": "@data", "offset": 13, "cstr": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},
+        {"addr": "@data", "offset": 114, "cstr": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"},
+        {"addr": "@data", "offset": 165, "cstr": "CCCC"}
+      ]
+    },
+    {
+      "name": "message",
+      "args": [9, "@data", 16],
+      "memory": [
+        {"addr": "@vt100bad28", "offset": "0x04", "u32": "@listener"},
+        {"addr": "@data", "offset": 0, "u8": 3},
+        {"addr": "@data", "offset": 1, "cstr": "hello"}
+      ]
+    },
+    {
+      "name": "message_nolistener",
+      "args": [10, "@data", 16],
+      "memory": [
+        {"addr": "@data", "offset": 0, "u8": 3},
+        {"addr": "@data", "offset": 1, "cstr": "hello"}
+      ]
+    },
+    {
+      "name": "type_zero",
+      "args": [11, "@data", 4],
+      "memory": [
+        {"addr": "@vt100bad28", "offset": "0x04", "u32": "@listener"},
+        {"addr": "@data", "offset": 0, "u8": 0}
+      ]
+    },
+    {
+      "name": "type_other",
+      "args": [12, "@data", 4],
+      "memory": [
+        {"addr": "@data", "offset": 0, "u8": 4}
+      ]
+    },
+    {
+      "name": "type_255",
+      "args": [13, "@data", 4],
+      "memory": [
+        {"addr": "@data", "offset": 0, "u8": 255}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 117952,
+    "count": 150,
+    "args": [
+      {
+        "range": [-8, 64]
+      },
+      {
+        "choices": [
+          "@data"
+        ]
+      },
+      {
+        "range": [-8, 64]
+      }
+    ],
+    "memory": [
+      {
+        "addr": "@data",
+        "offset": 0,
+        "type": "u8",
+        "choices": [0, 1, 2, 3, 4, 6, 255]
+      },
+      {
+        "addr": "@data",
+        "offset": 1,
+        "size": 12
+      },
+      {
+        "addr": "@data",
+        "offset": 13,
+        "size": 100
+      },
+      {
+        "addr": "@vt100bad28",
+        "offset": "0x04",
+        "type": "ptr",
+        "choices": [0, "@listener"]
+      },
+      {
+        "addr": "@vt100bad28",
+        "offset": "0x0c",
+        "type": "u8",
+        "choices": [0, 1, 2, 255]
+      }
+    ]
+  }
+}

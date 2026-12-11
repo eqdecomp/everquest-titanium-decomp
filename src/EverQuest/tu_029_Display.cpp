@@ -1954,7 +1954,7 @@ int __cdecl FindSpawnByActor_guess(int value);
 
 #define g_playerOwner_436039_guess EQ_GLOBAL(EQPlayer*, 0x00905CF8)
 #define g_localPlayer_436039_guess EQ_GLOBAL(EQPlayer*, 0x00905CE4)
-#define g_clock_436039_guess EQ_GLOBAL(CDisplay_guess*, 0x00905D24)
+#define pinstCDisplay EQ_GLOBAL(CDisplay_guess*, 0x00905D24)
 #define g_statusFlag_436039_guess EQ_GLOBAL(int, 0x00923884)
 
 // EXTERNAL: TITANIUM 0x004BFE0F FUN_004bfe0f_guess
@@ -1969,7 +1969,7 @@ bool __cdecl ProcessPlayerPhysics_guess(EQPlayer* player, int value_guess) {
         player == ((ActorInfo436039_guess*)g_playerOwner_436039_guess->pActorInfo)->value_0158_guess) {
         return false;
     }
-    if ((unsigned int)(g_clock_436039_guess->frameTime_0148_guess -
+    if ((unsigned int)(pinstCDisplay->frameTime_0148_guess -
             ((ActorInfo436039_guess*)player->pActorInfo)->lastUpdateTime_0ebc_guess) > 12000) {
         if (player->Type >= 1 && player->SpeedRun == 0.0f) {
             if (player->SpeedZ == 0.0f) {
@@ -4246,30 +4246,30 @@ struct ApplyManagerState_guess {
     int value_0084_guess;
 };
 
-#define g_cleanup_00850CBC_guess EQ_GLOBAL(CleanupService_guess*, 0x00850CBC)
+#define pinstCContainerMgr_guess EQ_GLOBAL(CleanupService_guess*, 0x00850CBC)
 #define g_cleanup_00850C38_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C38)
-#define g_cleanup_00850C34_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C34)
-#define g_cleanup_00850C30_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C30)
-#define g_cleanup_00850C2C_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C2C)
-#define g_cleanup_0099D414_guess EQ_GLOBAL(CleanupService_guess*, 0x0099D414)
-#define g_cleanup_009917E4_guess EQ_GLOBAL(CleanupService_guess*, 0x009917E4)
-#define g_cleanup_00850C18_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C18)
-#define g_cleanup_00850C1C_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C1C)
-#define g_cleanup_00991B88_guess EQ_GLOBAL(CleanupService_guess*, 0x00991B88)
+#define pinstCInventoryWnd_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C34)
+#define pinstCSpellBookWnd_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C30)
+#define pinstCCastSpellWnd_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C2C)
+#define pinstCContextMenuManager_guess EQ_GLOBAL(CleanupService_guess*, 0x0099D414)
+#define pinstCChatManager_guess EQ_GLOBAL(CleanupService_guess*, 0x009917E4)
+#define pinstCBuffWindowNORMAL_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C18)
+#define pinstCBuffWindowSHORT_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C1C)
+#define pinstCItemDisplayManager_guess EQ_GLOBAL(CleanupService_guess*, 0x00991B88)
 #define g_cleanup_00991E44_guess EQ_GLOBAL(CleanupService_guess*, 0x00991E44)
 #define g_cleanup_00850BE0_guess EQ_GLOBAL(CleanupService_guess*, 0x00850BE0)
-#define g_cleanup_00991A74_guess EQ_GLOBAL(CleanupService_guess*, 0x00991A74)
-#define g_cleanup_00850C08_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C08)
+#define pinstCGroupWnd_guess EQ_GLOBAL(CleanupService_guess*, 0x00991A74)
+#define pinstCTargetWnd_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C08)
 #define g_cleanupTargets_guess EQ_ARRAY(CleanupService_guess*, 0x00991AE4)
-#define g_cleanup_00850C10_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C10)
-#define g_cleanup_00850BA0_guess EQ_GLOBAL(CleanupService_guess*, 0x00850BA0)
-#define g_cleanup_00850C44_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C44)
-#define g_cleanup_00850C48_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C48)
-#define g_cleanup_00850C54_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C54)
-#define g_cleanup_00850C88_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C88)
+#define pinstCPlayerWnd_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C10)
+#define pinstCFacePick_guess EQ_GLOBAL(CleanupService_guess*, 0x00850BA0)
+#define pinstCActionsWnd_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C44)
+#define pinstCCombatAbilityWnd_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C48)
+#define pinstCSelectorWnd_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C54)
+#define pinstCCompassWnd_guess EQ_GLOBAL(CleanupService_guess*, 0x00850C88)
 #define g_cleanup_00850CA0_guess EQ_GLOBAL(CleanupService_guess*, 0x00850CA0)
 #define g_cleanup_0079C148_guess EQ_GLOBAL(CleanupService_guess*, 0x0079C148)
-#define g_cleanup_0099283C_guess EQ_GLOBAL(CleanupService_guess*, 0x0099283C)
+#define pinstCTaskTemplateSelectWnd_guess EQ_GLOBAL(CleanupService_guess*, 0x0099283C)
 #define g_cleanupByte_guess EQ_GLOBAL(unsigned char, 0x00991680)
 #define g_cleanupApplyManager_guess EQ_GLOBAL(ApplyManagerState_guess*, 0x0099D3EC)
 
@@ -4283,8 +4283,8 @@ struct ApplyManagerState_guess {
 // FUNCTION: TITANIUM 0x00437BCD
 // @early-stop: budget, diff ndiff=3
 void CDisplay_guess::DeactivateMainUI_guess() {
-    if (g_cleanup_00850CBC_guess != 0) {
-        g_cleanup_00850CBC_guess->Help_guess();
+    if (pinstCContainerMgr_guess != 0) {
+        pinstCContainerMgr_guess->Help_guess();
     }
     CLEANUP_DEACTIVATE_GUESS(pinstCSocialEditWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCInspectWnd_guess)
@@ -4307,19 +4307,19 @@ void CDisplay_guess::DeactivateMainUI_guess() {
     if (g_cleanup_00850C38_guess != 0) {
         g_cleanup_00850C38_guess->CloseBank_guess(0);
     }
-    CLEANUP_DEACTIVATE_GUESS(g_cleanup_00850C34_guess)
-    CLEANUP_DEACTIVATE_GUESS(g_cleanup_00850C30_guess)
-    CLEANUP_DEACTIVATE_GUESS(g_cleanup_00850C2C_guess)
+    CLEANUP_DEACTIVATE_GUESS(pinstCInventoryWnd_guess)
+    CLEANUP_DEACTIVATE_GUESS(pinstCSpellBookWnd_guess)
+    CLEANUP_DEACTIVATE_GUESS(pinstCCastSpellWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCCastingWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCCursorAttachment_guess)
-    CLEANUP_DEACTIVATE_GUESS(g_cleanup_0099D414_guess)
-    if (g_cleanup_009917E4_guess != 0) {
-        g_cleanup_009917E4_guess->FUN_004f21d6_guess();
+    CLEANUP_DEACTIVATE_GUESS(pinstCContextMenuManager_guess)
+    if (pinstCChatManager_guess != 0) {
+        pinstCChatManager_guess->FUN_004f21d6_guess();
     }
-    CLEANUP_DEACTIVATE_GUESS(g_cleanup_00850C18_guess)
-    CLEANUP_DEACTIVATE_GUESS(g_cleanup_00850C1C_guess)
-    if (g_cleanup_00991B88_guess != 0) {
-        g_cleanup_00991B88_guess->CloseAllItemDisplays_guess();
+    CLEANUP_DEACTIVATE_GUESS(pinstCBuffWindowNORMAL_guess)
+    CLEANUP_DEACTIVATE_GUESS(pinstCBuffWindowSHORT_guess)
+    if (pinstCItemDisplayManager_guess != 0) {
+        pinstCItemDisplayManager_guess->CloseAllItemDisplays_guess();
     }
     if (g_cleanup_00991E44_guess != 0) {
         g_cleanup_00991E44_guess->ExpireAll_guess();
@@ -4341,7 +4341,7 @@ void CDisplay_guess::DeactivateMainUI_guess() {
     CLEANUP_DEACTIVATE_GUESS(pinstCSkillsSelectWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCCombatSkillSelectWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCAAWnd_guess)
-    CLEANUP_DEACTIVATE_GUESS(g_cleanup_00991A74_guess)
+    CLEANUP_DEACTIVATE_GUESS(pinstCGroupWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCGroupSearchWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCGroupSearchFiltersWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCRaidWnd_guess)
@@ -4350,23 +4350,23 @@ void CDisplay_guess::DeactivateMainUI_guess() {
     CLEANUP_DEACTIVATE_GUESS(pinstCMapViewWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCMapToolbarWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCEditLabelWnd_guess)
-    CLEANUP_DEACTIVATE_GUESS(g_cleanup_00850C08_guess)
+    CLEANUP_DEACTIVATE_GUESS(pinstCTargetWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCColorPickerWnd_guess)
     CleanupService_guess** entry_guess = g_cleanupTargets_guess;
     do {
         CLEANUP_DEACTIVATE_GUESS(*entry_guess)
         ++entry_guess;
     } while ((int)entry_guess < (int)(g_cleanupTargets_guess + 4));
-    CLEANUP_DEACTIVATE_GUESS(g_cleanup_00850C10_guess)
+    CLEANUP_DEACTIVATE_GUESS(pinstCPlayerWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCEQMainWnd_guess)
-    CLEANUP_DEACTIVATE_GUESS(g_cleanup_00850BA0_guess)
+    CLEANUP_DEACTIVATE_GUESS(pinstCFacePick_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCQuantityWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCTextEntryWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCFileSelectionWnd_guess)
-    CLEANUP_DEACTIVATE_GUESS(g_cleanup_00850C44_guess)
-    CLEANUP_DEACTIVATE_GUESS(g_cleanup_00850C48_guess)
-    CLEANUP_DEACTIVATE_GUESS(g_cleanup_00850C54_guess)
-    CLEANUP_DEACTIVATE_GUESS(g_cleanup_00850C88_guess)
+    CLEANUP_DEACTIVATE_GUESS(pinstCActionsWnd_guess)
+    CLEANUP_DEACTIVATE_GUESS(pinstCCombatAbilityWnd_guess)
+    CLEANUP_DEACTIVATE_GUESS(pinstCSelectorWnd_guess)
+    CLEANUP_DEACTIVATE_GUESS(pinstCCompassWnd_guess)
     if (pinstCJournalNPCWnd_guess != 0) {
         pinstCJournalNPCWnd_guess->SaveJournal_guess();
         pinstCJournalNPCWnd_guess->Deactivate();
@@ -4407,7 +4407,7 @@ void CDisplay_guess::DeactivateMainUI_guess() {
     CLEANUP_DEACTIVATE_GUESS(pinstCTributeMasterWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCGuildTributeMasterWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCServerListWnd_guess)
-    CLEANUP_DEACTIVATE_GUESS(g_cleanup_0099283C_guess)
+    CLEANUP_DEACTIVATE_GUESS(pinstCTaskTemplateSelectWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCProgressionSelectionWnd_guess)
     CLEANUP_DEACTIVATE_GUESS(pinstCAvaZoneWnd_guess)
     g_cleanupApplyManager_guess->value_0084_guess = 0;
@@ -6037,7 +6037,7 @@ struct Named0043BA81_guess {
 #define g_indexTable0043BA81_guess EQ_GLOBAL(EntryTable0043BA81_guess*, 0x00905CC0)
 #define g_index0043BA81_guess EQ_GLOBAL(int, 0x00924470)
 #define g_container0043BA81_guess EQ_GLOBAL(Container0043BA81_guess*, 0x009917E4)
-#define g_counted0043BA81_guess EQ_GLOBAL(Counted0043BA81_guess, 0x0095D3C4)
+#define g_pendingChat_guess EQ_GLOBAL(Counted0043BA81_guess, 0x0095D3C4)
 #define g_pc0043BA81_guess EQ_GLOBAL(EQ_PC*, 0x00905D00)
 #define g_charFlags0043BA81_guess EQ_GLOBAL(CharFlags0043BA81_guess*, 0x00905D00)
 #define g_ui0043BA81_guess EQ_GLOBAL(Ui0043BA81_guess*, 0x0099D3EC)
@@ -6336,14 +6336,14 @@ void CDisplay_guess::ActivateMainUI_guess(char refresh) {
         g_flag0043BA81_guess = 0;
     }
     if (g_container0043BA81_guess != 0) {
-        for (int i = 0; i < g_counted0043BA81_guess.count_0000_guess; ++i) {
-            int* item = g_counted0043BA81_guess.Read_guess(i);
+        for (int i = 0; i < g_pendingChat_guess.count_0000_guess; ++i) {
+            int* item = g_pendingChat_guess.Read_guess(i);
             if (*item != 0) {
                 g_container0043BA81_guess->FUN_004f2f8a_guess(Text0043BA81_guess((const char*)*item),
                     ((Named0043BA81_guess*)*item)->value_0800_guess);
             }
         }
-        g_counted0043BA81_guess.FUN_0050f3f6_guess();
+        g_pendingChat_guess.FUN_0050f3f6_guess();
     }
 }
 
@@ -6381,7 +6381,7 @@ struct CleanupNode0043C20C_guess {
 };
 
 #define g_cleanupNode0043C1D2_guess EQ_GLOBAL(CleanupNode0043C1D2_guess*, 0x00905CDC)
-#define g_cleanupNode0043C1EF_guess EQ_GLOBAL(CleanupNode0043C1EF_guess*, 0x00905CD4)
+#define g_nodeHead_guess EQ_GLOBAL(CleanupNode0043C1EF_guess*, 0x00905CD4)
 #define g_cleanupNode0043C20C_guess EQ_GLOBAL(CleanupNode0043C20C_guess*, 0x00905CC4)
 
 // FUNCTION: TITANIUM 0x0043C1D2
@@ -6400,7 +6400,7 @@ void __cdecl DeleteAllEffects_guess() {
 // Hierarchical sprites: list 0x00905CD4.
 void __cdecl DeleteAllHSprites_guess() {
     CleanupNode0043C1EF_guess* memory;
-    while ((memory = g_cleanupNode0043C1EF_guess) != 0) {
+    while ((memory = g_nodeHead_guess) != 0) {
         memory->Process_guess();
         free(memory);
     }
@@ -6439,7 +6439,7 @@ struct CleanupNode0043C280_guess {
 #define g_cleanupNode0043C229_guess EQ_GLOBAL(CleanupNode0043C229_guess*, 0x00905CC8)
 #define g_cleanupNode0043C246_guess EQ_GLOBAL(CleanupNode0043C246_guess*, 0x00905CCC)
 #define g_cleanupNode0043C263_guess EQ_GLOBAL(CleanupNode0043C263_guess*, 0x00905CD0)
-#define g_cleanupNode0043C280_guess EQ_GLOBAL(CleanupNode0043C280_guess*, 0x00905CD8)
+#define g_eqObjectListHead_guess EQ_GLOBAL(CleanupNode0043C280_guess*, 0x00905CD8)
 
 // FUNCTION: TITANIUM 0x0043C229
 // Ground items: list 0x00905CC8.
@@ -6475,7 +6475,7 @@ void __cdecl DeleteAllMissiles_guess() {
 // Placed objects: list 0x00905CD8.
 void __cdecl DeleteAllObjects_guess() {
     CleanupNode0043C280_guess* memory;
-    while ((memory = g_cleanupNode0043C280_guess) != 0) {
+    while ((memory = g_eqObjectListHead_guess) != 0) {
         memory->Process_guess();
         free(memory);
     }
@@ -6527,7 +6527,7 @@ struct Reset0043C29D_guess {
 #define g_graphicsSlot0043C29D_guess EQ_GLOBAL(GraphicsSlot0043C29D_guess*, 0x0099E38C)
 #define g_languageSlot0043C29D_guess EQ_GLOBAL(LanguageSlot0043C29D_guess*, 0x0099E360)
 #define g_reset0043C29D_guess EQ_GLOBAL(Reset0043C29D_guess, 0x0099E414)
-#define g_value905d04_guess EQ_GLOBAL(int, 0x00905D04)
+#define pinstTarget EQ_GLOBAL(int, 0x00905D04)
 #define g_value905d08_guess EQ_GLOBAL(int, 0x00905D08)
 #define g_value905d0c_guess EQ_GLOBAL(int, 0x00905D0C)
 #define g_value850cc8_guess EQ_GLOBAL(int, 0x00850CC8)
@@ -6560,7 +6560,7 @@ void CDisplay_guess::ShutdownDisplay_guess() {
     g_stateDispatch_guess->Slot20_guess();
     g_service_guess->Slot47_guess();
     g_actorAssociation_guess = 0;
-    g_value905d04_guess = 0;
+    pinstTarget = 0;
     g_value905d08_guess = 0;
     g_value905d0c_guess = 0;
     g_currentActor_guess = 0;
@@ -7092,9 +7092,9 @@ struct Spawn_0043C84B_guess {
 #define g_modelCache_0043C84B_guess EQ_GLOBAL(ModelCache_0043C84B_guess*, 0x00905CD4)
 #define g_zoneId_0043C84B_guess EQ_GLOBAL(int, 0x00924470)
 #define g_viewFlag_0043C84B_guess EQ_GLOBAL(int, 0x00923884)
-#define g_safeX_0043C84B_guess EQ_GLOBAL(float, 0x00923BCC)
-#define g_safeY_0043C84B_guess EQ_GLOBAL(float, 0x00923BD0)
-#define g_safeZ_0043C84B_guess EQ_GLOBAL(float, 0x00923BD4)
+#define g_safeX_guess EQ_GLOBAL(float, 0x00923BCC)
+#define g_safeY_guess EQ_GLOBAL(float, 0x00923BD0)
+#define g_safeZ_guess EQ_GLOBAL(float, 0x00923BD4)
 #define g_tint_0043C84B_guess EQ_ARRAY(unsigned char, 0x006974CC)
 
 // EXTERNAL: TITANIUM 0x0060E460 strcat
@@ -7236,9 +7236,9 @@ void CDisplay_guess::CreatePlayerActor(Spawn_0043C84B_guess* player) {
                                     EQSendMessage(&g_messageSource_guess, 0x5e51, &spawnId, 4, 1);
                                 }
                             }
-                            position.x_0000_guess = g_safeX_0043C84B_guess;
-                            position.y_0004_guess = g_safeY_0043C84B_guess;
-                            position.z_0008_guess = g_safeZ_0043C84B_guess;
+                            position.x_0000_guess = g_safeX_guess;
+                            position.y_0004_guess = g_safeY_guess;
+                            position.z_0008_guess = g_safeZ_guess;
                         }
                     }
                 }
@@ -10133,9 +10133,9 @@ struct TargetTable00985C88_guess {
 #define g_localPlayer00905CE4_guess EQ_GLOBAL(void*, 0x00905CE4)
 #define g_value850CC4_guess EQ_GLOBAL(int, 0x00850CC4)
 #define g_flag850B90_guess EQ_GLOBAL(int, 0x00850B90)
-#define g_flag924828_guess EQ_GLOBAL(int, 0x00924828)
+#define gGrassInitialized_guess EQ_GLOBAL(int, 0x00924828)
 #define g_defaultStart00923B64_guess EQ_GLOBAL(float, 0x00923B64)
-#define g_defaultEnd00923B74_guess EQ_GLOBAL(float, 0x00923B74)
+#define g_speedBase_guess EQ_GLOBAL(float, 0x00923B74)
 #define g_defaultStart200923BE0_guess EQ_GLOBAL(float, 0x00923BE0)
 #define g_defaultEnd200923BE4_guess EQ_GLOBAL(float, 0x00923BE4)
 #define g_defaultRed00923B57_guess EQ_GLOBAL(unsigned char, 0x00923B57)
@@ -10145,7 +10145,7 @@ struct TargetTable00985C88_guess {
 #define g_defaultMode00923B88_guess EQ_GLOBAL(unsigned char, 0x00923B88)
 #define g_defaultFlag00923B56_guess EQ_GLOBAL(unsigned char, 0x00923B56)
 #define g_defaultFlag00923BBA_guess EQ_GLOBAL(unsigned char, 0x00923BBA)
-#define g_defaultValue00923C80_guess EQ_GLOBAL(int, 0x00923C80)
+#define g_pulseGate_guess EQ_GLOBAL(int, 0x00923C80)
 #define g_defaultValue00923C7C_guess EQ_GLOBAL(float, 0x00923C7C)
 
 // FUNCTION: TITANIUM 0x0044350D
@@ -10170,7 +10170,7 @@ void CDisplay_guess::StopWorldDisplay_guess() {
             g_languageSlot0043C29D_guess->Slot26_guess();
             g_flag850B90_guess = 0;
         }
-        g_flag924828_guess = 0;
+        gGrassInitialized_guess = 0;
         DeleteAllObjects_guess();
         g_displayState004909CE_guess->Clear_guess();
         g_service_guess->Slot35_guess();
@@ -10179,7 +10179,7 @@ void CDisplay_guess::StopWorldDisplay_guess() {
         InitializeOffsetList004B6A36_guess()->ReleaseAll_guess();
         g_languageSlot0043C29D_guess->Slot01_guess(0);
         g_localPlayer00905CE4_guess = 0;
-        g_value905d04_guess = 0;
+        pinstTarget = 0;
         g_value905d08_guess = 0;
         g_value905d0c_guess = 0;
         g_value850CC4_guess = 0;
@@ -10219,7 +10219,7 @@ void CDisplay_guess::StopWorldDisplay_guess() {
         InitializeMessageOwner00406AEF_guess()->SaveTriggers_guess();
         state_2d54_guess = 0;
         g_defaultStart00923B64_guess = 100.0f;
-        g_defaultEnd00923B74_guess = 2000.0f;
+        g_speedBase_guess = 2000.0f;
         g_defaultStart200923BE0_guess = 100.0f;
         g_defaultRed00923B57_guess = 0xc0;
         g_defaultGreen00923B5B_guess = 0xc0;
@@ -10228,7 +10228,7 @@ void CDisplay_guess::StopWorldDisplay_guess() {
         g_default00400923B84_guess = 0.4f;
         g_defaultMode00923B88_guess = 1;
         g_defaultFlag00923B56_guess = 1;
-        g_defaultValue00923C80_guess = 0;
+        g_pulseGate_guess = 0;
         g_defaultFlag00923BBA_guess = 1;
         strcpy(g_nameBuffer_guess.text_0000_guess, "Default");
         SetLabel_guess("Default");

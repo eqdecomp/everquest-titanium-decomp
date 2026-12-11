@@ -579,8 +579,8 @@ struct Display_guess {
 #undef SLOT_GUESS
 
 struct FlagSetter_guess {
-    // EXTERNAL: TITANIUM 0x005B7EA0 FlagSetter_guess::Set_guess
-    void Set_guess(int value);
+    // EXTERNAL: TITANIUM 0x005B7EA0 FlagSetter_guess::SetEditable
+    void SetEditable(int value);
 };
 
 struct Status_guess {
@@ -781,8 +781,8 @@ void CMailAddressBookWndView_guess::UpdateSendButton_guess() {
 
     display_guess->Update_guess(&message);
     display_guess->state_guess = show;
-    setter1_guess->Set_guess(item == 0 || item->selected_guess == 0);
-    setter2_guess->Set_guess(item == 0 || item->selected_guess == 0);
+    setter1_guess->SetEditable(item == 0 || item->selected_guess == 0);
+    setter2_guess->SetEditable(item == 0 || item->selected_guess == 0);
     status2_guess->state_guess = (item == 0 || item->selected_guess == 0);
 }
 

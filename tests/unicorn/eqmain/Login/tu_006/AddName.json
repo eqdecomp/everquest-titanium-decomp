@@ -1,0 +1,226 @@
+{
+  "function": "LoginBig_guess::AddName_guess",
+  "original": "0x1000cb30",
+  "sources": [
+    "src/eqmain/Login/tu_006.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loginbig",
+  "args": [
+    {"name": "text_guess", "type": "ptr"}
+  ],
+  "ret": "bool",
+  "objects": {
+    "loginbig": {
+      "size": "0x338",
+      "fill": "random",
+      "init": [
+        {"offset": "0x140", "u32": "@rep"},
+        {"offset": "0x1c0", "u32": 0},
+        {"offset": "0x1c4", "u32": 0},
+        {"offset": "0x1c8", "u32": 0},
+        {"offset": "0x1cc", "u32": 0}
+      ]
+    },
+    "rep": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 5},
+        {"offset": "0x8", "u32": 5}
+      ]
+    },
+    "rep2": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 5},
+        {"offset": "0x8", "u32": 1}
+      ]
+    }
+  },
+  "memory": [
+    {"addr": "@rep", "offset": "0x14", "cstr": "hello"},
+    {"addr": "@rep2", "offset": "0x14", "cstr": "x"}
+  ],
+  "rewrite_inline": ["??0CXStr@@QAE@ABU0@@Z"],
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@ABU0@@Z": null,
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "callees": {
+    "0x100450d0": {
+      "name": "CXStr_Compare",
+      "conv": "thiscall",
+      "args": ["ptr", "int"],
+      "ret": [1]
+    },
+    "0x1000a900": {
+      "name": "LoginBig_Check",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": [0]
+    },
+    "0x1000bec0": {
+      "name": "LoginBig_Get",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": [0]
+    },
+    "0x100207b0": {
+      "name": "HashCXStr",
+      "conv": "cdecl",
+      "args": ["ptr", "bool"],
+      "ret": 4660
+    },
+    "0x10001010": {
+      "name": "CXStr_copy",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "passthrough": true
+    },
+    "0x10006bd0": {
+      "name": "StrIntPair_ctor",
+      "conv": "thiscall",
+      "args": ["ignore", "int"],
+      "passthrough": true
+    },
+    "0x1000bd80": {
+      "name": "StrIntBuckets_Add",
+      "conv": "thiscall",
+      "args": ["ptr", "u32"],
+      "ret": 0
+    },
+    "0x1000b900": {
+      "name": "LoginBig_NameAdded",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x10019380": {
+      "name": "CXStr_dtor",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100432c0": {
+      "name": "CXStr_FreeRep",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "null text",
+      "args": [0],
+      "expect": {"ret": false}
+    },
+    {
+      "name": "empty text",
+      "args": ["@rep"],
+      "memory": [{"addr": "@rep", "offset": "0x8", "u32": 0}],
+      "expect": {"ret": false}
+    },
+    {
+      "name": "negative length",
+      "args": ["@rep"],
+      "memory": [{"addr": "@rep", "offset": "0x8", "u32": 4294967295}],
+      "callees": {
+        "0x1000bec0": {"name": "LoginBig_Get", "conv": "thiscall", "args": ["ignore"], "ret": [0]}
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "same as key",
+      "args": ["@rep"],
+      "callees": {
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [0]}
+      },
+      "expect": {"ret": false}
+    },
+    {
+      "name": "compare negative",
+      "args": ["@rep"],
+      "callees": {
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [-1]}
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "check rejects",
+      "args": ["@rep"],
+      "callees": {
+        "0x1000a900": {"name": "LoginBig_Check", "conv": "thiscall", "args": ["ignore"], "ret": [1]}
+      },
+      "expect": {"ret": false}
+    },
+    {
+      "name": "already mapped positive",
+      "args": ["@rep"],
+      "callees": {
+        "0x1000bec0": {"name": "LoginBig_Get", "conv": "thiscall", "args": ["ignore"], "ret": [1]}
+      },
+      "expect": {"ret": false}
+    },
+    {
+      "name": "mapped zero",
+      "args": ["@rep"],
+      "callees": {
+        "0x1000bec0": {"name": "LoginBig_Get", "conv": "thiscall", "args": ["ignore"], "ret": [0]}
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "mapped negative",
+      "args": ["@rep"],
+      "callees": {
+        "0x1000bec0": {"name": "LoginBig_Get", "conv": "thiscall", "args": ["ignore"], "ret": [-2]}
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "count 199",
+      "args": ["@rep2"],
+      "memory": [{"addr": "@loginbig", "offset": "0x1c8", "u32": 199}],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "count 200",
+      "args": ["@rep2"],
+      "memory": [{"addr": "@loginbig", "offset": "0x1c8", "u32": 200}],
+      "expect": {"ret": false}
+    },
+    {
+      "name": "count 201",
+      "args": ["@rep2"],
+      "memory": [{"addr": "@loginbig", "offset": "0x1c8", "u32": 201}],
+      "expect": {"ret": false}
+    },
+    {
+      "name": "full add",
+      "args": ["@rep2"],
+      "memory": [{"addr": "@loginbig", "offset": "0x1c8", "u32": 17}],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "full add zero count",
+      "args": ["@rep2"],
+      "memory": [{"addr": "@loginbig", "offset": "0x1c8", "u32": 0}],
+      "expect": {"ret": true}
+    }
+  ],
+  "fuzz": {
+    "seed": 52016,
+    "count": 120,
+    "args": [
+      {"choices": [0, "@rep", "@rep2"]}
+    ],
+    "memory": [
+      {"addr": "@rep", "offset": "0x8", "type": "u32", "choices": [0, 1, 5, 4294967295]},
+      {"addr": "@rep2", "offset": "0x8", "type": "u32", "choices": [0, 1, 2, 4294967295]},
+      {"addr": "@loginbig", "offset": "0x1c8", "type": "int", "range": [0, 210]},
+      {"addr": "@loginbig", "offset": "0x140", "type": "ptr", "choices": ["@rep", "@rep2"]}
+    ]
+  }
+}

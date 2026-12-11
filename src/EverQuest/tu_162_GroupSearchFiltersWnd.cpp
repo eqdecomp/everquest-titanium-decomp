@@ -21,8 +21,8 @@ struct Callback_guess {
 
     // EXTERNAL: TITANIUM 0x0059C330 Callback_guess::Foo_guess
     void Foo_guess(int a, int b, int c);
-    // EXTERNAL: TITANIUM 0x0059C360 Callback_guess::Bar_guess
-    void Bar_guess(int value);
+    // EXTERNAL: TITANIUM 0x0059C360 Callback_guess::SetChoice
+    void SetChoice(int value);
     // EXTERNAL: TITANIUM 0x0059C8D0 Callback_guess::Baz_guess
     void Baz_guess(const CXStr& text);
 
@@ -506,10 +506,10 @@ void CGroupSearchFiltersWnd_guess::RebuildLists_guess() {
         }
     }
     if (callback_16c != 0) {
-        callback_16c->Bar_guess(0);
+        callback_16c->SetChoice(0);
     }
     if (callback_184 != 0) {
-        callback_184->Bar_guess(0);
+        callback_184->SetChoice(0);
     }
     if (callback_168 != 0) {
         reinterpret_cast<CListWnd*>(callback_168)->SetColors(-1, 0xffffff00, 0xff808080);

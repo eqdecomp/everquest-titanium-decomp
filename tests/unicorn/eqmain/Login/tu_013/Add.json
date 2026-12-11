@@ -1,0 +1,86 @@
+{
+  "function": "TimerSet_guess::Add_guess",
+  "original": "0x100225e0",
+  "sources": [
+    "src/eqmain/Login/tu_013.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@timerset",
+  "args": [
+    {"name": "key_guess", "type": "ptr"},
+    {"name": "length_guess", "type": "int"},
+    {"name": "value_guess", "type": "int"}
+  ],
+  "ret": "int",
+  "objects": {
+    "timerset": {
+      "size": "0x28",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x1c", "u32": 42},
+        {"offset": "0x20", "u32": 1},
+        {"offset": "0x24", "u32": 1000}
+      ]
+    },
+    "range": {"size": "0x18", "fill": "random"},
+    "entry": {"size": "0xc", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": ["@range", "@entry"]
+    },
+    "0x100224e0": {
+      "name": "SortedList_Insert",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "0x1000a150": {
+      "name": "BucketTable_Insert",
+      "conv": "thiscall",
+      "args": ["mem:4", "u32"],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993"
+  },
+  "cases": [
+    {"name": "disabled", "args": ["0x5", 7, 9], "memory": [
+      {"addr": "@timerset", "offset": "0x20", "u32": 0}
+    ]},
+    {"name": "fresh_id", "args": ["0x5", 7, 9]},
+    {"name": "next_id_negative", "args": ["0xffffffff", 0, 0]},
+    {"name": "next_id_min_int", "args": ["0x80000000", 1, 1]},
+    {"name": "max_positive_id", "args": ["0x7fffffff", 1, "0x7fffffff"]},
+    {"name": "zero_length", "args": ["0x0", 0, 0]},
+    {"name": "negative_length", "args": ["0x8", -3, -7]},
+    {"name": "enabled_nonzero", "args": ["0x9", 4, 5], "memory": [
+      {"addr": "@timerset", "offset": "0x20", "u32": 2}
+    ]},
+    {"name": "range_new_null", "args": ["0x5", 7, 9], "callees": {
+      "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": [0, "@entry"]}
+    }},
+    {"name": "entry_new_null", "args": ["0x5", 7, 9], "callees": {
+      "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@range", 0]}
+    }}
+  ],
+  "fuzz": {
+    "seed": 140768,
+    "count": 150,
+    "args": [
+      {"choices": ["0x0", "0x1", "0x5", "0x7fffffff", "0x80000000", "0xffffffff"]},
+      {"range": [-100, 100]},
+      {"range": [-100, 100]}
+    ],
+    "memory": [
+      {"addr": "@timerset", "offset": "0x20", "type": "int", "choices": [0, 1, 2]},
+      {"addr": "@timerset", "offset": "0x24", "type": "int", "choices": [0, 1, 1000, "0x7fffffff"]},
+      {"addr": "@timerset", "offset": "0x1c", "type": "int", "choices": [0, 42, -1]}
+    ]
+  }
+}

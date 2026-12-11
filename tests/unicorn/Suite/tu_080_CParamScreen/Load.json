@@ -1,0 +1,255 @@
+{
+  "function": "Ctl082190_guess::Load_guess",
+  "original": "0x10082190",
+  "sources": [
+    "src/Suite/tu_080_CParamScreen.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@ctl",
+  "args": [
+    {"name": "r", "type": "ptr"}
+  ],
+  "ret": "bool",
+  "rewrite_inline": ["??0Child082190_guess@@QAE@XZ"],
+  "objects": {
+    "ctl": {
+      "size": "0x4D8",
+      "fill": "random",
+      "init": [
+        {"offset": "0x24", "u32": "@vtbl"},
+        {"offset": "0x188", "u32": "@vtbl"},
+        {"offset": "0x2EC", "u32": "@vtbl"},
+        {"offset": "0x334", "u32": "@vtbl"},
+        {"offset": "0x37C", "u32": "@vtbl"},
+        {"offset": "0x3C4", "u32": "@vtbl"},
+        {"offset": "0x40C", "u32": "@vtbl"},
+        {"offset": "0x470", "u32": "@vtbl"}
+      ]
+    },
+    "vtbl": {"size": "0x14", "fill": "zero", "init": [{"offset": "0x10", "u32": "@fn_load"}]},
+    "fn_load": {"size": "0x1", "fill": "zero"},
+    "r": {"size": "0x10", "fill": "random"},
+    "slot_new": {"size": "0x4", "fill": "zero"},
+    "slot_full": {"size": "0x4", "fill": "zero", "init": [{"offset": "0x0", "u32": "@child_a"}]},
+    "slot_skip": {"size": "0x4", "fill": "zero", "init": [{"offset": "0x0", "u32": "@child_b"}]},
+    "child_a": {"size": "0x50", "fill": "random", "init": [{"offset": "0x0", "u32": 0}]},
+    "child_b": {"size": "0x50", "fill": "random", "init": [{"offset": "0x0", "u32": 1}]},
+    "newchild": {"size": "0x50", "fill": "random"},
+    "e1": {"size": "0x4", "fill": "zero"},
+    "e2": {"size": "0x4", "fill": "zero"},
+    "e3": {"size": "0x4", "fill": "zero"},
+    "e4": {"size": "0x4", "fill": "zero"},
+    "e5": {"size": "0x4", "fill": "zero"},
+    "e6": {"size": "0x4", "fill": "zero"},
+    "e7": {"size": "0x4", "fill": "zero"},
+    "e8": {"size": "0x4", "fill": "zero"}
+  },
+  "memory": [],
+  "callees": {
+    "0x100785a0": {"name": "Load0_guess", "conv": "thiscall", "args": ["ptr"], "ret": 1},
+    "0x100433c0": {"name": "CXStr::CXStr(const char*)", "conv": "thiscall", "args": ["cstr"], "ret": "this"},
+    "0x1008e650": {
+      "name": "Lookup_guess",
+      "conv": "thiscall",
+      "args": ["ignore", "ignore", "ptr"],
+      "ret": 0,
+      "writes": [
+        {"arg": 0, "offset": 0, "hex": "00000000"},
+        {"arg": 1, "offset": 0, "hex": "efbeadde"}
+      ]
+    },
+    "0x100432c0": {"name": "CXStr::FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x10048d10": {"name": "Sink::Assign_guess", "conv": "thiscall", "args": ["ptr"], "ret": "this"},
+    "0x10049270": {"name": "First_guess", "conv": "thiscall", "args": [], "ret": 1},
+    "0x10048c30": {"name": "Next_guess", "conv": "thiscall", "args": [], "ret": [1, 0]},
+    "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": "@slot_new"},
+    "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": "@newchild"},
+    "0x100467b0": {"name": "List::List", "conv": "thiscall", "args": [], "ret": "this"},
+    "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": [0, 1]},
+    "@fn_load": {"name": "Slot4_guess", "conv": "thiscall", "args": ["ptr"], "ret": 1}
+  },
+  "cases": [
+    {
+      "name": "no children: First false in every block",
+      "args": ["@r"],
+      "callees": {"0x10049270": {"name": "First_guess", "conv": "thiscall", "args": [], "ret": 0}}
+    },
+    {
+      "name": "first child matches in every block",
+      "args": ["@r"],
+      "callees": {
+        "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": "@slot_full"},
+        "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1}
+      }
+    },
+    {
+      "name": "child type nonzero, list ends: no compare, no load",
+      "args": ["@r"],
+      "callees": {
+        "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": "@slot_skip"},
+        "0x10048c30": {"name": "Next_guess", "conv": "thiscall", "args": [], "ret": 0}
+      }
+    },
+    {
+      "name": "name differs then matches on the next child",
+      "args": ["@r"],
+      "callees": {
+        "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": "@slot_full"},
+        "0x10048c30": {"name": "Next_guess", "conv": "thiscall", "args": [], "ret": 1},
+        "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": [0, 1, 0, 0, 1, 1, 0, 1]}
+      }
+    },
+    {
+      "name": "empty slot: child created, then matches",
+      "args": ["@r"],
+      "callees": {
+        "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1}
+      }
+    },
+    {
+      "name": "every block: first lookup finds an empty slot, child created",
+      "args": ["@r"],
+      "callees": {
+        "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@e1", "@e1", "@e2", "@e2", "@e3", "@e3", "@e4", "@e4", "@e5", "@e5", "@e6", "@e6", "@e7", "@e7", "@e8", "@e8"]},
+        "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1}
+      }
+    },
+    {
+      "name": "every block: second lookup finds an empty slot, child created",
+      "args": ["@r"],
+      "callees": {
+        "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_full", "@e1", "@slot_full", "@e2", "@slot_full", "@e3", "@slot_full", "@e4", "@slot_full", "@e5", "@slot_full", "@e6", "@slot_full", "@e7", "@slot_full", "@e8"]},
+        "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1}
+      }
+    },
+    {"name": "alloc fails, block 1 site 1 (faults at 0x4C)", "args": ["@r"], "callees": {
+      "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": 0},
+      "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+      "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_new"]}}},
+    {"name": "alloc fails, block 1 site 2", "args": ["@r"], "callees": {
+      "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": 0},
+      "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+      "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_full", "@slot_new"]}}},
+    {"name": "alloc fails, block 2 site 1", "args": ["@r"], "callees": {
+      "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": 0},
+      "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+      "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_full", "@slot_full", "@slot_new"]}}},
+    {"name": "alloc fails, block 2 site 2", "args": ["@r"], "callees": {
+      "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": 0},
+      "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+      "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_full", "@slot_full", "@slot_full", "@slot_new"]}}},
+    {"name": "alloc fails, block 3 site 1", "args": ["@r"], "callees": {
+      "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": 0},
+      "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+      "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_new"]}}},
+    {"name": "alloc fails, block 3 site 2", "args": ["@r"], "callees": {
+      "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": 0},
+      "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+      "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_new"]}}},
+    {"name": "alloc fails, block 4 site 1", "args": ["@r"], "callees": {
+      "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": 0},
+      "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+      "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_new"]}}},
+    {"name": "alloc fails, block 4 site 2", "args": ["@r"], "callees": {
+      "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": 0},
+      "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+      "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_new"]}}},
+    {"name": "alloc fails, block 5 site 1", "args": ["@r"], "callees": {
+      "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": 0},
+      "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+      "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_new"]}}},
+    {"name": "alloc fails, block 5 site 2", "args": ["@r"], "callees": {
+      "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": 0},
+      "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+      "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_new"]}}},
+    {"name": "alloc fails, block 6 site 1", "args": ["@r"], "callees": {
+      "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": 0},
+      "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+      "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_new"]}}},
+    {"name": "alloc fails, block 6 site 2", "args": ["@r"], "callees": {
+      "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": 0},
+      "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+      "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_new"]}}},
+    {"name": "alloc fails, block 7 site 1", "args": ["@r"], "callees": {
+      "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": 0},
+      "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+      "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_new"]}}},
+    {"name": "alloc fails, block 7 site 2", "args": ["@r"], "callees": {
+      "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": 0},
+      "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+      "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_new"]}}},
+    {"name": "alloc fails, block 8 site 1", "args": ["@r"], "callees": {
+      "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": 0},
+      "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+      "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_new"]}}},
+    {"name": "alloc fails, block 8 site 2", "args": ["@r"], "callees": {
+      "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": 0},
+      "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+      "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_full", "@slot_new"]}}},
+    {
+      "name": "names never match: loop runs out",
+      "args": ["@r"],
+      "callees": {
+        "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": "@slot_full"},
+        "0x10048c30": {"name": "Next_guess", "conv": "thiscall", "args": [], "ret": [1, 1, 0, 1, 0, 0, 1, 1, 1, 0]},
+        "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 0}
+      }
+    },
+    {
+      "name": "skip-type child, then a matching one",
+      "args": ["@r"],
+      "callees": {
+        "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot_skip", "@slot_full", "@slot_full", "@slot_skip", "@slot_full"]},
+        "0x10048c30": {"name": "Next_guess", "conv": "thiscall", "args": [], "ret": 1},
+        "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": [1, 0, 1]}
+      }
+    },
+    {
+      "name": "lookup leaves both strings set: both freed",
+      "args": ["@r"],
+      "callees": {
+        "0x10049270": {"name": "First_guess", "conv": "thiscall", "args": [], "ret": 0},
+        "0x1008e650": {
+          "name": "Lookup_guess",
+          "conv": "thiscall",
+          "args": ["ignore", "ignore", "ptr"],
+          "ret": 0,
+          "writes": [
+            {"arg": 0, "offset": 0, "hex": "11223344"},
+            {"arg": 1, "offset": 0, "hex": "55667788"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "lookup leaves both strings empty: nothing freed",
+      "args": ["@r"],
+      "callees": {
+        "0x10049270": {"name": "First_guess", "conv": "thiscall", "args": [], "ret": [1, 0]},
+        "0x1008e650": {
+          "name": "Lookup_guess",
+          "conv": "thiscall",
+          "args": ["ignore", "ignore", "ptr"],
+          "ret": 0,
+          "writes": [
+            {"arg": 0, "offset": 0, "hex": "00000000"},
+            {"arg": 1, "offset": 0, "hex": "00000000"}
+          ]
+        },
+        "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": "@slot_full"},
+        "0x10043f70": {"name": "Name::Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 532880,
+    "count": 100,
+    "args": [
+      {"choices": ["@r"]}
+    ],
+    "memory": [
+      {"addr": "@slot_new", "offset": "0x0", "type": "u32", "choices": [0, "@child_a", "@child_b"]},
+      {"addr": "@child_a", "offset": "0x0", "type": "int", "choices": [0, 1, -1]}
+    ]
+  }
+}

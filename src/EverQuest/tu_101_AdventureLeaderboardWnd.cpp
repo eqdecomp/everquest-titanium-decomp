@@ -17,10 +17,10 @@ struct CComboWnd_guess {
     char pad[0x5d];
     unsigned char active;
 
-    // EXTERNAL: TITANIUM 0x0059C3A0 CComboWnd_guess::GetCurChoice_guess
-    int GetCurChoice_guess();
-    // EXTERNAL: TITANIUM 0x0059C360 CComboWnd_guess::SetCurSel_guess
-    void SetCurSel_guess(int index);
+    // EXTERNAL: TITANIUM 0x0059C3A0 CComboWnd_guess::GetCurChoice
+    int GetCurChoice();
+    // EXTERNAL: TITANIUM 0x0059C360 CComboWnd_guess::SetChoice
+    void SetChoice(int index);
     // EXTERNAL: TITANIUM 0x0059C330 CComboWnd_guess::SetColors_guess
     void SetColors_guess(int a, int b, int c);
 };
@@ -154,11 +154,11 @@ CAdventureLeaderboardWnd_guess::CAdventureLeaderboardWnd_guess(CXWnd* parent)
         doneButton_0188_guess = (CComboWnd_guess*)((CSidlScreenWnd*)this)->GetChildItem("AdvLeaderboard_DoneButton");
         requestPending_015c_guess = 0;
         if (selectCombo_0164_guess != 0) {
-            selectCombo_0164_guess->SetCurSel_guess(0);
+            selectCombo_0164_guess->SetChoice(0);
             selectCombo_0164_guess->SetColors_guess(-1, 0xffffff00, 0xff808080);
         }
         if (riskCombo_0168_guess != 0) {
-            riskCombo_0168_guess->SetCurSel_guess(0);
+            riskCombo_0168_guess->SetChoice(0);
             riskCombo_0168_guess->SetColors_guess(-1, 0xffffff00, 0xff808080);
         }
         if (leaderList_016c != 0) {
@@ -219,8 +219,8 @@ void CAdventureLeaderboardWnd_guess::OnProcessFrame_guess() {
 // FUNCTION: TITANIUM 0x004D5BD6
 void CAdventureLeaderboardWnd_guess::SendLeaderboardRequest_guess() {
     if (selectCombo_0164_guess != 0 && riskCombo_0168_guess != 0) {
-        int value = selectCombo_0164_guess->GetCurChoice_guess();
-        int tail = riskCombo_0168_guess->GetCurChoice_guess();
+        int value = selectCombo_0164_guess->GetCurChoice();
+        int tail = riskCombo_0168_guess->GetCurChoice();
         int data[3];
         // The select combo alternates the two sort orders per theme: even = by wins, odd = by percent;
         // value / 2 is the theme, the risk combo the third int.

@@ -1,0 +1,179 @@
+{
+  "function": "CListWnd037_guess::CalculateVSBRange",
+  "original": "0x100602b0",
+  "sources": [
+    "src/Suite/tu_037_CListWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@clistwnd037",
+  "args": [],
+  "ret": "void",
+  "objects": {
+    "clistwnd037": {
+      "size": "0x200",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"},
+        {"offset": "0x64", "u32": 0},
+        {"offset": "0x68", "u32": "@font"},
+        {"offset": "0x108", "u32": 1234},
+        {"offset": "0x10c", "u32": 10},
+        {"offset": "0x11c", "u32": 3}
+      ]
+    },
+    "vtbl": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        {"offset": "0xe4", "u32": "@fn_getrect"}
+      ]
+    },
+    "font": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "fn_getrect": {
+      "size": "0x10"
+    }
+  },
+  "_note": "The GetRect stub also fills the chunk table (+0x10) and chunk count (+0x14) of the list local that sits 0x10 past the rect in both frames, so the inlined chunk-free loop runs; the table is a scratch buffer in eqmain .data.",
+  "_survivors": "L2258: rect.left_guess++ only stores into the stack-local rect, which nothing reads afterwards (the original does the same dead inc/store); L2269: without range = 0 the uninitialised range is coalesced with the 0 already in EAX for the +0x108 store, so the generated code still writes 0 to +0x10C",
+  "memory": [
+    {"addr": "0x102E2700", "u32": "0x11110000"},
+    {"addr": "0x102E2704", "u32": "0x22220000"},
+    {"addr": "0x102E2708", "u32": "0x33330000"},
+    {"addr": "0x102E270C", "u32": "0x44440000"}
+  ],
+  "callees": {
+    "0x100467b0": {
+      "name": "PtrList37_guess::PtrList37_guess",
+      "conv": "thiscall",
+      "args": [],
+      "passthrough": true
+    },
+    "@fn_getrect": {
+      "name": "CListWnd::GetRect (vtable +0xE4)",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "arg0",
+      "writes": [
+        {"arg": 0, "offset": 0, "hex": "0a00000014000000c800000078000000"},
+        {"arg": 0, "offset": 32, "hex": "00272e1003000000"}
+      ]
+    },
+    "0x10051380": {
+      "name": "CTextureFont::GetHeight",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 8
+    },
+    "0x1005e4a0": {
+      "name": "CListWnd::GetItemHeight",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": [50, 50, 50]
+    },
+    "0x1005e700": {
+      "name": "CListWnd::Refresh",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x100989a1": {
+      "name": "_free",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "no_header_range_keeps_pos",
+      "args": []
+    },
+    {
+      "name": "no_header_pos_clamped",
+      "args": [],
+      "memory": [{"addr": "@clistwnd037", "offset": "0x10c", "u32": 60}]
+    },
+    {
+      "name": "pos_equal_range",
+      "args": [],
+      "memory": [{"addr": "@clistwnd037", "offset": "0x10c", "u32": 50}]
+    },
+    {
+      "name": "pos_one_above_range",
+      "args": [],
+      "memory": [{"addr": "@clistwnd037", "offset": "0x10c", "u32": 51}]
+    },
+    {
+      "name": "empty_list",
+      "args": [],
+      "memory": [{"addr": "@clistwnd037", "offset": "0x11c", "u32": 0}]
+    },
+    {
+      "name": "negative_count",
+      "args": [],
+      "memory": [{"addr": "@clistwnd037", "offset": "0x11c", "u32": "0xffffffff"}]
+    },
+    {
+      "name": "fits_exactly",
+      "args": [],
+      "memory": [{"addr": "@clistwnd037", "offset": "0x11c", "u32": 2}],
+      "callees": {
+        "0x1005e4a0": {"name": "CListWnd::GetItemHeight", "conv": "thiscall", "args": ["int"], "ret": [60, 40]}
+      }
+    },
+    {
+      "name": "one_short",
+      "args": [],
+      "memory": [{"addr": "@clistwnd037", "offset": "0x11c", "u32": 2}],
+      "callees": {
+        "0x1005e4a0": {"name": "CListWnd::GetItemHeight", "conv": "thiscall", "args": ["int"], "ret": [60, 39]}
+      }
+    },
+    {
+      "name": "header_fits_exactly",
+      "args": [],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x64", "u32": "0x200000"},
+        {"addr": "@clistwnd037", "offset": "0x11c", "u32": 2},
+        {"addr": "@clistwnd037", "offset": "0x10c", "u32": 5}
+      ],
+      "callees": {
+        "0x1005e4a0": {"name": "CListWnd::GetItemHeight", "conv": "thiscall", "args": ["int"], "ret": [44, 44]}
+      }
+    },
+    {
+      "name": "header_one_short",
+      "args": [],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x64", "u32": "0xffdfffff"},
+        {"addr": "@clistwnd037", "offset": "0x11c", "u32": 2}
+      ],
+      "callees": {
+        "0x1005e4a0": {"name": "CListWnd::GetItemHeight", "conv": "thiscall", "args": ["int"], "ret": [44, 43]}
+      }
+    },
+    {
+      "name": "header_one_short_bit_set",
+      "args": [],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x64", "u32": "0x200000"},
+        {"addr": "@clistwnd037", "offset": "0x11c", "u32": 2}
+      ],
+      "callees": {
+        "0x1005e4a0": {"name": "CListWnd::GetItemHeight", "conv": "thiscall", "args": ["int"], "ret": [44, 43]}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 393904,
+    "count": 120,
+    "args": [],
+    "memory": [
+      {"addr": "@clistwnd037", "offset": "0x64", "type": "int", "choices": [0, 2097152, -1, 1, 2097153]},
+      {"addr": "@clistwnd037", "offset": "0x10c", "type": "int", "choices": [-5, 0, 1, 2, 20, 49, 50, 51, 100, 1000]},
+      {"addr": "@clistwnd037", "offset": "0x11c", "type": "int", "choices": [-1, 0, 1, 2, 3, 5]}
+    ]
+  }
+}

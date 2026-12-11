@@ -1,0 +1,175 @@
+{
+  "function": "SomDoc013_guess::CollectValues_guess",
+  "original": "0x100496b0",
+  "sources": [
+    "src/Suite/tu_013_CXMLSOMDocumentBase.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@somdoc013",
+  "args": [
+    {"name": "key_guess", "type": "ptr"},
+    {"name": "out_guess", "type": "ptr"}
+  ],
+  "ret": "bool",
+  "objects": {
+    "somdoc013": {"size": "0x20", "fill": "random"},
+    "key": {"size": "0x10", "fill": "random"},
+    "out": {
+      "size": "0x1c",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 0},
+        {"offset": "0x8", "u32": 3},
+        {"offset": "0xc", "u32": 2},
+        {"offset": "0x10", "u32": "@chunkarr"},
+        {"offset": "0x18", "u8": 1}
+      ]
+    },
+    "chunkarr": {"size": "0x10", "fill": "zero", "init": [{"offset": "0x0", "u32": "@elems"}]},
+    "elems": {"size": "0x40", "fill": "random"},
+    "lastref": {"size": "0x8", "fill": "zero"},
+    "lastref2": {"size": "0x8", "fill": "zero"},
+    "lastref3": {"size": "0x8", "fill": "zero"},
+    "node": {"size": "0x50", "fill": "zero"},
+    "newnode": {"size": "0x50", "fill": "zero"},
+    "newnode2": {"size": "0x50", "fill": "zero"},
+    "newnode3": {"size": "0x50", "fill": "zero"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10048db0": {"name": "FUN_10048db0", "conv": "thiscall", "args": ["u32"]},
+    "0x10045660": {"name": "FUN_10045660", "conv": "thiscall", "args": ["int"]},
+    "0x10049270": {"name": "FUN_10049270", "conv": "thiscall", "args": [], "ret": 1},
+    "0x10046df0": {"name": "FUN_10046df0", "conv": "thiscall", "args": [], "ret": "@lastref"},
+    "0x10046550": {"name": "FUN_10046550", "conv": "cdecl", "args": ["u32"], "ret": "@newnode"},
+    "0x100467b0": {"name": "FUN_100467b0", "conv": "thiscall", "args": []},
+    "0x10043d60": {"name": "FUN_10043d60", "conv": "thiscall", "args": ["u32"], "ret": 1},
+    "0x100480f0": {"name": "FUN_100480f0", "conv": "thiscall", "args": [], "ret": "this"},
+    "0x10043580": {"name": "FUN_10043580", "conv": "thiscall", "args": ["u32"], "ret": "this"},
+    "0x10048c30": {"name": "FUN_10048c30", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10048e10": {"name": "FUN_10048e10", "conv": "thiscall", "args": []}
+  },
+  "cases": [
+    {
+      "name": "no_match_skips_loop",
+      "args": ["@key", "@out"],
+      "callees": {
+        "0x10049270": {"name": "FUN_10049270", "conv": "thiscall", "args": [], "ret": 0}
+      }
+    },
+    {
+      "name": "null_chunks_keeps_count",
+      "args": ["@key", "@out"],
+      "memory": [
+        {"addr": "@out", "offset": "0x10", "u32": 0},
+        {"addr": "@out", "offset": "0x0", "u32": 5}
+      ],
+      "callees": {
+        "0x10049270": {"name": "FUN_10049270", "conv": "thiscall", "args": [], "ret": 0}
+      }
+    },
+    {
+      "name": "field00_nonzero_skips_name",
+      "args": ["@key", "@out"],
+      "memory": [
+        {"addr": "@lastref", "offset": "0x0", "u32": "@node"},
+        {"addr": "@node", "offset": "0x0", "u32": 1}
+      ]
+    },
+    {
+      "name": "name_no_match",
+      "args": ["@key", "@out"],
+      "memory": [
+        {"addr": "@lastref", "offset": "0x0", "u32": "@node"}
+      ],
+      "callees": {
+        "0x10043d60": {"name": "FUN_10043d60", "conv": "thiscall", "args": ["u32"], "ret": 0}
+      }
+    },
+    {
+      "name": "first_alloc_null_faults",
+      "args": ["@key", "@out"],
+      "callees": {
+        "0x10046550": {"name": "FUN_10046550", "conv": "cdecl", "args": ["u32"], "ret": 0}
+      }
+    },
+    {
+      "name": "name_alloc_null_faults",
+      "args": ["@key", "@out"],
+      "callees": {
+        "0x10046df0": {"name": "FUN_10046df0", "conv": "thiscall", "args": [], "ret": ["@lastref", "@lastref2"]},
+        "0x10046550": {"name": "FUN_10046550", "conv": "cdecl", "args": ["u32"], "ret": ["@newnode", 0]}
+      }
+    },
+    {
+      "name": "value_alloc_null_faults",
+      "args": ["@key", "@out"],
+      "callees": {
+        "0x10046df0": {"name": "FUN_10046df0", "conv": "thiscall", "args": [], "ret": ["@lastref", "@lastref2", "@lastref3"]},
+        "0x10046550": {"name": "FUN_10046550", "conv": "cdecl", "args": ["u32"], "ret": ["@newnode", "@newnode2", 0]}
+      }
+    },
+    {
+      "name": "all_allocs_then_append",
+      "args": ["@key", "@out"],
+      "callees": {
+        "0x10046df0": {"name": "FUN_10046df0", "conv": "thiscall", "args": [], "ret": ["@lastref", "@lastref2", "@lastref3"]},
+        "0x10046550": {"name": "FUN_10046550", "conv": "cdecl", "args": ["u32"], "ret": ["@newnode", "@newnode2", "@newnode3"]}
+      }
+    },
+    {
+      "name": "count_negative_no_append",
+      "args": ["@key", "@out"],
+      "memory": [
+        {"addr": "@lastref", "offset": "0x0", "u32": "@node"},
+        {"addr": "@out", "offset": "0x10", "u32": 0},
+        {"addr": "@out", "offset": "0x0", "u32": 4294967295}
+      ]
+    },
+    {
+      "name": "flag_zero_grows_only",
+      "args": ["@key", "@out"],
+      "memory": [
+        {"addr": "@lastref", "offset": "0x0", "u32": "@node"},
+        {"addr": "@out", "offset": "0x18", "u8": 0}
+      ]
+    },
+    {
+      "name": "two_matches_then_mismatch",
+      "args": ["@key", "@out"],
+      "memory": [
+        {"addr": "@lastref", "offset": "0x0", "u32": "@node"}
+      ],
+      "callees": {
+        "0x10043d60": {"name": "FUN_10043d60", "conv": "thiscall", "args": ["u32"], "ret": [1, 0]},
+        "0x10048c30": {"name": "FUN_10048c30", "conv": "thiscall", "args": [], "ret": [1, 0]}
+      }
+    },
+    {
+      "name": "two_appends_second_index_one",
+      "args": ["@key", "@out"],
+      "memory": [
+        {"addr": "@lastref", "offset": "0x0", "u32": "@node"}
+      ],
+      "callees": {
+        "0x10043d60": {"name": "FUN_10043d60", "conv": "thiscall", "args": ["u32"], "ret": [1, 1]},
+        "0x10048c30": {"name": "FUN_10048c30", "conv": "thiscall", "args": [], "ret": [1, 0]}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 300720,
+    "count": 150,
+    "args": [
+      {"choices": ["@key"]},
+      {"choices": ["@out"]}
+    ],
+    "memory": [
+      {"addr": "@lastref", "offset": "0x0", "type": "u32", "choices": [0, "@node"]},
+      {"addr": "@node", "offset": "0x0", "type": "int", "choices": [0, 1, 2]},
+      {"addr": "@out", "offset": "0x0", "type": "int", "choices": [-1, 0, 1, 2]},
+      {"addr": "@out", "offset": "0x10", "type": "u32", "choices": [0, "@chunkarr"]},
+      {"addr": "@out", "offset": "0x18", "type": "u8", "choices": [0, 1]}
+    ]
+  }
+}

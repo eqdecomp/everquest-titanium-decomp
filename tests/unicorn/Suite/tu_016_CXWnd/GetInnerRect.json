@@ -1,0 +1,80 @@
+{
+  "function": "SuiteWndInner016_guess::GetInnerRect_guess",
+  "original": "0x1004d980",
+  "sources": [
+    "src/Suite/tu_016_CXWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@wnd",
+  "args": ["ptr"],
+  "ret": "u32",
+  "objects": {
+    "wnd": {"size": "0x100", "fill": "random"},
+    "out": {"size": "0x10", "fill": "random"},
+    "frame": {"size": "0x40", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x1004d2f0": {
+      "name": "GetScreenRect_guess",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "11000000220000003300000044000000"}]
+    },
+    "0x1004d120": {
+      "name": "GetBorderFrame016_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100711b0": {
+      "name": "CalcRect016_guess",
+      "conv": "thiscall",
+      "args": ["ignore", "int", "int", "int", "int"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "55000000660000007700000088000000"}]
+    }
+  },
+  "cases": [
+    {
+      "name": "no border frame: the screen rect is returned",
+      "args": ["@out"]
+    },
+    {
+      "name": "border frame: its rect from the screen rect is returned",
+      "args": ["@out"],
+      "callees": {
+        "0x1004d120": {"name": "GetBorderFrame016_guess", "conv": "thiscall", "args": [], "ret": "@frame"}
+      }
+    },
+    {
+      "name": "no border frame, negative screen rect",
+      "args": ["@out"],
+      "callees": {
+        "0x1004d2f0": {
+          "name": "GetScreenRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+          "writes": [{"arg": 0, "offset": 0, "hex": "f6fffffffbffffff0a00000014000000"}]
+        }
+      }
+    },
+    {
+      "name": "border frame, negative screen rect",
+      "args": ["@out"],
+      "callees": {
+        "0x1004d2f0": {
+          "name": "GetScreenRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+          "writes": [{"arg": 0, "offset": 0, "hex": "f6fffffffbffffff0a00000014000000"}]
+        },
+        "0x1004d120": {"name": "GetBorderFrame016_guess", "conv": "thiscall", "args": [], "ret": "@frame"}
+      }
+    }
+  ],
+  "_survivors": "L1409: with `result = rect` deleted, `result` is uninitialised and the optimiser gives it rect's values (both no-frame cases, with different screen rects, still return the screen rect); no input can tell",
+  "fuzz": {
+    "seed": 317824,
+    "count": 50,
+    "args": [{"choices": ["@out"]}],
+    "memory": [{"addr": "@out", "offset": "0x0", "type": "int", "choices": [0, -1, 7]}]
+  }
+}

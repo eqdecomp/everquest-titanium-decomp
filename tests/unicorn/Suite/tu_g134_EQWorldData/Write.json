@@ -1,0 +1,136 @@
+{
+  "function": "Profile134_guess::Write_guess",
+  "original": "0x005fe7d0",
+  "sources": [
+    "src/Suite/tu_g134_EQWorldData.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@profile134",
+  "args": [
+    {
+      "name": "sink_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "max_insns": 1000000,
+  "_survivors": "L2773: `<` -> `<=` is equivalent: when the timer equals now both branches give 0",
+  "objects": {
+    "profile134": {
+      "size": "0x128C",
+      "fill": "random"
+    },
+    "buf": {
+      "size": "0x1000",
+      "fill": "zero"
+    },
+    "sink": {
+      "size": "0x14",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 0},
+        {"offset": "0x4", "u32": "@buf"},
+        {"offset": "0x10", "u32": 7}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "kernel32.dll!GetTickCount": {
+      "name": "GetTickCount",
+      "conv": "stdcall",
+      "args": [],
+      "ret": 1000
+    },
+    "0x00608fd0": {
+      "name": "ProfileRec134_guess::Write_guess",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ]
+    },
+    "0x005ec030": {
+      "name": "ByteSink_guess::Grow_guess",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ]
+    }
+  },
+  "coverage_ok": {
+    "005FE7F5-005FE7F6": "int3 bounds check, loop index never reaches 25",
+    "005FE82B-005FE82C": "int3 bounds check, loop index never reaches 512",
+    "005FE897-005FE898": "int3 bounds check, loop index never reaches 16",
+    "005FE90A-005FE90B": "int3 bounds check, loop index never reaches 100",
+    "005FE977-005FE978": "int3 bounds check, loop index never reaches 25",
+    "005FE9D7-005FE9D8": "int3 bounds check, loop index never reaches 9",
+    "005FEA20-005FEA21": "int3 bounds check, loop index never reaches 9"
+  },
+  "cases": [
+    {
+      "name": "timer ahead of now",
+      "args": ["@sink"],
+      "memory": [{"addr": "@profile134", "offset": "0x1214", "u32": 5000}]
+    },
+    {
+      "name": "timer behind now",
+      "args": ["@sink"],
+      "memory": [{"addr": "@profile134", "offset": "0x1214", "u32": 999}]
+    },
+    {
+      "name": "timer equals now",
+      "args": ["@sink"],
+      "memory": [{"addr": "@profile134", "offset": "0x1214", "u32": 1000}]
+    },
+    {
+      "name": "timer one past now",
+      "args": ["@sink"],
+      "memory": [{"addr": "@profile134", "offset": "0x1214", "u32": 1001}]
+    },
+    {
+      "name": "timer high bit set (unsigned compare)",
+      "args": ["@sink"],
+      "memory": [{"addr": "@profile134", "offset": "0x1214", "u32": "0xFFFFFFF0"}]
+    },
+    {
+      "name": "now high bit set",
+      "args": ["@sink"],
+      "callees": {
+        "kernel32.dll!GetTickCount": {"name": "GetTickCount", "conv": "stdcall", "args": [], "ret": "0xFFFFFF00"}
+      },
+      "memory": [{"addr": "@profile134", "offset": "0x1214", "u32": 16}]
+    },
+    {
+      "name": "no buffer",
+      "args": ["@sink"],
+      "memory": [{"addr": "@sink", "offset": "0x4", "u32": 0}]
+    },
+    {
+      "name": "closed sink",
+      "args": ["@sink"],
+      "memory": [{"addr": "@sink", "offset": "0x0", "u32": "0xFFFFFFFF"}]
+    },
+    {
+      "name": "cursor mid buffer",
+      "args": ["@sink"],
+      "memory": [{"addr": "@sink", "offset": "0x0", "u32": "0x123"}]
+    }
+  ],
+  "fuzz": {
+    "seed": 6285264,
+    "count": 60,
+    "args": [
+      {
+        "choices": [
+          "@sink"
+        ]
+      }
+    ],
+    "memory": [
+      {"addr": "@sink", "offset": "0x0", "type": "int", "choices": [-5, -1, 0, 1, 17, 256]},
+      {"addr": "@sink", "offset": "0x4", "type": "ptr", "choices": ["@buf", 0], "p": 0.3},
+      {"addr": "@sink", "offset": "0x10", "type": "int"},
+      {"addr": "@profile134", "offset": "0x1214", "type": "u32", "choices": [0, 999, 1000, 1001, 4000, "0x80000000", "0xFFFFFFFF"]}
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "function": "LogPath102_guess::Open102_guess",
+  "original": "0x10097d60",
+  "sources": [
+    "src/SoeLib/tu_102.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@logpath102",
+  "args": [],
+  "ret": "void",
+  "objects": {
+    "logpath102": {"size": "0x10", "fill": "zero"},
+    "pathtext": {"size": "0x20", "fill": "zero"},
+    "oldtable": {"size": "0x60", "fill": "zero"},
+    "newobj": {"size": "0x80", "fill": "zero"},
+    "secnode": {"size": "0x58", "fill": "zero"},
+    "pairnode": {"size": "0x8", "fill": "zero"},
+    "file": {"size": "0x20", "fill": "zero"},
+    "linebuf": {"size": "0x10", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "@pathtext", "cstr": "test.ini"}
+  ],
+  "callees": {
+    "0x10097be0": {"name": "DeleteAll_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10097750": {"name": "HashOwnerAlt_dtor", "conv": "thiscall", "args": [], "ret": 0},
+    "0x100989a1": {"name": "_free", "conv": "cdecl", "args": ["u32"], "ret": 0},
+    "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": "@newobj"},
+    "0x100976f0": {"name": "HashOwnerAlt_ctor", "conv": "thiscall", "args": ["int"], "ret": "keep"},
+    "0x10043910": {"name": "CXStr_c_str", "conv": "thiscall", "args": [], "ret": "@pathtext"},
+    "0x10098929": {"name": "_fopen", "conv": "cdecl", "args": ["cstr", "cstr"], "ret": "@file"},
+    "0x1009a305": {
+      "name": "_fgets", "conv": "cdecl", "args": ["ptr", "int", "u32"], "ret": ["@linebuf", "@linebuf", 0],
+      "writes": [
+        {"call": 0, "arg": 0, "hex": "5b4d61696e5d0a00"},
+        {"call": 1, "arg": 0, "hex": "4b6579203d2056616c756520200a00"}
+      ]
+    },
+    "0x10096cc0": {"name": "SectionMap_FindNode", "conv": "thiscall", "args": ["cstr"], "ret": 0},
+    "0x10097880": {"name": "NamedHashOwner_ctor", "conv": "thiscall", "args": ["cstr"], "ret": "keep"},
+    "0x10097460": {"name": "SectionMap_Insert", "conv": "thiscall", "args": ["mem:4"], "ret": 1},
+    "0x1009b080": {"name": "strchr", "conv": "cdecl", "args": ["ignore", "int"], "passthrough": true},
+    "0x10096d50": {"name": "HashOwner_FindNode", "conv": "thiscall", "args": ["cstr"], "ret": 0},
+    "0x10096b60": {"name": "CXStrPair_ctor", "conv": "thiscall", "args": ["cstr", "cstr"], "ret": "keep"},
+    "0x10097520": {"name": "HashOwner_Insert", "conv": "thiscall", "args": ["mem:4"], "ret": 1},
+    "0x1009881e": {"name": "_fclose", "conv": "cdecl", "args": ["u32"], "ret": 0},
+    "0x100432c0": {"name": "CXStr_FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0}
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993",
+    "??3@YAXPAX@Z": "0x100989a1",
+    "_fopen": "0x10098929",
+    "_fgets": "0x1009a305",
+    "_fclose": "0x1009881e",
+    "_strchr": "0x1009b080"
+  },
+  "cases": [
+    {"name": "missing-file-no-table", "callees": {
+      "0x10098929": {"name": "_fopen", "conv": "cdecl", "args": ["cstr", "cstr"], "ret": 0}}},
+    {"name": "missing-file-old-table", "memory": [{"addr": "@logpath102", "offset": "0x0", "u32": "@oldtable"}],
+     "callees": {
+      "0x10098929": {"name": "_fopen", "conv": "cdecl", "args": ["cstr", "cstr"], "ret": 0}}},
+    {"name": "empty-file", "callees": {
+      "0x1009a305": {"name": "_fgets", "conv": "cdecl", "args": ["ptr", "int", "u32"], "ret": 0}}},
+    {"name": "old-table-empty-file", "memory": [{"addr": "@logpath102", "offset": "0x0", "u32": "@oldtable"}],
+     "callees": {
+      "0x1009a305": {"name": "_fgets", "conv": "cdecl", "args": ["ptr", "int", "u32"], "ret": 0}}},
+    {"name": "section-and-key-new", "callees": {}},
+    {"name": "table-alloc-failed-empty-file", "callees": {
+      "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0},
+      "0x1009a305": {"name": "_fgets", "conv": "cdecl", "args": ["ptr", "int", "u32"], "ret": 0}}},
+    {"name": "section-alloc-failed", "callees": {
+      "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@newobj", 0]}}},
+    {"name": "pair-alloc-failed", "callees": {
+      "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@newobj", "@newobj", 0]}}},
+    {"name": "key-exists", "callees": {
+      "0x10096d50": {"name": "HashOwner_FindNode", "conv": "thiscall", "args": ["cstr"], "ret": "@pairnode"}}},
+    {"name": "section-exists-key-ignored", "callees": {
+      "0x10096cc0": {"name": "SectionMap_FindNode", "conv": "thiscall", "args": ["cstr"], "ret": "@secnode"}}},
+    {"name": "garbage-and-equals-first", "callees": {
+      "0x1009a305": {
+        "name": "_fgets", "conv": "cdecl", "args": ["ptr", "int", "u32"],
+        "ret": ["@linebuf", "@linebuf", "@linebuf", 0],
+        "writes": [
+          {"call": 0, "arg": 0, "hex": "5b4d61696e5d0a00"},
+          {"call": 1, "arg": 0, "hex": "6e6f6b65790a00"},
+          {"call": 2, "arg": 0, "hex": "3d780a00"}
+        ]
+      }}},
+    {"name": "bracket-without-close", "callees": {
+      "0x1009a305": {
+        "name": "_fgets", "conv": "cdecl", "args": ["ptr", "int", "u32"], "ret": ["@linebuf", "@linebuf", 0],
+        "writes": [
+          {"call": 0, "arg": 0, "hex": "5b4d61696e0a00"},
+          {"call": 1, "arg": 0, "hex": "4b65793d56616c75650a00"}
+        ]
+      }}},
+    {"name": "two-sections", "callees": {
+      "0x1009a305": {
+        "name": "_fgets", "conv": "cdecl", "args": ["ptr", "int", "u32"], "ret": ["@linebuf", "@linebuf", 0],
+        "writes": [
+          {"call": 0, "arg": 0, "hex": "5b415d0a00"},
+          {"call": 1, "arg": 0, "hex": "5b425d0a00"}
+        ]
+      }}},
+    {"name": "key-no-newline", "callees": {
+      "0x1009a305": {
+        "name": "_fgets", "conv": "cdecl", "args": ["ptr", "int", "u32"], "ret": ["@linebuf", "@linebuf", 0],
+        "writes": [
+          {"call": 0, "arg": 0, "hex": "5b4d61696e5d0a00"},
+          {"call": 1, "arg": 0, "hex": "4b3d5600"}
+        ]
+      }}},
+    {"name": "empty-value-and-tabs", "callees": {
+      "0x1009a305": {
+        "name": "_fgets", "conv": "cdecl", "args": ["ptr", "int", "u32"],
+        "ret": ["@linebuf", "@linebuf", "@linebuf", 0],
+        "writes": [
+          {"call": 0, "arg": 0, "hex": "5b4d61696e5d0a00"},
+          {"call": 1, "arg": 0, "hex": "4b3d0a00"},
+          {"call": 2, "arg": 0, "hex": "4b6579093d0956090a00"}
+        ]
+      }}},
+    {"name": "section-repeated-then-key-ignored", "callees": {
+      "0x10096cc0": {"name": "SectionMap_FindNode", "conv": "thiscall", "args": ["cstr"], "ret": [0, "@secnode"]},
+      "0x1009a305": {
+        "name": "_fgets", "conv": "cdecl", "args": ["ptr", "int", "u32"],
+        "ret": ["@linebuf", "@linebuf", "@linebuf", 0],
+        "writes": [
+          {"call": 0, "arg": 0, "hex": "5b415d0a00"},
+          {"call": 1, "arg": 0, "hex": "5b415d0a00"},
+          {"call": 2, "arg": 0, "hex": "4b3d760a00"}
+        ]
+      }}},
+    {"name": "space-key-line", "callees": {
+      "0x1009a305": {
+        "name": "_fgets", "conv": "cdecl", "args": ["ptr", "int", "u32"],
+        "ret": ["@linebuf", "@linebuf", 0],
+        "writes": [
+          {"call": 0, "arg": 0, "hex": "5b4d61696e5d0a00"},
+          {"call": 1, "arg": 0, "hex": "203d760a00"}
+        ]
+      }}}
+  ],
+  "coverage_ok": {
+    "10097FA0-10097FAA": "the CXStr guard is never assigned, so its dtor's FreeRep call is dead (Ptr is always 0)"
+  },
+  "fuzz": {
+    "seed": 621920,
+    "count": 60,
+    "args": [],
+    "memory": []
+  }
+}

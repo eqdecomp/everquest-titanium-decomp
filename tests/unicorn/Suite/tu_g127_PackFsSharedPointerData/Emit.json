@@ -1,0 +1,122 @@
+{
+  "function": "PackFsElement_guess::Emit_guess",
+  "original": "0x005dcd40",
+  "sources": [
+    "src/Suite/tu_g127_PackFsSharedPointerData.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@elem",
+  "args": [
+    {
+      "name": "out",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "elem": {
+      "size": "0x64",
+      "fill": "random",
+      "init": [
+        {"offset": "0x14", "u32": "@child1"},
+        {"offset": "0x1c", "u32": "@name"},
+        {"offset": "0x20", "u32": 1},
+        {"offset": "0x60", "u32": "@attr1"}
+      ]
+    },
+    "out": {"size": "0x0c", "fill": "random"},
+    "name": {"size": "0x10", "fill": "random"},
+    "vtA": {"size": "0x10", "fill": "random", "init": [{"offset": 8, "u32": "@fnA"}]},
+    "vtC": {"size": "0x10", "fill": "random", "init": [{"offset": 8, "u32": "@fnC"}]},
+    "fnA": {"size": "0x10", "fill": "random"},
+    "fnC": {"size": "0x10", "fill": "random"},
+    "attr1": {"size": "0x30", "fill": "random", "init": [{"offset": 0, "u32": "@vtA"}]},
+    "attr2": {"size": "0x30", "fill": "random", "init": [{"offset": 0, "u32": "@vtA"}]},
+    "child1": {"size": "0x30", "fill": "random", "init": [{"offset": 0, "u32": "@vtC"}, {"offset": "0x2c", "u32": "@child2"}]},
+    "child2": {"size": "0x30", "fill": "random", "init": [{"offset": 0, "u32": "@vtC"}, {"offset": "0x2c", "u32": 0}]}
+  },
+  "memory": [],
+  "callees": {
+    "0x005df5c0": {
+      "name": "Buffer_guess::Append_guess",
+      "conv": "thiscall",
+      "args": ["ptr"]
+    },
+    "0x005dc470": {
+      "name": "PackFsEmitAttr_guess::Next_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": ["@attr2", 0]
+    },
+    "@fnA": {
+      "name": "attr Emit (slot 2)",
+      "conv": "thiscall",
+      "args": ["ptr"]
+    },
+    "@fnC": {
+      "name": "child Emit (slot 2)",
+      "conv": "thiscall",
+      "args": ["ptr"]
+    }
+  },
+  "cases": [
+    {
+      "name": "two attrs, two children, has name",
+      "args": ["@out"]
+    },
+    {
+      "name": "two attrs, two children, no name",
+      "args": ["@out"],
+      "memory": [{"addr": "@elem", "offset": "0x20", "u32": 0}]
+    },
+    {
+      "name": "attr list empty (sentinel), no children, has name",
+      "args": ["@out"],
+      "memory": [
+        {"addr": "@elem", "offset": "0x60", "u32": "@elem+0x34"},
+        {"addr": "@elem", "offset": "0x14", "u32": 0}
+      ]
+    },
+    {
+      "name": "attr link null, no children, no name",
+      "args": ["@out"],
+      "memory": [
+        {"addr": "@elem", "offset": "0x60", "u32": 0},
+        {"addr": "@elem", "offset": "0x14", "u32": 0},
+        {"addr": "@elem", "offset": "0x20", "u32": 0}
+      ]
+    },
+    {
+      "name": "one attr, one child",
+      "args": ["@out"],
+      "memory": [
+        {"addr": "@child1", "offset": "0x2c", "u32": 0},
+        {"addr": "@elem", "offset": "0x20", "u32": 2}
+      ],
+      "callees": {
+        "0x005dc470": {"name": "PackFsEmitAttr_guess::Next_guess", "conv": "thiscall", "args": [], "ret": 0}
+      }
+    },
+    {
+      "name": "sentinel attrs, children, name flag negative",
+      "args": ["@out"],
+      "memory": [
+        {"addr": "@elem", "offset": "0x60", "u32": "@elem+0x34"},
+        {"addr": "@elem", "offset": "0x20", "u32": "0x80000000"}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 6147392,
+    "count": 100,
+    "args": [
+      {"choices": ["@out"]}
+    ],
+    "memory": [
+      {"addr": "@elem", "offset": "0x20", "type": "u32", "choices": [0, 1, "0x80000000", "0xffffffff"]},
+      {"addr": "@elem", "offset": "0x60", "type": "u32", "choices": ["@elem+0x34", 0, "@attr1", "@attr2"]},
+      {"addr": "@elem", "offset": "0x14", "type": "u32", "choices": [0, "@child1", "@child2"]},
+      {"addr": "@child1", "offset": "0x2c", "type": "u32", "choices": [0, "@child2"]}
+    ]
+  }
+}

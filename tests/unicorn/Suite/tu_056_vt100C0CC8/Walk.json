@@ -1,0 +1,186 @@
+{
+  "function": "Owner056_guess::Walk_guess",
+  "original": "0x10073240",
+  "sources": [
+    "src/Suite/tu_056_vt100C0CC8.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@owner056",
+  "args": [
+    {"name": "key_guess", "type": "ptr"},
+    {"name": "value_vtbl", "type": "u32"},
+    {"name": "value_flag", "type": "u32"},
+    {"name": "value_ptr", "type": "ptr"}
+  ],
+  "ret": "void",
+  "objects": {
+    "owner056": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        {"offset": "0x58", "u32": 2},
+        {"offset": "0x60", "u32": 255},
+        {"offset": "0x64", "u32": 8},
+        {"offset": "0x68", "u32": "@nodeblocks"}
+      ]
+    },
+    "nodeblocks": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@nodes"}]
+    },
+    "nodes": {
+      "size": "0x58",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x18", "u32": 255},
+        {"offset": "0x1c", "u32": 8},
+        {"offset": "0x20", "u32": "@slotblocks"},
+        {"offset": "0x28", "u32": 1},
+        {"offset": "0x44", "u32": 255},
+        {"offset": "0x48", "u32": 8},
+        {"offset": "0x4c", "u32": "@slotblocks"},
+        {"offset": "0x54", "u32": 1}
+      ]
+    },
+    "slotblocks": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@slots"}]
+    },
+    "slots": {
+      "size": "0x100",
+      "fill": "zero"
+    },
+    "keyrep": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": 1}, {"offset": "0x4", "u32": 64}, {"offset": "0x8", "u32": 5}]
+    },
+    "keyrep2": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": 1}, {"offset": "0x4", "u32": 64}, {"offset": "0x8", "u32": 3}]
+    },
+    "emptyrep": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": 1}, {"offset": "0x4", "u32": 64}, {"offset": "0x8", "u32": 0}]
+    },
+    "textrep": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": 1}, {"offset": "0x4", "u32": 64}, {"offset": "0x8", "u32": 4}]
+    },
+    "refobj": {
+      "size": "0x30",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@vt_ref"}, {"offset": "0x4", "u32": 1}, {"offset": "0x18", "u32": "@textrep"}]
+    },
+    "refobj2": {
+      "size": "0x30",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@vt_ref"}, {"offset": "0x4", "u32": 2}, {"offset": "0x18", "u32": "@textrep"}]
+    },
+    "vt_ref": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@fn_del"}]
+    },
+    "fn_del": {
+      "size": "0x10",
+      "fill": "zero"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x100432c0": {"name": "CXStr::FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x10043d60": {"name": "NodeFields056::Match", "conv": "thiscall", "args": ["ignore"], "ret": [1, 0]},
+    "0x10043670": {"name": "Key056::AppendChar", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x10044320": {"name": "Key056::AppendText", "conv": "thiscall", "args": ["ptr"], "ret": 0},
+    "0x10073060": {"name": "Table4000::Insert", "conv": "thiscall", "args": ["ignore", "u32", "u8", "ptr"], "ret": 0},
+    "0x10071ea0": {"name": "Tab012::Resize", "conv": "thiscall", "args": ["int"], "ret": 0},
+    "0x10071d20": {"name": "Obj12::Assign", "conv": "thiscall", "args": ["mem:12"], "ret": 0},
+    "@fn_del": {"name": "RefObj::delete", "conv": "thiscall", "args": ["u32"], "ret": 0}
+  },
+  "cases": [
+    {
+      "name": "null_key_refs1",
+      "args": ["0x0", "0x100c0c00", 0, "@refobj"]
+    },
+    {
+      "name": "empty_key_refs2",
+      "args": ["@emptyrep", "0x100c0c00", 0, "@refobj2"]
+    },
+    {
+      "name": "count_zero",
+      "memory": [{"addr": "@owner056", "offset": "0x58", "u32": 0}],
+      "args": ["@keyrep", "0x100c0c00", 0, "@refobj2"]
+    },
+    {
+      "name": "no_match",
+      "args": ["@keyrep", "0x100c0c00", 0, "@refobj"],
+      "callees": {
+        "0x10043d60": {"name": "NodeFields056::Match", "conv": "thiscall", "args": ["ignore"], "ret": [0]}
+      }
+    },
+    {
+      "name": "match_first_assign",
+      "args": ["@keyrep", "0x100c0c00", 0, "@refobj"]
+    },
+    {
+      "name": "match_first_flag_one",
+      "args": ["@keyrep", "0x100c0c00", 1, "@refobj"]
+    },
+    {
+      "name": "match_second_assign",
+      "args": ["@keyrep", "0x100c0c00", 0, "@refobj2"],
+      "callees": {
+        "0x10043d60": {"name": "NodeFields056::Match", "conv": "thiscall", "args": ["ignore"], "ret": [0, 1]}
+      }
+    },
+    {
+      "name": "count_negative_no_resize",
+      "memory": [{"addr": "@nodes", "offset": "0x10", "u32": -1}],
+      "args": ["@keyrep", "0x100c0c00", 0, "@refobj"]
+    },
+    {
+      "name": "flag_zero_no_assign",
+      "memory": [{"addr": "@nodes", "offset": "0x28", "u32": 0}],
+      "args": ["@keyrep", "0x100c0c00", 0, "@refobj"]
+    },
+    {
+      "name": "child_recursion",
+      "memory": [{"addr": "@nodes", "offset": "0x4", "u32": "@keyrep2"}],
+      "args": ["@keyrep", "0x100c0c00", 0, "@refobj2"],
+      "callees": {
+        "0x10043d60": {"name": "NodeFields056::Match", "conv": "thiscall", "args": ["ignore"], "ret": [1, 0, 0]}
+      }
+    },
+    {
+      "name": "count_one_match_last",
+      "memory": [{"addr": "@owner056", "offset": "0x58", "u32": 1}],
+      "args": ["@keyrep", "0x100c0c00", 0, "@refobj"],
+      "callees": {
+        "0x10043d60": {"name": "NodeFields056::Match", "conv": "thiscall", "args": ["ignore"], "ret": [0]}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 471616,
+    "count": 100,
+    "args": [
+      {"choices": ["@keyrep", "@emptyrep", "0x0"]},
+      {"choices": ["0x100c0c00"]},
+      {"range": [0, 1]},
+      {"choices": ["@refobj", "@refobj2"]}
+    ],
+    "memory": [
+      {"addr": "@owner056", "offset": "0x58", "type": "int", "choices": [0, 1, 2]},
+      {"addr": "@nodes", "offset": "0x10", "type": "int", "choices": [-1, 0, 1]},
+      {"addr": "@nodes", "offset": "0x28", "type": "int", "choices": [0, 1]},
+      {"addr": "@nodes", "offset": "0x3c", "type": "int", "choices": [-1, 0, 1]},
+      {"addr": "@nodes", "offset": "0x54", "type": "int", "choices": [0, 1]}
+    ]
+  }
+}

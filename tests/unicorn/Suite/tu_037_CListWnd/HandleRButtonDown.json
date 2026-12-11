@@ -1,0 +1,282 @@
+{
+  "function": "CListWndRButton037_guess::HandleRButtonDown_guess",
+  "original": "0x1005ee50",
+  "sources": [
+    "src/Suite/tu_037_CListWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@list",
+  "args": [
+    {"name": "pt", "type": "ptr"},
+    {"name": "flags", "type": "u32"}
+  ],
+  "ret": "int",
+  "objects": {
+    "list": {
+      "size": "0x150",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"},
+        {"offset": "0x28", "u32": "@notifier"},
+        {"offset": "0x64", "u32": 2097152},
+        {"offset": "0x68", "u32": "@font"},
+        {"offset": "0x11c", "u32": 1},
+        {"offset": "0x120", "u32": "@rows"},
+        {"offset": "0x12c", "u32": 2},
+        {"offset": "0x140", "u32": 119}
+      ]
+    },
+    "vtbl": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [{"offset": "0xe4", "u32": "@fn_getrect"}]
+    },
+    "notifier": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@nvtbl"}]
+    },
+    "nvtbl": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [{"offset": "0x80", "u32": "@fn_notify"}]
+    },
+    "fn_getrect": {"size": "0x4"},
+    "fn_notify": {"size": "0x4"},
+    "font": {"size": "0x10", "fill": "random"},
+    "rows": {"size": "0x80", "fill": "random"},
+    "pt": {
+      "size": "0x8",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 10},
+        {"offset": "0x4", "u32": 20}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "@fn_getrect": {
+      "name": "GetRect",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": 0,
+      "writes": [{"arg": 0, "offset": 0, "hex": "01000000020000006300000064000000"}]
+    },
+    "0x10051380": {
+      "name": "Height",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 12
+    },
+    "0x1005e080": {
+      "name": "IsLineEnabled",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": 1
+    },
+    "0x1005e820": {
+      "name": "GetItemRect",
+      "conv": "thiscall",
+      "args": ["ignore", "int", "int"],
+      "ret": "arg0",
+      "writes": [
+        {"arg": 0, "offset": 0, "call": 0, "hex": "00000000000000006400000064000000"},
+        {"arg": 0, "offset": 0, "call": 1, "hex": "0b000000140000000c00000015000000"},
+        {"arg": 0, "offset": 0, "call": 2, "hex": "0a000000140000000b00000015000000"},
+        {"arg": 0, "offset": 0, "call": 3, "hex": "05000000050000000f00000019000000"},
+        {"arg": 0, "offset": 0, "call": 4, "hex": "000000001e0000006400000064000000"},
+        {"arg": 0, "offset": 0, "call": 5, "hex": "28000000280000002d0000002d000000"},
+        {"arg": 0, "offset": 0, "call": 6, "hex": "14000000000000003c00000028000000"},
+        {"arg": 0, "offset": 0, "call": 7, "hex": "00000000000000003200000032000000"}
+      ]
+    },
+    "0x1005d4f0": {
+      "name": "SetCurSel",
+      "conv": "thiscall",
+      "args": ["int"]
+    },
+    "0x1005e750": {
+      "name": "EnsureVisible",
+      "conv": "stdcall",
+      "args": ["int"]
+    },
+    "@fn_notify": {
+      "name": "WndNotification",
+      "conv": "thiscall",
+      "args": ["ptr", "int", "int"],
+      "ret": 0
+    },
+    "0x10003550": {
+      "name": "ArrayFail",
+      "conv": "thiscall",
+      "args": [],
+      "noreturn": true
+    }
+  },
+  "cases": [
+    {
+      "name": "row hit, column 1 hit, notifier 0",
+      "args": ["@pt", 0],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "empty list",
+      "args": ["@pt", 0],
+      "memory": [{"addr": "@list", "offset": "0x11c", "u32": 0}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "negative count",
+      "args": ["@pt", 0],
+      "memory": [{"addr": "@list", "offset": "0x11c", "u32": 4294967295}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "no header style",
+      "args": ["@pt", 0],
+      "memory": [{"addr": "@list", "offset": "0x64", "u32": 4292870143}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "null item data throws",
+      "args": ["@pt", 0],
+      "memory": [{"addr": "@list", "offset": "0x120", "u32": 0}]
+    },
+    {
+      "name": "row disabled",
+      "args": ["@pt", 0],
+      "callees": {"0x1005e080": {"name": "IsLineEnabled", "conv": "thiscall", "args": ["int"], "ret": 0}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row miss left",
+      "args": ["@pt", 0],
+      "callees": {"0x1005e820": {"name": "GetItemRect", "conv": "thiscall", "args": ["ignore", "int", "int"], "ret": "arg0",
+        "writes": [{"arg": 0, "offset": 0, "hex": "0b000000140000000c00000015000000"}]}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row miss right",
+      "args": ["@pt", 0],
+      "callees": {"0x1005e820": {"name": "GetItemRect", "conv": "thiscall", "args": ["ignore", "int", "int"], "ret": "arg0",
+        "writes": [{"arg": 0, "offset": 0, "hex": "00000000140000000a00000015000000"}]}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row miss top",
+      "args": ["@pt", 0],
+      "callees": {"0x1005e820": {"name": "GetItemRect", "conv": "thiscall", "args": ["ignore", "int", "int"], "ret": "arg0",
+        "writes": [{"arg": 0, "offset": 0, "hex": "0a000000150000000b00000016000000"}]}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row miss bottom",
+      "args": ["@pt", 0],
+      "callees": {"0x1005e820": {"name": "GetItemRect", "conv": "thiscall", "args": ["ignore", "int", "int"], "ret": "arg0",
+        "writes": [{"arg": 0, "offset": 0, "hex": "0a000000000000000b00000014000000"}]}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row tight hit, every column tight hit (col 0)",
+      "args": ["@pt", 0],
+      "callees": {"0x1005e820": {"name": "GetItemRect", "conv": "thiscall", "args": ["ignore", "int", "int"], "ret": "arg0",
+        "writes": [{"arg": 0, "offset": 0, "hex": "0a000000140000000b00000015000000"}]}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "columns miss right then bottom",
+      "args": ["@pt", 0],
+      "callees": {"0x1005e820": {"name": "GetItemRect", "conv": "thiscall", "args": ["ignore", "int", "int"], "ret": "arg0",
+        "writes": [
+          {"arg": 0, "offset": 0, "call": 0, "hex": "00000000000000006400000064000000"},
+          {"arg": 0, "offset": 0, "call": 1, "hex": "00000000140000000a00000015000000"},
+          {"arg": 0, "offset": 0, "call": 2, "hex": "0a000000000000000b00000014000000"}
+        ]}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "columns miss top then left, three columns, third hits",
+      "args": ["@pt", 0],
+      "memory": [{"addr": "@list", "offset": "0x12c", "u32": 3}],
+      "callees": {"0x1005e820": {"name": "GetItemRect", "conv": "thiscall", "args": ["ignore", "int", "int"], "ret": "arg0",
+        "writes": [
+          {"arg": 0, "offset": 0, "call": 0, "hex": "00000000000000006400000064000000"},
+          {"arg": 0, "offset": 0, "call": 1, "hex": "0a000000150000000b00000016000000"},
+          {"arg": 0, "offset": 0, "call": 2, "hex": "0b000000140000000c00000015000000"},
+          {"arg": 0, "offset": 0, "call": 3, "hex": "0a000000140000000b00000015000000"}
+        ]}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "no columns",
+      "args": ["@pt", 0],
+      "memory": [{"addr": "@list", "offset": "0x12c", "u32": 0}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "notifier veto",
+      "args": ["@pt", 0],
+      "callees": {"@fn_notify": {"name": "WndNotification", "conv": "thiscall", "args": ["ptr", "int", "int"], "ret": -1}},
+      "expect": {"ret": -1}
+    },
+    {
+      "name": "notifier returns 1",
+      "args": ["@pt", 0],
+      "callees": {"@fn_notify": {"name": "WndNotification", "conv": "thiscall", "args": ["ptr", "int", "int"], "ret": 1}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "no notifier",
+      "args": ["@pt", 0],
+      "memory": [{"addr": "@list", "offset": "0x28", "u32": 0}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "second row hits, one column",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@list", "offset": "0x11c", "u32": 3},
+        {"addr": "@list", "offset": "0x12c", "u32": 1}
+      ],
+      "callees": {"0x1005e820": {"name": "GetItemRect", "conv": "thiscall", "args": ["ignore", "int", "int"], "ret": "arg0",
+        "writes": [
+          {"arg": 0, "offset": 0, "call": 0, "hex": "0b000000140000000c00000015000000"},
+          {"arg": 0, "offset": 0, "call": 1, "hex": "00000000000000006400000064000000"},
+          {"arg": 0, "offset": 0, "call": 2, "hex": "0a000000140000000b00000015000000"}
+        ]}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "first row disabled, second hits",
+      "args": ["@pt", 0],
+      "memory": [{"addr": "@list", "offset": "0x11c", "u32": 2}],
+      "callees": {"0x1005e080": {"name": "IsLineEnabled", "conv": "thiscall", "args": ["int"], "ret": [0, 1]}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "no row hits, three rows",
+      "args": ["@pt", 0],
+      "memory": [{"addr": "@list", "offset": "0x11c", "u32": 3}],
+      "callees": {"0x1005e820": {"name": "GetItemRect", "conv": "thiscall", "args": ["ignore", "int", "int"], "ret": "arg0",
+        "writes": [{"arg": 0, "offset": 0, "hex": "0a000000000000000b00000014000000"}]}},
+      "expect": {"ret": 0}
+    }
+  ],
+  "fuzz": {
+    "seed": 388688,
+    "count": 150,
+    "args": [
+      {"choices": ["@pt"]},
+      {}
+    ],
+    "memory": [
+      {"addr": "@pt", "offset": "0x0", "type": "int", "range": [-5, 110]},
+      {"addr": "@pt", "offset": "0x4", "type": "int", "range": [-5, 110]},
+      {"addr": "@list", "offset": "0x11c", "type": "int", "choices": [-1, 0, 1, 2, 3]},
+      {"addr": "@list", "offset": "0x12c", "type": "int", "choices": [0, 1, 2, 3]},
+      {"addr": "@list", "offset": "0x64", "type": "u32", "choices": [0, 2097152, 4294967295]},
+      {"addr": "@list", "offset": "0x28", "type": "ptr", "choices": ["@notifier", 0]}
+    ]
+  }
+}

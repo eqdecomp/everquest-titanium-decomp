@@ -1,0 +1,276 @@
+{
+  "function": "Login018IfaceA_guess::Init_guess",
+  "original": "0x1002d020",
+  "sources": [
+    "src/eqmain/Login/tu_018.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@login018ifacea",
+  "args": [
+    {
+      "name": "list_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "login018ifacea": {
+      "size": "0x100",
+      "fill": "random"
+    },
+    "list": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "item1": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "item2": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "item3": {
+      "size": "0x40",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10021270": {
+      "name": "First_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100212a0": {
+      "name": "Next_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x10043f70": {
+      "name": "IsType_guess",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": 0
+    },
+    "0x1002cbf0": {
+      "name": "Load_guess",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ],
+      "ret": 0
+    },
+    "0x100432c0": {
+      "name": "FreeRep",
+      "conv": "thiscall",
+      "args": [
+        "u32"
+      ],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "null list",
+      "args": [
+        0
+      ]
+    },
+    {
+      "name": "empty list",
+      "args": [
+        "@list"
+      ]
+    },
+    {
+      "name": "one plain item",
+      "args": [
+        "@list"
+      ],
+      "callees": {
+        "0x10021270": {
+          "name": "First_guess",
+          "conv": "thiscall",
+          "args": [],
+          "ret": "@item1"
+        }
+      }
+    },
+    {
+      "name": "one text item",
+      "args": [
+        "@list"
+      ],
+      "callees": {
+        "0x10021270": {
+          "name": "First_guess",
+          "conv": "thiscall",
+          "args": [],
+          "ret": "@item1"
+        },
+        "0x10043f70": {
+          "name": "IsType_guess",
+          "conv": "thiscall",
+          "args": [
+            "cstr"
+          ],
+          "ret": 1
+        }
+      }
+    },
+    {
+      "name": "text then plain",
+      "args": [
+        "@list"
+      ],
+      "callees": {
+        "0x10021270": {
+          "name": "First_guess",
+          "conv": "thiscall",
+          "args": [],
+          "ret": "@item1"
+        },
+        "0x100212a0": {
+          "name": "Next_guess",
+          "conv": "thiscall",
+          "args": [],
+          "ret": [
+            "@item2",
+            0
+          ]
+        },
+        "0x10043f70": {
+          "name": "IsType_guess",
+          "conv": "thiscall",
+          "args": [
+            "cstr"
+          ],
+          "ret": [
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "two text items",
+      "args": [
+        "@list"
+      ],
+      "callees": {
+        "0x10021270": {
+          "name": "First_guess",
+          "conv": "thiscall",
+          "args": [],
+          "ret": "@item1"
+        },
+        "0x100212a0": {
+          "name": "Next_guess",
+          "conv": "thiscall",
+          "args": [],
+          "ret": [
+            "@item2",
+            0
+          ]
+        },
+        "0x10043f70": {
+          "name": "IsType_guess",
+          "conv": "thiscall",
+          "args": [
+            "cstr"
+          ],
+          "ret": 1
+        }
+      }
+    },
+    {
+      "name": "plain text plain",
+      "args": [
+        "@list"
+      ],
+      "callees": {
+        "0x10021270": {
+          "name": "First_guess",
+          "conv": "thiscall",
+          "args": [],
+          "ret": "@item1"
+        },
+        "0x100212a0": {
+          "name": "Next_guess",
+          "conv": "thiscall",
+          "args": [],
+          "ret": [
+            "@item2",
+            "@item3",
+            0
+          ]
+        },
+        "0x10043f70": {
+          "name": "IsType_guess",
+          "conv": "thiscall",
+          "args": [
+            "cstr"
+          ],
+          "ret": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "name": "three text items",
+      "args": [
+        "@list"
+      ],
+      "callees": {
+        "0x10021270": {
+          "name": "First_guess",
+          "conv": "thiscall",
+          "args": [],
+          "ret": "@item1"
+        },
+        "0x100212a0": {
+          "name": "Next_guess",
+          "conv": "thiscall",
+          "args": [],
+          "ret": [
+            "@item2",
+            "@item3",
+            0
+          ]
+        },
+        "0x10043f70": {
+          "name": "IsType_guess",
+          "conv": "thiscall",
+          "args": [
+            "cstr"
+          ],
+          "ret": 1
+        }
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 184352,
+    "count": 120,
+    "args": [
+      {
+        "choices": [
+          0,
+          "@list"
+        ]
+      }
+    ],
+    "memory": []
+  },
+  "coverage_ok": {
+    "1002D098-1002D0A2": "the CXStr local is stored 0 and never assigned, so its FreeRep branch cannot run"
+  }
+}

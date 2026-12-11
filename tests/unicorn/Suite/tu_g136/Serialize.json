@@ -1,0 +1,132 @@
+{
+  "function": "Suite136Rec_guess::Serialize_guess",
+  "original": "0x00601300",
+  "sources": [
+    "src/Suite/tu_g136.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@suite136rec",
+  "args": [
+    {
+      "name": "buf_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "suite136rec": {
+      "size": "0x2C4",
+      "fill": "random"
+    },
+    "buf": {
+      "size": "0x100",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x0060d5eb": {
+      "name": "_sprintf",
+      "conv": "cdecl",
+      "args": [
+        "ptr",
+        "cstr"
+      ],
+      "varargs": "printf",
+      "ret": [2, 3, 5, 1, 7, 4, 11, 6, 9, 13, 8, 2, 17, 3, 10, 1, 12, 5, 19, 4, 6, 14, 3, 7, 21, 2, 9, 1, 15, 8, 4, 3]
+    },
+    "0x00576ae0": {
+      "name": "FUN_00576ae0",
+      "conv": "cdecl",
+      "args": [
+        "ptr",
+        "cstr",
+        "char",
+        "char",
+        "char"
+      ],
+      "ret": [4, 9, 1, 6, 11]
+    }
+  },
+  "rewrite_aliases": {
+    "_sprintf": "0x0060d5eb"
+  },
+  "coverage_ok": {
+    "00601E27-00601E28": "slot index is always < 5 in the loop: GetId's past-the-end arm is dead",
+    "00601E45-00601E46": "slot index is always < 5: GetB's past-the-end arm is dead",
+    "00601E67-00601E68": "slot index is always < 5: GetA's past-the-end arm is dead",
+    "00601E89-00601E8A": "slot index is always < 5: GetFlag's past-the-end arm is dead",
+    "00601EAB-00601EAC": "slot index is always < 5: GetValue's past-the-end arm is dead"
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": [
+        "@buf"
+      ]
+    },
+    {
+      "name": "zeros",
+      "memory": [
+        {"addr": "@suite136rec", "fill": "zero", "size": "0x2C4"}
+      ],
+      "args": [
+        "@buf"
+      ]
+    },
+    {
+      "name": "high bytes and negative ints",
+      "memory": [
+        {"addr": "@suite136rec", "offset": "0xD0", "hex": "8182838485868788"},
+        {"addr": "@suite136rec", "offset": "0xDC", "hex": "f0f1f2f3f4f5f6f7f8f9fafbfcfdfe"},
+        {"addr": "@suite136rec", "offset": "0x124", "u32": "0xFFFFFFFE"},
+        {"addr": "@suite136rec", "offset": "0x168", "u32": "0x80000001"},
+        {"addr": "@suite136rec", "offset": "0x1B8", "f32": -1.5},
+        {"addr": "@suite136rec", "offset": "0x24C", "hex": "ff80"},
+        {"addr": "@suite136rec", "offset": "0x13C", "u8": 200},
+        {"addr": "@suite136rec", "offset": "0x1C0", "hex": "fe81"},
+        {"addr": "@suite136rec", "offset": "0x1C8", "u32": "0xFFFFFF90"},
+        {"addr": "@suite136rec", "offset": "0x1C4", "u32": "0x90000000"}
+      ],
+      "args": [
+        "@buf"
+      ]
+    },
+    {
+      "name": "zero-length writes",
+      "callees": {
+        "0x0060d5eb": {
+          "name": "_sprintf",
+          "conv": "cdecl",
+          "args": ["ptr", "cstr"],
+          "varargs": "printf",
+          "ret": 0
+        },
+        "0x00576ae0": {
+          "name": "FUN_00576ae0",
+          "conv": "cdecl",
+          "args": ["ptr", "cstr", "char", "char", "char"],
+          "ret": 0
+        }
+      },
+      "args": [
+        "@buf"
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 6296320,
+    "count": 60,
+    "args": [
+      {
+        "choices": [
+          "@buf"
+        ]
+      }
+    ],
+    "memory": [
+      {"addr": "@suite136rec", "offset": "0x1B8", "type": "float", "range": [-1000.0, 1000.0]},
+      {"addr": "@suite136rec", "offset": "0xDC", "size": 15}
+    ]
+  }
+}

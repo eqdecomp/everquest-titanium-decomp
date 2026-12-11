@@ -1,0 +1,120 @@
+{
+  "function": "Mgr084_guess::Scan084_guess",
+  "original": "0x10084fb0",
+  "sources": ["src/Suite/tu_082_CXWndManager.cpp"],
+  "conv": "thiscall",
+  "this": "@mgr084",
+  "args": [{"name": "node", "type": "ptr"}],
+  "ret": "bool",
+  "objects": {
+    "mgr084": {
+      "size": "0x124",
+      "fill": "zero",
+      "init": [
+        {"offset": "0xF0", "u32": 3},
+        {"offset": "0xF4", "u32": 16},
+        {"offset": "0xF8", "u32": "@chunks"}
+      ]
+    },
+    "node": {"size": "0x24", "fill": "zero"},
+    "chunks": {"size": "0x4", "fill": "zero", "init": [{"offset": "0x0", "u32": "@block"}]},
+    "block": {
+      "size": "0xd0",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"},
+        {"offset": "0x34", "u32": "@vtbl"},
+        {"offset": "0x68", "u32": "@vtbl"},
+        {"offset": "0x9c", "u32": "@vtbl"}
+      ]
+    },
+    "vtbl": {"size": "0x14", "fill": "zero", "init": [{"offset": "0x10", "u32": "@fn_slot4"}]},
+    "fn_slot4": {"size": "0x4"},
+    "slot": {"size": "0x4", "fill": "zero"},
+    "slot2": {"size": "0x4", "fill": "zero"},
+    "newdraw": {"size": "0x50", "fill": "zero"},
+    "draw": {"size": "0x50", "fill": "zero"}
+  },
+  "memory": [],
+  "coverage_ok": {
+    "1008506B-1008506D": "alloc returning 0 makes the original store through a null draw pointer (faults in both); no behaviour to compare",
+    "100850CE-100850D0": "same null-alloc store as 1008506B, in the second lookup"
+  },
+  "rewrite_inline": ["??0Draw084_guess@@QAE@XZ"],
+  "callees": {
+    "0x10084bb0": {"name": "Prepare_guess", "conv": "thiscall", "args": ["ptr"], "ret": 0},
+    "0x1007dc20": {"name": "Reserve_guess", "conv": "thiscall", "args": ["int"], "ret": 0},
+    "0x10048d10": {"name": "Assign_guess", "conv": "thiscall", "args": ["ptr"], "ret": 0},
+    "0x10049270": {"name": "FirstChild_guess", "conv": "thiscall", "args": [], "ret": 1},
+    "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": "@slot"},
+    "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": "@newdraw"},
+    "0x100467b0": {"name": "ChunkCtor_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10043f70": {"name": "Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+    "0x10048c30": {"name": "Next_guess", "conv": "thiscall", "args": [], "ret": [1, 0]},
+    "0x100433c0": {"name": "CXStrCtor_guess", "conv": "thiscall", "args": ["cstr"], "ret": 0},
+    "0x10049600": {"name": "ReadBool_guess", "conv": "thiscall", "args": ["ignore", "ptr"], "ret": 0},
+    "0x100432c0": {"name": "CXStrDtor_guess", "conv": "thiscall", "args": ["ignore"], "ret": 0},
+    "@fn_slot4": {"name": "Slot4_guess", "conv": "thiscall", "args": ["ptr"], "ret": 0}
+  },
+  "cases": [
+    {
+      "name": "alloc-then-match-two-rows",
+      "args": ["@node"]
+    },
+    {
+      "name": "no-children",
+      "args": ["@node"],
+      "callees": {
+        "0x10049270": {"name": "FirstChild_guess", "conv": "thiscall", "args": [], "ret": 0}
+      }
+    },
+    {
+      "name": "cached-draw-already-counted",
+      "args": ["@node"],
+      "memory": [
+        {"addr": "@slot", "u32": "@draw"},
+        {"addr": "@draw", "offset": "0x0", "u32": 1}
+      ]
+    },
+    {
+      "name": "cached-draw-name-mismatch",
+      "args": ["@node"],
+      "memory": [{"addr": "@slot", "u32": "@draw"}],
+      "callees": {
+        "0x10043f70": {"name": "Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 0}
+      }
+    },
+    {
+      "name": "cached-draw-match-one-row",
+      "args": ["@node"],
+      "memory": [{"addr": "@slot", "u32": "@draw"}],
+      "callees": {
+        "0x10048c30": {"name": "Next_guess", "conv": "thiscall", "args": [], "ret": 0}
+      }
+    },
+    {
+      "name": "second-lookup-finds-empty-slot",
+      "args": ["@node"],
+      "callees": {
+        "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot", "@slot2"]}
+      }
+    },
+    {
+      "name": "alloc-mismatch-one-row",
+      "args": ["@node"],
+      "callees": {
+        "0x10043f70": {"name": "Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 0},
+        "0x10048c30": {"name": "Next_guess", "conv": "thiscall", "args": [], "ret": 0}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 544688,
+    "count": 60,
+    "args": [{"choices": ["@node"]}],
+    "memory": [
+      {"addr": "@slot", "type": "ptr", "choices": ["@draw", 0]},
+      {"addr": "@draw", "offset": "0x0", "type": "int", "choices": [0, 1, 2]}
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "function": "SuiteSidlWnd21_guess::DrawSidlPiece_guess",
+  "original": "0x10052c30",
+  "sources": [
+    "src/Suite/tu_021_CSidlScreenWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@wnd",
+  "args": [
+    {"name": "piece_guess", "type": "ptr"},
+    {"name": "rect_guess", "type": "ptr"},
+    {"name": "clip_guess", "type": "ptr"}
+  ],
+  "ret": "int",
+  "_survivors": "L754: the local rect's zero init is dead: every path that reads rc_guess first overwrites all 16 bytes with the GetPieceRect copy, and the local is never visible to callers",
+  "objects": {
+    "wnd": {"size": "0x160", "fill": "random"},
+    "piece": {"size": "0x70", "fill": "random"},
+    "rect": {"size": "0x10", "fill": "random"},
+    "clip": {"size": "0x10", "fill": "random"},
+    "finder": {"size": "0x40", "fill": "random"},
+    "ui": {"size": "0x10", "fill": "random", "init": [{"offset": "0x0", "u32": "@mgr"}]},
+    "mgr": {"size": "0x110", "fill": "random", "init": [{"offset": "0x104", "u32": "@font2"}]},
+    "font": {"size": "0x20", "fill": "random"},
+    "font2": {"size": "0x20", "fill": "random"},
+    "anim": {"size": "0x20", "fill": "random"}
+  },
+  "memory": [
+    {"addr": "0x102E2874", "u32": "@finder"},
+    {"addr": "0x102E27EC", "u32": "@ui"},
+    {"addr": "@piece", "offset": "0x60", "u8": 1},
+    {"addr": "@piece", "offset": "0x2c", "u32": 7}
+  ],
+  "callees": {
+    "0x1005a000": {"name": "FindPieceKind_guess", "conv": "thiscall", "args": ["ptr"], "ret": 2},
+    "0x10052320": {"name": "GetPieceRect_guess", "conv": "thiscall", "args": ["ignore", "ptr", "ptr"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "11000000220000003300000044000000"}]},
+    "0x10003d10": {"name": "GetFont_guess", "conv": "thiscall", "args": ["int"], "ret": "@font"},
+    "0x100513c0": {"name": "DrawWrappedText_guess", "conv": "thiscall",
+      "args": ["ptr", "mem:16", "ptr", "int", "u32", "int"], "ret": 0},
+    "0x10074ca0": {"name": "SuiteTrace21_guess", "conv": "cdecl", "args": ["cstr", "cstr", "cstr", "int"]},
+    "0x10074400": {"name": "Draw_guess", "conv": "thiscall", "args": ["mem:16", "ptr", "int", "u32"], "ret": 0}
+  },
+  "cases": [
+    {"name": "kind 0", "args": ["@piece", "@rect", "@clip"], "expect": {"ret": 0},
+     "callees": {"0x1005a000": {"name": "FindPieceKind_guess", "conv": "thiscall", "args": ["ptr"], "ret": 0}}},
+    {"name": "kind 1", "args": ["@piece", "@rect", "@clip"], "expect": {"ret": 0},
+     "callees": {"0x1005a000": {"name": "FindPieceKind_guess", "conv": "thiscall", "args": ["ptr"], "ret": 1}}},
+    {"name": "kind 4 (default)", "args": ["@piece", "@rect", "@clip"], "expect": {"ret": 0},
+     "callees": {"0x1005a000": {"name": "FindPieceKind_guess", "conv": "thiscall", "args": ["ptr"], "ret": 4}}},
+    {"name": "kind -1 (default)", "args": ["@piece", "@rect", "@clip"], "expect": {"ret": 0},
+     "callees": {"0x1005a000": {"name": "FindPieceKind_guess", "conv": "thiscall", "args": ["ptr"], "ret": -1}}},
+    {"name": "kind 2, flag clear", "args": ["@piece", "@rect", "@clip"], "expect": {"ret": 0},
+     "memory": [{"addr": "@piece", "offset": "0x60", "u8": 0}]},
+    {"name": "kind 2, flag 0x80 word set", "args": ["@piece", "@rect", "@clip"], "expect": {"ret": 0},
+     "memory": [{"addr": "@piece", "offset": "0x60", "u8": 128}, {"addr": "@piece", "offset": "0x64", "u32": "0xABCDFFFF"},
+                {"addr": "@piece", "offset": "0x5c", "u32": 9}]},
+    {"name": "kind 2, font, draw ok 0", "args": ["@piece", "@rect", "@clip"], "expect": {"ret": 0}},
+    {"name": "kind 2, font, draw -1", "args": ["@piece", "@rect", "@clip"], "expect": {"ret": -1},
+     "callees": {"0x100513c0": {"name": "DrawWrappedText_guess", "conv": "thiscall",
+       "args": ["ptr", "mem:16", "ptr", "int", "u32", "int"], "ret": -1}}},
+    {"name": "kind 2, no font, default font, draw 1", "args": ["@piece", "@rect", "@clip"], "expect": {"ret": 0},
+     "callees": {"0x10003d10": {"name": "GetFont_guess", "conv": "thiscall", "args": ["int"], "ret": 0},
+       "0x100513c0": {"name": "DrawWrappedText_guess", "conv": "thiscall",
+       "args": ["ptr", "mem:16", "ptr", "int", "u32", "int"], "ret": 1}}},
+    {"name": "kind 2, no font, default font, draw -7", "args": ["@piece", "@rect", "@clip"], "expect": {"ret": -1},
+     "callees": {"0x10003d10": {"name": "GetFont_guess", "conv": "thiscall", "args": ["int"], "ret": 0},
+       "0x100513c0": {"name": "DrawWrappedText_guess", "conv": "thiscall",
+       "args": ["ptr", "mem:16", "ptr", "int", "u32", "int"], "ret": -7}}},
+    {"name": "kind 2, no font at all", "args": ["@piece", "@rect", "@clip"], "expect": {"ret": 0},
+     "memory": [{"addr": "@mgr", "offset": "0x104", "u32": 0}],
+     "callees": {"0x10003d10": {"name": "GetFont_guess", "conv": "thiscall", "args": ["int"], "ret": 0}}},
+    {"name": "kind 3, no anim", "args": ["@piece", "@rect", "@clip"], "expect": {"ret": 0},
+     "memory": [{"addr": "@piece", "offset": "0x64", "u32": 0}],
+     "callees": {"0x1005a000": {"name": "FindPieceKind_guess", "conv": "thiscall", "args": ["ptr"], "ret": 3}}},
+    {"name": "kind 3, anim, draw 0", "args": ["@piece", "@rect", "@clip"], "expect": {"ret": 0},
+     "memory": [{"addr": "@piece", "offset": "0x64", "u32": "@anim"}],
+     "callees": {"0x1005a000": {"name": "FindPieceKind_guess", "conv": "thiscall", "args": ["ptr"], "ret": 3}}},
+    {"name": "kind 3, anim, draw -1", "args": ["@piece", "@rect", "@clip"], "expect": {"ret": -1},
+     "memory": [{"addr": "@piece", "offset": "0x64", "u32": "@anim"}],
+     "callees": {"0x1005a000": {"name": "FindPieceKind_guess", "conv": "thiscall", "args": ["ptr"], "ret": 3},
+       "0x10074400": {"name": "Draw_guess", "conv": "thiscall", "args": ["mem:16", "ptr", "int", "u32"], "ret": -1}}},
+    {"name": "kind 3, anim, draw 5", "args": ["@piece", "@rect", "@clip"], "expect": {"ret": 0},
+     "memory": [{"addr": "@piece", "offset": "0x64", "u32": "@anim"}],
+     "callees": {"0x1005a000": {"name": "FindPieceKind_guess", "conv": "thiscall", "args": ["ptr"], "ret": 3},
+       "0x10074400": {"name": "Draw_guess", "conv": "thiscall", "args": ["mem:16", "ptr", "int", "u32"], "ret": 5}}}
+  ],
+  "fuzz": {
+    "seed": 338992,
+    "count": 100,
+    "args": [
+      {"choices": ["@piece"]},
+      {"choices": ["@rect"]},
+      {"choices": ["@clip"]}
+    ],
+    "memory": [
+      {"addr": "@piece", "offset": "0x60", "type": "u8", "choices": [0, 1, 2, 255]},
+      {"addr": "@piece", "offset": "0x64", "type": "u32"},
+      {"addr": "@piece", "offset": "0x5c", "type": "int"},
+      {"addr": "@piece", "offset": "0x2c", "type": "int"},
+      {"addr": "@mgr", "offset": "0x104", "type": "ptr", "choices": ["@font2", 0]}
+    ]
+  }
+}

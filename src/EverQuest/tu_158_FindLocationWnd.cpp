@@ -112,8 +112,8 @@ struct StateAt15C_guess {
     struct EQPlayerView_guess* GetItemData(int index);
     // EXTERNAL: TITANIUM 0x00597C60 StateAt15C_guess::SetColors
     void SetColors(int first, int second, int third);
-    // EXTERNAL: TITANIUM 0x0059B800 StateAt15C_guess::Add_guess
-    void Add_guess(ItemAt8c_guess* item);
+    // EXTERNAL: TITANIUM 0x0059B800 StateAt15C_guess::AddLine
+    void AddLine(ItemAt8c_guess* item);
 };
 
 struct EQPlayerView_guess {
@@ -711,7 +711,7 @@ char CFindLocationWnd_guess::AddListRow_guess(int value) {
         item.Set_guess(item.index_guess, &s1);
         item.Set_guess(item.index_guess, &s2);
         item.rec_guess = other;
-        state_15c->Add_guess(&item);
+        state_15c->AddLine(&item);
         return 1;
     }
     return 0;

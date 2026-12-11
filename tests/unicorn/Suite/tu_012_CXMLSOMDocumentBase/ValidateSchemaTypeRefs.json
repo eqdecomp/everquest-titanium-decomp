@@ -1,0 +1,403 @@
+{
+  "function": "XMLSOMDocument012_guess::ValidateSchemaTypeRefs_guess",
+  "original": "0x10047600",
+  "sources": [
+    "src/Suite/tu_012_CXMLSOMDocumentBase.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@xmlsomdocument012",
+  "args": [],
+  "ret": "bool",
+  "objects": {
+    "xmlsomdocument012": {
+      "size": "0x90",
+      "fill": "random",
+      "init": [
+        {"offset": "0x5c", "u32": 1},
+        {"offset": "0x64", "u32": 2147483647},
+        {"offset": "0x68", "u32": 31},
+        {"offset": "0x6c", "u32": "@typeitems"}
+      ]
+    },
+    "typeitems": {
+      "size": "0x4",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@typechunk"}]
+    },
+    "typechunk": {
+      "size": "0xe0",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x2c", "u32": 2147483647},
+        {"offset": "0x30", "u32": 31},
+        {"offset": "0x34", "u32": "@runitems"},
+        {"offset": "0x6c", "u32": 7},
+        {"offset": "0x9c", "u32": 2147483647},
+        {"offset": "0xa0", "u32": 31},
+        {"offset": "0xa4", "u32": "@runitems"},
+        {"offset": "0xdc", "u32": 7}
+      ]
+    },
+    "runitems": {
+      "size": "0x4",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@runchunk"}]
+    },
+    "runchunk": {"size": "0x58", "fill": "zero"},
+    "rep_base": {"size": "0x20", "fill": "zero"},
+    "rep_foo": {"size": "0x20", "fill": "zero"},
+    "rep_ns": {"size": "0x20", "fill": "zero"},
+    "rep_x": {"size": "0x20", "fill": "zero"},
+    "rep_int": {"size": "0x20", "fill": "zero"},
+    "rep_boolean": {"size": "0x20", "fill": "zero"},
+    "rep_empty": {"size": "0x20", "fill": "zero"},
+    "chars": {"size": "0x20", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "@rep_base", "offset": "0x8", "u32": 4},
+    {"addr": "@rep_base", "offset": "0x14", "cstr": "Base"},
+    {"addr": "@rep_foo", "offset": "0x8", "u32": 3},
+    {"addr": "@rep_foo", "offset": "0x14", "cstr": "Foo"},
+    {"addr": "@rep_ns", "offset": "0x8", "u32": 2},
+    {"addr": "@rep_ns", "offset": "0x14", "cstr": "ns"},
+    {"addr": "@rep_x", "offset": "0x8", "u32": 1},
+    {"addr": "@rep_x", "offset": "0x14", "cstr": "x"},
+    {"addr": "@rep_int", "offset": "0x8", "u32": 3},
+    {"addr": "@rep_int", "offset": "0x14", "cstr": "int"},
+    {"addr": "@rep_boolean", "offset": "0x8", "u32": 7},
+    {"addr": "@rep_boolean", "offset": "0x14", "cstr": "boolean"},
+    {"addr": "@rep_empty", "offset": "0x8", "u32": 0},
+    {"addr": "@rep_empty", "offset": "0x14", "cstr": ""},
+    {"addr": "@chars", "offset": "0x0", "cstr": "text"}
+  ],
+  "callees": {
+    "0x10047100": {
+      "name": "FindName012_guess",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": [1]
+    },
+    "0x10047150": {
+      "name": "FindName2012_guess",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": [1]
+    },
+    "0x10043f70": {
+      "name": "Equals_guess",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": [0, 0, 0, 0, 0, 0, 1]
+    },
+    "0x100461f0": {
+      "name": "SplitTypeName_guess",
+      "conv": "thiscall",
+      "args": ["ptr", "ptr", "ptr"]
+    },
+    "0x10044ed0": {
+      "name": "FormatTo_guess",
+      "conv": "cdecl",
+      "args": ["ignore", "cstr", "cstr"]
+    },
+    "0x100462d0": {
+      "name": "ReportSchemaError_guess",
+      "conv": "thiscall",
+      "args": ["ignore", "int", "ptr"]
+    },
+    "0x10019380": {
+      "name": "ErrTextDtor_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x100432c0": {
+      "name": "FreeRep_guess",
+      "conv": "thiscall",
+      "args": ["ptr"]
+    },
+    "0x10043910": {
+      "name": "c_str_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@chars"
+    }
+  },
+  "cases": [
+    {
+      "name": "empty",
+      "args": [],
+      "memory": [{"addr": "@xmlsomdocument012", "offset": "0x5c", "u32": 0}],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "one_type_plain",
+      "args": [],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "super_empty_name",
+      "args": [],
+      "memory": [{"addr": "@typechunk", "offset": "0x4", "u32": "@rep_empty"}],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "super_found_no_attrs",
+      "args": [],
+      "memory": [{"addr": "@typechunk", "offset": "0x4", "u32": "@rep_base"}],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "super_missing",
+      "args": [],
+      "memory": [{"addr": "@typechunk", "offset": "0x4", "u32": "@rep_base"}],
+      "callees": {
+        "0x10047100": {"name": "FindName012_guess", "conv": "thiscall", "args": ["ptr"], "ret": [0]}
+      },
+      "expect": {"ret": false}
+    },
+    {
+      "name": "super_missing_with_message",
+      "args": [],
+      "memory": [{"addr": "@typechunk", "offset": "0x4", "u32": "@rep_base"}],
+      "callees": {
+        "0x10047100": {"name": "FindName012_guess", "conv": "thiscall", "args": ["ptr"], "ret": [0]},
+        "0x10044ed0": {"name": "FormatTo_guess", "conv": "cdecl", "args": ["ignore", "cstr", "cstr"],
+                       "writes": [{"arg": 0, "offset": 0, "hex": "78563412"}]}
+      },
+      "expect": {"ret": false}
+    },
+    {
+      "name": "attr_boolean",
+      "args": [],
+      "memory": [
+        {"addr": "@typechunk", "offset": "0x24", "u32": 1},
+        {"addr": "@runchunk", "offset": "0x4", "u32": "@rep_boolean"}
+      ],
+      "callees": {
+        "0x10043f70": {"name": "Equals_guess", "conv": "thiscall", "args": ["cstr"], "ret": [1]}
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "attr_int_second",
+      "args": [],
+      "memory": [
+        {"addr": "@typechunk", "offset": "0x24", "u32": 1},
+        {"addr": "@runchunk", "offset": "0x4", "u32": "@rep_int"}
+      ],
+      "callees": {
+        "0x10043f70": {"name": "Equals_guess", "conv": "thiscall", "args": ["cstr"], "ret": [0, 1]}
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "attr_unknown_by_name",
+      "args": [],
+      "memory": [
+        {"addr": "@typechunk", "offset": "0x24", "u32": 1},
+        {"addr": "@runchunk", "offset": "0x4", "u32": "@rep_foo"}
+      ],
+      "callees": {
+        "0x10043f70": {"name": "Equals_guess", "conv": "thiscall", "args": ["cstr"], "ret": [0]}
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "attr_unknown_by_name2",
+      "args": [],
+      "memory": [
+        {"addr": "@typechunk", "offset": "0x24", "u32": 1},
+        {"addr": "@runchunk", "offset": "0x4", "u32": "@rep_foo"}
+      ],
+      "callees": {
+        "0x10043f70": {"name": "Equals_guess", "conv": "thiscall", "args": ["cstr"], "ret": [0]},
+        "0x10047100": {"name": "FindName012_guess", "conv": "thiscall", "args": ["ptr"], "ret": [0]},
+        "0x10047150": {"name": "FindName2012_guess", "conv": "thiscall", "args": ["ptr"], "ret": [1]}
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "attr_unknown_missing",
+      "args": [],
+      "memory": [
+        {"addr": "@typechunk", "offset": "0x24", "u32": 1},
+        {"addr": "@runchunk", "offset": "0x4", "u32": "@rep_foo"}
+      ],
+      "callees": {
+        "0x10043f70": {"name": "Equals_guess", "conv": "thiscall", "args": ["cstr"], "ret": [0]},
+        "0x10047100": {"name": "FindName012_guess", "conv": "thiscall", "args": ["ptr"], "ret": [0]},
+        "0x10047150": {"name": "FindName2012_guess", "conv": "thiscall", "args": ["ptr"], "ret": [0]}
+      },
+      "expect": {"ret": false}
+    },
+    {
+      "name": "attr_prefix_item",
+      "args": [],
+      "memory": [
+        {"addr": "@typechunk", "offset": "0x24", "u32": 1},
+        {"addr": "@runchunk", "offset": "0x4", "u32": "@rep_foo"},
+        {"addr": "@runchunk", "offset": "0x8", "u32": "@rep_ns"}
+      ],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "attr_prefix_unknown",
+      "args": [],
+      "memory": [
+        {"addr": "@typechunk", "offset": "0x24", "u32": 1},
+        {"addr": "@runchunk", "offset": "0x4", "u32": "@rep_foo"},
+        {"addr": "@runchunk", "offset": "0x8", "u32": "@rep_ns"}
+      ],
+      "callees": {
+        "0x10047100": {"name": "FindName012_guess", "conv": "thiscall", "args": ["ptr"], "ret": [0]}
+      },
+      "expect": {"ret": false}
+    },
+    {
+      "name": "attr_prefix_unknown_with_message",
+      "args": [],
+      "memory": [
+        {"addr": "@typechunk", "offset": "0x24", "u32": 1},
+        {"addr": "@runchunk", "offset": "0x4", "u32": "@rep_foo"},
+        {"addr": "@runchunk", "offset": "0x8", "u32": "@rep_ns"}
+      ],
+      "callees": {
+        "0x10047100": {"name": "FindName012_guess", "conv": "thiscall", "args": ["ptr"], "ret": [0]},
+        "0x10044ed0": {"name": "FormatTo_guess", "conv": "cdecl", "args": ["ignore", "cstr", "cstr"],
+                       "writes": [{"arg": 0, "offset": 0, "hex": "78563412"}]}
+      },
+      "expect": {"ret": false}
+    },
+    {
+      "name": "attr_prefix_not_item",
+      "args": [],
+      "memory": [
+        {"addr": "@typechunk", "offset": "0x24", "u32": 1},
+        {"addr": "@runchunk", "offset": "0x4", "u32": "@rep_foo"},
+        {"addr": "@runchunk", "offset": "0x8", "u32": "@rep_ns"}
+      ],
+      "callees": {
+        "0x10043f70": {"name": "Equals_guess", "conv": "thiscall", "args": ["cstr"], "ret": [0]}
+      },
+      "expect": {"ret": false}
+    },
+    {
+      "name": "attr_local_item",
+      "args": [],
+      "memory": [
+        {"addr": "@typechunk", "offset": "0x24", "u32": 1},
+        {"addr": "@runchunk", "offset": "0x4", "u32": "@rep_foo"},
+        {"addr": "@runchunk", "offset": "0xc", "u32": "@rep_x"}
+      ],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "attr_local_not_item",
+      "args": [],
+      "memory": [
+        {"addr": "@typechunk", "offset": "0x24", "u32": 1},
+        {"addr": "@runchunk", "offset": "0x4", "u32": "@rep_foo"},
+        {"addr": "@runchunk", "offset": "0xc", "u32": "@rep_x"}
+      ],
+      "callees": {
+        "0x10043f70": {"name": "Equals_guess", "conv": "thiscall", "args": ["cstr"], "ret": [0]}
+      },
+      "expect": {"ret": false}
+    },
+    {
+      "name": "two_types_plain",
+      "args": [],
+      "memory": [{"addr": "@xmlsomdocument012", "offset": "0x5c", "u32": 2}],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "two_types_second_missing",
+      "args": [],
+      "memory": [
+        {"addr": "@xmlsomdocument012", "offset": "0x5c", "u32": 2},
+        {"addr": "@typechunk", "offset": "0x74", "u32": "@rep_base"}
+      ],
+      "callees": {
+        "0x10047100": {"name": "FindName012_guess", "conv": "thiscall", "args": ["ptr"], "ret": [0]}
+      },
+      "expect": {"ret": false}
+    },
+    {
+      "name": "two_runs",
+      "args": [],
+      "memory": [
+        {"addr": "@typechunk", "offset": "0x24", "u32": 2},
+        {"addr": "@runchunk", "offset": "0x4", "u32": "@rep_boolean"},
+        {"addr": "@runchunk", "offset": "0x30", "u32": "@rep_foo"}
+      ],
+      "callees": {
+        "0x10043f70": {"name": "Equals_guess", "conv": "thiscall", "args": ["cstr"], "ret": [1, 0, 0, 0, 0, 0]}
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "two_runs_missing",
+      "args": [],
+      "memory": [
+        {"addr": "@typechunk", "offset": "0x24", "u32": 2},
+        {"addr": "@runchunk", "offset": "0x4", "u32": "@rep_boolean"},
+        {"addr": "@runchunk", "offset": "0x30", "u32": "@rep_foo"}
+      ],
+      "callees": {
+        "0x10043f70": {"name": "Equals_guess", "conv": "thiscall", "args": ["cstr"], "ret": [1, 0, 0, 0, 0, 0]},
+        "0x10047100": {"name": "FindName012_guess", "conv": "thiscall", "args": ["ptr"], "ret": [0]},
+        "0x10047150": {"name": "FindName2012_guess", "conv": "thiscall", "args": ["ptr"], "ret": [0]}
+      },
+      "expect": {"ret": false}
+    },
+    {
+      "name": "outer_shift_one",
+      "args": [],
+      "memory": [
+        {"addr": "@xmlsomdocument012", "offset": "0x5c", "u32": 2},
+        {"addr": "@xmlsomdocument012", "offset": "0x68", "u32": 1}
+      ],
+      "expect": {"ret": true}
+    },
+    {
+      "name": "run_shift_one",
+      "args": [],
+      "memory": [
+        {"addr": "@typechunk", "offset": "0x24", "u32": 2},
+        {"addr": "@typechunk", "offset": "0x30", "u32": 1},
+        {"addr": "@runchunk", "offset": "0x4", "u32": "@rep_boolean"},
+        {"addr": "@runchunk", "offset": "0x30", "u32": "@rep_foo"}
+      ],
+      "callees": {
+        "0x10043f70": {"name": "Equals_guess", "conv": "thiscall", "args": ["cstr"], "ret": [1, 0, 0, 0, 0, 0]}
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "super_len_one_missing",
+      "args": [],
+      "memory": [{"addr": "@typechunk", "offset": "0x4", "u32": "@rep_x"}],
+      "callees": {
+        "0x10047100": {"name": "FindName012_guess", "conv": "thiscall", "args": ["ptr"], "ret": [0]}
+      },
+      "expect": {"ret": false}
+    }
+  ],
+  "fuzz": {
+    "seed": 292352,
+    "count": 150,
+    "args": [],
+    "memory": [
+      {"addr": "@xmlsomdocument012", "offset": "0x5c", "type": "u32", "choices": [0, 1, 2]},
+      {"addr": "@typechunk", "offset": "0x24", "type": "u32", "choices": [0, 1, 2]},
+      {"addr": "@typechunk", "offset": "0x94", "type": "u32", "choices": [0, 1, 2]},
+      {"addr": "@typechunk", "offset": "0x4", "type": "ptr", "choices": [0, "@rep_base", "@rep_empty"]},
+      {"addr": "@typechunk", "offset": "0x74", "type": "ptr", "choices": [0, "@rep_base", "@rep_empty"]},
+      {"addr": "@runchunk", "offset": "0x4", "type": "ptr", "choices": [0, "@rep_foo", "@rep_boolean", "@rep_int"]},
+      {"addr": "@runchunk", "offset": "0x30", "type": "ptr", "choices": [0, "@rep_foo", "@rep_boolean", "@rep_int"]},
+      {"addr": "@runchunk", "offset": "0x8", "type": "ptr", "choices": [0, "@rep_ns"]},
+      {"addr": "@runchunk", "offset": "0xc", "type": "ptr", "choices": [0, "@rep_x"]},
+      {"addr": "@runchunk", "offset": "0x34", "type": "ptr", "choices": [0, "@rep_ns"]},
+      {"addr": "@runchunk", "offset": "0x38", "type": "ptr", "choices": [0, "@rep_x"]}
+    ]
+  }
+}

@@ -133,8 +133,8 @@ struct Control_guess {
     unsigned int color_guess;                  // 0x160
     char pad3[8];
     unsigned int textColor_guess;              // 0x16c
-    // EXTERNAL: TITANIUM 0x0059C360 Control_guess::Reset_guess
-    void Reset_guess(int value);
+    // EXTERNAL: TITANIUM 0x0059C360 Control_guess::SetChoice
+    void SetChoice(int value);
     // EXTERNAL: TITANIUM 0x0059C330 Control_guess::SetColors_guess
     void SetColors_guess(int a, int b, int c);
     // EXTERNAL: TITANIUM 0x00597C60 Control_guess::SetColors
@@ -179,8 +179,8 @@ void __cdecl free(void* memory);
 struct Peer_guess {
     char pad[0x5d];
     char enabled_005d_guess;                            // 0x5d
-    // EXTERNAL: TITANIUM 0x0059C3A0 Peer_guess::GetCurChoice_guess
-    int GetCurChoice_guess();
+    // EXTERNAL: TITANIUM 0x0059C3A0 Peer_guess::GetCurChoice
+    int GetCurChoice();
 };
 
 struct ListSelection_guess : CListWnd {
@@ -351,7 +351,7 @@ CPvpLeaderboardWnd_guess::CPvpLeaderboardWnd_guess(int id)
         done_guess = GetChildItem("PvpLeaderboard_DoneButton");
         active_guess = 0;
         if (select_guess != 0) {
-            select_guess->Reset_guess(0);
+            select_guess->SetChoice(0);
             select_guess->SetColors_guess(-1, 0xffffff00, 0xff808080);
         }
         if (list_guess != 0) {
@@ -426,7 +426,7 @@ void CPvpLeaderboardWndView_guess::Update_guess() {
 // FUNCTION: TITANIUM 0x0054B493
 void CPvpLeaderboardWndView_guess::RequestLeaderboard_guess() {
     if (sortCombobox_0164_guess != 0) {
-        int value = sortCombobox_0164_guess->GetCurChoice_guess();
+        int value = sortCombobox_0164_guess->GetCurChoice();
         EQSendMessage(&g_sock_guess, OP_PVPLeaderBoardRequest, &value, 4, 1);
         if (refreshButton_0184_guess != 0) {
             refreshButton_0184_guess->enabled_005d_guess = 0;

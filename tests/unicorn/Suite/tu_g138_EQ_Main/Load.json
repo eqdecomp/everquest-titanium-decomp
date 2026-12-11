@@ -1,0 +1,132 @@
+{
+  "function": "CharRecord138_guess::Load_guess",
+  "original": "0x00606800",
+  "sources": [
+    "src/Suite/tu_g138_EQ_Main.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@charrecord138",
+  "args": [
+    {"name": "table_guess", "type": "ptr"},
+    {"name": "section_guess", "type": "cstr"}
+  ],
+  "ret": "bool",
+  "objects": {
+    "charrecord138": {"size": "0xB65C", "fill": "random"},
+    "table": {"size": "0x10", "fill": "random"},
+    "namestr": {"size": "0x20", "fill": "zero"},
+    "txt": {"size": "0x20", "fill": "zero"},
+    "txtlong": {"size": "0x40", "fill": "zero"},
+    "txtempty": {"size": "0x8", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "@namestr", "cstr": "abc.key"},
+    {"addr": "@txt", "cstr": "1,2,3,4,5"},
+    {"addr": "@txtlong", "cstr": "1,22,333,4444,55555,66,7,88,999"}
+  ],
+  "callees": {
+    "kernel32.dll!GetTickCount": {"name": "GetTickCount", "conv": "stdcall", "args": [], "ret": 100000},
+    "0x00571e00": {"name": "CXStr::CXStr", "conv": "thiscall", "args": ["cstr"], "ret": "this"},
+    "0x00572e00": {"name": "CXStr::operator+=", "conv": "thiscall", "args": ["cstr"], "ret": "this"},
+    "0x005fc6e0": {"name": "LoadBase_guess", "conv": "thiscall", "args": ["ptr", "cstr"], "ret": 1},
+    "0x004b1357": {"name": "operator+", "conv": "cdecl", "args": ["ignore", "ignore", "cstr"], "ret": "arg0",
+                   "writes": [{"arg": 0, "offset": 0, "hex": "44332211"}]},
+    "0x00571f70": {"name": "CXStr::operator=", "conv": "thiscall", "args": ["ignore"], "ret": "this"},
+    "0x00571d00": {"name": "CXStr::FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x00572300": {"name": "CXStr::operator char*", "conv": "thiscall", "args": [], "ret": "@namestr"},
+    "0x00609540": {"name": "GetInt_guess", "conv": "thiscall", "args": ["cstr", "int"],
+                   "ret": [1001, 4660, 13398, 127, 128, 255, 511, 65, 66, 67, 8192, 256, 45636, 45640, 5000, 300, 256, 0, 77, 88]},
+    "0x005ed0f0": {"name": "ReadString_guess", "conv": "cdecl", "args": ["ptr", "cstr", "ptr", "int"]},
+    "0x00609640": {"name": "CopyText_guess", "conv": "thiscall", "args": ["cstr", "ptr", "int", "cstr"], "ret": 0},
+    "0x00609630": {"name": "Find_guess", "conv": "thiscall", "args": ["cstr"],
+                   "ret": ["@txt", "@txtlong", "@txtlong", "@txt", "@txtlong", "@txt", "@txtlong", "@txt", "@txtlong",
+                           "@txt", "@txtlong", "@txt", "@txtlong", "@txt", "@txtlong", "@txt"]},
+    "0x005769a0": {"name": "NextField_guess", "conv": "cdecl", "args": ["cstr", "ignore", "int"], "ret": [4, 2, 3, 5],
+                   "writes": [{"arg": 1, "offset": 0, "hex": "3700"}]},
+    "0x0060e3a3": {"name": "atoi", "conv": "cdecl", "args": ["cstr"],
+                   "ret": [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
+                           31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+                           51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70,
+                           71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90]},
+    "0x0060e31b": {"name": "atol", "conv": "cdecl", "args": ["cstr"], "ret": [-5, 6, -7, 8, -9, 10, 11, 12, 13]},
+    "0x0060d5eb": {"name": "sprintf", "conv": "cdecl", "args": ["ignore", "cstr", "int"], "ret": 15,
+                   "writes": [{"arg": 0, "offset": 0, "hex": "5472696275746542656e656669743000", "call": 0},
+                              {"arg": 0, "offset": 0, "hex": "5472696275746542656e656669743100", "call": 1},
+                              {"arg": 0, "offset": 0, "hex": "5472696275746542656e656669743200", "call": 2},
+                              {"arg": 0, "offset": 0, "hex": "5472696275746542656e656669743300", "call": 3},
+                              {"arg": 0, "offset": 0, "hex": "5472696275746542656e656669743400", "call": 4}]},
+    "0x00604d70": {"name": "ReadFloats_guess", "conv": "cdecl", "args": ["ptr", "cstr", "ignore", "int", "float"],
+                   "writes": [{"arg": 2, "offset": 0, "hex": "0000803f000000400000404000008040 0000a040", "call": 0},
+                              {"arg": 2, "offset": 0, "hex": "0000c0400000e0400000004100001041 00002041", "call": 1},
+                              {"arg": 2, "offset": 0, "hex": "00003041000040410000504100006041 00007041", "call": 2},
+                              {"arg": 2, "offset": 0, "hex": "00008041000088410000904100009841 0000a041", "call": 3}]},
+    "0x006051d0": {"name": "LoadMore_guess", "conv": "thiscall", "args": ["ptr", "cstr"], "ret": 0},
+    "0x00605470": {"name": "LoadExtra_guess", "conv": "thiscall", "args": ["ptr", "cstr"], "ret": 0}
+  },
+  "rewrite_aliases": {
+    "_atol": "0x0060e31b",
+    "_sprintf": "0x0060d5eb"
+  },
+  "_survivors": "L699: the extra null-branch store goes to bodyTint[9], which is faction[0], and the factiontable read that follows always rewrites faction[0]",
+  "coverage_ok": {
+    "00606865-00606878": "key += \".\" needs the CXStr ctor to set key.Ptr; the ctor is a stub and cannot write its own this",
+    "00607350-00607351": "int3 of the spell_used bounds check: the index never reaches 10",
+    "00607A9E-00607A9F": "int3 of the tribute bounds check: the index never reaches 5",
+    "00607AAF-00607AB0": "int3 of the tribute bounds check: the index never reaches 5",
+    "00607B9F-00607BA0": "int3 of the potion belt bounds check: the index never reaches 4",
+    "00607BBD-00607BBE": "int3 of the potion belt bounds check: the index never reaches 4",
+    "00607E2F-00607E30": "int3 of the home bounds check: the index never reaches 5",
+    "00607E58-00607E59": "int3 of the home bounds check: the index never reaches 5",
+    "00607E69-00607E6A": "int3 of the home bounds check: the index never reaches 5",
+    "00607E7A-00607E7B": "int3 of the home bounds check: the index never reaches 5",
+    "00607E8B-00607E8C": "int3 of the home bounds check: the index never reaches 5",
+    "00607E9C-00607E9D": "int3 of the home bounds check: the index never reaches 5",
+    "00607EEB-00607EF5": "name.Ptr is only set by operator=, a stub that cannot write its own this",
+    "00607F0C-00607F16": "key.Ptr is only set by the CXStr ctor, a stub that cannot write its own this",
+    "00607F2A-00607F34": "name.Ptr is only set by operator=, a stub that cannot write its own this",
+    "00607F4B-00607F55": "key.Ptr is only set by the CXStr ctor, a stub that cannot write its own this"
+  },
+  "cases": [
+    {"name": "all keys found", "args": ["@table", "abc"]},
+    {"name": "base load fails", "args": ["@table", "abc"],
+     "callees": {"0x005fc6e0": {"name": "LoadBase_guess", "conv": "thiscall", "args": ["ptr", "cstr"], "ret": 0}}},
+    {"name": "no lists found", "args": ["@table", ""],
+     "callees": {"0x00609630": {"name": "Find_guess", "conv": "thiscall", "args": ["cstr"], "ret": 0}}},
+    {"name": "mixed lists, empty temps", "args": ["@table", "char"],
+     "callees": {
+       "0x00609630": {"name": "Find_guess", "conv": "thiscall", "args": ["cstr"],
+                      "ret": [0, "@txt", 0, "@txtlong", 0, "@txt", 0, "@txtempty", 0, "@txt", 0, "@txtempty", "@txt", 0, "@txtempty", 0]},
+       "0x004b1357": {"name": "operator+", "conv": "cdecl", "args": ["ignore", "ignore", "cstr"], "ret": "arg0",
+                      "writes": [{"arg": 0, "offset": 0, "hex": "00000000"}]},
+       "kernel32.dll!GetTickCount": {"name": "GetTickCount", "conv": "stdcall", "args": [], "ret": "0xFFFFFF00"}}},
+    {"name": "flags other way, empty lists", "args": ["@table", "abc"],
+     "callees": {
+       "0x00609540": {"name": "GetInt_guess", "conv": "thiscall", "args": ["cstr", "int"],
+                      "ret": [-1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, 257, 3, 4, 5, 6, 0, 512, 9, 10]},
+       "0x00609630": {"name": "Find_guess", "conv": "thiscall", "args": ["cstr"], "ret": "@txtempty"},
+       "0x005769a0": {"name": "NextField_guess", "conv": "cdecl", "args": ["cstr", "ignore", "int"], "ret": 1,
+                      "writes": [{"arg": 1, "offset": 0, "hex": "3100"}]}}},
+    {"name": "fields never advance: every slot parses", "args": ["@table", "abc"],
+     "callees": {
+       "0x00609630": {"name": "Find_guess", "conv": "thiscall", "args": ["cstr"], "ret": "@txt"},
+       "0x005769a0": {"name": "NextField_guess", "conv": "cdecl", "args": ["cstr", "ignore", "int"], "ret": 0,
+                      "writes": [{"arg": 1, "offset": 0, "hex": "3500"}]}}},
+    {"name": "one char per field", "args": ["@table", "abc"],
+     "callees": {
+       "0x005769a0": {"name": "NextField_guess", "conv": "cdecl", "args": ["cstr", "ignore", "int"], "ret": 1,
+                      "writes": [{"arg": 1, "offset": 0, "hex": "3900"}]}}}
+  ],
+  "fuzz": {
+    "seed": 6318080,
+    "count": 50,
+    "args": [
+      {"choices": ["@table"]},
+      {"choices": ["abc", "", "x"]}
+    ],
+    "memory": [
+      {"addr": "@charrecord138", "offset": "0x3C7C", "type": "int", "count": 10},
+      {"addr": "@charrecord138", "offset": "0x570C", "size": 288},
+      {"addr": "@charrecord138", "offset": "0x128C", "size": 100}
+    ]
+  }
+}

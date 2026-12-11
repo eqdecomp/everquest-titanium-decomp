@@ -1,0 +1,170 @@
+{
+  "function": "CXWndDtor016_guess::~CXWndDtor016_guess",
+  "original": "0x1004fdf0",
+  "sources": [
+    "src/Suite/tu_016_CXWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@cxwnd",
+  "args": [],
+  "ret": "void",
+  "rewrite_inline": ["??1SuiteWndPtrList016_guess@@QAE@XZ"],
+  "objects": {
+    "cxwnd": {
+      "size": "0x200",
+      "fill": "random",
+      "init": [
+        {"offset": "0x34", "u8": 1},
+        {"offset": "0x35", "u8": 1},
+        {"offset": "0x68", "u32": 0},
+        {"offset": "0x6c", "u32": 0},
+        {"offset": "0x70", "u32": 0},
+        {"offset": "0x74", "u32": 0},
+        {"offset": "0x78", "u32": 0},
+        {"offset": "0x98", "u32": 0},
+        {"offset": "0xcc", "u32": 0},
+        {"offset": "0xdc", "u32": "@items"},
+        {"offset": "0xe0", "u32": 0}
+      ]
+    },
+    "link": {"size": "0x20", "fill": "random"},
+    "ui": {"size": "0x10", "fill": "zero", "init": [{"offset": "0x0", "u32": "@mgr"}]},
+    "mgr": {"size": "0x200", "fill": "random"},
+    "items": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@elem0"},
+        {"offset": "0x4", "u32": "@elem1"},
+        {"offset": "0x8", "u32": "@elem2"}
+      ]
+    },
+    "elem0": {"size": "0x10", "fill": "random"},
+    "elem1": {"size": "0x10", "fill": "random"},
+    "elem2": {"size": "0x10", "fill": "random"},
+    "vtbl": {"size": "0x10", "fill": "zero", "init": [{"offset": "0x4", "u32": "@fn_del"}]},
+    "fn_del": {"size": "0x10", "fill": "zero"},
+    "child0": {"size": "0x100", "fill": "random", "init": [{"offset": "0x0", "u32": "@vtbl"}]},
+    "child1": {"size": "0x100", "fill": "random", "init": [{"offset": "0x0", "u32": "@vtbl"}]},
+    "str0": {"size": "0x20", "fill": "random"},
+    "str1": {"size": "0x20", "fill": "random"},
+    "str2": {"size": "0x20", "fill": "random"}
+  },
+  "memory": [
+    {"addr": "0x102e27ec", "u32": "@ui"}
+  ],
+  "callees": {
+    "0x100515d0": {"name": "FUN_100515d0", "conv": "thiscall", "args": ["int"], "ret": 0},
+    "0x1004caa0": {"name": "FUN_1004caa0", "conv": "thiscall", "args": [], "ret": [0]},
+    "0x10054cb0": {"name": "FUN_10054cb0", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x100989a1": {"name": "_free", "conv": "cdecl", "args": ["u32"], "ret": 0},
+    "0x100432c0": {"name": "FUN_100432c0", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "@fn_del": {"name": "child_deleting_dtor", "conv": "thiscall", "args": ["int"], "ret": 0}
+  },
+  "cases": [
+    {"name": "empty", "args": []},
+    {
+      "name": "link-both-ids",
+      "args": [],
+      "memory": [
+        {"addr": "@cxwnd", "offset": "0x68", "u32": "@link"},
+        {"addr": "@cxwnd", "offset": "0x6c", "u32": 5},
+        {"addr": "@cxwnd", "offset": "0x70", "u32": 9}
+      ]
+    },
+    {
+      "name": "link-first-id-zero",
+      "args": [],
+      "memory": [
+        {"addr": "@cxwnd", "offset": "0x68", "u32": "@link"},
+        {"addr": "@cxwnd", "offset": "0x6c", "u32": 0},
+        {"addr": "@cxwnd", "offset": "0x70", "u32": 7}
+      ]
+    },
+    {
+      "name": "no-link-with-id",
+      "args": [],
+      "memory": [
+        {"addr": "@cxwnd", "offset": "0x68", "u32": 0},
+        {"addr": "@cxwnd", "offset": "0x6c", "u32": 5},
+        {"addr": "@cxwnd", "offset": "0x70", "u32": 7}
+      ]
+    },
+    {
+      "name": "one-child",
+      "args": [],
+      "callees": {
+        "0x1004caa0": {"name": "FUN_1004caa0", "conv": "thiscall", "args": [], "ret": ["@child0", 0]}
+      }
+    },
+    {
+      "name": "two-children",
+      "args": [],
+      "callees": {
+        "0x1004caa0": {"name": "FUN_1004caa0", "conv": "thiscall", "args": [], "ret": ["@child0", "@child1", 0]}
+      }
+    },
+    {
+      "name": "list-one",
+      "args": [],
+      "memory": [{"addr": "@cxwnd", "offset": "0xe0", "u32": 1}]
+    },
+    {
+      "name": "list-three",
+      "args": [],
+      "memory": [{"addr": "@cxwnd", "offset": "0xe0", "u32": 3}]
+    },
+    {
+      "name": "list-null-items-empty",
+      "args": [],
+      "memory": [{"addr": "@cxwnd", "offset": "0xdc", "u32": 0}]
+    },
+    {
+      "name": "cxstr-all",
+      "args": [],
+      "memory": [
+        {"addr": "@cxwnd", "offset": "0x74", "u32": "@str0"},
+        {"addr": "@cxwnd", "offset": "0x78", "u32": "@str1"},
+        {"addr": "@cxwnd", "offset": "0x98", "u32": "@str2"}
+      ]
+    },
+    {
+      "name": "cxstr-middle-only",
+      "args": [],
+      "memory": [{"addr": "@cxwnd", "offset": "0x78", "u32": "@str1"}]
+    },
+    {
+      "name": "cxstr-last-only",
+      "args": [],
+      "memory": [{"addr": "@cxwnd", "offset": "0x98", "u32": "@str2"}]
+    },
+    {
+      "name": "combined",
+      "args": [],
+      "memory": [
+        {"addr": "@cxwnd", "offset": "0x68", "u32": "@link"},
+        {"addr": "@cxwnd", "offset": "0x6c", "u32": 1},
+        {"addr": "@cxwnd", "offset": "0x70", "u32": 2},
+        {"addr": "@cxwnd", "offset": "0xe0", "u32": 2},
+        {"addr": "@cxwnd", "offset": "0x74", "u32": "@str0"}
+      ],
+      "callees": {
+        "0x1004caa0": {"name": "FUN_1004caa0", "conv": "thiscall", "args": [], "ret": ["@child0", "@child1", 0]}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 327152,
+    "count": 150,
+    "args": [],
+    "memory": [
+      {"addr": "@cxwnd", "offset": "0x68", "type": "u32", "choices": [0, "@link"]},
+      {"addr": "@cxwnd", "offset": "0x6c", "type": "int", "range": [-3, 9]},
+      {"addr": "@cxwnd", "offset": "0x70", "type": "int", "range": [-3, 9]},
+      {"addr": "@cxwnd", "offset": "0xe0", "type": "int", "range": [0, 3]},
+      {"addr": "@cxwnd", "offset": "0x74", "type": "u32", "choices": [0, "@str0"]},
+      {"addr": "@cxwnd", "offset": "0x78", "type": "u32", "choices": [0, "@str1"]},
+      {"addr": "@cxwnd", "offset": "0x98", "type": "u32", "choices": [0, "@str2"]}
+    ]
+  }
+}

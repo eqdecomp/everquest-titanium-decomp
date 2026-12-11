@@ -49,10 +49,10 @@ struct VideoMode_guess {
 struct Combo_guess {
     // EXTERNAL: TITANIUM 0x0059C3E0 Combo_guess::Refresh_guess
     void Refresh_guess();
-    // EXTERNAL: TITANIUM 0x0059C360 Combo_guess::SetCurSel_guess
-    void SetCurSel_guess(int index_guess);
-    // EXTERNAL: TITANIUM 0x0059C3A0 Combo_guess::GetCurChoice_guess
-    int GetCurChoice_guess();
+    // EXTERNAL: TITANIUM 0x0059C360 Combo_guess::SetChoice
+    void SetChoice(int index_guess);
+    // EXTERNAL: TITANIUM 0x0059C3A0 Combo_guess::GetCurChoice
+    int GetCurChoice();
     // EXTERNAL: TITANIUM 0x0059C8D0 Combo_guess::Fill_guess
     void Fill_guess(CXStr& text_guess);
 };
@@ -131,14 +131,14 @@ typedef long (__stdcall *SendMessageA_guess)(void*, unsigned int, unsigned int, 
 struct Filter_guess {
     unsigned char pad_0000_guess[0x5d];
     bool flag_005d_guess;
-    // EXTERNAL: TITANIUM 0x0059C3A0 Filter_guess::GetCurChoice_guess
-    int GetCurChoice_guess();
+    // EXTERNAL: TITANIUM 0x0059C3A0 Filter_guess::GetCurChoice
+    int GetCurChoice();
     // EXTERNAL: TITANIUM 0x0059C3E0 Filter_guess::Reset_guess
     void Reset_guess();
     // EXTERNAL: TITANIUM 0x0059C8D0 Filter_guess::Add_guess
     void Add_guess(const CXStr& text_guess);
-    // EXTERNAL: TITANIUM 0x0059C360 Filter_guess::Finish_guess
-    void Finish_guess(int value_guess);
+    // EXTERNAL: TITANIUM 0x0059C360 Filter_guess::SetChoice
+    void SetChoice(int value_guess);
 };
 
 struct ChoiceState_guess {
@@ -290,7 +290,7 @@ void DisplayModes_guess::Init_guess() {
                     }
                 }
                 if (combo164_guess != 0) {
-                    combo164_guess->SetCurSel_guess(sel);
+                    combo164_guess->SetChoice(sel);
                 }
 
                 sel = 0;
@@ -322,7 +322,7 @@ void DisplayModes_guess::Init_guess() {
                     }
                 }
                 if (combo168_guess != 0) {
-                    combo168_guess->SetCurSel_guess(sel);
+                    combo168_guess->SetChoice(sel);
                 }
             } else {
                 int missRow;
@@ -390,10 +390,10 @@ void MessageOwner_guess::OnModeChanged_guess() {
             flag_guess = false;
         }
         first_guess->flag_005d_guess = flag_guess;
-        firstFilter_guess->Finish_guess(choice1_guess);
+        firstFilter_guess->SetChoice(choice1_guess);
     }
     if (secondFilter_guess != 0) {
-        secondFilter_guess->Finish_guess(choice2_guess);
+        secondFilter_guess->SetChoice(choice2_guess);
         bool flag_guess;
         if (active_guess || choice2_guess == -1) {
             flag_guess = true;
@@ -417,11 +417,11 @@ void MessageOwner_guess::SelectResolution_guess(unsigned int index_guess) {
         int firstChoice_guess = 0;
         int secondChoice_guess = 0;
         if (firstFilter_guess != 0) {
-            firstChoice_guess = firstFilter_guess->GetCurChoice_guess();
+            firstChoice_guess = firstFilter_guess->GetCurChoice();
             firstFilter_guess->Reset_guess();
         }
         if (secondFilter_guess != 0) {
-            secondChoice_guess = secondFilter_guess->GetCurChoice_guess();
+            secondChoice_guess = secondFilter_guess->GetCurChoice();
             secondFilter_guess->Reset_guess();
         }
         for (i = 0; i < gMessageRecords_guess[index_guess].refreshRateCount_guess; ++i) {
@@ -453,9 +453,9 @@ void MessageOwner_guess::SelectResolution_guess(unsigned int index_guess) {
             }
         }
         // No null check here, unlike every other use of the refresh combo.
-        firstFilter_guess->Finish_guess(firstChoice_guess);
+        firstFilter_guess->SetChoice(firstChoice_guess);
         if (secondFilter_guess != 0) {
-            secondFilter_guess->Finish_guess(secondChoice_guess);
+            secondFilter_guess->SetChoice(secondChoice_guess);
         }
     }
 }
@@ -553,10 +553,10 @@ int VideoModesWindow_guess::WndNotification(CXWnd* sender, unsigned int message,
                 // The request carries a bit depth (16 or 32), not the D3D format.
                 unsigned int fourth = 0x10;
                 if (refreshCombo_164 != 0) {
-                    choice1 = ((Combo_guess*)refreshCombo_164)->GetCurChoice_guess();
+                    choice1 = ((Combo_guess*)refreshCombo_164)->GetCurChoice();
                 }
                 if (depthCombo_168 != 0) {
-                    choice2 = ((Combo_guess*)depthCombo_168)->GetCurChoice_guess();
+                    choice2 = ((Combo_guess*)depthCombo_168)->GetCurChoice();
                 }
                 if (gMessageRecords_guess[index].formats_guess[choice2] == 0x16 ||
                     gMessageRecords_guess[index].formats_guess[choice2] == 0x15) {

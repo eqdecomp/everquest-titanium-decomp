@@ -1,0 +1,243 @@
+{
+  "function": "XMLSOMDocumentBase_guess::ValidateSchemaElementType_guess",
+  "original": "0x1004a920",
+  "sources": [
+    "src/Suite/tu_013_CXMLSOMDocumentBase.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@doc",
+  "args": [],
+  "ret": "bool",
+  "objects": {
+    "doc": {"size": "0x100", "fill": "random"},
+    "ref": {"size": "0x8", "fill": "random", "init": [{"offset": 0, "u32": "@node"}]},
+    "node": {"size": "0x50", "fill": "random", "init": [{"offset": 0, "u32": 0}]},
+    "newnode": {"size": "0x50", "fill": "random"},
+    "txt": {"size": "0x10", "fill": "random"}
+  },
+  "memory": [],
+  "coverage_ok": {
+    "1004ABA9-1004ABD8": "LastNode make-on-first-use: the loop's Made(Last()) already created the node",
+    "1004AE76-1004AE94": "default branch LastNode: the node was created by the loop's Made",
+    "1004AEB4-1004AED2": "default branch second LastNode: the node was created by the loop's Made",
+    "1004B374-1004B396": "end LastNode for the line: the node was created by the loop's Made",
+    "1004B3AF-1004B3D1": "end LastNode for the source: the node was created by the loop's Made"
+  },
+  "rewrite_aliases": {
+    "??0RowsBase013_guess@@QAE@XZ": "0x100467B0"
+  },
+  "rewrite_inline": [
+    "?LastNode013_guess@XMLSOMDocumentBase_guess@@QAEPAUSomNode013_guess@@XZ",
+    "?Append_guess@AttrRows013_guess@@QAEXABUAttrRow013_guess@@@Z",
+    "?Append_guess@ElemRows013_guess@@QAEXABUElemRow013_guess@@@Z"
+  ],
+  "callees": {
+    "0x100467b0": {"name": "ChunkList_ctor", "conv": "thiscall", "args": [], "ret": "this"},
+    "0x100433c0": {"name": "CXStr_ctor_cstr", "conv": "thiscall", "args": ["cstr"], "ret": "this"},
+    "0x10048590": {"name": "Find", "conv": "thiscall", "args": ["ignore", "ignore"], "ret": 1,
+                   "writes": [{"arg": 0, "offset": 0, "hex": "efcdab89"}, {"arg": 0, "offset": 0, "hex": "efcdab89"}, {"arg": 1, "offset": 0, "hex": "78563412"}]},
+    "0x100432c0": {"name": "CXStr_FreeRep", "conv": "thiscall", "args": ["u32"]},
+    "0x100489d0": {"name": "Error", "conv": "thiscall", "args": ["ignore"]},
+    "0x10046e30": {"name": "ElementType_dtor", "conv": "thiscall", "this": "mem:112", "args": []},
+    "0x10047100": {"name": "HasCategory", "conv": "thiscall", "args": ["ignore"], "ret": 0},
+    "0x10043910": {"name": "CXStr_cstr", "conv": "thiscall", "args": [], "ret": "@txt"},
+    "0x10044ed0": {"name": "Sprintf", "conv": "cdecl", "args": ["ignore", "cstr", "u32"],
+                   "writes": [{"arg": 0, "offset": 0, "hex": "21436587"}]},
+    "0x10049270": {"name": "SetError", "conv": "thiscall", "args": [], "ret": 1},
+    "0x10048c30": {"name": "Next", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10046df0": {"name": "Last", "conv": "thiscall", "args": [], "ret": "@ref"},
+    "0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": "@newnode"},
+    "0x100480f0": {"name": "Init", "conv": "thiscall", "args": [], "ret": "this"},
+    "0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+    "0x10048650": {"name": "FindInt", "conv": "thiscall", "args": ["ignore", "ignore"], "ret": 0,
+                   "writes": [{"arg": 0, "offset": 0, "hex": "efcdab89"}, {"arg": 0, "offset": 0, "hex": "efcdab89"}, {"arg": 1, "offset": 0, "hex": "2a000000"}]},
+    "0x10043580": {"name": "CXStr_assign", "conv": "thiscall", "args": ["ignore"], "ret": "this"},
+    "0x10048c00": {"name": "Step", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10046b60": {"name": "ElemRows_Grow", "conv": "thiscall", "args": ["int"]},
+    "0x10046720": {"name": "ElemRow_Assign", "conv": "thiscall", "args": ["mem:44"], "ret": "this"},
+    "0x10046310": {"name": "ElemRow_dtor", "conv": "thiscall", "this": "mem:44", "args": []},
+    "0x10046a20": {"name": "AttrRows_Grow", "conv": "thiscall", "args": ["int"]},
+    "0x100466d0": {"name": "AttrRow_Assign", "conv": "thiscall", "args": ["mem:20"], "ret": "this"},
+    "0x10046450": {"name": "AttrRow_dtor", "conv": "thiscall", "this": "mem:20", "args": []},
+    "0x10019380": {"name": "CXStr_dtor", "conv": "thiscall", "args": []},
+    "0x10047d50": {"name": "EntryAdd", "conv": "thiscall", "args": ["mem:112"]}
+  },
+  "cases": [
+    {
+      "name": "name missing",
+      "callees": {
+        "0x10048590": {"name": "Find", "conv": "thiscall", "args": ["ignore", "ignore"], "ret": 0,
+                       "writes": [{"arg": 0, "offset": 0, "hex": "efcdab89"}]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "duplicate name",
+      "callees": {
+        "0x10047100": {"name": "HasCategory", "conv": "thiscall", "args": ["ignore"], "ret": 1}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "no children",
+      "callees": {
+        "0x10049270": {"name": "SetError", "conv": "thiscall", "args": [], "ret": 0}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "skip then next false",
+      "memory": [{"addr": "@node", "offset": 0, "u32": 1}],
+      "callees": {
+        "0x10049270": {"name": "SetError", "conv": "thiscall", "args": [], "ret": 1}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "element basic",
+      "callees": {
+        "0x10048590": {"name": "Find", "conv": "thiscall", "args": ["ignore", "ignore"], "ret": [1, 1, 1, 0],
+                       "writes": [{"arg": 0, "offset": 0, "hex": "efcdab89"}, {"arg": 1, "offset": 0, "hex": "78563412"}]},
+        "0x10049270": {"name": "SetError", "conv": "thiscall", "args": [], "ret": [1, 0]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "element min max scope default",
+      "callees": {
+        "0x10048590": {"name": "Find", "conv": "thiscall", "args": ["ignore", "ignore"], "ret": [1, 1, 1, 1],
+                       "writes": [{"arg": 0, "offset": 0, "hex": "efcdab89"}, {"arg": 1, "offset": 0, "hex": "78563412"}]},
+        "0x10048650": {"name": "FindInt", "conv": "thiscall", "args": ["ignore", "ignore"], "ret": [1, 1],
+                       "writes": [{"arg": 0, "offset": 0, "hex": "efcdab89"}, {"arg": 1, "offset": 0, "hex": "2a000000"}]},
+        "0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [1, 1, 1]},
+        "0x10049270": {"name": "SetError", "conv": "thiscall", "args": [], "ret": [1, 1]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "element default false",
+      "callees": {
+        "0x10048590": {"name": "Find", "conv": "thiscall", "args": ["ignore", "ignore"], "ret": [1, 1, 1, 0],
+                       "writes": [{"arg": 0, "offset": 0, "hex": "efcdab89"}, {"arg": 1, "offset": 0, "hex": "78563412"}]},
+        "0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [1, 0]},
+        "0x10049270": {"name": "SetError", "conv": "thiscall", "args": [], "ret": [1, 1]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "element scope illegal",
+      "callees": {
+        "0x10048590": {"name": "Find", "conv": "thiscall", "args": ["ignore", "ignore"], "ret": [1, 1, 1, 1],
+                       "writes": [{"arg": 0, "offset": 0, "hex": "efcdab89"}, {"arg": 1, "offset": 0, "hex": "78563412"}]},
+        "0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [1, 0]},
+        "0x10049270": {"name": "SetError", "conv": "thiscall", "args": [], "ret": 1}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "element name missing",
+      "callees": {
+        "0x10048590": {"name": "Find", "conv": "thiscall", "args": ["ignore", "ignore"], "ret": [1, 0],
+                       "writes": [{"arg": 0, "offset": 0, "hex": "efcdab89"}, {"arg": 1, "offset": 0, "hex": "78563412"}]},
+        "0x10049270": {"name": "SetError", "conv": "thiscall", "args": [], "ret": 1}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "element type missing",
+      "callees": {
+        "0x10048590": {"name": "Find", "conv": "thiscall", "args": ["ignore", "ignore"], "ret": [1, 1, 0],
+                       "writes": [{"arg": 0, "offset": 0, "hex": "efcdab89"}, {"arg": 1, "offset": 0, "hex": "78563412"}]},
+        "0x10049270": {"name": "SetError", "conv": "thiscall", "args": [], "ret": 1}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "superType missing type",
+      "callees": {
+        "0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [0, 1]},
+        "0x10048590": {"name": "Find", "conv": "thiscall", "args": ["ignore", "ignore"], "ret": [1, 0],
+                       "writes": [{"arg": 0, "offset": 0, "hex": "efcdab89"}, {"arg": 1, "offset": 0, "hex": "78563412"}]},
+        "0x10049270": {"name": "SetError", "conv": "thiscall", "args": [], "ret": 1}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "superType no sub elements",
+      "callees": {
+        "0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [0, 1]},
+        "0x10049270": {"name": "SetError", "conv": "thiscall", "args": [], "ret": [1, 1]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "superType ok",
+      "callees": {
+        "0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [0, 1]},
+        "0x10049270": {"name": "SetError", "conv": "thiscall", "args": [], "ret": [1, 0]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "attribute missing",
+      "callees": {
+        "0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [0, 0, 1]},
+        "0x10048590": {"name": "Find", "conv": "thiscall", "args": ["ignore", "ignore"], "ret": [1, 0],
+                       "writes": [{"arg": 0, "offset": 0, "hex": "efcdab89"}, {"arg": 1, "offset": 0, "hex": "78563412"}]},
+        "0x10049270": {"name": "SetError", "conv": "thiscall", "args": [], "ret": 1}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "attribute no sub elements",
+      "callees": {
+        "0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [0, 0, 1]},
+        "0x10049270": {"name": "SetError", "conv": "thiscall", "args": [], "ret": [1, 1]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "attribute ok",
+      "callees": {
+        "0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [0, 0, 1]},
+        "0x10049270": {"name": "SetError", "conv": "thiscall", "args": [], "ret": [1, 0]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "unknown tag",
+      "callees": {
+        "0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [0, 0, 0]},
+        "0x10049270": {"name": "SetError", "conv": "thiscall", "args": [], "ret": 1}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "next true then element",
+      "memory": [{"addr": "@node", "offset": 0, "u32": 1}],
+      "callees": {
+        "0x10048590": {"name": "Find", "conv": "thiscall", "args": ["ignore", "ignore"], "ret": [1, 1, 1, 0],
+                       "writes": [{"arg": 0, "offset": 0, "hex": "efcdab89"}, {"arg": 1, "offset": 0, "hex": "78563412"}]},
+        "0x10048c30": {"name": "Next", "conv": "thiscall", "args": [], "ret": [1, 0]},
+        "0x10049270": {"name": "SetError", "conv": "thiscall", "args": [], "ret": [1, 0]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "alloc fails in loop node",
+      "memory": [{"addr": "@ref", "offset": 0, "u32": 0}],
+      "callees": {
+        "0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": 0}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 305440,
+    "count": 120,
+    "args": [],
+    "memory": [
+      {"addr": "@node", "offset": 0, "type": "int", "choices": [0, 0, 0, 1, -1]},
+      {"addr": "@ref", "offset": 0, "type": "ptr", "choices": ["@node", "@node", 0]}
+    ]
+  }
+}

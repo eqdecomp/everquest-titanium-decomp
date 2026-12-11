@@ -1,0 +1,153 @@
+{
+  "function": "Gauge085_guess::ReadGauge_guess",
+  "original": "0x10085bf0",
+  "sources": ["src/Suite/tu_082_CXWndManager.cpp"],
+  "conv": "thiscall",
+  "this": "@gauge085",
+  "args": [{"name": "node", "type": "ptr"}],
+  "ret": "bool",
+  "objects": {
+    "gauge085": {
+      "size": "0x1b8",
+      "fill": "random",
+      "init": [
+        {"offset": "0xE8", "u32": "@vtbl"},
+        {"offset": "0x124", "u32": "@vtbl"},
+        {"offset": "0x158", "u32": "@vtbl"}
+      ]
+    },
+    "node": {"size": "0x24", "fill": "random"},
+    "vtbl": {"size": "0x14", "fill": "zero", "init": [{"offset": "0x10", "u32": "@fn_slot4"}]},
+    "fn_slot4": {"size": "0x4"},
+    "slot": {"size": "0x4", "fill": "zero"},
+    "slot2": {"size": "0x4", "fill": "zero"},
+    "newdraw": {"size": "0x50", "fill": "random"},
+    "draw": {"size": "0x50", "fill": "zero"}
+  },
+  "memory": [],
+  "coverage_ok": {
+    "10085C9A-10085C9C": "alloc returning 0 makes the original store through a null draw pointer (faults in both); no behaviour to compare",
+    "10085CF9-10085CFB": "same null-alloc store, second lookup of loop 1",
+    "10085E0B-10085E0D": "same null-alloc store, loop 2",
+    "10085E64-10085E66": "same null-alloc store, second lookup of loop 2",
+    "10085F78-10085F7A": "same null-alloc store, loop 3",
+    "10085FD1-10085FD3": "same null-alloc store, second lookup of loop 3"
+  },
+  "callees": {
+    "0x10084bb0": {"name": "Prepare_guess", "conv": "thiscall", "args": ["ptr"], "ret": 0},
+    "0x100433c0": {"name": "CXStrCtor_guess", "conv": "thiscall", "args": ["cstr"], "ret": 0},
+    "0x10049560": {"name": "ReadInt_guess", "conv": "thiscall", "args": ["ignore", "ptr"], "ret": 0,
+                   "writes": [{"arg": 0, "offset": 0, "hex": "01000000"}, {"arg": 1, "offset": 0, "hex": "2a000000"}]},
+    "0x10049600": {"name": "ReadBool_guess", "conv": "thiscall", "args": ["ignore", "ptr"], "ret": 0,
+                   "writes": [{"arg": 0, "offset": 0, "hex": "01000000"}, {"arg": 1, "offset": 0, "hex": "01"}]},
+    "0x100432c0": {"name": "CXStrFreeRep_guess", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x10048d10": {"name": "Assign_guess", "conv": "thiscall", "args": ["ptr"], "ret": 0},
+    "0x10049270": {"name": "FirstChild_guess", "conv": "thiscall", "args": [], "ret": 1},
+    "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": "@slot"},
+    "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": "@newdraw"},
+    "0x100467b0": {"name": "ChunkCtor_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10043f70": {"name": "Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+    "0x10048c30": {"name": "Next_guess", "conv": "thiscall", "args": [], "ret": [1, 0]},
+    "@fn_slot4": {"name": "Slot4_guess", "conv": "thiscall", "args": ["ptr"], "ret": 0}
+  },
+  "cases": [
+    {"name": "alloc-then-match-all-three", "args": ["@node"]},
+    {
+      "name": "no-children",
+      "args": ["@node"],
+      "callees": {"0x10049270": {"name": "FirstChild_guess", "conv": "thiscall", "args": [], "ret": 0}}
+    },
+    {
+      "name": "keys-left-empty",
+      "args": ["@node"],
+      "callees": {
+        "0x10049560": {"name": "ReadInt_guess", "conv": "thiscall", "args": ["ignore", "ptr"], "ret": 0,
+                       "writes": [{"arg": 0, "offset": 0, "hex": "00000000"}, {"arg": 1, "offset": 0, "hex": "07000000"}]},
+        "0x10049600": {"name": "ReadBool_guess", "conv": "thiscall", "args": ["ignore", "ptr"], "ret": 0,
+                       "writes": [{"arg": 0, "offset": 0, "hex": "00000000"}, {"arg": 1, "offset": 0, "hex": "00"}]}
+      }
+    },
+    {
+      "name": "children-only-in-loop-1",
+      "args": ["@node"],
+      "callees": {"0x10049270": {"name": "FirstChild_guess", "conv": "thiscall", "args": [], "ret": [1, 0]}}
+    },
+    {
+      "name": "children-only-in-loop-2",
+      "args": ["@node"],
+      "callees": {"0x10049270": {"name": "FirstChild_guess", "conv": "thiscall", "args": [], "ret": [0, 1, 0]}}
+    },
+    {
+      "name": "children-only-in-loop-3",
+      "args": ["@node"],
+      "callees": {"0x10049270": {"name": "FirstChild_guess", "conv": "thiscall", "args": [], "ret": [0, 0, 1]}}
+    },
+    {
+      "name": "cached-draw-not-element",
+      "args": ["@node"],
+      "memory": [
+        {"addr": "@slot", "u32": "@draw"},
+        {"addr": "@draw", "offset": "0x0", "u32": 1}
+      ]
+    },
+    {
+      "name": "cached-draw-name-mismatch",
+      "args": ["@node"],
+      "memory": [{"addr": "@slot", "u32": "@draw"}],
+      "callees": {"0x10043f70": {"name": "Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": 0}}
+    },
+    {
+      "name": "match-after-two-misses-loop-1",
+      "args": ["@node"],
+      "memory": [{"addr": "@slot", "u32": "@draw"}],
+      "callees": {
+        "0x10043f70": {"name": "Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": [0, 0, 1]},
+        "0x10048c30": {"name": "Next_guess", "conv": "thiscall", "args": [], "ret": 1}
+      }
+    },
+    {
+      "name": "match-only-in-loop-2",
+      "args": ["@node"],
+      "memory": [{"addr": "@slot", "u32": "@draw"}],
+      "callees": {
+        "0x10043f70": {"name": "Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": [0, 1, 0]},
+        "0x10048c30": {"name": "Next_guess", "conv": "thiscall", "args": [], "ret": 0}
+      }
+    },
+    {
+      "name": "match-after-miss-loop-3",
+      "args": ["@node"],
+      "memory": [{"addr": "@slot", "u32": "@draw"}],
+      "callees": {
+        "0x10043f70": {"name": "Compare_guess", "conv": "thiscall", "args": ["cstr"], "ret": [1, 1, 0, 1]},
+        "0x10048c30": {"name": "Next_guess", "conv": "thiscall", "args": [], "ret": 1}
+      }
+    },
+    {
+      "name": "second-lookup-finds-empty-slot",
+      "args": ["@node"],
+      "callees": {"0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot", "@slot2"]}}
+    },
+    {
+      "name": "second-lookup-empty-loop-2",
+      "args": ["@node"],
+      "memory": [{"addr": "@slot", "u32": "@draw"}],
+      "callees": {"0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot", "@slot", "@slot", "@slot2"]}}
+    },
+    {
+      "name": "second-lookup-empty-loop-3",
+      "args": ["@node"],
+      "memory": [{"addr": "@slot", "u32": "@draw"}],
+      "callees": {"0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot", "@slot", "@slot", "@slot", "@slot", "@slot2"]}}
+    }
+  ],
+  "fuzz": {
+    "seed": 547824,
+    "count": 80,
+    "args": [{"choices": ["@node"]}],
+    "memory": [
+      {"addr": "@slot", "type": "ptr", "choices": ["@draw", 0]},
+      {"addr": "@draw", "offset": "0x0", "type": "int", "choices": [0, 1, 2]}
+    ]
+  }
+}

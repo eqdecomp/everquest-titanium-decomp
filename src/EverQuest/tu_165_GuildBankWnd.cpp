@@ -129,10 +129,10 @@ struct SelectionTarget_guess {
     char active_005d_guess;
     // EXTERNAL: TITANIUM 0x0059C8D0 SelectionTarget_guess::AddString_guess
     int AddString_guess(const CXStr& text_guess);
-    // EXTERNAL: TITANIUM 0x0059C360 SelectionTarget_guess::SetValue_guess
-    void SetValue_guess(int value_guess);
-    // EXTERNAL: TITANIUM 0x0059C3A0 SelectionTarget_guess::GetCurChoice_guess
-    int GetCurChoice_guess();
+    // EXTERNAL: TITANIUM 0x0059C360 SelectionTarget_guess::SetChoice
+    void SetChoice(int value_guess);
+    // EXTERNAL: TITANIUM 0x0059C3A0 SelectionTarget_guess::GetCurChoice
+    int GetCurChoice();
 };
 
 struct StatusTarget_guess {
@@ -840,10 +840,10 @@ CGuildBankWnd_guess::CGuildBankWnd_guess(CXWnd* parent)
                 permissionCombo_0168_guess->AddString_guess(pStringTable->getString(*id_guess, 0));
                 ++id_guess;
             } while ((int)id_guess < (int)EQ_ARRAY(int, 0x00792AA4));
-            permissionCombo_0168_guess->SetValue_guess(0);
+            permissionCombo_0168_guess->SetChoice(0);
         }
         if (filterCombo_0178_guess != 0) {
-            filterCombo_0178_guess->SetValue_guess(value_BEBC_guess);
+            filterCombo_0178_guess->SetChoice(value_BEBC_guess);
         }
         ((CGuildBankWndView_guess*)this)->LoadIniSettings_guess();
     }
@@ -1048,7 +1048,7 @@ void CGuildBankWndView_guess::ApplySelection_guess(unsigned int value_guess) {
         if (selected_guess != 0) {
             selectionValue_guess = selected_guess->kind_0014_guess;
         }
-        this->selectionTarget_0168_guess->SetValue_guess(selectionValue_guess);
+        this->selectionTarget_0168_guess->SetChoice(selectionValue_guess);
     }
     if (this->statusTarget_0160_guess != 0) {
         this->statusTarget_0160_guess->active_005d_guess = this->CanWithdraw_guess(selected_guess);
@@ -1384,7 +1384,7 @@ int CGuildBankWnd_guess::WndNotification_guess(CXWnd* sender_guess, unsigned int
             unsigned int value_guess = state_guess->selectedSlot_beb4_guess;
             if (value_guess != 0xffffffff) {
                 TypeEntry_guess* entry_guess = (TypeEntry_guess*)state_guess->GetItem_guess(value_guess);
-                int selection_guess = this->permissionCombo_0168_guess->GetCurChoice_guess();
+                int selection_guess = this->permissionCombo_0168_guess->GetCurChoice();
                 if (selection_guess != 1) {
                     state_guess->SendPermissionChange_guess(value_guess, selection_guess, 0);
                 } else {
@@ -1402,7 +1402,7 @@ int CGuildBankWnd_guess::WndNotification_guess(CXWnd* sender_guess, unsigned int
                 }
             }
         } else if (sender_guess == (CXWnd*)this->filterCombo_0178_guess) {
-            state_guess->filterMode_bebc_guess = this->filterCombo_0178_guess->GetCurChoice_guess();
+            state_guess->filterMode_bebc_guess = this->filterCombo_0178_guess->GetCurChoice();
             state_guess->mainListDirty_guess = 1;
         }
     } else if (message_guess == 3) {
@@ -1475,7 +1475,7 @@ int CGuildBankWnd_guess::WndNotification_guess(CXWnd* sender_guess, unsigned int
     } else if (message_guess == 0x21) {
         if ((g_typeState_guess->active_0e14_guess & 1) != 0 &&
             state_guess->selectedSlot_beb4_guess != 0xffffffff &&
-            this->permissionCombo_0168_guess->GetCurChoice_guess() == 1) {
+            this->permissionCombo_0168_guess->GetCurChoice() == 1) {
             CXStr text_guess = pinstCTextEntryWnd_guess->GetEntryText_guess();
             state_guess->SendPermissionChange_guess(state_guess->selectedSlot_beb4_guess, 1, (char*)text_guess);
         }

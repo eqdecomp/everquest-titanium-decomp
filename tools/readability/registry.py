@@ -55,7 +55,7 @@ from eqd_unicorn import externs  # noqa: E402
 from eqd_unicorn.pe import undecorate  # noqa: E402
 
 CLIENT_IDS = ("trilogy", "eqgfx", "eqmain")          # eq-trilogy's images (passes.py builds all of them)
-ALL_CLIENT_IDS = CLIENT_IDS + ("titanium",)           # every client the readability tools know (-c / --client)
+ALL_CLIENT_IDS = CLIENT_IDS + ("titanium", "titanium_eqmain")   # every client the readability tools know (-c / --client)
 CSV_PRIORITY = ["manual", "fid", "eqclassic", "mac", "strings", "beta", "takp", "sibling", "trilogy"]
 FN_MACROS = ("CDECL_CPP", "STDCALL_CPP", "CDECL", "STDCALL", "THISCALL", "FASTCALL", "METHOD")
 EQ_MACRO = re.compile(r"\bEQ_(CDECL_CPP|STDCALL_CPP|CDECL|STDCALL|THISCALL|FASTCALL|METHOD|GLOBAL|ARRAY)\s*\(")
@@ -64,6 +64,10 @@ DEFINE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)(\([^)]*\))?[ \t]*
 HEXVA = re.compile(r"0[xX][0-9a-fA-F]+")
 FUN_RX = re.compile(r"^(?:.*::)?FUN_[0-9a-fA-F]{8}$")
 DIRECT = re.compile(r"\(*\s*EQ_(?:CDECL_CPP|STDCALL_CPP|CDECL|STDCALL|THISCALL|FASTCALL|METHOD|GLOBAL|ARRAY)\s*\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)\s*\)*")
+# Suite/SoeLib globals: SUITE_GLOBAL(type, eqgame_va, eqmain_va) (or SUITE_ARRAY); include/suite/suite.h makes it the
+# image's EQ_GLOBAL/EQ_ARRAY. Index of the image's VA among the arguments (0 = absent from that image).
+SUITE_MACRO = re.compile(r"\bSUITE_(GLOBAL|ARRAY)\s*\(")
+SUITE_PICK = {"titanium": 1, "titanium_eqmain": 2}
 _COMMENT_OR_LIT = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
 
 
@@ -317,12 +321,84 @@ def code_files(repo: Path, client: str) -> list[Path]:
     repo = Path(repo)
     out = clients.sources(repo, client, suffixes=(".c", ".cpp", ".h"))
     inc = repo / "include"
-    if inc.is_dir():
-        c = clients.get(client)
+    c = clients.get(client)
+    if inc.is_dir() and view_names(c):
+        # Titanium images: include/<its include>/ and the include folders of the shared trees it links (eqmain.dll:
+        # include/eqmain + include/suite; eqgame.exe: include/titanium + include/suite); a header directly in
+        # include/ belongs to the primary image
+        dirs = {c.include.lower()} | {t.include.lower() for t in clients.SHARED_TREES if client in t.clients and t.include}
+        for p in sorted(inc.rglob("*.h")):
+            parts = p.relative_to(inc).parts
+            if (len(parts) > 1 and parts[0].lower() in dirs) or (len(parts) == 1 and c.primary):
+                out.append(p)
+    elif inc.is_dir():
         primary = client if c.primary and c.id != "trilogy" else "trilogy"
         out += [p for p in sorted(inc.rglob("*.h"))
                 if include_owner(p.relative_to(repo).as_posix(), primary) == client]
     return out
+
+
+def shared_trees_of(client: str) -> list:
+    """The shared trees (clients.SHARED_TREES) whose sources `client` links."""
+    return [t for t in clients.SHARED_TREES if client in t.clients]
+
+
+def fixture_dirs(repo, client: str) -> list[Path]:
+    """Folders holding the client's fixtures: its tests/unicorn/<prefix>/ and the shared trees' tests/unicorn/<folder>/
+    (eqmain.dll's Suite fixtures live in tests/unicorn/Suite, outside tests/unicorn/eqmain). Callers still filter
+    each file with clients.owns."""
+    c = clients.get(client)
+    base = c.tests_dir(repo)
+    out = [base] if base.is_dir() else []
+    for t in shared_trees_of(client):
+        d = Path(repo) / "tests" / "unicorn" / t.folder
+        if d.is_dir() and not any(d.resolve().is_relative_to(b.resolve()) for b in out):
+            out.append(d)
+    return out
+
+
+def queue_files(client: str) -> list[str]:
+    """The queue files with rows of the client: its own, then each shared tree's (rows keyed by "image")."""
+    out = [clients.get(client).queue]
+    for t in shared_trees_of(client):
+        if t.queue and t.queue not in out:
+            out.append(t.queue)
+    return out
+
+
+def owners(repo, rel: str) -> tuple:
+    """The clients of `repo` that compile the source/header `rel`: every image of its shared tree, else the one image
+    whose folder it lies in ((): none of the repo's)."""
+    ids = repo_clients(repo)
+    t = clients.shared_tree(rel)
+    if t is not None:
+        return tuple(c for c in t.clients if c in ids)
+    for c in ids:
+        try:
+            if clients.owns(c, rel):
+                return (c,)
+        except KeyError:
+            continue
+    return ()
+
+
+def suite_view(text: str, client: str | None) -> str:
+    """TEXT as image `client` compiles its SUITE_GLOBAL/SUITE_ARRAY uses: each becomes `EQ_GLOBAL(type, va, ...)`
+    with the image's VA second (padded with spaces to the original length where it fits). Other clients: TEXT."""
+    pick = SUITE_PICK.get(client or "")
+    if pick is None or "SUITE_" not in text:
+        return text
+    out, last = [], 0
+    for m in SUITE_MACRO.finditer(blank_comments(text)):
+        if m.start() < last:
+            continue
+        args, end = macro_args(text, m.end())
+        if len(args) != 3:
+            continue
+        rep = f"EQ_{m.group(1)}({args[0]}, {args[pick]}, {args[3 - pick]})"
+        out.append(text[last:m.start()] + rep.ljust(end - m.start()))
+        last = end
+    return "".join(out) + text[last:]
 
 
 def scan_macros(text: str):
@@ -371,10 +447,11 @@ def build(repo, client: str) -> Registry:
         rel = p.relative_to(repo).as_posix()
         text = p.read_text(encoding="utf-8", errors="replace")
         reg.files[rel] = text
-        for kind, va, *_ in scan_macros(text):
+        sv = suite_view(text, client) if clients.shared_tree(rel) is not None else text
+        for kind, va, *_ in scan_macros(sv):
             e = reg.entry(int(va, 16))
             e.spellings[va] += 1
-        for name, kind, va, line, direct in scan_defines(text):
+        for name, kind, va, line, direct in scan_defines(sv):
             e = reg.entry(int(va, 16))
             k = "fn" if kind in FN_MACROS else "global"
             e.sightings.append(Sighting("define" if direct else "define_use", name, rel, line, k, {"macro": kind}))
@@ -393,7 +470,9 @@ def build(repo, client: str) -> Registry:
     # kinds: a VA with an annotation or a function macro/define is a function, else a global
     fn_vas = set()
     for p in files:
-        for kind, va, *_ in scan_macros(reg.files[p.relative_to(repo).as_posix()]):
+        rel = p.relative_to(repo).as_posix()
+        text = reg.files[rel]
+        for kind, va, *_ in scan_macros(suite_view(text, client) if clients.shared_tree(rel) is not None else text):
             if kind in FN_MACROS:
                 fn_vas.add(int(va, 16))
     for va, e in reg.entries.items():
@@ -413,8 +492,7 @@ def build(repo, client: str) -> Registry:
                 reg.entry(int(v, 16)).sightings.append(Sighting("alias", undecorate(k), c.crt_defaults,
                                                                 extra={"symbol": k}))
     # fixtures
-    tdir = c.tests_dir(repo)
-    if tdir.is_dir():
+    for tdir in fixture_dirs(repo, client):
         for f in sorted(tdir.rglob("*.json")):
             rel = f.relative_to(repo).as_posix()
             if not clients.owns(client, rel):
@@ -429,16 +507,23 @@ def build(repo, client: str) -> Registry:
                 va = int(str(d["original"]), 16)
             except ValueError:
                 continue
+            t = clients.shared_tree(rel)
+            if t is not None and clients.client_of_va(va, t.clients) != client:
+                continue                                # a shared tree's fixture of another image's function
             reg.entry(va).sightings.append(Sighting("fixture", d["function"], rel))
-    # queue
-    q = repo / c.queue
-    if q.is_file():
+    # queue: the client's own, then the shared trees' (their rows carry "image": only this client's)
+    for qrel in queue_files(client):
+        q = repo / qrel
+        if not q.is_file():
+            continue
         for n, line in enumerate(q.read_text(encoding="utf-8").splitlines(), 1):
             if not line.strip():
                 continue
             d = json.loads(line)
+            if d.get("image") and d["image"] != client:
+                continue
             e = reg.entry(int(d["address"], 16))
-            e.sightings.append(Sighting("queue", d.get("name") or "", c.queue, n, extra={"state": d.get("state")}))
+            e.sightings.append(Sighting("queue", d.get("name") or "", qrel, n, extra={"state": d.get("state")}))
             e.kind = "fn"
     # names csv
     nd = repo / "names"

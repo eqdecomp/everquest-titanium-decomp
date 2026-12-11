@@ -1,0 +1,134 @@
+{
+  "function": "LoadGfxDll609680_guess",
+  "original": "0x00609680",
+  "sources": [
+    "src/Suite/tu_g138_EQ_Main.cpp"
+  ],
+  "conv": "cdecl",
+  "args": [
+    {
+      "name": "name_guess",
+      "type": "cstr"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "getinfo": {"size": "0x10", "fill": "zero"},
+    "create": {"size": "0x10", "fill": "zero"},
+    "release": {"size": "0x10", "fill": "zero"},
+    "cpu2": {"size": "0x10", "fill": "zero"},
+    "cpu3": {"size": "0x10", "fill": "zero"},
+    "ver": {"size": "0x0c", "fill": "random"},
+    "eng": {"size": "0x24", "fill": "random"}
+  },
+  "memory": [
+    {"addr": "0x0099E348", "size": 68, "fill": "random"},
+    {"addr": "0x0099E354", "u32": "@ver"},
+    {"addr": "0x0099E358", "u32": "@eng"}
+  ],
+  "callees": {
+    "kernel32.dll!LoadLibraryA": {
+      "name": "LoadLibraryA",
+      "conv": "stdcall",
+      "args": ["cstr"],
+      "ret": "0x10000000"
+    },
+    "kernel32.dll!GetProcAddress": {
+      "name": "GetProcAddress",
+      "conv": "stdcall",
+      "args": ["u32", "cstr"],
+      "ret": ["@getinfo", "@create", "@release", "@cpu2", "@cpu3"]
+    },
+    "0x00574110": {
+      "name": "DbgLog_guess",
+      "conv": "cdecl",
+      "args": ["cstr"],
+      "varargs": "printf",
+      "ret": 0
+    },
+    "kernel32.dll!FreeLibrary": {
+      "name": "FreeLibrary",
+      "conv": "stdcall",
+      "args": ["u32"],
+      "ret": 1
+    },
+    "0x0060d5eb": {
+      "name": "_sprintf",
+      "conv": "cdecl",
+      "args": ["ptr", "cstr"],
+      "varargs": "printf",
+      "ret": 20
+    },
+    "kernel32.dll!OutputDebugStringA": {
+      "name": "OutputDebugStringA",
+      "conv": "stdcall",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "kernel32.dll!GetLastError": {
+      "name": "GetLastError",
+      "conv": "stdcall",
+      "args": [],
+      "ret": 126
+    },
+    "@getinfo": {
+      "name": "GetGraphicsEngineInfo",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "@create": {
+      "name": "CreateGraphicsEngine",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {
+    "_sprintf": "0x0060d5eb"
+  },
+  "cases": [
+    {"name": "all_ok", "args": ["eqgfx_dx8.dll"], "expect": {"ret": 0}},
+    {"name": "all_ok_null_engine", "args": ["eqgfx_dx8.dll"],
+     "memory": [{"addr": "0x0099E358", "u32": 0}], "expect": {"ret": 0}},
+    {"name": "load_fails", "args": ["missing.dll"],
+     "callees": {"kernel32.dll!LoadLibraryA": {"conv": "stdcall", "args": ["cstr"], "ret": 0}},
+     "expect": {"ret": -1}},
+    {"name": "no_getinfo", "args": ["a.dll"],
+     "callees": {"kernel32.dll!GetProcAddress": {"conv": "stdcall", "args": ["u32", "cstr"], "ret": [0]}},
+     "expect": {"ret": -2}},
+    {"name": "getinfo_minus1", "args": ["a.dll"],
+     "callees": {"@getinfo": {"conv": "cdecl", "args": ["u32"], "ret": -1}},
+     "expect": {"ret": -3}},
+    {"name": "getinfo_minus2", "args": ["a.dll"],
+     "callees": {"@getinfo": {"conv": "cdecl", "args": ["u32"], "ret": -2}},
+     "expect": {"ret": 0}},
+    {"name": "getinfo_one", "args": ["a.dll"],
+     "callees": {"@getinfo": {"conv": "cdecl", "args": ["u32"], "ret": 1}},
+     "expect": {"ret": 0}},
+    {"name": "no_create", "args": ["a.dll"],
+     "callees": {"kernel32.dll!GetProcAddress": {"conv": "stdcall", "args": ["u32", "cstr"], "ret": ["@getinfo", 0]}},
+     "expect": {"ret": -4}},
+    {"name": "no_release", "args": ["a.dll"],
+     "callees": {"kernel32.dll!GetProcAddress": {"conv": "stdcall", "args": ["u32", "cstr"], "ret": ["@getinfo", "@create", 0]}},
+     "expect": {"ret": -5}},
+    {"name": "no_cpu2", "args": ["a.dll"],
+     "callees": {"kernel32.dll!GetProcAddress": {"conv": "stdcall", "args": ["u32", "cstr"], "ret": ["@getinfo", "@create", "@release", 0]}},
+     "expect": {"ret": -6}},
+    {"name": "no_cpu3", "args": ["a.dll"],
+     "callees": {"kernel32.dll!GetProcAddress": {"conv": "stdcall", "args": ["u32", "cstr"], "ret": ["@getinfo", "@create", "@release", "@cpu2", 0]}},
+     "expect": {"ret": -7}}
+  ],
+  "fuzz": {
+    "seed": 6329984,
+    "count": 60,
+    "args": [
+      {}
+    ],
+    "memory": [
+      {"addr": "0x0099E358", "type": "u32", "choices": [0, "@eng"]},
+      {"addr": "@ver", "type": "int", "count": 3},
+      {"addr": "@eng", "size": 36}
+    ]
+  }
+}

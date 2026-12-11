@@ -656,8 +656,8 @@ struct Actor_guess {
     char pad_0004_guess[0x44];
     int field_0048_guess; // 0x48
 
-    // EXTERNAL: TITANIUM 0x005EC760 Actor_guess::IsStackable_guess
-    char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 Actor_guess::IsStackable
+    char IsStackable();
 };
 
 // EXTERNAL: TITANIUM 0x00464D65 SwapCombine_guess
@@ -806,7 +806,7 @@ void CTradeWndView_guess::DropItemIntoTrade_guess()
         count_guess = 4;
     }
 
-    if (g_charView_guess->ActorPointer_guess()->IsStackable_guess() != zero_guess
+    if (g_charView_guess->ActorPointer_guess()->IsStackable() != zero_guess
         && (g_stateA_guess == (State_guess*)zero_guess || g_stateA_guess->flag_0244_guess != 1)) {
         int* slot_guess = block_guess;
         for (int index_guess = 0; index_guess < count_guess; ++index_guess) {

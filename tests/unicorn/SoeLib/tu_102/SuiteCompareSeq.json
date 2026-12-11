@@ -1,0 +1,75 @@
+{
+  "function": "SuiteCompareSeq_guess",
+  "original": "0x00574390",
+  "sources": [
+    "src/SoeLib/tu_102.cpp"
+  ],
+  "_survivors": "L166: na > 1 vs na >= 1 cannot differ: on this path the lead byte has bit 7 set and every one of the 16 table entries (all exercised by idx*_differ1 cases) is >= 2, so na is never 1",
+  "conv": "cdecl",
+  "args": [
+    {
+      "name": "a_guess",
+      "type": "cstr"
+    },
+    {
+      "name": "b_guess",
+      "type": "cstr"
+    }
+  ],
+  "ret": "int",
+  "objects": {},
+  "memory": [
+    {"addr": "0x00796270", "from_image": "0x00796270", "image_size": 16}
+  ],
+  "callees": {
+    "0x005741c0": {
+      "name": "SuiteFlagBits_guess",
+      "conv": "cdecl",
+      "args": ["ptr"],
+      "passthrough": true
+    }
+  },
+  "cases": [
+    {"name": "ascii_equal", "args": ["a", "a"], "expect": {"ret": 0}},
+    {"name": "ascii_differ", "args": ["a", "b"], "expect": {"ret": 1}},
+    {"name": "ascii_vs_high", "args": ["a", "Ã©"], "expect": {"ret": 1}},
+    {"name": "empty", "args": ["", ""], "expect": {"ret": 0}},
+    {"name": "len2_equal", "args": ["Ã©x", "Ã©y"], "expect": {"ret": 0}},
+    {"name": "len2_vs_ascii", "args": ["Ã©", "a"], "expect": {"ret": 1}},
+    {"name": "len2_vs_len3_samebytes", "args": ["Ã\u0081\u0082", "ã\u0081\u0082"], "expect": {"ret": 1}},
+    {"name": "len2_lenonly_differ", "args": ["Ã©", "ã©"], "expect": {"ret": 1}},
+    {"name": "len2_same_len_differ0", "args": ["Ã©", "Ä©"], "expect": {"ret": 1}},
+    {"name": "len2_differ1", "args": ["Ã©", "Ã¨"], "expect": {"ret": 1}},
+    {"name": "len3_equal", "args": ["ã\u0081\u0082x", "ã\u0081\u0082y"], "expect": {"ret": 0}},
+    {"name": "len3_differ2", "args": ["ã\u0081\u0082", "ã\u0081\u0083"], "expect": {"ret": 1}},
+    {"name": "len3_differ1", "args": ["ã\u0081\u0082", "ã\u0082\u0082"], "expect": {"ret": 1}},
+    {"name": "len4_equal", "args": ["ð\u0090\u0080\u0080x", "ð\u0090\u0080\u0080y"], "expect": {"ret": 0}},
+    {"name": "len4_differ3", "args": ["ð\u0090\u0080\u0080", "ð\u0090\u0080\u0081"], "expect": {"ret": 1}},
+    {"name": "len5_equal", "args": ["ø\u0088\u0080\u0080\u0080x", "ø\u0088\u0080\u0080\u0080y"], "expect": {"ret": 0}},
+    {"name": "len5_differ4", "args": ["ø\u0088\u0080\u0080\u0080", "ø\u0088\u0080\u0080\u0081"], "expect": {"ret": 1}},
+    {"name": "len5_differ3", "args": ["ø\u0088\u0080\u0080\u0080", "ø\u0088\u0080\u0081\u0080"], "expect": {"ret": 1}},
+    {"name": "len6_equal", "args": ["ü\u0084\u0080\u0080\u0080\u0080x", "ü\u0084\u0080\u0080\u0080\u0080y"], "expect": {"ret": 0}},
+    {"name": "len6_differ5", "args": ["ü\u0084\u0080\u0080\u0080\u0080", "ü\u0084\u0080\u0080\u0080\u0081"], "expect": {"ret": 1}},
+    {"name": "len6_differ4", "args": ["ü\u0084\u0080\u0080\u0080\u0080", "ü\u0084\u0080\u0080\u0081\u0080"], "expect": {"ret": 1}},
+    {"name": "idx2_differ1", "args": ["È\u0080", "È\u0081"]},
+    {"name": "idx3_differ1", "args": ["Ì\u0080", "Ì\u0081"]},
+    {"name": "idx4_differ1", "args": ["Ð\u0080", "Ð\u0081"]},
+    {"name": "idx5_differ1", "args": ["Ô\u0080", "Ô\u0081"]},
+    {"name": "idx6_differ1", "args": ["Ø\u0080", "Ø\u0081"]},
+    {"name": "idx7_differ1", "args": ["Ü\u0080", "Ü\u0081"]},
+    {"name": "idx9_differ1", "args": ["ä\u0080", "ä\u0081"]},
+    {"name": "idx10_differ1", "args": ["è\u0080", "è\u0081"]},
+    {"name": "idx11_differ1", "args": ["ì\u0080", "ì\u0081"]},
+    {"name": "idx13_differ1", "args": ["ô\u0080", "ô\u0081"]},
+    {"name": "len6_differ0","args": ["ü\u0084\u0080\u0080\u0080\u0080", "ý\u0084\u0080\u0080\u0080\u0080"], "expect": {"ret": 1}}
+  ],
+  "fuzz": {
+    "seed": 5718928,
+    "count": 150,
+    "args": [
+      {"choices": ["a", "b", "", "Ã©", "Ã¨", "Ä©", "ã\u0081\u0082", "ã\u0081\u0083", "ã\u0082\u0082", "ð\u0090\u0080\u0080", "ð\u0090\u0080\u0081", "ø\u0088\u0080\u0080\u0080", "ø\u0088\u0080\u0081\u0080", "ü\u0084\u0080\u0080\u0080\u0080", "ü\u0084\u0080\u0080\u0081\u0080", "ý\u0084\u0080\u0080\u0080\u0081", "\u0080\u0080", "¿¿¿¿¿¿"]},
+      {"choices": ["a", "b", "", "Ã©", "Ã¨", "Ä©", "ã\u0081\u0082", "ã\u0081\u0083", "ã\u0082\u0082", "ð\u0090\u0080\u0080", "ð\u0090\u0080\u0081", "ø\u0088\u0080\u0080\u0080", "ø\u0088\u0080\u0081\u0080", "ü\u0084\u0080\u0080\u0080\u0080", "ü\u0084\u0080\u0080\u0081\u0080", "ý\u0084\u0080\u0080\u0080\u0081", "\u0080\u0080", "¿¿¿¿¿¿"]}
+    ],
+    "memory": []
+  }
+}

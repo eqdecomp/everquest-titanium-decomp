@@ -116,8 +116,8 @@ struct CLeadershipWindow_guess : RootBase_guess, ChildBase_guess {
     virtual ~CLeadershipWindow_guess();
     CLeadershipWindow_guess(CXWnd* parent);
     CLeadershipWindow_guess* Delete_guess(unsigned char flags);
-    // EXTERNAL: TITANIUM 0x005A2490 CLeadershipWindow_guess::GetCounter_guess
-    CXWnd* GetCounter_guess(const CXStr& name);
+    // EXTERNAL: TITANIUM 0x005A2490 CLeadershipWindow_guess::GetSidlPiece
+    CXWnd* GetSidlPiece(const CXStr& name);
 
     int laneCount_0160;
     char ready_0164;
@@ -373,8 +373,8 @@ CLeadershipWindow_guess::CLeadershipWindow_guess(CXWnd* parent)
         }
         description_0184 = (CStmlWnd*)((CSidlScreenWnd*)this)->GetChildItem("LEW_Description");
         // Group points; the next counter shows raid points.
-        groupPoints_0188_guess = (TextControl_guess*)GetCounter_guess("LEW_CurrentGroupCount");
-        raidPoints_018c_guess = (TextControl_guess*)GetCounter_guess("LEW_CurrentRaidCount");
+        groupPoints_0188_guess = (TextControl_guess*)GetSidlPiece("LEW_CurrentGroupCount");
+        raidPoints_018c_guess = (TextControl_guess*)GetSidlPiece("LEW_CurrentRaidCount");
         ready_0164 = 0;
         BuildLists_guess();
     }

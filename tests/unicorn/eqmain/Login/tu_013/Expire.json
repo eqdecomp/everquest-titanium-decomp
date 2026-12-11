@@ -1,0 +1,165 @@
+{
+  "function": "PendingList_guess::Expire_guess",
+  "original": "0x10022830",
+  "sources": [
+    "src/eqmain/Login/tu_013.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@pendinglist",
+  "args": [],
+  "ret": "void",
+  "objects": {
+    "pendinglist": {
+      "size": "0x28",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x10", "u32": "@node1"},
+        {"offset": "0x14", "u32": "@node1"},
+        {"offset": "0x18", "u32": 1},
+        {"offset": "0x20", "u32": "@callback"}
+      ]
+    },
+    "callback": {
+      "size": "0x4",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@vtbl"}]
+    },
+    "vtbl": {
+      "size": "0x4",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@fn_timeout"}]
+    },
+    "fn_timeout": {"size": "0x10", "fill": "zero"},
+    "node1": {
+      "size": "0x18",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x4", "u32": 11},
+        {"offset": "0xc", "u32": 100}
+      ]
+    },
+    "node2": {
+      "size": "0x18",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x4", "u32": 22},
+        {"offset": "0xc", "u32": 200},
+        {"offset": "0x10", "u32": "@node1"}
+      ]
+    },
+    "node3": {
+      "size": "0x18",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x4", "u32": 33},
+        {"offset": "0xc", "u32": 300},
+        {"offset": "0x10", "u32": "@node2"}
+      ]
+    },
+    "entry1": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [{"offset": "0x4", "u32": "@req1"}]
+    },
+    "entry2": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [{"offset": "0x4", "u32": "@req2"}]
+    },
+    "req1": {"size": "0x10", "fill": "zero"},
+    "req2": {"size": "0x10", "fill": "zero"}
+  },
+  "rewrite_aliases": {
+    "_time": "0x10099bed",
+    "??3@YAXPAX@Z": "0x100989a1"
+  },
+  "callees": {
+    "0x10099bed": {
+      "name": "time",
+      "conv": "cdecl",
+      "args": ["ptr"],
+      "ret": 0,
+      "writes": [{"arg": 0, "offset": 0, "hex": "96000000"}]
+    },
+    "0x10022690": {
+      "name": "Find",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": ["@entry1", "@entry2", 0]
+    },
+    "0x100989a1": {
+      "name": "operator_delete",
+      "conv": "cdecl",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "@fn_timeout": {
+      "name": "on_timeout",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {"name": "single_expired_hit", "args": []},
+    {"name": "empty_list", "args": [],
+     "memory": [
+       {"addr": "@pendinglist", "offset": "0x10", "u32": 0},
+       {"addr": "@pendinglist", "offset": "0x14", "u32": 0},
+       {"addr": "@pendinglist", "offset": "0x18", "u32": 0}
+     ]},
+    {"name": "not_expired_equal", "args": [],
+     "memory": [{"addr": "@node1", "offset": "0xc", "u32": 150}]},
+    {"name": "not_expired_after", "args": [],
+     "memory": [{"addr": "@node1", "offset": "0xc", "u32": 151}]},
+    {"name": "single_expired_miss", "args": [],
+     "callees": {"0x10022690": {"name": "Find", "conv": "thiscall", "args": ["u32"], "ret": 0}}},
+    {"name": "two_first_expired", "args": [],
+     "memory": [
+       {"addr": "@pendinglist", "offset": "0x14", "u32": "@node2"},
+       {"addr": "@pendinglist", "offset": "0x18", "u32": 2},
+       {"addr": "@node1", "offset": "0x14", "u32": "@node2"}
+     ]},
+    {"name": "two_expired", "args": [],
+     "memory": [
+       {"addr": "@pendinglist", "offset": "0x14", "u32": "@node2"},
+       {"addr": "@pendinglist", "offset": "0x18", "u32": 2},
+       {"addr": "@node1", "offset": "0x14", "u32": "@node2"},
+       {"addr": "@node2", "offset": "0xc", "u32": 149}
+     ]},
+    {"name": "two_expired_find_miss_first", "args": [],
+     "memory": [
+       {"addr": "@pendinglist", "offset": "0x14", "u32": "@node2"},
+       {"addr": "@pendinglist", "offset": "0x18", "u32": 2},
+       {"addr": "@node1", "offset": "0x14", "u32": "@node2"},
+       {"addr": "@node2", "offset": "0xc", "u32": 149}
+     ],
+     "callees": {"0x10022690": {"name": "Find", "conv": "thiscall", "args": ["u32"], "ret": [0, "@entry2"]}}},
+    {"name": "three_expired", "args": [],
+     "memory": [
+       {"addr": "@pendinglist", "offset": "0x14", "u32": "@node3"},
+       {"addr": "@pendinglist", "offset": "0x18", "u32": 3},
+       {"addr": "@node1", "offset": "0x14", "u32": "@node2"},
+       {"addr": "@node2", "offset": "0x14", "u32": "@node3"}
+     ],
+     "callees": {"0x10099bed": {"name": "time", "conv": "cdecl", "args": ["ptr"], "ret": 0,
+       "writes": [{"arg": 0, "offset": 0, "hex": "90010000"}]}}}
+  ],
+  "fuzz": {
+    "seed": 141360,
+    "count": 120,
+    "args": [],
+    "memory": [
+      {"addr": "@pendinglist", "offset": "0x10", "type": "ptr", "choices": [0, "@node1"]},
+      {"addr": "@pendinglist", "offset": "0x14", "type": "ptr", "choices": [0, "@node1", "@node2"]},
+      {"addr": "@pendinglist", "offset": "0x18", "type": "int", "choices": [0, 1, 2]},
+      {"addr": "@node1", "offset": "0xc", "type": "int", "choices": [90, 100, 149, 150, 151, 200]},
+      {"addr": "@node1", "offset": "0x4", "type": "u32", "choices": [1, 11, 22]},
+      {"addr": "@node1", "offset": "0x14", "type": "ptr", "choices": [0, "@node2"]},
+      {"addr": "@node2", "offset": "0xc", "type": "int", "choices": [149, 190, 200, 201]},
+      {"addr": "@node2", "offset": "0x10", "type": "ptr", "choices": [0, "@node1"]},
+      {"addr": "@node2", "offset": "0x14", "type": "ptr", "choices": [0, "@node3"]},
+      {"addr": "@node3", "offset": "0xc", "type": "int", "choices": [290, 300, 301]}
+    ]
+  }
+}

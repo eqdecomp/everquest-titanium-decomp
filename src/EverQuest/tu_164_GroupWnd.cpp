@@ -84,8 +84,8 @@ struct TargetSlot_guess {
     bool IsReady_guess();
     // EXTERNAL: TITANIUM 0x00508A5A TargetSlot_guess::Handle_guess
     void Handle_guess(int value);
-    // EXTERNAL: TITANIUM 0x0059DBF0 TargetSlot_guess::SetValues_guess
-    void SetValues_guess(int first, int second);
+    // EXTERNAL: TITANIUM 0x0059DBF0 TargetSlot_guess::SetKeyTooltip
+    void SetKeyTooltip(int first, int second);
     char pad_0004_005c_guess[0x59];
     bool field_5d_guess; // 0x5d
 };
@@ -285,25 +285,25 @@ void Dispatcher_guess::HandleEvent_guess(Event_guess* event, int arg2, int arg3)
 void CGroupWndView_guess::UpdateButtonHotkeys_guess() {
     if (ini_140.slot164_guess != 0) {
         ValueTable_guess* table = g_valueTable_guess;
-        ini_140.slot164_guess->SetValues_guess(
+        ini_140.slot164_guess->SetKeyTooltip(
             table->GetB_guess(0x87)->GetValue_guess(),
             g_valueTable_guess->GetA_guess(0x87)->GetValue_guess());
     }
     if (ini_140.slot15c_guess != 0) {
         ValueTable_guess* table = g_valueTable_guess;
-        ini_140.slot15c_guess->SetValues_guess(
+        ini_140.slot15c_guess->SetKeyTooltip(
             table->GetB_guess(0x87)->GetValue_guess(),
             g_valueTable_guess->GetA_guess(0x87)->GetValue_guess());
     }
     if (ini_140.slot168_guess != 0) {
         ValueTable_guess* table = g_valueTable_guess;
-        ini_140.slot168_guess->SetValues_guess(
+        ini_140.slot168_guess->SetKeyTooltip(
             table->GetB_guess(0x88)->GetValue_guess(),
             g_valueTable_guess->GetA_guess(0x88)->GetValue_guess());
     }
     if (ini_140.slot160_guess != 0) {
         ValueTable_guess* table = g_valueTable_guess;
-        ini_140.slot160_guess->SetValues_guess(
+        ini_140.slot160_guess->SetKeyTooltip(
             table->GetB_guess(0x88)->GetValue_guess(),
             g_valueTable_guess->GetA_guess(0x88)->GetValue_guess());
     }

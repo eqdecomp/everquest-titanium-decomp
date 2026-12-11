@@ -1,0 +1,142 @@
+{
+  "function": "LoginWndIfaceB_guess::Chat_guess",
+  "original": "0x10026A80",
+  "sources": ["src/eqmain/Login/tu_015.cpp"],
+  "conv": "thiscall",
+  "this": "@iface",
+  "args": [
+    {"name": "text_guess", "type": "cstr"},
+    {"name": "text2_guess", "type": "cstr"},
+    {"name": "type_guess", "type": "int"},
+    {"name": "name_guess", "type": "cstr"},
+    {"name": "unused_guess", "type": "int"}
+  ],
+  "ret": "void",
+  "objects": {
+    "iface": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x34", "u32": "@output"},
+        {"offset": "0x58", "u32": "0x1058"},
+        {"offset": "0x5c", "u32": "0x105c"},
+        {"offset": "0x60", "u32": "0x1060"},
+        {"offset": "0x64", "u32": "0x1064"},
+        {"offset": "0x68", "u32": "0x1068"},
+        {"offset": "0x6c", "u32": "0x106c"},
+        {"offset": "0x70", "u32": "0x1070"},
+        {"offset": "0x74", "u32": "0x1074"},
+        {"offset": "0x78", "u32": "0x1078"}
+      ]
+    },
+    "output": {"size": "0x10", "fill": "zero"},
+    "manager": {"size": "0x200", "fill": "zero"},
+    "fmttext": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "hex": "666f726d617474656400"}]
+    }
+  },
+  "memory": [
+    {"addr": "0x100f108c", "u32": "@manager"},
+    {"addr": "0x102e1d34", "u32": 7},
+    {"addr": "0x100d7ce0", "u32": "0x12345678"},
+    {"addr": "0x100d89d8", "size": "0x10", "fill": "zero"},
+    {"addr": "0x100f10c0", "size": "0x10", "fill": "zero"}
+  ],
+  "callees": {
+    "0x10099bb0": {"name": "__chkstk", "probe": true},
+    "0x10021060": {
+      "name": "FormatText", "conv": "cdecl",
+      "args": ["ptr", "int", "ptr", "int", "int"],
+      "varargs": "stack",
+      "ret": "@fmttext"
+    },
+    "0x100433c0": {"name": "CXStr_ctor", "conv": "thiscall", "args": ["cstr"], "ret": "keep"},
+    "0x10001010": {"name": "CXStr_copy", "conv": "thiscall", "args": ["ignore"], "ret": 0},
+    "0x10024db0": {"name": "PrintChat", "conv": "thiscall", "args": ["ignore", "int"], "ret": 0},
+    "0x100256e0": {"name": "FixTags", "conv": "thiscall", "args": ["cstr", "cstr"], "ret": 0},
+    "0x1000bec0": {"name": "GetStatus", "conv": "thiscall", "args": ["ignore"], "ret": 0},
+    "0x1000aec0": {
+      "name": "LogChatStr", "conv": "thiscall", "args": ["ptr"], "ret": 0,
+      "writes": [{"arg": 0, "offset": 0, "hex": "d8890d10"}]
+    },
+    "0x10008d50": {"name": "LogText", "conv": "thiscall", "args": ["cstr"], "ret": 0},
+    "0x1009b47d": {
+      "name": "_snprintf", "conv": "cdecl",
+      "args": ["ptr", "u32", "cstr"],
+      "varargs": "printf",
+      "ret": 0,
+      "writes": [{"arg": 0, "offset": 0, "hex": "6e616d653a207465787400"}]
+    },
+    "0x10061c40": {"name": "ColorTag", "conv": "cdecl", "args": ["ptr", "u32"], "ret": "arg0"},
+    "0x10024600": {"name": "Concat1", "conv": "cdecl", "args": ["ptr", "cstr", "ptr"], "ret": "arg0"},
+    "0x100246a0": {"name": "Concat2", "conv": "cdecl", "args": ["ptr", "ptr", "cstr"], "ret": "arg0"},
+    "0x10043580": {"name": "CXStr_assign", "conv": "thiscall", "args": ["ptr"], "ret": "keep"},
+    "0x10044510": {"name": "CXStr_append", "conv": "thiscall", "args": ["cstr"], "ret": "keep"},
+    "0x100432c0": {"name": "FreeRep", "conv": "thiscall", "args": ["ptr"], "ret": 0},
+    "0x10019380": {"name": "CXStr_dtor", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10099772": {"name": "__security_check_cookie", "conv": "fastcall", "args": ["u32"], "ret": "keep"}
+  },
+  "rewrite_aliases": {
+    "__chkstk": "0x10099bb0",
+    "__snprintf": "0x1009b47d",
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "??0CXStr@@QAE@ABU0@@Z": "0x10001010",
+    "??1CXStr@@QAE@XZ": "0x10019380",
+    "??4CXStr@@QAEAAU0@ABU0@@Z": "0x10043580",
+    "??YCXStr@@QAEXPBD@Z": "0x10044510",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "cases": [
+    {"name": "both_null", "args": [0, 0, 0, 0, 0]},
+    {"name": "name_null_text_set", "args": ["hello", "hello2", 0, 0, 0]},
+    {"name": "text_null_name_set", "args": [0, "hello2", 0, "name", 0]},
+    {"name": "output_null_system", "args": ["hello", 0, 0, "name", 0],
+      "memory": [{"addr": "@iface", "offset": "0x34", "u32": 0}]},
+    {"name": "type_minus1_system", "args": ["hello", "hello2", -1, "name", 0]},
+    {"name": "type_minus4_tell", "args": ["hello", "hello2", -4, "name", 0]},
+    {"name": "type_minus3_tell", "args": ["hello", "hello2", -3, "name", 0]},
+    {"name": "default_player", "args": ["hello", "hello2", 0, "name", 0]},
+    {"name": "default_admin", "args": ["hello", "hello2", 0, "name", 0],
+      "callees": {"0x1000bec0": {"name": "GetStatus", "conv": "thiscall", "args": ["ignore"], "ret": 2}}},
+    {"name": "default_guide", "args": ["hello", "hello2", 0, "name", 0],
+      "callees": {"0x1000bec0": {"name": "GetStatus", "conv": "thiscall", "args": ["ignore"], "ret": 1}}},
+    {"name": "default_other_status", "args": ["hello", "hello2", 0, "name", 0],
+      "callees": {"0x1000bec0": {"name": "GetStatus", "conv": "thiscall", "args": ["ignore"], "ret": 3}}},
+    {"name": "default_logging", "args": ["hello", "hello2", 0, "name", 0],
+      "memory": [{"addr": "@manager", "offset": "0x1e1", "u8": 1}]},
+    {"name": "default_logging_admin", "args": ["hello", "hello2", 0, "name", 0],
+      "memory": [{"addr": "@manager", "offset": "0x1e1", "u8": 1}],
+      "callees": {"0x1000bec0": {"name": "GetStatus", "conv": "thiscall", "args": ["ignore"], "ret": 2}}},
+    {"name": "default_type1", "args": ["hello", "hello2", 1, "name", 0]},
+    {"name": "default_type5", "args": ["hello", "hello2", 5, "name", 0]},
+    {"name": "type_minus4_name_null", "args": ["hello", "hello2", -4, 0, 0]},
+    {"name": "type_minus3_output_null", "args": ["hello", "hello2", -3, "name", 0],
+      "memory": [{"addr": "@iface", "offset": "0x34", "u32": 0}]},
+    {"name": "empty_strings", "args": ["", "", 0, "", 0]}
+  ],
+  "fuzz": {
+    "seed": 10026,
+    "count": 100,
+    "args": [
+      {"choices": ["", "hello", "a longer line of text"]},
+      {"choices": ["", "hello2"]},
+      {"choices": [-5, -4, -3, -2, -1, 0, 1, 2, 3, 7]},
+      {"choices": [0, "", "name", "another name"]},
+      {"choices": [0, 1]}
+    ],
+    "memory": [
+      {"addr": "@iface", "offset": "0x34", "type": "ptr", "choices": [0, "@output"]},
+      {"addr": "@iface", "offset": "0x58", "type": "u32", "choices": [0, 1, "0x1058", "0xffffffff"]},
+      {"addr": "@iface", "offset": "0x5c", "type": "u32", "choices": [0, 1, "0x105c", "0xffffffff"]},
+      {"addr": "@iface", "offset": "0x60", "type": "u32", "choices": [0, 1, "0x1060", "0xffffffff"]},
+      {"addr": "@iface", "offset": "0x68", "type": "u32", "choices": [0, 1, "0x1068", "0xffffffff"]},
+      {"addr": "@iface", "offset": "0x6c", "type": "u32", "choices": [0, 1, "0x106c", "0xffffffff"]},
+      {"addr": "@iface", "offset": "0x70", "type": "u32", "choices": [0, 1, "0x1070", "0xffffffff"]},
+      {"addr": "@iface", "offset": "0x74", "type": "u32", "choices": [0, 1, "0x1074", "0xffffffff"]},
+      {"addr": "@iface", "offset": "0x78", "type": "u32", "choices": [0, 1, "0x1078", "0xffffffff"]},
+      {"addr": "@manager", "offset": "0x1e1", "type": "u8", "choices": [0, 1, 2]}
+    ]
+  }
+}

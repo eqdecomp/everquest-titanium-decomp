@@ -1,0 +1,87 @@
+{
+  "function": "FindNoCase_guess",
+  "original": "0x005768a0",
+  "sources": [
+    "src/SoeLib/tu_g105.cpp"
+  ],
+  "conv": "cdecl",
+  "args": [
+    {
+      "name": "text",
+      "type": "cstr"
+    },
+    {
+      "name": "sub",
+      "type": "cstr"
+    }
+  ],
+  "ret": "cstr",
+  "objects": {},
+  "memory": [],
+  "callees": {
+    "0x0060e963": {
+      "name": "_toupper",
+      "conv": "cdecl",
+      "args": [
+        "int"
+      ],
+      "ret": [65, 66, 65, 65, 67, 67, 68, 67]
+    }
+  },
+  "rewrite_aliases": {
+    "_toupper": "0x0060e963"
+  },
+  "cases": [
+    {
+      "name": "empty_sub_returns_text",
+      "args": ["abc", ""]
+    },
+    {
+      "name": "both_empty",
+      "args": ["", ""]
+    },
+    {
+      "name": "empty_text",
+      "args": ["", "a"]
+    },
+    {
+      "name": "match_at_second",
+      "args": ["xAbc", "ab"],
+      "callees": {"0x0060e963": {"name": "_toupper", "conv": "cdecl", "args": ["int"], "ret": [88, 65, 65, 65, 66, 66]}}
+    },
+    {
+      "name": "text_ends_mid_match",
+      "args": ["ab", "abc"],
+      "callees": {"0x0060e963": {"name": "_toupper", "conv": "cdecl", "args": ["int"], "ret": [65, 65, 66, 66]}}
+    },
+    {
+      "name": "no_match",
+      "args": ["xy", "a"],
+      "callees": {"0x0060e963": {"name": "_toupper", "conv": "cdecl", "args": ["int"], "ret": [88, 65, 89, 65]}}
+    },
+    {
+      "name": "partial_then_match",
+      "args": ["abac", "ac"],
+      "callees": {"0x0060e963": {"name": "_toupper", "conv": "cdecl", "args": ["int"], "ret": [65, 65, 67, 66, 66, 65, 65, 65, 67, 67]}}
+    },
+    {
+      "name": "single_char_match",
+      "args": ["a", "a"],
+      "callees": {"0x0060e963": {"name": "_toupper", "conv": "cdecl", "args": ["int"], "ret": [65, 65]}}
+    },
+    {
+      "name": "inner_mismatch_last_char",
+      "args": ["ab", "ac"],
+      "callees": {"0x0060e963": {"name": "_toupper", "conv": "cdecl", "args": ["int"], "ret": [65, 65, 67, 66, 66, 65]}}
+    }
+  ],
+  "fuzz": {
+    "seed": 5728416,
+    "count": 100,
+    "args": [
+      {},
+      {}
+    ],
+    "memory": []
+  }
+}

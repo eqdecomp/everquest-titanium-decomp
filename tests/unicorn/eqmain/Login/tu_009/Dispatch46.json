@@ -1,0 +1,190 @@
+{
+  "function": "LoginMapHolder_guess::Dispatch46_guess",
+  "original": "0x100166f0",
+  "sources": [
+    "src/eqmain/Login/tu_009.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loginmapholder",
+  "args": [
+    {
+      "name": "arg_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "loginmapholder": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x14", "u32": "@p14"},
+        {"offset": "0x1c", "u32": "@p1c"}
+      ]
+    },
+    "p14": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@vtbl14"}]
+    },
+    "p1c": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@vtbl1c"}]
+    },
+    "vtbl14": {
+      "size": "0xbc",
+      "fill": "zero",
+      "init": [{"offset": "0xb8", "u32": "@fn14"}]
+    },
+    "vtbl1c": {
+      "size": "0xbc",
+      "fill": "zero",
+      "init": [{"offset": "0xb8", "u32": "@fn1c"}]
+    },
+    "fn14": {"size": "0x4", "fill": "zero"},
+    "fn1c": {"size": "0x4", "fill": "zero"},
+    "key": {"size": "0x4", "fill": "zero"},
+    "ctrl": {"size": "0x4", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "0x102e286c", "u32": "@ctrl"},
+    {"addr": "0x60080000", "size": "0x10", "fill": "zero"}
+  ],
+  "ignore_writes": [["0x60080000", "0x60080010"]],
+  "callees": {
+    "@fn14": {"name": "Test46_14", "conv": "thiscall", "args": ["int"], "ret": 0},
+    "@fn1c": {"name": "Test46_1c", "conv": "thiscall", "args": ["int"], "ret": 0},
+    "0x10054da0": {"name": "Fire", "conv": "thiscall", "args": ["int", "int"], "ret": 0},
+    "0x10017cb0": {"name": "Field0c", "conv": "thiscall", "args": [], "ret": "@key"},
+    "0x10043ad0": {"name": "CXStrInt", "conv": "thiscall", "args": ["int", "int", "int"], "ret": "this"},
+    "0x100433c0": {"name": "CXStr_ctor", "conv": "thiscall", "args": ["cstr"], "ret": "keep"},
+    "0x10001010": {"name": "CXStr_copy", "conv": "thiscall", "args": ["ptr"], "passthrough": true},
+    "0x10015f90": {"name": "Select", "conv": "thiscall", "args": ["u32", "u32", "u32"], "ret": 0},
+    "0x100432c0": {"name": "CXStr_FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x10019380": {"name": "CXStr_dtor", "conv": "thiscall", "args": [], "ret": 0}
+  },
+  "rewrite_inline": ["??0CXStr@@QAE@ABU0@@Z"],
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "??0CXStr@@QAE@ABU0@@Z": null,
+    "??1CXStr@@QAE@XZ": "0x10019380",
+    "??1CXStrInt_guess@@QAE@XZ": "0x10019380",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "cases": [
+    {
+      "name": "p1c_test_true",
+      "args": [7],
+      "callees": {
+        "@fn1c": {"name": "Test46_1c", "conv": "thiscall", "args": ["int"], "ret": 1},
+        "0x10054da0": {"name": "Fire", "conv": "thiscall", "args": ["int", "int"], "ret": 3}
+      },
+      "expect": {"ret": 3}
+    },
+    {
+      "name": "p14_test_true",
+      "args": [7],
+      "callees": {
+        "@fn1c": {"name": "Test46_1c", "conv": "thiscall", "args": ["int"], "ret": 0},
+        "@fn14": {"name": "Test46_14", "conv": "thiscall", "args": ["int"], "ret": 1},
+        "0x10054da0": {"name": "Fire", "conv": "thiscall", "args": ["int", "int"], "ret": 5}
+      },
+      "expect": {"ret": 5}
+    },
+    {
+      "name": "p1c_present_tests_false",
+      "args": [7],
+      "callees": {
+        "@fn1c": {"name": "Test46_1c", "conv": "thiscall", "args": ["int"], "ret": 0},
+        "@fn14": {"name": "Test46_14", "conv": "thiscall", "args": ["int"], "ret": 0},
+        "0x10054da0": {"name": "Fire", "conv": "thiscall", "args": ["int", "int"], "ret": 9}
+      },
+      "expect": {"ret": 9}
+    },
+    {
+      "name": "both_null",
+      "args": [0],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x14", "u32": 0},
+        {"addr": "@loginmapholder", "offset": "0x1c", "u32": 0}
+      ],
+      "callees": {
+        "0x10054da0": {"name": "Fire", "conv": "thiscall", "args": ["int", "int"], "ret": 11}
+      },
+      "expect": {"ret": 11}
+    },
+    {
+      "name": "p14_present_first_select_true",
+      "args": [0],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x1c", "u32": 0}
+      ],
+      "callees": {
+        "@fn14": {"name": "Test46_14", "conv": "thiscall", "args": ["int"], "ret": 0},
+        "0x10015f90": {"name": "Select", "conv": "thiscall", "args": ["u32", "u32", "u32"], "ret": [1]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "p14_present_second_select_true",
+      "args": [0],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x1c", "u32": 0}
+      ],
+      "callees": {
+        "@fn14": {"name": "Test46_14", "conv": "thiscall", "args": ["int"], "ret": 0},
+        "0x10015f90": {"name": "Select", "conv": "thiscall", "args": ["u32", "u32", "u32"], "ret": [0, 1]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "p14_present_selects_false",
+      "args": [0],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x1c", "u32": 0}
+      ],
+      "callees": {
+        "@fn14": {"name": "Test46_14", "conv": "thiscall", "args": ["int"], "ret": 0},
+        "0x10015f90": {"name": "Select", "conv": "thiscall", "args": ["u32", "u32", "u32"], "ret": [0, 0]},
+        "0x10054da0": {"name": "Fire", "conv": "thiscall", "args": ["int", "int"], "ret": 13}
+      },
+      "expect": {"ret": 13}
+    },
+    {
+      "name": "p14_present_text_handle_nonzero",
+      "args": ["0x60080000"],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x1c", "u32": 0}
+      ],
+      "callees": {
+        "@fn14": {"name": "Test46_14", "conv": "thiscall", "args": ["int"], "ret": 0},
+        "0x10015f90": {"name": "Select", "conv": "thiscall", "args": ["u32", "u32", "ignore"], "ret": [0, 1]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "p1c_present_p14_null",
+      "args": [3],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x14", "u32": 0}
+      ],
+      "callees": {
+        "@fn1c": {"name": "Test46_1c", "conv": "thiscall", "args": ["int"], "ret": 0},
+        "0x10054da0": {"name": "Fire", "conv": "thiscall", "args": ["int", "int"], "ret": 17}
+      },
+      "expect": {"ret": 17}
+    }
+  ],
+  "fuzz": {
+    "seed": 91888,
+    "count": 120,
+    "args": [
+      {"choices": [0]}
+    ],
+    "memory": [
+      {"addr": "@loginmapholder", "offset": "0x14", "type": "u32", "choices": [0, "@p14"]},
+      {"addr": "@loginmapholder", "offset": "0x1c", "type": "u32", "choices": [0, "@p1c"]}
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 // Estimated object 97: a hint from compare/tumap.py.
 // Startup and input: WinMain_guess (0x4CFD32) and ExecuteEverQuest_guess (0x4CF93C); eqmain.dll loading,
 // DirectInput keyboard and mouse, eqWndProc, the crash report and the code checksums.
-// g_keyboardDevice_00988c80_guess / g_mouseDevice_00988c84_guess are the DirectInput keyboard and mouse;
+// g_inputDevice_guess / g_mouseDevice_00988c84_guess are the DirectInput keyboard and mouse;
 // DirectInputDevice_guess is an IDirectInputDevice8 view (vtable slots by index).
 #include <winsock2.h>
 #include <windows.h>
@@ -98,12 +98,12 @@ typedef int (__stdcall *FreeLibraryFunction_guess)(void*);
 #define g_FreeLibrary_0063f190_guess EQ_GLOBAL(FreeLibraryFunction_guess, 0x0063F190)
 
 typedef int (__stdcall *SendMessageAFunction_guess)(void*, unsigned int, unsigned int, int);
-#define g_SendMessageA_0063f2d0_guess EQ_GLOBAL(SendMessageAFunction_guess, 0x0063F2D0)
+#define gSendMessageA_guess EQ_GLOBAL(SendMessageAFunction_guess, 0x0063F2D0)
 #define g_foregroundWindow_009889bc_guess EQ_GLOBAL(void*, 0x009889BC)
 #define pinstCXWndManager_guess EQ_GLOBAL(struct StateManager_guess*, 0x0099D3EC)
 #define g_lastState_00988c98_guess EQ_GLOBAL(void*, 0x00988C98)
 typedef void* (__stdcall *GetForegroundWindowFunction_guess)();
-#define g_GetForegroundWindow_0063f244_guess EQ_GLOBAL(GetForegroundWindowFunction_guess, 0x0063F244)
+#define g_getForegroundWindow_guess EQ_GLOBAL(GetForegroundWindowFunction_guess, 0x0063F244)
 
 struct StateManager_guess {
     int unknown00_guess; // +0x00
@@ -196,7 +196,7 @@ struct NameTable_guess {
 #define g_textTable_009879a0_guess EQ_GLOBAL(NameTable_guess, 0x009879A0)
 
 #define g_mouseDevice_00988c84_guess EQ_GLOBAL(DirectInputDevice_guess*, 0x00988C84)
-#define g_keyboardDevice_00988c80_guess EQ_GLOBAL(DirectInputDevice_guess*, 0x00988C80)
+#define g_inputDevice_guess EQ_GLOBAL(DirectInputDevice_guess*, 0x00988C80)
 #define g_configValue_00988c90_guess EQ_GLOBAL(int, 0x00988C90)
 #define g_configValue_00988c94_guess EQ_GLOBAL(int, 0x00988C94)
 
@@ -227,15 +227,15 @@ typedef unsigned int (__stdcall *GetTickCountFunction_guess)();
 typedef int (__stdcall *PeekMessageAFunction_guess)(Message_guess*, void*, unsigned int, unsigned int, unsigned int);
 typedef int (__stdcall *TranslateMessageFunction_guess)(const Message_guess*);
 typedef int (__stdcall *DispatchMessageAFunction_guess)(const Message_guess*);
-#define g_GetTickCount_0063f180_guess EQ_GLOBAL(GetTickCountFunction_guess, 0x0063F180)
+#define g_getTickCount_guess EQ_GLOBAL(GetTickCountFunction_guess, 0x0063F180)
 #define g_PeekMessageA_0063f250_guess EQ_GLOBAL(PeekMessageAFunction_guess, 0x0063F250)
 #define g_TranslateMessage_0063f24c_guess EQ_GLOBAL(TranslateMessageFunction_guess, 0x0063F24C)
 #define g_DispatchMessageA_0063f248_guess EQ_GLOBAL(DispatchMessageAFunction_guess, 0x0063F248)
 #define g_messageState_0099d3f8_guess EQ_GLOBAL(MessageState_guess*, 0x0099D3F8)
 
 struct MessageState_guess {
-    // EXTERNAL: TITANIUM 0x005ACFB0 MessageState_guess::FUN_005acfb0_guess
-    char FUN_005acfb0_guess();
+    // EXTERNAL: TITANIUM 0x005ACFB0 MessageState_guess::IsImeEnabled_guess
+    char IsImeEnabled_guess();
     // EXTERNAL: TITANIUM 0x005AD310 MessageState_guess::FUN_005ad310_guess
     int FUN_005ad310_guess(unsigned int message_guess, unsigned int wParam_guess, int* lParam_guess);
 };
@@ -245,7 +245,7 @@ typedef int (__stdcall *MessageBoxAFunction_guess)(void*, const char*, const cha
 typedef void* (__stdcall *LoadLibraryAFunction_guess)(const char*);
 typedef void* (__stdcall *GetProcAddressFunction_guess)(void*, const char*);
 #define g_GetLastError_0063f144_guess EQ_GLOBAL(GetLastErrorFunction_guess, 0x0063F144)
-#define g_MessageBoxA_0063f2f0_guess EQ_GLOBAL(MessageBoxAFunction_guess, 0x0063F2F0)
+#define g_messageBoxA_guess EQ_GLOBAL(MessageBoxAFunction_guess, 0x0063F2F0)
 #define g_LoadLibraryA_0063f18c_guess EQ_GLOBAL(LoadLibraryAFunction_guess, 0x0063F18C)
 #define g_GetProcAddress_0063f188_guess EQ_GLOBAL(GetProcAddressFunction_guess, 0x0063F188)
 #define g_errorText_0064c9f4_guess EQ_ARRAY(char, 0x0064C9F4)
@@ -375,7 +375,7 @@ void __cdecl PumpMessages_guess(unsigned int duration_guess) {
     unsigned int start_guess = GetTickCount();
     MSG message;
     while (PeekMessageA(&message, 0, 0, 0, 1)) {
-        if (g_messageState_0099d3f8_guess != 0 && g_messageState_0099d3f8_guess->FUN_005acfb0_guess() != 0 &&
+        if (g_messageState_0099d3f8_guess != 0 && g_messageState_0099d3f8_guess->IsImeEnabled_guess() != 0 &&
             (message.message == 0x100 || message.message == 0x101 ||
                 message.message == 0x104 || message.message == 0x105) &&
             message.wParam != 0x60 && message.wParam != 0x61 &&
@@ -400,7 +400,7 @@ int __cdecl LoadEQMainDLL_guess() {
     if (g_module_00988df4_guess == 0) {
         unsigned int error_guess = g_GetLastError_0063f144_guess();
         FUN_00574110_guess(g_errorText_0064c9f4_guess, error_guess);
-        g_MessageBoxA_0063f2f0_guess((void*)EQ_GLOBAL(void*, 0x00988C24),
+        g_messageBoxA_guess((void*)EQ_GLOBAL(void*, 0x00988C24),
             g_fatalText_0064c9c8_guess, g_fatalCaption_0064c9e8_guess, 0);
         return 0;
     }
@@ -562,9 +562,9 @@ unsigned int __cdecl MemChecker3(const unsigned char* data_guess, int length_gue
 // FUNCTION: TITANIUM 0x004CCB5E
 void __cdecl MaximizeOrRestoreWindow_guess(char param_1) {
     if (param_1 != 0) {
-        g_SendMessageA_0063f2d0_guess((void*)EQ_GLOBAL(void*, 0x00988C24), 0x112, 0xF030, 0);
+        gSendMessageA_guess((void*)EQ_GLOBAL(void*, 0x00988C24), 0x112, 0xF030, 0);
     } else {
-        g_SendMessageA_0063f2d0_guess((void*)EQ_GLOBAL(void*, 0x00988C24), 0x112, 0xF120, 0);
+        gSendMessageA_guess((void*)EQ_GLOBAL(void*, 0x00988C24), 0x112, 0xF120, 0);
     }
 }
 
@@ -573,8 +573,8 @@ void __cdecl MaximizeOrRestoreWindow_guess(char param_1) {
 int __cdecl FlushKeyboard_guess() {
     int buffer_guess[160];
     int size_guess = 0x20;
-    g_keyboardDevice_00988c80_guess->vtable_guess->GetDeviceData_guess(
-        g_keyboardDevice_00988c80_guess, 0x14, buffer_guess, &size_guess, 0);
+    g_inputDevice_guess->vtable_guess->GetDeviceData_guess(
+        g_inputDevice_guess, 0x14, buffer_guess, &size_guess, 0);
     StateManager_guess* state_guess = pinstCXWndManager_guess;
     EQ_GLOBAL(unsigned char, 0x00923D2C) = 0;
     EQ_GLOBAL(unsigned char, 0x00923D2D) = 0;
@@ -645,7 +645,7 @@ char __cdecl HandleKeyUp_guess(KeyCombo_guess key_guess) {
 // Passes the mouse wheel delta to the UI while EQ is the foreground window.
 // FUNCTION: TITANIUM 0x004CCD03
 void __cdecl HandleMouseWheel_guess(void* param_1) {
-    if (g_GetForegroundWindow_0063f244_guess() == g_foregroundWindow_009889bc_guess &&
+    if (g_getForegroundWindow_guess() == g_foregroundWindow_009889bc_guess &&
         pinstCXWndManager_guess != 0 &&
         pinstCXWndManager_guess->FUN_005afe60_guess(param_1) != 0) {
         g_lastState_00988c98_guess = param_1;
@@ -710,10 +710,10 @@ struct CleanupModeObject_guess {
 #define g_configFlags_009889b4_guess EQ_GLOBAL(unsigned int, 0x009889B4)
 #define g_configFlagA_00923876_guess EQ_GLOBAL(unsigned char, 0x00923876)
 #define g_configFlagB_00923877_guess EQ_GLOBAL(unsigned char, 0x00923877)
-#define g_configFlagC_00923878_guess EQ_GLOBAL(unsigned char, 0x00923878)
+#define g_stateFive_guess EQ_GLOBAL(unsigned char, 0x00923878)
 #define g_configActive_00988c28_guess EQ_GLOBAL(int, 0x00988C28)
 #define g_mouseWheelDelta_guess EQ_GLOBAL(void*, 0x009889B0)
-#define g_configScale_009237e0_guess EQ_GLOBAL(int, 0x009237E0)
+#define gMousePointerSpeedMod_guess EQ_GLOBAL(int, 0x009237E0)
 
 // Reads the mouse; 7 when GetDeviceData fails. lX/lY (0x9889A8/AC, times the speed 0x9237E0 above 1) move
 // the cursor (0x988C88/8C) within the screen; lZ (0x9889B0) is the wheel, in game states 1, 2 and 5.
@@ -749,9 +749,9 @@ int __cdecl ProcessMouseEvents_guess() {
         }
     }
     if (g_configValue_00988c90_guess != 0 || g_configValue_00988c94_guess != 0) {
-        if (g_configScale_009237e0_guess > 1) {
-            g_configOutC_00988c88_guess += g_configValue_00988c90_guess * g_configScale_009237e0_guess;
-            g_configOutD_00988c8c_guess += g_configValue_00988c94_guess * g_configScale_009237e0_guess;
+        if (gMousePointerSpeedMod_guess > 1) {
+            g_configOutC_00988c88_guess += g_configValue_00988c90_guess * gMousePointerSpeedMod_guess;
+            g_configOutD_00988c8c_guess += g_configValue_00988c94_guess * gMousePointerSpeedMod_guess;
         } else {
             g_configOutC_00988c88_guess += g_configValue_00988c90_guess;
             g_configOutD_00988c8c_guess += g_configValue_00988c94_guess;
@@ -770,7 +770,7 @@ int __cdecl ProcessMouseEvents_guess() {
         }
         NoteUserActivity_guess();
     }
-    if (g_configFlagC_00923878_guess == 0) {
+    if (g_stateFive_guess == 0) {
         unsigned char oldFlag_guess = g_configFlagA_00923876_guess;
         g_configFlagA_00923876_guess = g_configFlagB_00923877_guess;
         g_configFlagB_00923877_guess = oldFlag_guess;
@@ -862,17 +862,17 @@ int __cdecl InitKeyboard_guess(void* window_guess) {
     g_keyFlag_00923d34_guess = 0;
     if (g_directInput_00988c7c_guess->vtable_guess->CreateDevice_guess(
         g_directInput_00988c7c_guess, EQ_ARRAY(char, 0x006638B0),
-        &g_keyboardDevice_00988c80_guess, 0) < 0) {
+        &g_inputDevice_guess, 0) < 0) {
         FUN_00574110_guess("Failed to CreateDevice for keyboard!\n");
         return 2;
     }
-    if (g_keyboardDevice_00988c80_guess->vtable_guess->SetDataFormat_guess(
-        g_keyboardDevice_00988c80_guess, EQ_ARRAY(char, 0x006611DC)) < 0) {
+    if (g_inputDevice_guess->vtable_guess->SetDataFormat_guess(
+        g_inputDevice_guess, EQ_ARRAY(char, 0x006611DC)) < 0) {
         FUN_00574110_guess("Failed to SetDataFormat for keyboard!\n");
         return 3;
     }
-    int cooperativeResult_guess = g_keyboardDevice_00988c80_guess->vtable_guess->SetCooperativeLevel_guess(
-        g_keyboardDevice_00988c80_guess, window_guess, 6);
+    int cooperativeResult_guess = g_inputDevice_guess->vtable_guess->SetCooperativeLevel_guess(
+        g_inputDevice_guess, window_guess, 6);
     DWORD lastError_guess = GetLastError();
     if (cooperativeResult_guess < 0) {
         FUN_00574110_guess("Failed to SetCooperativeLevel for keyboard! (%d, %d)\n",
@@ -886,14 +886,14 @@ int __cdecl InitKeyboard_guess(void* window_guess) {
     property_guess->object_guess = 0;
     property_guess->how_guess = 0;
     property_guess->value_guess = 0x20;
-    if (g_keyboardDevice_00988c80_guess->vtable_guess->SetProperty_guess(
-        g_keyboardDevice_00988c80_guess, 1, property_guess) < 0) {
+    if (g_inputDevice_guess->vtable_guess->SetProperty_guess(
+        g_inputDevice_guess, 1, property_guess) < 0) {
         FUN_00574110_guess("Failed to SetProperty for keyboard!\n");
         return 5;
     }
-    if (g_keyboardDevice_00988c80_guess == 0 ||
-        g_keyboardDevice_00988c80_guess->vtable_guess->Acquire_guess(g_keyboardDevice_00988c80_guess) == 0 ||
-        g_keyboardDevice_00988c80_guess->vtable_guess->Acquire_guess(g_keyboardDevice_00988c80_guess) >= 0) {
+    if (g_inputDevice_guess == 0 ||
+        g_inputDevice_guess->vtable_guess->Acquire_guess(g_inputDevice_guess) == 0 ||
+        g_inputDevice_guess->vtable_guess->Acquire_guess(g_inputDevice_guess) >= 0) {
         return 0;
     }
     FUN_00574110_guess("Failed to Acquire keyboard!\n");
@@ -903,10 +903,10 @@ int __cdecl InitKeyboard_guess(void* window_guess) {
 // Releases the DirectInput keyboard device (unacquire, then release) and clears its pointer.
 // FUNCTION: TITANIUM 0x004CD1EF
 void __cdecl ReleaseKeyboard_guess() {
-    if (g_keyboardDevice_00988c80_guess != 0) {
-        g_keyboardDevice_00988c80_guess->vtable_guess->Unacquire_guess(g_keyboardDevice_00988c80_guess);
-        g_keyboardDevice_00988c80_guess->vtable_guess->Release_guess(g_keyboardDevice_00988c80_guess);
-        g_keyboardDevice_00988c80_guess = 0;
+    if (g_inputDevice_guess != 0) {
+        g_inputDevice_guess->vtable_guess->Unacquire_guess(g_inputDevice_guess);
+        g_inputDevice_guess->vtable_guess->Release_guess(g_inputDevice_guess);
+        g_inputDevice_guess = 0;
     }
 }
 
@@ -1383,7 +1383,7 @@ struct CleanupObject_guess {
 extern "C" void __cdecl free(void* memory_guess);
 
 typedef void (__stdcall *DeleteCriticalSectionFunction_guess)(void*);
-#define g_DeleteCriticalSection_0063f11c_guess EQ_GLOBAL(DeleteCriticalSectionFunction_guess, 0x0063F11C)
+#define gDeleteCriticalSection_guess EQ_GLOBAL(DeleteCriticalSectionFunction_guess, 0x0063F11C)
 
 // Runs pEverQuest's session loop (0x4ACF33, ProcessGame_guess) unless it is quitting (+0xB50), then
 // deletes it and the three critical sections.
@@ -1400,7 +1400,7 @@ void __cdecl RunGameAndShutdown_guess() {
         free(cleanupMemory_guess);
         g_cleanupObject_00988df0_guess = 0;
     }
-    DeleteCriticalSectionFunction_guess deleteCriticalSection_guess = g_DeleteCriticalSection_0063f11c_guess;
+    DeleteCriticalSectionFunction_guess deleteCriticalSection_guess = gDeleteCriticalSection_guess;
     deleteCriticalSection_guess(&EQ_GLOBAL(char, 0x00903FC0));
     deleteCriticalSection_guess(&EQ_GLOBAL(char, 0x00900800));
     deleteCriticalSection_guess(&EQ_GLOBAL(char, 0x0090422C));
@@ -1768,7 +1768,7 @@ struct KeyEvent_guess {
     unsigned int FUN_005ba250_guess();
 };
 
-#define g_client_00905d24_guess EQ_GLOBAL(Client_guess*, 0x00905D24)
+#define pinstCDisplay EQ_GLOBAL(Client_guess*, 0x00905D24)
 #define g_stateDispatch_0099e364_guess EQ_GLOBAL(StateDispatch_guess*, 0x0099E364)
 
 // Window messages while CDisplay is up (0x905D24): (de)activation unacquires or re-acquires DirectInput,
@@ -1777,14 +1777,14 @@ struct KeyEvent_guess {
 // FUNCTION: TITANIUM 0x004CE798
 // @early-stop: budget, structural ndiff=153
 LRESULT CALLBACK eqWndProc(HWND window_guess, UINT message_guess, WPARAM wParam_guess, LPARAM lParam_guess) {
-    if (g_messageState_0099d3f8_guess != 0 && g_messageState_0099d3f8_guess->FUN_005acfb0_guess() != 0 &&
+    if (g_messageState_0099d3f8_guess != 0 && g_messageState_0099d3f8_guess->IsImeEnabled_guess() != 0 &&
         g_messageState_0099d3f8_guess->FUN_005ad310_guess(message_guess, wParam_guess, (int*)lParam_guess) == 0) {
         return 0;
     }
     if (g_cleanupObject_00988df0_guess == 0) {
         return DefWindowProcA(window_guess, message_guess, wParam_guess, lParam_guess);
     }
-    if (g_client_00905d24_guess->GetValue2cf8_guess() != 0) {
+    if (pinstCDisplay->GetValue2cf8_guess() != 0) {
         switch (message_guess) {
         case 0x2:
             return 0;
@@ -1795,8 +1795,8 @@ LRESULT CALLBACK eqWndProc(HWND window_guess, UINT message_guess, WPARAM wParam_
                 if (g_mouseDevice_00988c84_guess != 0) {
                     g_mouseDevice_00988c84_guess->vtable_guess->Unacquire_guess(g_mouseDevice_00988c84_guess);
                 }
-                if (g_keyboardDevice_00988c80_guess != 0) {
-                    g_keyboardDevice_00988c80_guess->vtable_guess->Unacquire_guess(g_keyboardDevice_00988c80_guess);
+                if (g_inputDevice_guess != 0) {
+                    g_inputDevice_guess->vtable_guess->Unacquire_guess(g_inputDevice_guess);
                 }
                 FlushKeyboard_guess();
                 EQ_GLOBAL(int, 0x00790118) = 0;
@@ -1805,8 +1805,8 @@ LRESULT CALLBACK eqWndProc(HWND window_guess, UINT message_guess, WPARAM wParam_
             if (g_mouseDevice_00988c84_guess != 0) {
                 g_mouseDevice_00988c84_guess->vtable_guess->Acquire_guess(g_mouseDevice_00988c84_guess);
             }
-            if (g_keyboardDevice_00988c80_guess != 0) {
-                g_keyboardDevice_00988c80_guess->vtable_guess->Acquire_guess(g_keyboardDevice_00988c80_guess);
+            if (g_inputDevice_guess != 0) {
+                g_inputDevice_guess->vtable_guess->Acquire_guess(g_inputDevice_guess);
             }
             FlushKeyboard_guess();
             EQ_GLOBAL(int, 0x00790118) = 1;
@@ -1838,8 +1838,8 @@ LRESULT CALLBACK eqWndProc(HWND window_guess, UINT message_guess, WPARAM wParam_
                 if (g_mouseDevice_00988c84_guess != 0) {
                     g_mouseDevice_00988c84_guess->vtable_guess->Unacquire_guess(g_mouseDevice_00988c84_guess);
                 }
-                if (g_keyboardDevice_00988c80_guess != 0) {
-                    g_keyboardDevice_00988c80_guess->vtable_guess->Unacquire_guess(g_keyboardDevice_00988c80_guess);
+                if (g_inputDevice_guess != 0) {
+                    g_inputDevice_guess->vtable_guess->Unacquire_guess(g_inputDevice_guess);
                 }
                 FlushKeyboard_guess();
                 EQ_GLOBAL(int, 0x00790118) = 0;
@@ -1849,7 +1849,7 @@ LRESULT CALLBACK eqWndProc(HWND window_guess, UINT message_guess, WPARAM wParam_
             SetForegroundWindow((HWND)g_foregroundWindow_009889bc_guess);
             SetFocus((HWND)g_foregroundWindow_009889bc_guess);
             g_mouseDevice_00988c84_guess->vtable_guess->Acquire_guess(g_mouseDevice_00988c84_guess);
-            g_keyboardDevice_00988c80_guess->vtable_guess->Acquire_guess(g_keyboardDevice_00988c80_guess);
+            g_inputDevice_guess->vtable_guess->Acquire_guess(g_inputDevice_guess);
             FlushKeyboard_guess();
             EQ_GLOBAL(int, 0x00790118) = 1;
             if (EQ_GLOBAL(unsigned char, 0x00988C74) != 1) {
@@ -1915,7 +1915,7 @@ LRESULT CALLBACK eqWndProc(HWND window_guess, UINT message_guess, WPARAM wParam_
             SetForegroundWindow((HWND)g_foregroundWindow_009889bc_guess);
             SetFocus((HWND)g_foregroundWindow_009889bc_guess);
             g_mouseDevice_00988c84_guess->vtable_guess->Acquire_guess(g_mouseDevice_00988c84_guess);
-            g_keyboardDevice_00988c80_guess->vtable_guess->Acquire_guess(g_keyboardDevice_00988c80_guess);
+            g_inputDevice_guess->vtable_guess->Acquire_guess(g_inputDevice_guess);
             FlushKeyboard_guess();
             EQ_GLOBAL(int, 0x00790118) = 1;
             return 0;
@@ -1936,7 +1936,7 @@ LRESULT CALLBACK eqWndProc(HWND window_guess, UINT message_guess, WPARAM wParam_
                 return 0;
             }
             g_mouseDevice_00988c84_guess->vtable_guess->Unacquire_guess(g_mouseDevice_00988c84_guess);
-            g_keyboardDevice_00988c80_guess->vtable_guess->Unacquire_guess(g_keyboardDevice_00988c80_guess);
+            g_inputDevice_guess->vtable_guess->Unacquire_guess(g_inputDevice_guess);
             FlushKeyboard_guess();
             EQ_GLOBAL(int, 0x00790118) = 0;
             return 0;
@@ -1950,7 +1950,7 @@ LRESULT CALLBACK eqWndProc(HWND window_guess, UINT message_guess, WPARAM wParam_
             if (wParam_guess != 0x4243) {
                 return 0;
             }
-            g_client_00905d24_guess->RealRender_World_guess();
+            pinstCDisplay->RealRender_World_guess();
             return 0;
         case 0x4644:
             {
@@ -2001,7 +2001,7 @@ LRESULT CALLBACK eqWndProc(HWND window_guess, UINT message_guess, WPARAM wParam_
                 g_stateDispatch_0099e364_guess->Slot24_guess((int*)lParam_guess);
             }
         } else if (message_guess == 0x4643 && wParam_guess == 0x4243) {
-            g_client_00905d24_guess->RealRender_World_guess();
+            pinstCDisplay->RealRender_World_guess();
         }
     }
     return DefWindowProcA(window_guess, message_guess, wParam_guess, lParam_guess);
@@ -2026,9 +2026,9 @@ unsigned int __cdecl ProcessKeyboardEvents_guess() {
     void* window_guess = GetForegroundWindow();
     unsigned int count_guess = 0;
     if (window_guess != 0 && window_guess == g_mainWindow_00923770_guess) {
-        g_keyboardDevice_00988c80_guess->vtable_guess->Acquire_guess(g_keyboardDevice_00988c80_guess);
-        if (g_keyboardDevice_00988c80_guess->vtable_guess->GetDeviceData_guess(
-                g_keyboardDevice_00988c80_guess, 0x14, buffer_guess, (int*)&size_guess, 0) != 0) {
+        g_inputDevice_guess->vtable_guess->Acquire_guess(g_inputDevice_guess);
+        if (g_inputDevice_guess->vtable_guess->GetDeviceData_guess(
+                g_inputDevice_guess, 0x14, buffer_guess, (int*)&size_guess, 0) != 0) {
             FlushKeyboard_guess();
         } else {
             if (size_guess > 0) {
@@ -2170,7 +2170,7 @@ typedef char Argument_guess[0x100];
 #define g_localeCount_00799810_guess EQ_GLOBAL(int, 0x00799810)
 #define g_localeNames_00799830_guess EQ_ARRAY(const char*, 0x00799830)
 #define g_locale_00923d74_guess EQ_GLOBAL(int, 0x00923D74)
-#define g_noSound_00988de0_guess EQ_GLOBAL(int, 0x00988DE0)
+#define g_audioDisabled_guess EQ_GLOBAL(int, 0x00988DE0)
 #define g_noReverb_00988de4_guess EQ_GLOBAL(int, 0x00988DE4)
 #define g_solo_00988dd4_guess EQ_GLOBAL(int, 0x00988DD4)
 #define g_tutorial_00988dd8_guess EQ_GLOBAL(int, 0x00988DD8)
@@ -2180,12 +2180,12 @@ typedef char Argument_guess[0x100];
 #define g_window_009889bc_guess EQ_GLOBAL(HWND, 0x009889BC)
 #define g_instance_00985db0_guess EQ_GLOBAL(HINSTANCE, 0x00985DB0)
 #define g_driverInfo_00904000_guess EQ_ARRAY(char, 0x00904000)
-#define g_driverValue_00904204_guess EQ_GLOBAL(int, 0x00904204)
-#define g_driverValue_00904208_guess EQ_GLOBAL(int, 0x00904208)
+#define g_port_guess EQ_GLOBAL(int, 0x00904204)
+#define g_worldAuthenticationStatus_guess EQ_GLOBAL(int, 0x00904208)
 #define g_savedEngine_00987970_guess EQ_GLOBAL(int, 0x00987970)
 #define g_savedEngine_00987974_guess EQ_GLOBAL(EngineInfo_guess*, 0x00987974)
 #define g_savedGraphics_00987978_guess EQ_GLOBAL(GraphicsState_guess*, 0x00987978)
-#define g_engineValue_0099e358_guess EQ_GLOBAL(int, 0x0099E358)
+#define g_gfxEngine_guess EQ_GLOBAL(int, 0x0099E358)
 
 // Startup checks and setup, beyond what the name says: patcher hand-off (p.dat, optp.dat, kp.dat), the
 // client file name (EQGAME.EXE, else ILLEGAL.TXT and exit), command-line switches (patchme required,
@@ -2325,7 +2325,7 @@ int __cdecl CheckCriticalFiles_guess(const char* commandLine_guess, HINSTANCE in
         FUN_00574110_guess("You are using an incorrect version of winsock.\n");
         exit(0);
     }
-    g_noSound_00988de0_guess = !ReadIniBool_guess("Defaults", "Sound", "TRUE");
+    g_audioDisabled_guess = !ReadIniBool_guess("Defaults", "Sound", "TRUE");
     g_argCount_00988ddc_guess = sscanf(commandLine_guess, "%s %s %s %s %s %s %s %s",
         g_args_00985fc0_guess[0], g_args_00985fc0_guess[1], g_args_00985fc0_guess[2], g_args_00985fc0_guess[3],
         g_args_00985fc0_guess[4], g_args_00985fc0_guess[5], g_args_00985fc0_guess[6], g_args_00985fc0_guess[7]);
@@ -2339,7 +2339,7 @@ int __cdecl CheckCriticalFiles_guess(const char* commandLine_guess, HINSTANCE in
             }
             // nosound ends the loop: switches after it, patchme included, are never read.
             if (_strnicmp(arg_guess, "nosou", 5) == 0) {
-                g_noSound_00988de0_guess = 1;
+                g_audioDisabled_guess = 1;
                 if (i >= 0) {
                     for (; i < g_argCount_00988ddc_guess; i++) {
                         strcpy(g_args_00985fc0_guess[i], g_args_00985fc0_guess[i + 1]);
@@ -2380,7 +2380,7 @@ int __cdecl CheckCriticalFiles_guess(const char* commandLine_guess, HINSTANCE in
     StatBuffer_guess stat_guess;
     if (_stat("nosound.txt", &stat_guess) == 0) {
         FUN_00574110_guess("Found nosound.txt, disabling sound.");
-        g_noSound_00988de0_guess = 1;
+        g_audioDisabled_guess = 1;
     }
     if (_stat("noreverb.txt", &stat_guess) == 0) {
         FUN_00574110_guess("Found noreverb.txt, disabling reverb.");
@@ -2443,8 +2443,8 @@ int __cdecl CheckCriticalFiles_guess(const char* commandLine_guess, HINSTANCE in
     g_instance_00985db0_guess = instance_guess;
     FUN_00574110_guess("Checking display driver version.");
     memset(g_driverInfo_00904000_guess, 0, 0x20c);
-    g_driverValue_00904204_guess = 9000;
-    g_driverValue_00904208_guess = 0;
+    g_port_guess = 9000;
+    g_worldAuthenticationStatus_guess = 0;
     g_deviceList_00986fc0_guess.deviceCount_guess = g_graphics_0099e38c_guess->deviceCount_guess;
     g_deviceList_00986fc0_guess.window_guess = g_window_009889bc_guess;
     g_deviceList_00986fc0_guess.ready_guess = 1;
@@ -2459,7 +2459,7 @@ int __cdecl CheckCriticalFiles_guess(const char* commandLine_guess, HINSTANCE in
             g_engineInfo_0099e354_guess->value3c_guess, g_engineInfo_0099e354_guess->value40_guess,
             g_engineInfo_0099e354_guess->value44_guess);
     }
-    g_savedEngine_00987970_guess = g_engineValue_0099e358_guess;
+    g_savedEngine_00987970_guess = g_gfxEngine_guess;
     g_savedEngine_00987974_guess = g_engineInfo_0099e354_guess;
     g_savedGraphics_00987978_guess = g_graphics_0099e38c_guess;
     FUN_00574110_guess("Activating window.");
@@ -2546,7 +2546,7 @@ struct StringEdit97_guess {
     void FUN_00572130_guess(int first_guess, int second_guess);
 };
 
-#define g_fontTable_00988e10_guess EQ_GLOBAL(ChunkedTable_guess, 0x00988E10)
+#define g_optionsFontNames_guess EQ_GLOBAL(ChunkedTable_guess, 0x00988E10)
 
 // Adds each font family once, in order, to the table 0x988E10; vertical fonts lose their leading '@'.
 // FUNCTION: TITANIUM 0x004CF817
@@ -2556,7 +2556,7 @@ int __stdcall AddFontFamilyCallback_guess(const LogFontA_guess* logFont, const v
     if (((Reader_guess*)&name_guess)->Read_guess(0) == '@') {
         ((StringEdit97_guess*)&name_guess)->FUN_00572130_guess(0, 1);
     }
-    ChunkedTable_guess& table_guess = g_fontTable_00988e10_guess;
+    ChunkedTable_guess& table_guess = g_optionsFontNames_guess;
     if (!((CheckerList_guess*)&table_guess)->Check_guess((Checker_guess*)&name_guess)) {
         for (int i_guess = 0;; ++i_guess) {
             if (i_guess < table_guess.count_guess) {
@@ -2595,18 +2595,18 @@ struct GraphicsObject_guess {
     void FUN_00609940_guess();
 };
 
-#define g_tickBase_00988c20_guess EQ_GLOBAL(unsigned int, 0x00988C20)
+#define gClockStart_guess EQ_GLOBAL(unsigned int, 0x00988C20)
 #define g_timezone_0079af50_guess EQ_GLOBAL(int, 0x0079AF50)
 #define g_timerScale_00988c68_guess EQ_GLOBAL(unsigned __int64, 0x00988C68)
 #define g_timerScaleHigh_00988c6c_guess EQ_GLOBAL(int, 0x00988C6C)
-#define g_oleFailed_00988c79_guess EQ_GLOBAL(unsigned char, 0x00988C79)
-#define g_quitMessage_00905d28_guess EQ_GLOBAL(int, 0x00905D28)
-#define g_loopMessage_00988c2c_guess EQ_GLOBAL(unsigned char, 0x00988C2C)
+#define g_chatEnabled_guess EQ_GLOBAL(unsigned char, 0x00988C79)
+#define g_tickCampTarget_guess EQ_GLOBAL(int, 0x00905D28)
+#define g_loginDialogFlag_guess EQ_GLOBAL(unsigned char, 0x00988C2C)
 #define g_lastResult_009873c8_guess EQ_GLOBAL(int, 0x009873C8)
-#define g_login_00904004_guess EQ_ARRAY(char, 0x00904004)
-#define g_password_00904084_guess EQ_ARRAY(char, 0x00904084)
-#define g_serverHost_00904104_guess EQ_ARRAY(char, 0x00904104)
-#define g_serverPort_00904184_guess EQ_ARRAY(char, 0x00904184)
+#define g_account_guess EQ_ARRAY(char, 0x00904004)
+#define g_password_guess EQ_ARRAY(char, 0x00904084)
+#define g_host_guess EQ_ARRAY(char, 0x00904104)
+#define g_keycode_guess EQ_ARRAY(char, 0x00904184)
 #define g_serverName_0098754c_guess EQ_ARRAY(char, 0x0098754C)
 #define g_accountName_guess EQ_ARRAY(char, 0x009873CC)
 #define g_iniServerValue_0098764c_guess EQ_GLOBAL(int, 0x0098764C)
@@ -2687,9 +2687,9 @@ struct CrashPacket_guess {
 
 #define g_crashPacket_00989528_guess EQ_GLOBAL(CrashPacket_guess, 0x00989528)
 #define g_stackTop_00988c70_guess EQ_GLOBAL(char*, 0x00988C70)
-#define g_skinPath_00850990_guess EQ_ARRAY(char, 0x00850990)
+#define g_skinPath_guess EQ_ARRAY(char, 0x00850990)
 #define g_graphicsDllName_0099e148_guess EQ_ARRAY(char, 0x0099E148)
-#define g_sendSystemInfo_009254ee_guess EQ_GLOBAL(char, 0x009254EE)
+#define g_sendSystemInfo_guess EQ_GLOBAL(char, 0x009254EE)
 #define g_crashContext_00905d00_guess EQ_GLOBAL(CrashContextSource_guess*, 0x00905D00)
 #define g_worldData_00905cc0_guess EQ_GLOBAL(WorldData_guess*, 0x00905CC0)
 #define g_connection_00905ca0_guess EQ_GLOBAL(void*, 0x00905CA0)
@@ -2729,8 +2729,8 @@ int __cdecl GuardedShutdown_guess() {
         FUN_00574110_guess("Client Version: %s %s", "Oct 31 2005", "10:33:37");
         sprintf(line_guess, "Client Version: %s %s\n", "Oct 31 2005", "10:33:37");
         strcat(report_guess, line_guess);
-        FUN_00574110_guess("Skin Directory: %s\n", g_skinPath_00850990_guess);
-        sprintf(line_guess, "Skin Directory: %s\n", g_skinPath_00850990_guess);
+        FUN_00574110_guess("Skin Directory: %s\n", g_skinPath_guess);
+        sprintf(line_guess, "Skin Directory: %s\n", g_skinPath_guess);
         strcat(report_guess, line_guess);
         if (strcmp(g_graphicsDllName_0099e148_guess, "~*RPE") != 0) {
             FUN_00574110_guess("Graphics DLL Loaded: %s", g_graphicsDllName_0099e148_guess);
@@ -2748,7 +2748,7 @@ int __cdecl GuardedShutdown_guess() {
         sprintf(line_guess, "Video Card: %s, %d.%d.%d.%04d\n", g_engineInfo_0099e354_guess->name_guess,
             g_engineInfo_0099e354_guess->value38_guess, g_engineInfo_0099e354_guess->value3c_guess,
             g_engineInfo_0099e354_guess->value40_guess, g_engineInfo_0099e354_guess->value44_guess);
-        if (g_sendSystemInfo_009254ee_guess != 0) {
+        if (g_sendSystemInfo_guess != 0) {
             strcat(report_guess, line_guess);
         }
         FUN_00574110_guess(line_guess);
@@ -2789,7 +2789,7 @@ int __cdecl GuardedShutdown_guess() {
         FUN_00574110_guess(line_guess);
         sprintf(line_guess, "%s\n", cpuText_guess);
         FUN_00574110_guess(line_guess);
-        if (g_sendSystemInfo_009254ee_guess != 0) {
+        if (g_sendSystemInfo_guess != 0) {
             sprintf(line_guess, "%s\n", processorText_guess);
             strcat(report_guess, line_guess);
             sprintf(line_guess, "%s\n", memoryText_guess);
@@ -2858,7 +2858,7 @@ int __cdecl ExecuteEverQuest_guess(HINSTANCE instance_guess, HINSTANCE previousI
     InitMouse_guess((void*)EQ_GLOBAL(void*, 0x009889BC), 0);
     SetForegroundWindow((HWND)EQ_GLOBAL(void*, 0x009889BC));
     SetFocus((HWND)EQ_GLOBAL(void*, 0x009889BC));
-    g_keyboardDevice_00988c80_guess->vtable_guess->Acquire_guess(g_keyboardDevice_00988c80_guess);
+    g_inputDevice_guess->vtable_guess->Acquire_guess(g_inputDevice_guess);
     FlushKeyboard_guess();
     g_mouseDevice_00988c84_guess->vtable_guess->Acquire_guess(g_mouseDevice_00988c84_guess);
     EQ_GLOBAL(int, 0x00905D28) = 0;
@@ -2957,7 +2957,7 @@ int __cdecl ExecuteEverQuest_guess(HINSTANCE instance_guess, HINSTANCE previousI
         }
         SetForegroundWindow((HWND)EQ_GLOBAL(void*, 0x009889BC));
         SetFocus((HWND)EQ_GLOBAL(void*, 0x009889BC));
-        g_keyboardDevice_00988c80_guess->vtable_guess->Acquire_guess(g_keyboardDevice_00988c80_guess);
+        g_inputDevice_guess->vtable_guess->Acquire_guess(g_inputDevice_guess);
         FlushKeyboard_guess();
         GuardedShutdown_guess();
     }
@@ -3027,7 +3027,7 @@ int __stdcall WinMain_guess(HINSTANCE instance_guess, HINSTANCE previousInstance
         return 0;
     }
 
-    g_tickBase_00988c20_guess = FUN_00576e80_guess();
+    gClockStart_guess = FUN_00576e80_guess();
     EQ_GLOBAL(unsigned char, 0x0099140D) = 0;
     EQ_GLOBAL(unsigned char, 0x0099140C) = 0;
     GraphicsObject_guess* graphicsObject_guess = new GraphicsObject_guess;
@@ -3072,7 +3072,7 @@ int __stdcall WinMain_guess(HINSTANCE instance_guess, HINSTANCE previousInstance
     CheckCriticalFiles_guess(commandLine_guess, instance_guess);
     if (CoInitialize(0) < 0) {
         FUN_00574110_guess("OLE initialization failed.\n");
-        g_oleFailed_00988c79_guess = 1;
+        g_chatEnabled_guess = 1;
     }
 
     while (1) {
@@ -3081,7 +3081,7 @@ int __stdcall WinMain_guess(HINSTANCE instance_guess, HINSTANCE previousInstance
         if (message_guess == -1 || (pollCount_guess > 0 && message_guess == 0)) {
             break;
         }
-        g_loopMessage_00988c2c_guess = (unsigned char)message_guess;
+        g_loginDialogFlag_guess = (unsigned char)message_guess;
         if (message_guess != 0) {
             result_guess = _isdigit((int)g_accountName_guess[0]);
             if (result_guess != 0) {
@@ -3105,23 +3105,23 @@ int __stdcall WinMain_guess(HINSTANCE instance_guess, HINSTANCE previousInstance
                         serverCheck_guess);
                 }
             }
-            strcpy(g_login_00904004_guess, g_accountName_guess);
-            strcpy(g_password_00904084_guess, EQ_ARRAY(char, 0x0098744C));
-            strcpy(g_serverHost_00904104_guess, g_serverName_0098754c_guess);
-            strcpy(g_serverPort_00904184_guess, EQ_ARRAY(char, 0x009875CC));
-            if (strlen(g_serverPort_00904184_guess) < 0x19) {
-                g_serverPort_00904184_guess[0] = '\0';
+            strcpy(g_account_guess, g_accountName_guess);
+            strcpy(g_password_guess, EQ_ARRAY(char, 0x0098744C));
+            strcpy(g_host_guess, g_serverName_0098754c_guess);
+            strcpy(g_keycode_guess, EQ_ARRAY(char, 0x009875CC));
+            if (strlen(g_keycode_guess) < 0x19) {
+                g_keycode_guess[0] = '\0';
             }
             ((GraphicsObject_guess*)g_graphics_0099e38c_guess)->unknown82c_guess =
                 g_iniServerValue_0098764c_guess;
-            if (_stricmp(g_login_00904004_guess, "login") == 0) {
-                g_login_00904004_guess[0] = '\0';
+            if (_stricmp(g_account_guess, "login") == 0) {
+                g_account_guess[0] = '\0';
             }
-            if (_stricmp(g_password_00904084_guess, "password") == 0) {
-                g_password_00904084_guess[0] = '\0';
+            if (_stricmp(g_password_guess, "password") == 0) {
+                g_password_guess[0] = '\0';
             }
-            login_guess = g_login_00904004_guess;
-            password_guess = g_password_00904084_guess;
+            login_guess = g_account_guess;
+            password_guess = g_password_guess;
             if (strlen(login_guess) != 0 && strlen(password_guess) != 0) {
                 g_loginReady_00904208_guess = 1;
             }
@@ -3133,7 +3133,7 @@ int __stdcall WinMain_guess(HINSTANCE instance_guess, HINSTANCE previousInstance
         g_lastResult_009873c8_guess = ExecuteEverQuest_guess(instance_guess, previousInstance_guess,
             commandLine_guess, showCommand_guess);
         MaximizeOrRestoreWindow_guess(1);
-        if (g_quitMessage_00905d28_guess == 1) {
+        if (g_tickCampTarget_guess == 1) {
             FUN_00574110_guess(EQ_ARRAY(char, 0x0064D96C));
             break;
         }

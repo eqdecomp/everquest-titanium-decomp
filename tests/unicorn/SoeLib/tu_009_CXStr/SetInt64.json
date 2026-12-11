@@ -1,0 +1,123 @@
+{
+  "function": "CXStrDecimal_guess::SetInt64_guess",
+  "original": "0x10043b80",
+  "sources": [
+    "src/SoeLib/tu_009_CXStr.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@cxstrdecimal",
+  "args": [
+    {"name": "value_guess", "type": "i64"},
+    {"name": "width_guess", "type": "int"},
+    {"name": "fill_guess", "type": "int"}
+  ],
+  "ret": "ptr",
+  "objects": {
+    "cxstrdecimal": {
+      "size": "0x4",
+      "fill": "zero"
+    }
+  },
+  "memory": [
+    {"addr": "0x100d3300", "size": "0x100", "fill": "zero"},
+    {"addr": "0x100d3304", "u32": 256},
+    {"addr": "0x100d330c", "u32": 0}
+  ],
+  "callees": {
+    "0x100996e9": {
+      "name": "_sprintf",
+      "conv": "cdecl",
+      "args": ["ptr", "cstr"],
+      "varargs": "printf",
+      "ret": 2,
+      "writes": [{"arg": 0, "offset": 0, "hex": "343200"}]
+    },
+    "0x10043060": {
+      "name": "CXStr::AllocRep",
+      "conv": "thiscall",
+      "args": ["int", "int"],
+      "ret": "keep",
+      "writes": [{"addr": "@cxstrdecimal", "offset": 0, "hex": "00330d10"}]
+    },
+    "0x10043810": {
+      "name": "CXStr::PadChar",
+      "conv": "thiscall",
+      "args": ["int", "int"],
+      "ret": "keep",
+      "writes": [
+        {"call": 0, "addr": "0x100d3308", "hex": "03000000"},
+        {"call": 1, "addr": "0x100d3308", "hex": "04000000"},
+        {"call": 2, "addr": "0x100d3308", "hex": "05000000"},
+        {"call": 3, "addr": "0x100d3308", "hex": "06000000"},
+        {"call": 4, "addr": "0x100d3308", "hex": "07000000"},
+        {"call": 5, "addr": "0x100d3308", "hex": "08000000"},
+        {"call": 6, "addr": "0x100d3308", "hex": "09000000"},
+        {"call": 7, "addr": "0x100d3308", "hex": "0a000000"},
+        {"call": 8, "addr": "0x100d3308", "hex": "0b000000"},
+        {"call": 9, "addr": "0x100d3308", "hex": "0c000000"},
+        {"call": 10, "addr": "0x100d3308", "hex": "0d000000"},
+        {"call": 11, "addr": "0x100d3308", "hex": "0e000000"},
+        {"call": 12, "addr": "0x100d3308", "hex": "0f000000"}
+      ]
+    }
+  },
+  "rewrite_aliases": {
+    "_sprintf": "0x100996e9"
+  },
+  "cases": [
+    {"name": "no_padding_width_neg", "args": [42, -1, 32]},
+    {"name": "length_equals_width", "args": [42, 2, 32]},
+    {"name": "length_below_width", "args": [42, 6, 32]},
+    {"name": "width_zero", "args": [42, 0, 32]},
+    {"name": "empty_text", "args": [0, 3, 32],
+     "callees": {
+       "0x100996e9": {"name": "_sprintf", "conv": "cdecl", "args": ["ptr", "cstr"], "varargs": "printf", "ret": 0, "writes": [{"arg": 0, "offset": 0, "hex": "00"}]},
+       "0x10043810": {"name": "CXStr::PadChar", "conv": "thiscall", "args": ["int", "int"], "ret": "keep", "writes": [
+         {"call": 0, "addr": "0x100d3308", "hex": "01000000"},
+         {"call": 1, "addr": "0x100d3308", "hex": "02000000"},
+         {"call": 2, "addr": "0x100d3308", "hex": "03000000"}]}}},
+    {"name": "empty_no_padding", "args": [0, -1, 32],
+     "callees": {"0x100996e9": {"name": "_sprintf", "conv": "cdecl", "args": ["ptr", "cstr"], "varargs": "printf", "ret": 0, "writes": [{"arg": 0, "offset": 0, "hex": "00"}]}}},
+    {"name": "long_text", "args": [1234567890123456789, 10, 32],
+     "callees": {"0x100996e9": {"name": "_sprintf", "conv": "cdecl", "args": ["ptr", "cstr"], "varargs": "printf", "ret": 19, "writes": [{"arg": 0, "offset": 0, "hex": "3132333435363738393031323334353637383900"}]}}},
+    {"name": "long_text_pad", "args": [1234567890123456789, 22, 32],
+     "callees": {
+       "0x100996e9": {"name": "_sprintf", "conv": "cdecl", "args": ["ptr", "cstr"], "varargs": "printf", "ret": 19, "writes": [{"arg": 0, "offset": 0, "hex": "3132333435363738393031323334353637383900"}]},
+       "0x10043810": {"name": "CXStr::PadChar", "conv": "thiscall", "args": ["int", "int"], "ret": "keep", "writes": [
+         {"call": 0, "addr": "0x100d3308", "hex": "14000000"},
+         {"call": 1, "addr": "0x100d3308", "hex": "15000000"},
+         {"call": 2, "addr": "0x100d3308", "hex": "16000000"}]}}},
+    {"name": "negative_text", "args": [-42, 3, 32],
+     "callees": {"0x100996e9": {"name": "_sprintf", "conv": "cdecl", "args": ["ptr", "cstr"], "varargs": "printf", "ret": 3, "writes": [{"arg": 0, "offset": 0, "hex": "2d343200"}]}}},
+    {"name": "one_char_pad", "args": [7, 4, 32],
+     "callees": {
+       "0x100996e9": {"name": "_sprintf", "conv": "cdecl", "args": ["ptr", "cstr"], "varargs": "printf", "ret": 1, "writes": [{"arg": 0, "offset": 0, "hex": "3700"}]},
+       "0x10043810": {"name": "CXStr::PadChar", "conv": "thiscall", "args": ["int", "int"], "ret": "keep", "writes": [
+         {"call": 0, "addr": "0x100d3308", "hex": "02000000"},
+         {"call": 1, "addr": "0x100d3308", "hex": "03000000"},
+         {"call": 2, "addr": "0x100d3308", "hex": "04000000"}]}}},
+    {"name": "fill_zero", "args": [42, 4, 0]},
+    {"name": "fill_star", "args": [42, 4, 42]},
+    {"name": "alloc_fail", "args": [42, 0, 32],
+     "callees": {"0x10043060": {"name": "CXStr::AllocRep", "conv": "thiscall", "args": ["int", "int"], "ret": "keep"}}},
+    {"name": "alloc_fail_no_pad", "args": [42, -1, 32],
+     "callees": {"0x10043060": {"name": "CXStr::AllocRep", "conv": "thiscall", "args": ["int", "int"], "ret": "keep"}}},
+    {"name": "alloc_fail_pad_recovers", "args": [42, 1, 32],
+     "callees": {
+       "0x10043060": {"name": "CXStr::AllocRep", "conv": "thiscall", "args": ["int", "int"], "ret": "keep"},
+       "0x10043810": {"name": "CXStr::PadChar", "conv": "thiscall", "args": ["int", "int"], "ret": "keep", "writes": [
+         {"call": 0, "addr": "@cxstrdecimal", "offset": 0, "hex": "00330d10"},
+         {"call": 0, "addr": "0x100d3308", "hex": "02000000"}]}}}
+  ],
+  "_survivors": "L435: len_guess == 0 copies the same NUL byte that the else branch stores, so > and >= produce identical memory",
+  "fuzz": {
+    "seed": 277376,
+    "count": 120,
+    "args": [
+      {"range": [-1000000000, 1000000000]},
+      {"range": [-4, 10]},
+      {"choices": [0, 32, 42, 48, 65, 255]}
+    ],
+    "memory": []
+  }
+}

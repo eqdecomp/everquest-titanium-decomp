@@ -1,0 +1,106 @@
+{
+  "function": "NetBufferSized_guess::NetBufferSized_guess",
+  "original": "0x10040a70",
+  "sources": [
+    "src/Suite/tu_005_vt100BFBB4.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@netbuffersized",
+  "args": [
+    {
+      "name": "owner",
+      "type": "ptr"
+    },
+    {
+      "name": "size",
+      "type": "u32"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "netbuffersized": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "owner": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "owner2": {
+      "size": "0x40",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": [
+        "u32"
+      ],
+      "ret": "0x13572468"
+    },
+    "0x1003e3e0": {
+      "name": "PacketPool_guess::AddHeadNode_guess",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ]
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993"
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": [
+        "@owner",
+        64
+      ]
+    },
+    {
+      "name": "size one",
+      "args": [
+        "@owner",
+        1
+      ]
+    },
+    {
+      "name": "size zero",
+      "args": [
+        "@owner",
+        0
+      ]
+    },
+    {
+      "name": "other owner, large size",
+      "args": [
+        "@owner2",
+        "0x12345678"
+      ]
+    },
+    {
+      "name": "max size",
+      "args": [
+        "@owner",
+        "0xffffffff"
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 264816,
+    "count": 100,
+    "args": [
+      {
+        "choices": [
+          "@owner",
+          "@owner2"
+        ]
+      },
+      {}
+    ],
+    "memory": []
+  }
+}

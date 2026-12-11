@@ -459,8 +459,8 @@ struct RaidListWnd_guess : CListWnd {
 struct RaidEditWnd_guess : CXWnd {
     // EXTERNAL: TITANIUM 0x004D7EBC RaidEditWnd_guess::SetMaxChars
     void SetMaxChars(int count);
-    // EXTERNAL: TITANIUM 0x005B7EA0 RaidEditWnd_guess::SetFlag_guess
-    void SetFlag_guess(bool value_guess);
+    // EXTERNAL: TITANIUM 0x005B7EA0 RaidEditWnd_guess::SetEditable
+    void SetEditable(bool value_guess);
 };
 
 struct RaidMotdViewer_guess {
@@ -933,7 +933,7 @@ void CRaidWndView_guess::Update_54E316_guess() {
             }
         }
         if (noteEdit_1ec != 0) {
-            noteEdit_1ec->SetFlag_guess(g_raidPanel_guess.IsRaidLeader_guess() && hasSelection);
+            noteEdit_1ec->SetEditable(g_raidPanel_guess.IsRaidLeader_guess() && hasSelection);
         }
     }
     if (noteUpdateButton_1f0 != 0) {

@@ -1,0 +1,126 @@
+{
+  "function": "AnimHost58_guess::AddFrom_guess",
+  "original": "0x10074c00",
+  "sources": [
+    "src/Suite/tu_058_CTextureAnimation.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@animhost58",
+  "args": [
+    {
+      "name": "cell_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "quad_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "a_guess",
+      "type": "int"
+    },
+    {
+      "name": "b_guess",
+      "type": "int"
+    },
+    {
+      "name": "c_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "animhost58": {
+      "size": "0x100",
+      "fill": "random"
+    },
+    "cell": {
+      "size": "0x18",
+      "fill": "random"
+    },
+    "quad": {
+      "size": "0x10",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10074270": {
+      "name": "Rec58_guess::Rec58_guess",
+      "conv": "thiscall",
+      "args": [
+        "ignore",
+        "ignore"
+      ],
+      "ret": "this"
+    },
+    "0x10003630": {
+      "name": "Rec58_guess::Rec58_guess_copy",
+      "conv": "thiscall",
+      "args": [
+        "ignore"
+      ],
+      "ret": "this"
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": [
+        "u32"
+      ]
+    },
+    "0x10074990": {
+      "name": "AnimHost58_guess::Helper_guess",
+      "conv": "thiscall",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "ret": 4660
+    }
+  },
+  "coverage_ok": {
+    "10074C7D-10074C87": "the record is built by stubbed ctor 0x10074270, which cannot write through ECX, so its CXStr handle stays null"
+  },
+  "cases": [
+    {
+      "name": "one two three",
+      "args": ["@cell", "@quad", 1, 2, 3]
+    },
+    {
+      "name": "zeros",
+      "args": ["@cell", "@quad", 0, 0, 0]
+    },
+    {
+      "name": "negative and extremes",
+      "args": ["@cell", "@quad", -1, "0x7fffffff", "0x80000000"]
+    },
+    {
+      "name": "mixed",
+      "args": ["@cell", "@quad", "0x11111111", "0x22222222", "0x33333333"]
+    }
+  ],
+  "fuzz": {
+    "seed": 478208,
+    "count": 120,
+    "args": [
+      {"choices": ["@cell"]},
+      {"choices": ["@quad"]},
+      {"range": [-50, 50]},
+      {"range": [-50, 50]},
+      {"range": [-50, 50]}
+    ],
+    "memory": []
+  }
+}

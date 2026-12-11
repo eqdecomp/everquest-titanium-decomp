@@ -1,0 +1,575 @@
+{
+  "function": "LoginWndProc_guess",
+  "original": "0x10006460",
+  "sources": [
+    "src/eqmain/Login/tu_006.cpp"
+  ],
+  "conv": "stdcall",
+  "args": [
+    {
+      "name": "hwnd_guess",
+      "type": "int"
+    },
+    {
+      "name": "msg_guess",
+      "type": "u32"
+    },
+    {
+      "name": "wparam_guess",
+      "type": "int"
+    },
+    {
+      "name": "lparam_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "app": {
+      "size": "0x330",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x8",
+          "u32": "@wnd"
+        },
+        {
+          "offset": "0x2c8",
+          "u8": 1
+        }
+      ]
+    },
+    "wnd": {
+      "size": "0x408",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x404",
+          "u32": 4660
+        }
+      ]
+    },
+    "mgr": {
+      "size": "0x64",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x60",
+          "u8": 1
+        }
+      ]
+    },
+    "input": {
+      "size": 4,
+      "fill": "random"
+    },
+    "owner": {
+      "size": 4,
+      "fill": "random"
+    },
+    "display": {
+      "size": 8,
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x4",
+          "u8": 1
+        }
+      ]
+    },
+    "lparam": {
+      "size": "0x10",
+      "fill": "random"
+    }
+  },
+  "memory": [
+    {
+      "addr": "0x100d7ce0",
+      "u32": "0x12345678"
+    },
+    {
+      "addr": "0x102e2878",
+      "u32": 0
+    },
+    {
+      "addr": "0x100f108c",
+      "u32": "@app"
+    },
+    {
+      "addr": "0x102e2fb0",
+      "u32": "@display"
+    },
+    {
+      "addr": "0x100f1090",
+      "u32": "@mgr"
+    },
+    {
+      "addr": "0x100f1094",
+      "u32": "@input"
+    },
+    {
+      "addr": "0x100f97e0",
+      "u8": 1
+    },
+    {
+      "addr": "0x100f9774",
+      "u32": "0x400000"
+    }
+  ],
+  "callees": {
+    "0x100542f0": {
+      "name": "ProbeState",
+      "conv": "cdecl",
+      "args": [],
+      "ret": 1
+    },
+    "0x10054650": {
+      "name": "OnMessage",
+      "conv": "thiscall",
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "ret": 1
+    },
+    "user32.dll!BeginPaint": {
+      "name": "BeginPaint",
+      "conv": "stdcall",
+      "args": [
+        "u32",
+        "ignore"
+      ],
+      "ret": 1
+    },
+    "user32.dll!EndPaint": {
+      "name": "EndPaint",
+      "conv": "stdcall",
+      "args": [
+        "u32",
+        "ignore"
+      ],
+      "ret": 1
+    },
+    "0x10099772": {
+      "name": "__security_check_cookie",
+      "conv": "fastcall",
+      "args": [
+        "u32"
+      ],
+      "ret": "keep"
+    },
+    "user32.dll!PostQuitMessage": {
+      "name": "PostQuitMessage",
+      "conv": "stdcall",
+      "args": [
+        "u32"
+      ],
+      "ret": 0
+    },
+    "0x10007610": {
+      "name": "Set330",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ],
+      "ret": 0
+    },
+    "0x10006400": {
+      "name": "ToggleFullscreen",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x10008d40": {
+      "name": "SetFlag",
+      "conv": "thiscall",
+      "args": [
+        "bool"
+      ],
+      "ret": 0
+    },
+    "0x10014170": {
+      "name": "FlushInput",
+      "conv": "thiscall",
+      "args": [
+        "bool"
+      ],
+      "ret": 0
+    },
+    "0x10010970": {
+      "name": "SetActive",
+      "conv": "thiscall",
+      "args": [
+        "bool"
+      ],
+      "ret": 0
+    },
+    "0x100158b0": {
+      "name": "CenterAll",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "user32.dll!DefWindowProcA": {
+      "name": "DefWindowProcA",
+      "conv": "stdcall",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "ret": 4660
+    },
+    "user32.dll!DestroyWindow": {
+      "name": "DestroyWindow",
+      "conv": "stdcall",
+      "args": [
+        "u32"
+      ],
+      "ret": 1
+    },
+    "user32.dll!DialogBoxParamA": {
+      "name": "DialogBoxParamA",
+      "conv": "stdcall",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "ignore",
+        "u32"
+      ],
+      "ret": 1
+    }
+  },
+  "cases": [
+    {
+      "name": "top_owner_null",
+      "args": [1, 0, 0, "@lparam"]
+    },
+    {
+      "name": "top_probe_false",
+      "args": [1, 0, 0, "@lparam"],
+      "memory": [
+        {
+          "addr": "0x102e2878",
+          "u32": "@owner"
+        }
+      ],
+      "callees": {
+        "0x100542f0": {
+          "name": "ProbeState",
+          "conv": "cdecl",
+          "args": [],
+          "ret": 0
+        }
+      }
+    },
+    {
+      "name": "top_onmessage_zero",
+      "args": [1, 0, 0, "@lparam"],
+      "memory": [
+        {
+          "addr": "0x102e2878",
+          "u32": "@owner"
+        }
+      ],
+      "callees": {
+        "0x10054650": {
+          "name": "OnMessage",
+          "conv": "thiscall",
+          "args": [
+            "u32",
+            "u32",
+            "u32"
+          ],
+          "ret": 0
+        }
+      }
+    },
+    {
+      "name": "top_onmessage_nonzero",
+      "args": [1, 0, 0, "@lparam"],
+      "memory": [
+        {
+          "addr": "0x102e2878",
+          "u32": "@owner"
+        }
+      ]
+    },
+    {
+      "name": "msg_destroy",
+      "args": [1, 2, 0, "@lparam"]
+    },
+    {
+      "name": "msg_paint",
+      "args": [1, 15, 0, "@lparam"]
+    },
+    {
+      "name": "msg_close_null_app",
+      "args": [1, 16, 0, "@lparam"],
+      "memory": [
+        {
+          "addr": "0x100f108c",
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "name": "msg_close_app",
+      "args": [1, 16, 0, "@lparam"]
+    },
+    {
+      "name": "msg_quit_app",
+      "args": [1, 18, 0, "@lparam"]
+    },
+    {
+      "name": "msg_other_low",
+      "args": [1, 17, 0, "@lparam"]
+    },
+    {
+      "name": "activate_other_wparam",
+      "args": [1, 28, 2, "@lparam"]
+    },
+    {
+      "name": "activate_out_flag0",
+      "args": [1, 28, 0, "@lparam"],
+      "memory": [
+        {
+          "addr": "@app",
+          "offset": "0x2c8",
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "name": "activate_out_nodisplay",
+      "args": [1, 28, 0, "@lparam"],
+      "memory": [
+        {
+          "addr": "0x102e2fb0",
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "name": "activate_out_display",
+      "args": [1, 28, 0, "@lparam"]
+    },
+    {
+      "name": "activate_out_display_off",
+      "args": [1, 28, 0, "@lparam"],
+      "memory": [
+        {
+          "addr": "@display",
+          "offset": "0x4",
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "name": "activate_out_flag97_off",
+      "args": [1, 28, 0, "@lparam"],
+      "memory": [
+        {
+          "addr": "0x100f97e0",
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "name": "activate_in_flag1",
+      "args": [1, 28, 1, "@lparam"]
+    },
+    {
+      "name": "activate_in_flag0_97off",
+      "args": [1, 28, 1, "@lparam"],
+      "memory": [
+        {
+          "addr": "@app",
+          "offset": "0x2c8",
+          "u8": 0
+        },
+        {
+          "addr": "0x100f97e0",
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "name": "activate_in_no_fullscreen",
+      "args": [1, 28, 1, "@lparam"],
+      "memory": [
+        {
+          "addr": "@app",
+          "offset": "0x2c8",
+          "u8": 0
+        },
+        {
+          "addr": "@mgr",
+          "offset": "0x60",
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "name": "activate_in_center",
+      "args": [1, 28, 1, "@lparam"],
+      "memory": [
+        {
+          "addr": "@app",
+          "offset": "0x2c8",
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "name": "msg_20",
+      "args": [1, 32, 0, "@lparam"]
+    },
+    {
+      "name": "msg_a1_null_app",
+      "args": [1, 161, 0, "@lparam"],
+      "memory": [
+        {
+          "addr": "0x100f108c",
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "name": "msg_a1_flag1",
+      "args": [1, 161, 0, "@lparam"]
+    },
+    {
+      "name": "msg_a1_flag0",
+      "args": [1, 161, 0, "@lparam"],
+      "memory": [
+        {
+          "addr": "@app",
+          "offset": "0x2c8",
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "name": "cmd_68",
+      "args": [1, 273, 104, "@lparam"]
+    },
+    {
+      "name": "cmd_69",
+      "args": [1, 273, 105, "@lparam"]
+    },
+    {
+      "name": "cmd_other",
+      "args": [1, 273, 106, "@lparam"]
+    },
+    {
+      "name": "cmd_high_word",
+      "args": [1, 273, "0x12340068", "@lparam"]
+    },
+    {
+      "name": "msg_112",
+      "args": [1, 274, 0, "@lparam"]
+    },
+    {
+      "name": "lbutton_null_wnd",
+      "args": [1, 513, 0, "@lparam"],
+      "memory": [
+        {
+          "addr": "@app",
+          "offset": "0x8",
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "name": "lbutton_wrong_hwnd",
+      "args": [2, 513, 0, "@lparam"]
+    },
+    {
+      "name": "lbutton_flag1",
+      "args": [4660, 513, 0, "@lparam"]
+    },
+    {
+      "name": "lbutton_flag0",
+      "args": [4660, 513, 0, "@lparam"],
+      "memory": [
+        {
+          "addr": "@app",
+          "offset": "0x2c8",
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "name": "msg_other_high",
+      "args": [1, 768, 0, "@lparam"]
+    }
+  ],
+  "fuzz": {
+    "seed": 10006460,
+    "count": 200,
+    "args": [
+      {
+        "choices": [1, 4660, 0]
+      },
+      {
+        "range": [0, 768]
+      },
+      {
+        "range": [0, 512]
+      },
+      {
+        "choices": ["@lparam", 0]
+      }
+    ],
+    "memory": [
+      {
+        "addr": "0x102e2878",
+        "type": "u32",
+        "choices": [0, "@owner"]
+      },
+      {
+        "addr": "0x100f108c",
+        "type": "u32",
+        "choices": [0, "@app"]
+      },
+      {
+        "addr": "0x102e2fb0",
+        "type": "u32",
+        "choices": [0, "@display"]
+      },
+      {
+        "addr": "0x100f97e0",
+        "type": "u8",
+        "choices": [0, 1]
+      },
+      {
+        "addr": "@app",
+        "offset": "0x2c8",
+        "type": "u8",
+        "choices": [0, 1]
+      },
+      {
+        "addr": "@app",
+        "offset": "0x8",
+        "type": "u32",
+        "choices": [0, "@wnd"]
+      },
+      {
+        "addr": "@mgr",
+        "offset": "0x60",
+        "type": "u8",
+        "choices": [0, 1]
+      },
+      {
+        "addr": "@display",
+        "offset": "0x4",
+        "type": "u8",
+        "choices": [0, 1]
+      }
+    ]
+  }
+}

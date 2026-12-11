@@ -1,0 +1,172 @@
+{
+  "function": "HashTable_guess::Rebuild_guess",
+  "original": "0x10016b90",
+  "sources": [
+    "src/eqmain/Login/tu_010.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@hashtable",
+  "args": [
+    {
+      "name": "w",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "hashtable": {
+      "size": "0x14",
+      "fill": "random",
+      "init": [
+        {"offset": "0x04", "u32": "@buckets"},
+        {"offset": "0x08", "u32": 16}
+      ]
+    },
+    "buckets": {
+      "size": "0x40",
+      "fill": "zero"
+    },
+    "w": {
+      "size": "0x14",
+      "fill": "random",
+      "init": [
+        {"offset": "0x00", "u32": "@n1"}
+      ]
+    },
+    "n1": {
+      "size": "0x0c",
+      "fill": "random",
+      "init": [
+        {"offset": "0x00", "u32": 3},
+        {"offset": "0x04", "u32": "@n2"},
+        {"offset": "0x08", "u32": 0}
+      ]
+    },
+    "n2": {
+      "size": "0x0c",
+      "fill": "random",
+      "init": [
+        {"offset": "0x00", "u32": 19},
+        {"offset": "0x04", "u32": "@n3"},
+        {"offset": "0x08", "u32": "@n1"}
+      ]
+    },
+    "n3": {
+      "size": "0x0c",
+      "fill": "random",
+      "init": [
+        {"offset": "0x00", "u32": 11},
+        {"offset": "0x04", "u32": 0},
+        {"offset": "0x08", "u32": "@n2"}
+      ]
+    },
+    "n4": {
+      "size": "0x0c",
+      "fill": "random",
+      "init": [
+        {"offset": "0x00", "u32": 0},
+        {"offset": "0x04", "u32": 0},
+        {"offset": "0x08", "u32": 0}
+      ]
+    },
+    "nodes": {
+      "size": "0x40",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": [
+        "u32"
+      ],
+      "ret": [
+        "@nodes",
+        "@nodes+0x10",
+        "@nodes+0x20",
+        "@nodes+0x30"
+      ]
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993"
+  },
+  "cases": [
+    {
+      "name": "single node",
+      "args": [
+        "@w"
+      ],
+      "memory": [
+        {"addr": "@w", "offset": "0x00", "u32": "@n3"}
+      ]
+    },
+    {
+      "name": "three nodes with a bucket collision",
+      "args": [
+        "@w"
+      ]
+    },
+    {
+      "name": "two nodes from the middle",
+      "args": [
+        "@w"
+      ],
+      "memory": [
+        {"addr": "@w", "offset": "0x00", "u32": "@n2"}
+      ]
+    },
+    {
+      "name": "empty walk",
+      "args": [
+        "@w"
+      ],
+      "memory": [
+        {"addr": "@w", "offset": "0x00", "u32": 0}
+      ]
+    },
+    {
+      "name": "prefilled bucket, zero value",
+      "args": [
+        "@w"
+      ],
+      "memory": [
+        {"addr": "@w", "offset": "0x00", "u32": "@n4"},
+        {"addr": "@buckets", "offset": "0x00", "u32": "@n3"}
+      ]
+    },
+    {
+      "name": "zero value, empty bucket",
+      "args": [
+        "@w"
+      ],
+      "memory": [
+        {"addr": "@w", "offset": "0x00", "u32": "@n4"}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 93072,
+    "count": 120,
+    "args": [
+      {
+        "choices": [
+          "@w"
+        ]
+      }
+    ],
+    "memory": [
+      {"addr": "@w", "offset": "0x00", "type": "u32", "choices": ["@n1", "@n2", "@n3", "@n4"]},
+      {"addr": "@n1", "offset": "0x00", "type": "u32", "range": [0, 64]},
+      {"addr": "@n2", "offset": "0x00", "type": "u32", "range": [0, 64]},
+      {"addr": "@n3", "offset": "0x00", "type": "u32", "range": [0, 64]},
+      {"addr": "@n4", "offset": "0x00", "type": "u32", "choices": [0, 15, 16, 31, 32]},
+      {"addr": "@hashtable", "offset": "0x08", "type": "u32", "choices": [1, 2, 3, 4, 8, 16]}
+    ]
+  },
+  "coverage_ok": {
+    "10016C33-10016C4B": "the next_0c arm is unreachable: First/Next keep next_0c 0 whenever cur_08 becomes 0"
+  }
+}

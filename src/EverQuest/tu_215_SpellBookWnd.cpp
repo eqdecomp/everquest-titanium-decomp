@@ -327,7 +327,7 @@ struct TickSource_guess {
     int tick_148;
 };
 
-#define g_00905ce4_guess EQ_GLOBAL(ChangePosition_guess*, 0x00905CE4)
+#define pinstLocalPlayer EQ_GLOBAL(ChangePosition_guess*, 0x00905CE4)
 #define g_gate_guess EQ_GLOBAL(Gate_guess*, 0x0099D3EC)
 #define g_receiver_guess EQ_GLOBAL(Receiver_guess*, 0x00991B88)
 #define g_stringTable_guess EQ_GLOBAL(StringTableView_guess*, 0x00905CB0)
@@ -454,8 +454,8 @@ struct WndText_guess {
     virtual void Slot68_guess(); virtual void Slot69_guess(); virtual void Slot70_guess(); virtual void Slot71_guess();
     virtual void Slot72_guess(); virtual void Slot73_guess(); virtual void Slot74_guess(); virtual void Slot75_guess();
     virtual CXStr Slot76_guess();
-    // EXTERNAL: TITANIUM 0x005B7ED0 WndText_guess::GetText_guess
-    CXStr GetText_guess();
+    // EXTERNAL: TITANIUM 0x005B7ED0 WndText_guess::GetSTMLSafeText
+    CXStr GetSTMLSafeText();
 };
 
 struct WndTextSource_guess {
@@ -550,12 +550,12 @@ int SpellBookWndView_guess::WndNotification_guess(CXWnd* sender, unsigned int ms
             return 0;
         }
         if (sender == reinterpret_cast<CXWnd*>(memorizeMode_0188_guess)) {
-            CXStr text = reinterpret_cast<WndText_guess*>(field_180)->GetText_guess();
+            CXStr text = reinterpret_cast<WndText_guess*>(field_180)->GetSTMLSafeText();
             if (text.Ptr != 0 && text.Ptr->length > 0) {
                 AddSoulmark_guess(2, &field_190, &field_290, (char*)text);
             }
         } else if (sender == reinterpret_cast<CXWnd*>(field_184)) {
-            CXStr text = reinterpret_cast<WndText_guess*>(field_180)->GetText_guess();
+            CXStr text = reinterpret_cast<WndText_guess*>(field_180)->GetSTMLSafeText();
             if (text.Ptr != 0 && text.Ptr->length > 0) {
                 AddSoulmark_guess(1, &field_190, &field_290, (char*)text);
             }
@@ -601,8 +601,8 @@ void SpellBookWndView_guess::Run_guess() {
         if (pinstCCastSpellWnd_guess != 0) {
             pinstCCastSpellWnd_guess->Method_guess();
         }
-        if (g_00905ce4_guess->standState_0251_guess == 'n' && wasSittingOnActivate_017c_guess == 0) {
-            g_00905ce4_guess->Notify_guess(100);
+        if (pinstLocalPlayer->standState_0251_guess == 'n' && wasSittingOnActivate_017c_guess == 0) {
+            pinstLocalPlayer->Notify_guess(100);
         }
     }
     return OnShow();
@@ -946,7 +946,7 @@ void SpellBookWndView_guess::FinishMemorize_guess(int index, int value) {
                        g_recordSource_guess->Get_guess(value)->name_0208_guess,
                        0, 0, 0, 0, 0, 0, 0, 0);
     g_dialog_guess->Show_guess(message, 0x108, 1);
-    reinterpret_cast<WorldTable_guess*>(g_00905ce4_guess)->table_1a8->values[index] =
+    reinterpret_cast<WorldTable_guess*>(pinstLocalPlayer)->table_1a8->values[index] =
         g_recordSource_guess->Get_guess(value)->value_01c + 1000 +
         g_tickSource_guess->tick_148;
     if (memorizeMode_0188_guess == 1) {
@@ -1197,7 +1197,7 @@ void __stdcall PromptDeleteSpell_guess(int param_1) {
 void __stdcall SaveSpellbookFile_guess(char* filename) {
     char buffer[512];
     if (filename == 0 || *filename == '\0') {
-        sprintf(buffer, "%s-Spellbook.txt", g_00905ce4_guess->name_0120_guess);
+        sprintf(buffer, "%s-Spellbook.txt", pinstLocalPlayer->name_0120_guess);
         filename = buffer;
     }
     // Walks 512 slots although the book has 400.
@@ -1208,7 +1208,7 @@ void __stdcall SaveSpellbookFile_guess(char* filename) {
                 Record_guess* record = g_recordSource_guess->Get_guess(
                     g_spellState_guess->Find_guess(index));
                 if (record != 0) {
-                    unsigned char flag = g_00905ce4_guess->playerClass_0252_guess;
+                    unsigned char flag = pinstLocalPlayer->playerClass_0252_guess;
                     fprintf(file, "%d\t%s\n",
                             record->GetSpellLevelNeeded_guess(flag),
                             record->name_0208_guess);
@@ -1259,11 +1259,11 @@ char SpellBookWndView_guess::AboutToShow_guess() {
             g_dialog_guess->dsp_chat(
                 pStringTable->getString(0x2f35, 0));
         } else {
-            char state_guess = g_00905ce4_guess->standState_0251_guess;
+            char state_guess = pinstLocalPlayer->standState_0251_guess;
             if (state_guess != 'i' && state_guess != 's' && state_guess != 'f') {
                 if (state_guess != 'n') {
                     wasSittingOnActivate_017c_guess = 0;
-                    g_00905ce4_guess->Notify_guess(0x6e);
+                    pinstLocalPlayer->Notify_guess(0x6e);
                     if (g_flagA_guess != 0) {
                         g_shell2_guess->SetAutoAttack_guess(0);
                         g_dialog_guess->Show_guess(
@@ -1476,7 +1476,7 @@ void SpellBookWndView_guess::FUN_0055833b_guess(int value) {
 // memorizing.
 // FUNCTION: TITANIUM 0x00558016
 void SpellBookWndView_guess::HandleSlotClick_guess(int index) {
-    if (g_00905ce4_guess->standState_0251_guess == 'n' || g_shell_guess->pane_1a8->field_15c != 0) {
+    if (pinstLocalPlayer->standState_0251_guess == 'n' || g_shell_guess->pane_1a8->field_15c != 0) {
         int key = index + currentPage_0160_guess * 8;
         if (pinstCCursorAttachment_guess->soulmarkList_015c_guess == 2) {
             int spell = reinterpret_cast<Searcher_guess*>(
@@ -1499,7 +1499,7 @@ struct Pane_guess {
 // slot, sends OP_SwapSpell (8 bytes: both slots).
 // FUNCTION: TITANIUM 0x00558091
 void SpellBookWndView_guess::HandleSwapClick_guess(int index) {
-    if (g_00905ce4_guess->standState_0251_guess == 'n' ||
+    if (pinstLocalPlayer->standState_0251_guess == 'n' ||
         (g_shell_guess->pane_1a8->field_15c != 0 &&
          reinterpret_cast<Pane_guess*>(g_shell_guess->pane_1a8->field_15c)->value_048 == 0.0f)) {
         int key = index + currentPage_0160_guess * 8;

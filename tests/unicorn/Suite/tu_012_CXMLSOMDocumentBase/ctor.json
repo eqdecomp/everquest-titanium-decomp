@@ -1,0 +1,50 @@
+{
+  "function": "XMLSOMDocInit012_guess::XMLSOMDocInit012_guess",
+  "original": "0x10048130",
+  "sources": [
+    "src/Suite/tu_012_CXMLSOMDocumentBase.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@xmlsomdocinit012",
+  "args": [],
+  "ret": "ptr",
+  "objects": {
+    "xmlsomdocinit012": {
+      "size": "0x90",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x100467b0": {
+      "name": "ChunkTableC012_guess::ChunkTableC012_guess",
+      "conv": "thiscall",
+      "args": []
+    }
+  },
+  "cases": [
+    {
+      "name": "random_fill",
+      "args": []
+    },
+    {
+      "name": "fields_preset",
+      "args": [],
+      "memory": [
+        {"addr": "@xmlsomdocinit012", "offset": "0x4", "u32": 7},
+        {"addr": "@xmlsomdocinit012", "offset": "0x78", "u32": 9},
+        {"addr": "@xmlsomdocinit012", "offset": "0x7c", "u32": 1},
+        {"addr": "@xmlsomdocinit012", "offset": "0x8c", "u32": 2}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 295216,
+    "count": 50,
+    "args": [],
+    "memory": [
+      {"addr": "@xmlsomdocinit012", "offset": "0x78", "type": "int", "choices": [0, 1, -1, 12345]},
+      {"addr": "@xmlsomdocinit012", "offset": "0x84", "type": "int", "choices": [0, 1, -1, 12345]}
+    ]
+  }
+}

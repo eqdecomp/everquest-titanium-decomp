@@ -1,0 +1,71 @@
+{
+  "function": "ProfileRecs35_guess::Copy_guess",
+  "original": "0x005fbb90",
+  "sources": [
+    "src/Suite/tu_g134_EQWorldData.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@profilerecs35",
+  "args": [
+    {
+      "name": "source_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "profilerecs35": {
+      "size": "0x2BC",
+      "fill": "random"
+    },
+    "source": {
+      "size": "0x2BC",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {},
+  "coverage_ok": {
+    "005FBBA5-005FBBA6": "int3 bounds check: the loop index never reaches 35 inside the body"
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": [
+        "@source"
+      ]
+    },
+    {
+      "name": "first and last record set",
+      "args": [
+        "@source"
+      ],
+      "memory": [
+        {"addr": "@source", "offset": "0x0", "u32": 287454020},
+        {"addr": "@source", "offset": "0x10", "u32": 1432778632},
+        {"addr": "@source", "offset": "0x2A8", "u32": 2596069104},
+        {"addr": "@source", "offset": "0x2B8", "u32": 4275878552}
+      ]
+    },
+    {
+      "name": "self copy",
+      "args": [
+        "@profilerecs35"
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 6273857,
+    "count": 60,
+    "args": [
+      {
+        "choices": [
+          "@source"
+        ]
+      }
+    ],
+    "memory": [
+      {"addr": "@source", "offset": "0x200", "type": "int", "choices": [0, 1, -1, 305419896]}
+    ]
+  }
+}

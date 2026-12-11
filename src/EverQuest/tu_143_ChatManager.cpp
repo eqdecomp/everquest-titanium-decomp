@@ -169,8 +169,8 @@ struct Text_guess {
     virtual void Slot55_guess();
     virtual void Slot56_guess();
     virtual int Slot57_guess(int* index_guess);
-    // EXTERNAL: TITANIUM 0x005A6890 Text_guess::Describe_guess
-    Str_guess Describe_guess(Str_guess prefix_guess, int id_guess);
+    // EXTERNAL: TITANIUM 0x005A6890 Text_guess::GetVisiableText
+    Str_guess GetVisiableText(Str_guess prefix_guess, int id_guess);
 };
 
 struct MenuRect_guess : CXRect {
@@ -915,7 +915,7 @@ Str_guess Selector_guess::GetAllVisibleText_guess(Str_guess title_guess)
     for (; i < count_guess.Get_guess(); ++i) {
         if (values_guess[i] != 0) {
             title_guess.Append_guess(
-                ((Text_guess*)((Chat_guess*)(void*)values_guess[i])->window_guess)->Describe_guess(
+                ((Text_guess*)((Chat_guess*)(void*)values_guess[i])->window_guess)->GetVisiableText(
                     prefix_guess,
                     ((Text_guess*)((Chat_guess*)(void*)values_guess[i])->window_guess)->Slot57_guess(index_guess))
                     .GetText_guess());

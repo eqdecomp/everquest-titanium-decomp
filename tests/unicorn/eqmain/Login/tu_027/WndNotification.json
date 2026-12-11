@@ -1,0 +1,616 @@
+{
+  "function": "LoginOrderExpansionWnd_guess::WndNotification_guess",
+  "original": "0x10031550",
+  "sources": [
+    "src/eqmain/Login/tu_027.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@login027order",
+  "args": [
+    {
+      "name": "sender_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "message_guess",
+      "type": "u32"
+    },
+    {
+      "name": "data_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "login027order": {
+      "size": "0x198",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x168",
+          "u32": 0
+        },
+        {
+          "offset": "0x184",
+          "u32": 0
+        },
+        {
+          "offset": "0x18c",
+          "u32": "@accept"
+        },
+        {
+          "offset": "0x190",
+          "u32": "@decline"
+        },
+        {
+          "offset": "0x194",
+          "u8": 0
+        }
+      ]
+    },
+    "accept": {
+      "size": 4,
+      "fill": "random"
+    },
+    "decline": {
+      "size": 4,
+      "fill": "random"
+    },
+    "win20": {
+      "size": 4,
+      "fill": "random"
+    },
+    "win24": {
+      "size": 4,
+      "fill": "random"
+    },
+    "other": {
+      "size": 4,
+      "fill": "random"
+    },
+    "data": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "slots": {
+      "size": "0x314",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0xe8",
+          "u32": 7
+        },
+        {
+          "offset": "0x2fc",
+          "u32": 0
+        },
+        {
+          "offset": "0x310",
+          "u8": 0
+        }
+      ]
+    },
+    "mgr": {
+      "size": "0x28",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x20",
+          "u32": "@win20"
+        },
+        {
+          "offset": "0x24",
+          "u32": "@win24"
+        }
+      ]
+    },
+    "event": {
+      "size": 4,
+      "fill": "random"
+    }
+  },
+  "memory": [
+    {
+      "addr": "0x100f108c",
+      "u32": "@slots"
+    },
+    {
+      "addr": "0x100f1090",
+      "u32": "@mgr"
+    },
+    {
+      "addr": "0x100f1084",
+      "u32": "@event"
+    },
+    {
+      "addr": "0x100d31d4",
+      "u32": 2
+    }
+  ],
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "?WndNotification@CSidlScreenWnd@@QAEHPAUCXWnd@@IPAX@Z": "0x10052b90"
+  },
+  "callees": {
+    "0x10014a10": {
+      "name": "Detach",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x100433c0": {
+      "name": "CXStr_ctor",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": 0
+    },
+    "0x100147d0": {
+      "name": "Exit",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "int",
+        "ignore",
+        "ignore",
+        "ignore",
+        "int",
+        "int",
+        "int",
+        "int"
+      ]
+    },
+    "0x1002ff00": {
+      "name": "FreeSlot",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 2
+    },
+    "0x10030400": {
+      "name": "ShowExpansionOffer",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ]
+    },
+    "0x10008370": {
+      "name": "NoteView",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ]
+    },
+    "0x10012450": {
+      "name": "PlayId",
+      "conv": "thiscall",
+      "args": [
+        "int",
+        "int",
+        "int"
+      ]
+    },
+    "0x10001010": {
+      "name": "CXStr_copy",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ],
+      "ret": 0
+    },
+    "0x10015f90": {
+      "name": "Show",
+      "conv": "thiscall",
+      "args": [
+        "ignore",
+        "ignore",
+        "ignore"
+      ]
+    },
+    "0x10036d30": {
+      "name": "Get1D4",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 1
+    },
+    "0x100305f0": {
+      "name": "SetFlags",
+      "conv": "thiscall",
+      "args": [
+        "u8"
+      ]
+    },
+    "0x100126d0": {
+      "name": "PlayMusic",
+      "conv": "thiscall",
+      "args": [
+        "int",
+        "int",
+        "int"
+      ]
+    },
+    "0x10052b90": {
+      "name": "WndNotification_base",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "u32",
+        "ptr"
+      ],
+      "ret": 7
+    }
+  },
+  "cases": [
+    {
+      "name": "message_not_1",
+      "args": [
+        "@accept",
+        0,
+        "@data"
+      ],
+      "expect": {
+        "ret": 7
+      }
+    },
+    {
+      "name": "message_2",
+      "args": [
+        "@accept",
+        2,
+        "@data"
+      ],
+      "expect": {
+        "ret": 7
+      }
+    },
+    {
+      "name": "other_sender",
+      "args": [
+        "@other",
+        1,
+        "@data"
+      ],
+      "expect": {
+        "ret": 7
+      }
+    },
+    {
+      "name": "accept_no_offer",
+      "args": [
+        "@accept",
+        1,
+        "@data"
+      ],
+      "expect": {
+        "ret": 0
+      }
+    },
+    {
+      "name": "accept_offer_web",
+      "args": [
+        "@accept",
+        1,
+        "@data"
+      ],
+      "memory": [
+        {
+          "addr": "@login027order",
+          "offset": "0x194",
+          "u8": 1
+        }
+      ],
+      "expect": {
+        "ret": 0
+      }
+    },
+    {
+      "name": "accept_free_slot_zero",
+      "args": [
+        "@accept",
+        1,
+        "@data"
+      ],
+      "memory": [
+        {
+          "addr": "0x100d31d4",
+          "u32": 1
+        }
+      ],
+      "expect": {
+        "ret": 0
+      }
+    },
+    {
+      "name": "accept_free_slot_shift",
+      "args": [
+        "@accept",
+        1,
+        "@data"
+      ],
+      "memory": [
+        {
+          "addr": "0x100d31d4",
+          "u32": 512
+        },
+        {
+          "addr": "@slots",
+          "offset": "0x2fc",
+          "u32": 512
+        }
+      ],
+      "expect": {
+        "ret": 0
+      }
+    },
+    {
+      "name": "accept_free_slot_taken",
+      "args": [
+        "@accept",
+        1,
+        "@data"
+      ],
+      "memory": [
+        {
+          "addr": "0x100d31d4",
+          "u32": 512
+        },
+        {
+          "addr": "@slots",
+          "offset": "0x2fc",
+          "u32": 4294967295
+        }
+      ],
+      "expect": {
+        "ret": 0
+      }
+    },
+    {
+      "name": "decline_no_sound",
+      "args": [
+        "@decline",
+        1,
+        "@data"
+      ],
+      "expect": {
+        "ret": 0
+      }
+    },
+    {
+      "name": "decline_sound",
+      "args": [
+        "@decline",
+        1,
+        "@data"
+      ],
+      "memory": [
+        {
+          "addr": "@slots",
+          "offset": "0x310",
+          "u8": 1
+        },
+        {
+          "addr": "@slots",
+          "offset": "0xe8",
+          "u32": 51
+        }
+      ],
+      "expect": {
+        "ret": 0
+      }
+    },
+    {
+      "name": "p24_state_1",
+      "args": [
+        "@win24",
+        1,
+        "@data"
+      ],
+      "memory": [
+        {
+          "addr": "@login027order",
+          "offset": "0x184",
+          "u32": 1
+        }
+      ],
+      "expect": {
+        "ret": 7
+      }
+    },
+    {
+      "name": "p24_state_0",
+      "args": [
+        "@win24",
+        1,
+        "@data"
+      ],
+      "memory": [
+        {
+          "addr": "@login027order",
+          "offset": "0x184",
+          "u32": 1
+        }
+      ],
+      "callees": {
+        "0x10036d30": {
+          "name": "Get1D4",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 0
+        }
+      },
+      "expect": {
+        "ret": 7
+      }
+    },
+    {
+      "name": "p24_wrong_mode",
+      "args": [
+        "@win24",
+        1,
+        "@data"
+      ],
+      "memory": [
+        {
+          "addr": "@login027order",
+          "offset": "0x184",
+          "u32": 2
+        }
+      ],
+      "expect": {
+        "ret": 7
+      }
+    },
+    {
+      "name": "p20_state_2",
+      "args": [
+        "@win20",
+        1,
+        "@data"
+      ],
+      "memory": [
+        {
+          "addr": "@login027order",
+          "offset": "0x184",
+          "u32": 2
+        }
+      ],
+      "expect": {
+        "ret": 7
+      }
+    },
+    {
+      "name": "p20_wrong_mode",
+      "args": [
+        "@win20",
+        1,
+        "@data"
+      ],
+      "memory": [
+        {
+          "addr": "@login027order",
+          "offset": "0x184",
+          "u32": 1
+        }
+      ],
+      "expect": {
+        "ret": 7
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 202064,
+    "count": 150,
+    "args": [
+      {
+        "choices": [
+          "@accept",
+          "@decline",
+          "@win20",
+          "@win24",
+          "@other",
+          0
+        ]
+      },
+      {
+        "choices": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "choices": [
+          "@data",
+          0
+        ]
+      }
+    ],
+    "memory": [
+      {
+        "addr": "@login027order",
+        "offset": "0x184",
+        "type": "u32",
+        "choices": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "addr": "@login027order",
+        "offset": "0x194",
+        "type": "u8",
+        "choices": [
+          0,
+          1
+        ]
+      },
+      {
+        "addr": "@slots",
+        "offset": "0x2fc",
+        "type": "u32",
+        "choices": [
+          0,
+          1,
+          2,
+          4,
+          4294967295
+        ]
+      },
+      {
+        "addr": "@slots",
+        "offset": "0x310",
+        "type": "u8",
+        "choices": [
+          0,
+          1
+        ]
+      },
+      {
+        "addr": "@slots",
+        "offset": "0xe8",
+        "type": "i32",
+        "range": [
+          0,
+          100
+        ]
+      },
+      {
+        "addr": "0x100d31d4",
+        "type": "u32",
+        "choices": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          512,
+          1024
+        ]
+      },
+      {
+        "addr": "@mgr",
+        "offset": "0x20",
+        "type": "ptr",
+        "choices": [
+          0,
+          "@win20",
+          "@win24",
+          "@other"
+        ]
+      },
+      {
+        "addr": "@mgr",
+        "offset": "0x24",
+        "type": "ptr",
+        "choices": [
+          0,
+          "@win20",
+          "@win24",
+          "@other"
+        ]
+      }
+    ]
+  }
+}

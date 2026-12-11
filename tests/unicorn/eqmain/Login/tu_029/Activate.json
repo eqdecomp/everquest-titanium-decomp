@@ -1,0 +1,211 @@
+{
+  "function": "LoginServerSelectWnd_guess::Activate_guess",
+  "original": "0x10034550",
+  "sources": [
+    "src/eqmain/Login/tu_029.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@login029select",
+  "args": [],
+  "ret": "void",
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0",
+    "??4CXStr@@QAEAAU0@ABU0@@Z": "0x10043580",
+    "?getString@StringTable@@QAEPADKPA_N@Z": "0x10022260",
+    "??2@YAPAXI@Z": "0x10098993"
+  },
+  "coverage_ok": {
+    "1003491B-10034925": "CXStr ctor stub cannot write its this, so the Admin local's Ptr stays 0 and its FreeRep never runs",
+    "1003498A-10034994": "same: the tip local's Ptr stays 0, so its FreeRep never runs"
+  },
+  "objects": {
+    "login029select": {
+      "size": "0x1f0",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl_this"},
+        {"offset": "0x184", "u32": "@exitb"},
+        {"offset": "0x190", "u32": "@play"},
+        {"offset": "0x194", "u32": "@pl"},
+        {"offset": "0x1a4", "u32": 0},
+        {"offset": "0x1ac", "u32": "@order"}
+      ]
+    },
+    "vtbl_this": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [
+        {"offset": "0xe0", "u32": "@fn_getrect"}
+      ]
+    },
+    "fn_getrect": {"size": "0x10", "fill": "zero"},
+    "vtbl_btn": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [
+        {"offset": "0xc0", "u32": "@fn_show"},
+        {"offset": "0xf4", "u32": "@fn_setfont"},
+        {"offset": "0xfc", "u32": "@fn_settext"}
+      ]
+    },
+    "fn_show": {"size": "0x10", "fill": "zero"},
+    "fn_setfont": {"size": "0x10", "fill": "zero"},
+    "fn_settext": {"size": "0x10", "fill": "zero"},
+    "exitb": {"size": "0x180", "fill": "random"},
+    "play": {"size": "0x60", "fill": "random"},
+    "pl": {"size": "0x60", "fill": "random"},
+    "pl2": {"size": "0x60", "fill": "random"},
+    "order": {"size": "0x60", "fill": "random"},
+    "btn": {
+      "size": "0x180",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl_btn"}
+      ]
+    },
+    "oldbtn": {
+      "size": "0x180",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl_btn"}
+      ]
+    },
+    "mgr": {
+      "size": "0x320",
+      "fill": "random",
+      "init": [
+        {"offset": "0x8", "u32": "@conn"},
+        {"offset": "0x2dd", "u8": 1},
+        {"offset": "0x2fc", "u32": 3},
+        {"offset": "0x310", "u8": 1},
+        {"offset": "0x318", "u8": 1}
+      ]
+    },
+    "conn": {
+      "size": "0x40c",
+      "fill": "random",
+      "init": [
+        {"offset": "0x408", "u32": "0xffffffff"}
+      ]
+    },
+    "showmgr": {"size": "0x10", "fill": "random"},
+    "tip": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "cstr": "TipText"}
+      ]
+    }
+  },
+  "memory": [
+    {"addr": "0x100f108c", "u32": "@mgr"},
+    {"addr": "0x100f1090", "u32": "@showmgr"},
+    {"addr": "0x100d31d0", "u32": 6}
+  ],
+  "callees": {
+    "0x10035bf0": {"name": "ResetPages", "conv": "thiscall", "args": []},
+    "0x10034320": {"name": "RefreshServers", "conv": "thiscall", "args": []},
+    "0x10033170": {"name": "SetEnabled", "conv": "thiscall", "args": ["char"]},
+    "0x10043580": {"name": "CXStr_assign", "conv": "thiscall", "args": ["u32"], "ret": "this"},
+    "0x10033220": {
+      "name": "SelectMatch",
+      "conv": "thiscall",
+      "args": [],
+      "writes": [{"addr": "@pl", "offset": 93, "hex": "01"}]
+    },
+    "0x10035ce0": {"name": "SelectPage", "conv": "thiscall", "args": ["u32"], "ret": [0]},
+    "0x100433c0": {"name": "CXStr_ctor", "conv": "thiscall", "args": ["cstr"], "ret": "this"},
+    "0x10014600": {
+      "name": "Request",
+      "conv": "thiscall",
+      "args": ["u32", "int", "int", "ignore", "ignore", "int"]
+    },
+    "0x10033330": {"name": "SetOrderText", "conv": "thiscall", "args": []},
+    "0x10033640": {"name": "UpdateExpansionStatus", "conv": "thiscall", "args": []},
+    "kernel32.dll!GetTickCount": {"name": "GetTickCount", "conv": "stdcall", "args": [], "ret": 1000},
+    "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": "@btn"},
+    "0x1006a500": {"name": "Btn_ctor", "conv": "thiscall", "args": ["u32", "int", "mem:16"], "ret": "this"},
+    "0x1004d520": {"name": "SetAlpha", "conv": "thiscall", "args": ["int"]},
+    "0x100432c0": {"name": "CXStr_FreeRep", "conv": "thiscall", "args": ["u32"]},
+    "0x10022260": {
+      "name": "StringTable_getString",
+      "conv": "thiscall",
+      "args": ["u32", "ignore"],
+      "ret": "@tip",
+      "writes": [{"arg": 1, "offset": 0, "hex": "01"}]
+    },
+    "0x100147d0": {
+      "name": "Request2",
+      "conv": "thiscall",
+      "args": ["u32", "int", "ignore", "ignore", "ignore", "int", "int", "int", "int"]
+    },
+    "@fn_getrect": {"name": "GetRect", "conv": "thiscall", "args": ["ignore"], "ret": 0},
+    "@fn_show": {"name": "Show", "conv": "thiscall", "args": ["char", "char"]},
+    "@fn_setfont": {"name": "SetFont", "conv": "thiscall", "args": ["u32"]},
+    "@fn_settext": {"name": "SetText", "conv": "thiscall", "args": ["ignore"]}
+  },
+  "cases": [
+    {"name": "create_admin_button_all_flags", "args": []},
+    {"name": "tip_not_found", "args": [],
+     "callees": {"0x10022260": {"name": "StringTable_getString", "conv": "thiscall", "args": ["u32", "ignore"], "ret": "@tip"}}},
+    {"name": "playlast_select_succeeds", "args": [],
+     "callees": {"0x10035ce0": {"name": "SelectPage", "conv": "thiscall", "args": ["u32"], "ret": [1]}}},
+    {"name": "playlast_left_disabled", "args": [],
+     "memory": [{"addr": "@login029select", "offset": "0x194", "u32": "@pl2"}]},
+    {"name": "playlast_null", "args": [],
+     "memory": [{"addr": "@login029select", "offset": "0x194", "u32": 0}]},
+    {"name": "playlast_and_play_null", "args": [],
+     "memory": [{"addr": "@login029select", "offset": "0x194", "u32": 0},
+                {"addr": "@login029select", "offset": "0x190", "u32": 0}]},
+    {"name": "conn_state_minus2", "args": [],
+     "memory": [{"addr": "@conn", "offset": "0x408", "u32": "0xfffffffe"}]},
+    {"name": "conn_state_other", "args": [],
+     "memory": [{"addr": "@conn", "offset": "0x408", "u32": 5}]},
+    {"name": "conn_null", "args": [],
+     "memory": [{"addr": "@mgr", "offset": "0x8", "u32": 0}]},
+    {"name": "order_null", "args": [],
+     "memory": [{"addr": "@login029select", "offset": "0x1ac", "u32": 0}]},
+    {"name": "expansions_all_owned", "args": [],
+     "memory": [{"addr": "@mgr", "offset": "0x2fc", "u32": 7}]},
+    {"name": "expansions_partial", "args": [],
+     "memory": [{"addr": "@mgr", "offset": "0x2fc", "u32": 4}]},
+    {"name": "tick_wraps", "args": [],
+     "callees": {"kernel32.dll!GetTickCount": {"name": "GetTickCount", "conv": "stdcall", "args": [], "ret": "0xfffff000"}}},
+    {"name": "existing_button_admin", "args": [],
+     "memory": [{"addr": "@login029select", "offset": "0x1a4", "u32": "@oldbtn"}]},
+    {"name": "existing_button_not_admin", "args": [],
+     "memory": [{"addr": "@login029select", "offset": "0x1a4", "u32": "@oldbtn"},
+                {"addr": "@mgr", "offset": "0x2dd", "u8": 0}]},
+    {"name": "not_admin_no_button", "args": [],
+     "memory": [{"addr": "@mgr", "offset": "0x2dd", "u8": 0}]},
+    {"name": "exit_null", "args": [],
+     "memory": [{"addr": "@login029select", "offset": "0x184", "u32": 0}]},
+    {"name": "no_disable_no_patch", "args": [],
+     "memory": [{"addr": "@mgr", "offset": "0x310", "u8": 0},
+                {"addr": "@mgr", "offset": "0x318", "u8": 0}]},
+    {"name": "patch_only", "args": [],
+     "memory": [{"addr": "@mgr", "offset": "0x310", "u8": 0}]},
+    {"name": "new_fails", "args": [],
+     "callees": {"0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}}}
+  ],
+  "fuzz": {
+    "seed": 214352,
+    "count": 150,
+    "args": [],
+    "memory": [
+      {"addr": "@login029select", "offset": "0x184", "type": "ptr", "choices": [0, "@exitb"]},
+      {"addr": "@login029select", "offset": "0x190", "type": "ptr", "choices": [0, "@play"]},
+      {"addr": "@login029select", "offset": "0x194", "type": "ptr", "choices": [0, "@pl", "@pl2"]},
+      {"addr": "@login029select", "offset": "0x1a4", "type": "ptr", "choices": [0, "@oldbtn"]},
+      {"addr": "@login029select", "offset": "0x1ac", "type": "ptr", "choices": [0, "@order"]},
+      {"addr": "@mgr", "offset": "0x8", "type": "ptr", "choices": [0, "@conn"]},
+      {"addr": "@conn", "offset": "0x408", "type": "int", "choices": [-3, -2, -1, 0, 1]},
+      {"addr": "@mgr", "offset": "0x2dd", "type": "u8", "choices": [0, 1, 2]},
+      {"addr": "@mgr", "offset": "0x2fc", "type": "u32", "choices": [0, 2, 4, 6, 7, 255]},
+      {"addr": "@mgr", "offset": "0x310", "type": "u8", "choices": [0, 1]},
+      {"addr": "@mgr", "offset": "0x318", "type": "u8", "choices": [0, 1]},
+      {"addr": "0x100d31d0", "type": "u32", "choices": [0, 6, 2046]}
+    ]
+  }
+}

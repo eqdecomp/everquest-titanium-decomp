@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import annotations as ann
+from . import clients
 from . import coverage as cov
 from . import externs, thiscall_stubs
 from .extent import function_extent, seh_seeds, stack_purge
@@ -759,13 +760,15 @@ class Harness:
         self.build_dir = Path(build_dir)
         self.include_dirs = [Path(d) for d in include_dirs]
         self.client = client
+        # the client id a shared-tree source is built for (vc6.build_image): this harness's own image
+        self.image = client.lower() if client and client.lower() in clients.CLIENTS else None
         self.function_starts = frozenset(function_starts)
         self.defines = list(defines)
 
     def rewrite_image(self, name, sources, defines=()):
         dll, mapf = build_dll(name, sources, self.build_dir, include_dirs=self.include_dirs,
                               defines=self.defines + list(defines), vc6=self.vc6, cache_dir=self.cache_dir,
-                              trap_unresolved=self.trap_unresolved)
+                              trap_unresolved=self.trap_unresolved, image=self.image)
         img = load_pe(dll, base=REWRITE_BASE, name=f"{name}.dll")
         read_map(mapf, img)
         return img
@@ -818,7 +821,9 @@ class Harness:
                     raise
                 continue
             aliases[sva] = _int(tgt) if str(tgt).lower().startswith("0x") else tgt
-        ext_marks = externs.scan(srcs) + externs.header_markers(self.include_dirs)
+        # a shared-tree source holds every image's EXTERNAL markers: this harness's image only (vc6.build_dll)
+        ext_client = self.client if any(clients.shared_tree(s) for s in srcs) else None
+        ext_marks = externs.scan(srcs, ext_client) + externs.header_markers(self.include_dirs, ext_client)
         for sva, s in rimg.symbols.items():                 # unaliased DLL symbols: keyed by name
             if sva not in aliases and sva != entry:
                 # EQ_METHOD's generated `jmp va` stubs (thiscall_stubs.py) are calls to the client method,

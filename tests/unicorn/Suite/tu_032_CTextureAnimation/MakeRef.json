@@ -1,0 +1,122 @@
+{
+  "function": "SidlManager032_guess::MakeRef_guess",
+  "original": "0x1005af50",
+  "sources": [
+    "src/Suite/tu_032_CTextureAnimation.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@sidl",
+  "args": [
+    {"name": "ret_slot", "type": "ptr"},
+    {"name": "node_guess", "type": "ptr"}
+  ],
+  "ret": "int",
+  "objects": {
+    "sidl": {"size": "0x268", "fill": "random"},
+    "out": {"size": "0x3c", "fill": "random"},
+    "node": {
+      "size": "0x74",
+      "fill": "random",
+      "init": [{"offset": "0x18", "u32": "@rep1"}]
+    },
+    "tref": {
+      "size": "0x2c",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@rep2"}]
+    },
+    "rep1": {"size": "0x20", "fill": "random", "init": [{"offset": "0x0", "u32": 5}]},
+    "rep2": {"size": "0x20", "fill": "random", "init": [{"offset": "0x0", "u32": 7}]}
+  },
+  "memory": [],
+  "callees": {
+    "0x1005a660": {
+      "name": "FindTemplateRefTen032_guess",
+      "conv": "thiscall",
+      "args": ["ignore", "ptr"],
+      "ret": "@tref",
+      "writes": [{"arg": 0, "offset": 0, "hex": "78563412"}]
+    },
+    "0x10043580": {
+      "name": "CXStr::operator=",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "passthrough": true
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": ["u32"]
+    },
+    "0x1005a050": {
+      "name": "FindTemplateByXmlId2_guess",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": ["0x1111", "0x2222", "0x3333"]
+    },
+    "0x10057ad0": {
+      "name": "TemplateRef032_guess copy ctor",
+      "conv": "thiscall",
+      "args": ["mem:44"],
+      "passthrough": true
+    },
+    "0x10057b60": {
+      "name": "RefOut032_guess dtor",
+      "conv": "thiscall",
+      "args": [],
+      "passthrough": true
+    }
+  },
+  "rewrite_aliases": {"??0TemplateRef032_guess@@QAE@ABU0@@Z": "0x10057ad0"},
+  "cases": [
+    {
+      "name": "typical",
+      "args": ["@out", "@node"]
+    },
+    {
+      "name": "null names",
+      "args": ["@out", "@node"],
+      "memory": [
+        {"addr": "@node", "offset": "0x18", "u32": 0},
+        {"addr": "@tref", "offset": "0x0", "u32": 0}
+      ],
+      "callees": {
+        "0x1005a660": {
+          "name": "FindTemplateRefTen032_guess",
+          "conv": "thiscall",
+          "args": ["ignore", "ptr"],
+          "ret": "@tref"
+        }
+      }
+    },
+    {
+      "name": "key only",
+      "args": ["@out", "@node"],
+      "memory": [
+        {"addr": "@tref", "offset": "0x0", "u32": 0}
+      ]
+    },
+    {
+      "name": "ref only",
+      "args": ["@out", "@node"],
+      "memory": [
+        {"addr": "@node", "offset": "0x18", "u32": 0}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 372560,
+    "count": 100,
+    "args": [
+      {"choices": ["@out"]},
+      {"choices": ["@node"]}
+    ],
+    "memory": [
+      {"addr": "@node", "offset": "0x18", "type": "u32", "choices": [0, "@rep1"]},
+      {"addr": "@tref", "offset": "0x0", "type": "u32", "choices": [0, "@rep2"]},
+      {"addr": "@node", "offset": "0x68", "type": "int"},
+      {"addr": "@node", "offset": "0x6c", "type": "int"},
+      {"addr": "@node", "offset": "0x70", "type": "int"},
+      {"addr": "@tref", "offset": "0x14", "type": "int"}
+    ]
+  }
+}

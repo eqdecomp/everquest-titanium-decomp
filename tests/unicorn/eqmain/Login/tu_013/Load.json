@@ -1,0 +1,296 @@
+{
+  "function": "PtrTable_guess::Load_guess",
+  "original": "0x100222c0",
+  "sources": [
+    "src/eqmain/Login/tu_013.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@ptrtable",
+  "args": [
+    {
+      "name": "filename_guess",
+      "type": "cstr"
+    },
+    {
+      "name": "flags_guess",
+      "type": "u8"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "ptrtable": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@table"},
+        {"offset": "0x4", "u32": 16},
+        {"offset": "0x8", "u32": 0},
+        {"offset": "0xc", "u32": 0}
+      ]
+    },
+    "table": {"size": "0x100", "fill": "zero"},
+    "file": {"size": "0x20", "fill": "zero"},
+    "buf": {"size": "0x1064", "fill": "zero"},
+    "e0": {"size": "0x8", "fill": "zero"},
+    "e1": {"size": "0x8", "fill": "zero"},
+    "e2": {"size": "0x8", "fill": "zero"},
+    "e3": {"size": "0x8", "fill": "zero"},
+    "e4": {"size": "0x8", "fill": "zero"},
+    "e5": {"size": "0x8", "fill": "zero"},
+    "e6": {"size": "0x8", "fill": "zero"},
+    "e7": {"size": "0x8", "fill": "zero"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10098929": {
+      "name": "fopen",
+      "conv": "cdecl",
+      "args": ["cstr", "cstr"],
+      "ret": "@file"
+    },
+    "0x100996e9": {
+      "name": "sprintf",
+      "conv": "cdecl",
+      "args": ["ptr", "cstr"],
+      "varargs": "printf",
+      "ret": 0
+    },
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": ["@buf", "@e0", "@e1", "@e2", "@e3", "@e4", "@e5", "@e6", "@e7"]
+    },
+    "0x1009a305": {
+      "name": "fgets",
+      "conv": "cdecl",
+      "args": ["ptr", "int", "ptr"],
+      "ret": "arg0"
+    },
+    "0x1009a7f0": {
+      "name": "strncmp",
+      "conv": "cdecl",
+      "args": ["cstr", "ptr", "int"],
+      "ret": 0
+    },
+    "0x1009a7b7": {
+      "name": "sscanf",
+      "conv": "cdecl",
+      "args": ["ptr", "cstr", "ignore", "ignore"],
+      "ret": [1, 2],
+      "writes": [
+        {"arg": 2, "offset": 0, "hex": "01000000", "call": 0},
+        {"arg": 2, "offset": 0, "hex": "07000000", "call": 1},
+        {"arg": 3, "offset": 0, "hex": "02000000", "call": 1}
+      ]
+    },
+    "0x100989a1": {
+      "name": "free",
+      "conv": "cdecl",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "0x10021ff0": {
+      "name": "NumberedLine::Read",
+      "conv": "thiscall",
+      "args": ["ptr", "int"],
+      "ret": [0]
+    },
+    "0x10022960": {
+      "name": "IsValidUtf8",
+      "conv": "cdecl",
+      "args": ["ptr"],
+      "ret": [1]
+    },
+    "0x10022160": {
+      "name": "PtrTable::Insert",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "0x100220a0": {
+      "name": "PtrTable::Grow",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {
+    "??3@YAXPAX@Z": "0x100989a1",
+    "_fopen": "0x10098929",
+    "_sprintf": "0x100996e9",
+    "??2@YAPAXI@Z": "0x10098993",
+    "_fgets": "0x1009a305",
+    "_strncmp": "0x1009a7f0",
+    "_sscanf": "0x1009a7b7"
+  },
+  "cases": [
+    {
+      "name": "typical_utf8",
+      "args": ["abc", 1]
+    },
+    {
+      "name": "plain_flags0",
+      "args": ["abc", 0]
+    },
+    {
+      "name": "empty_name",
+      "args": ["", 0]
+    },
+    {
+      "name": "open_fails",
+      "args": ["abc", 0],
+      "callees": {
+        "0x10098929": {"name": "fopen", "conv": "cdecl", "args": ["cstr", "cstr"], "ret": 0}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "bad_magic",
+      "args": ["abc", 0],
+      "callees": {
+        "0x1009a7f0": {"name": "strncmp", "conv": "cdecl", "args": ["cstr", "ptr", "int"], "ret": 1}
+      },
+      "expect": {"ret": 5}
+    },
+    {
+      "name": "bad_count_line",
+      "args": ["abc", 0],
+      "callees": {
+        "0x1009a7b7": {"name": "sscanf", "conv": "cdecl", "args": ["ptr", "cstr", "ignore", "ignore"], "ret": [1, 1]}
+      },
+      "expect": {"ret": 2}
+    },
+    {
+      "name": "zero_items",
+      "args": ["abc", 1],
+      "callees": {
+        "0x1009a7b7": {
+          "name": "sscanf", "conv": "cdecl", "args": ["ptr", "cstr", "ignore", "ignore"], "ret": [1, 2],
+          "writes": [
+            {"arg": 2, "offset": 0, "hex": "01000000", "call": 0},
+            {"arg": 2, "offset": 0, "hex": "07000000", "call": 1},
+            {"arg": 3, "offset": 0, "hex": "00000000", "call": 1}
+          ]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "negative_items",
+      "args": ["abc", 0],
+      "callees": {
+        "0x1009a7b7": {
+          "name": "sscanf", "conv": "cdecl", "args": ["ptr", "cstr", "ignore", "ignore"], "ret": [1, 2],
+          "writes": [
+            {"arg": 2, "offset": 0, "hex": "01000000", "call": 0},
+            {"arg": 2, "offset": 0, "hex": "07000000", "call": 1},
+            {"arg": 3, "offset": 0, "hex": "ffffffff", "call": 1}
+          ]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "one_item_read_fails",
+      "args": ["abc", 0],
+      "callees": {
+        "0x10021ff0": {"name": "NumberedLine::Read", "conv": "thiscall", "args": ["ptr", "int"], "ret": [1]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "read_fails_null_entry",
+      "args": ["abc", 1],
+      "callees": {
+        "0x10021ff0": {"name": "NumberedLine::Read", "conv": "thiscall", "args": ["ptr", "int"], "ret": [1]},
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@buf", 0]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "utf8_invalid",
+      "args": ["abc", 1],
+      "callees": {
+        "0x10022960": {"name": "IsValidUtf8", "conv": "cdecl", "args": ["ptr"], "ret": [0]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "utf8_check_off_insert_flag_on",
+      "args": ["abc", 2],
+      "callees": {
+        "0x10022960": {"name": "IsValidUtf8", "conv": "cdecl", "args": ["ptr"], "ret": [0]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "insert_by_key_two_items",
+      "args": ["abc", 2],
+      "callees": {
+        "0x1009a7b7": {
+          "name": "sscanf", "conv": "cdecl", "args": ["ptr", "cstr", "ignore", "ignore"], "ret": [1, 2],
+          "writes": [
+            {"arg": 2, "offset": 0, "hex": "01000000", "call": 0},
+            {"arg": 2, "offset": 0, "hex": "07000000", "call": 1},
+            {"arg": 3, "offset": 0, "hex": "02000000", "call": 1}
+          ]
+        },
+        "0x10021ff0": {"name": "NumberedLine::Read", "conv": "thiscall", "args": ["ptr", "int"], "ret": [0, 0]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "mixed_three_utf8_on",
+      "args": ["abc", 3],
+      "callees": {
+        "0x1009a7b7": {
+          "name": "sscanf", "conv": "cdecl", "args": ["ptr", "cstr", "ignore", "ignore"], "ret": [1, 2],
+          "writes": [
+            {"arg": 2, "offset": 0, "hex": "01000000", "call": 0},
+            {"arg": 2, "offset": 0, "hex": "07000000", "call": 1},
+            {"arg": 3, "offset": 0, "hex": "03000000", "call": 1}
+          ]
+        },
+        "0x10021ff0": {"name": "NumberedLine::Read", "conv": "thiscall", "args": ["ptr", "int"], "ret": [0, 1, 0]},
+        "0x10022960": {"name": "IsValidUtf8", "conv": "cdecl", "args": ["ptr"], "ret": [1, 0]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "mixed_three_plain",
+      "args": ["abc", 0],
+      "callees": {
+        "0x1009a7b7": {
+          "name": "sscanf", "conv": "cdecl", "args": ["ptr", "cstr", "ignore", "ignore"], "ret": [1, 2],
+          "writes": [
+            {"arg": 2, "offset": 0, "hex": "01000000", "call": 0},
+            {"arg": 2, "offset": 0, "hex": "07000000", "call": 1},
+            {"arg": 3, "offset": 0, "hex": "03000000", "call": 1}
+          ]
+        },
+        "0x10021ff0": {"name": "NumberedLine::Read", "conv": "thiscall", "args": ["ptr", "int"], "ret": [0, 1, 0]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "table_has_three_entries",
+      "args": ["abc", 0],
+      "memory": [
+        {"addr": "@ptrtable", "offset": "0x8", "u32": 3}
+      ],
+      "expect": {"ret": 0}
+    }
+  ],
+  "fuzz": {
+    "seed": 13013,
+    "count": 100,
+    "args": [
+      {"choices": ["", "a", "EQST", "abc/def.txt"]},
+      {"range": [0, 255]}
+    ],
+    "memory": [
+      {"addr": "@ptrtable", "offset": "0x8", "type": "int", "range": [0, 4]}
+    ]
+  }
+}

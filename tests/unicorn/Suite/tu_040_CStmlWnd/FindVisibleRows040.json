@@ -1,0 +1,133 @@
+{
+  "function": "CStmlWnd040_guess::FindVisibleRows040_guess",
+  "original": "0x100640d0",
+  "sources": [
+    "src/Suite/tu_040_CStmlWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@wnd",
+  "args": [
+    {
+      "name": "out_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "_layout": "rows: 12 rows of 0x1C bytes in 3 pages of 4 (shift 2, mask 3); row i: +0x10 = 100+10i, +0x14 = 109+10i. Clip rect top 100, bottom 160. Origin (this+0x10C) shifts every row. Rows wholly above the rect (v < top for every probed row) make the original loop forever, so cases keep a visible or lower row.",
+  "objects": {
+    "wnd": {
+      "size": "0x140",
+      "fill": "random",
+      "init": [
+        {"offset": "0x10C", "u32": 100},
+        {"offset": "0x120", "u32": 12},
+        {"offset": "0x128", "u32": 3},
+        {"offset": "0x12C", "u32": 2},
+        {"offset": "0x130", "u32": "@pages"}
+      ]
+    },
+    "pages": {
+      "size": "0x0C",
+      "fill": "random",
+      "init": [
+        {"offset": "0x00", "u32": "@p0"},
+        {"offset": "0x04", "u32": "@p1"},
+        {"offset": "0x08", "u32": "@p2"}
+      ]
+    },
+    "p0": {
+      "size": "0x70",
+      "fill": "random",
+      "init": [
+        {"offset": "0x10", "u32": 100}, {"offset": "0x14", "u32": 109},
+        {"offset": "0x2C", "u32": 110}, {"offset": "0x30", "u32": 119},
+        {"offset": "0x48", "u32": 120}, {"offset": "0x4C", "u32": 129},
+        {"offset": "0x64", "u32": 130}, {"offset": "0x68", "u32": 139}
+      ]
+    },
+    "p1": {
+      "size": "0x70",
+      "fill": "random",
+      "init": [
+        {"offset": "0x10", "u32": 140}, {"offset": "0x14", "u32": 149},
+        {"offset": "0x2C", "u32": 150}, {"offset": "0x30", "u32": 159},
+        {"offset": "0x48", "u32": 160}, {"offset": "0x4C", "u32": 169},
+        {"offset": "0x64", "u32": 170}, {"offset": "0x68", "u32": 179}
+      ]
+    },
+    "p2": {
+      "size": "0x70",
+      "fill": "random",
+      "init": [
+        {"offset": "0x10", "u32": 180}, {"offset": "0x14", "u32": 189},
+        {"offset": "0x2C", "u32": 190}, {"offset": "0x30", "u32": 199},
+        {"offset": "0x48", "u32": 200}, {"offset": "0x4C", "u32": 209},
+        {"offset": "0x64", "u32": 210}, {"offset": "0x68", "u32": 219}
+      ]
+    },
+    "out": {
+      "size": "0x8",
+      "fill": "random"
+    }
+  },
+  "coverage_ok": {"1006422C-10064236": "loop exit on mid < 0: mid starts at count/2 >= 0 and only becomes mid/2 or mid + (hi-mid)/2 with hi > mid, so it never goes negative"},
+  "memory": [],
+  "callees": {
+    "0x1004d050": {
+      "name": "GetClientClipRect",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": 0,
+      "writes": [
+        {"arg": 0, "offset": 0, "hex": "0000000064000000c8000000a0000000"}
+      ]
+    }
+  },
+  "cases": [
+    {"name": "count 0", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x120", "u32": 0}]},
+    {"name": "count negative", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x120", "u32": "0xFFFFFFFF"}]},
+    {"name": "count 1", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x120", "u32": 1}]},
+    {"name": "top above, scan down to -1", "args": ["@out"]},
+    {"name": "count 3, scan up to the end", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x120", "u32": 3}]},
+    {"name": "origin 200, search up", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x10C", "u32": 200}]},
+    {"name": "origin 201", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x10C", "u32": 201}]},
+    {"name": "origin 150, first equals top", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x10C", "u32": 150}]},
+    {"name": "origin 149, last equals bottom", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x10C", "u32": 149}]},
+    {"name": "origin 151", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x10C", "u32": 151}]},
+    {"name": "all rows below bottom", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x10C", "u32": "0xFFFFFF9C"}]},
+    {"name": "origin 50", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x10C", "u32": 50}]},
+    {"name": "first probe visible, row 5 starts above top (initial mid)", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x10C", "u32": 110},
+                {"addr": "@p1", "offset": "0x2C", "u32": 0}]},
+    {"name": "probe below bottom, row 3 starts above top (halving)", "args": ["@out"],
+     "memory": [{"addr": "@p0", "offset": "0x64", "u32": 0}]},
+    {"name": "one row, v equals top", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x10C", "u32": 109},
+                {"addr": "@wnd", "offset": "0x120", "u32": 1}]},
+    {"name": "origin 51, count 7", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x10C", "u32": 51},
+                {"addr": "@wnd", "offset": "0x120", "u32": 7}]}
+  ],
+  "fuzz": {
+    "seed": 409808,
+    "count": 150,
+    "args": [
+      {"choices": ["@out"]}
+    ],
+    "memory": [
+      {"addr": "@wnd", "offset": "0x10C", "type": "int", "choices": [-100, -30, 0, 9, 10, 40, 49, 50, 51, 60, 100, 109]},
+      {"addr": "@wnd", "offset": "0x120", "type": "int", "choices": [-5, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12]}
+    ]
+  }
+}

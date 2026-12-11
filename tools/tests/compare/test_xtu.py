@@ -49,6 +49,35 @@ def test_undecorated_name_alone_is_not_enough_with_xtu(tmp_path):
     assert C.match_status(result(tmp_path, {"Callee_guess": {CALLEE}}, None)) == "identical"
 
 
+INLINE = "?Callee_guess@@YAXXZ"     # an inline overload the rewrite's object defines itself (a COMDAT copy)
+
+
+def rewrite_calling_own_inline(tmp_path):
+    """`user` calling a function its own object defines (section 2): VC6's copy of a header inline."""
+    syms = [("_user", 0, 1, 0x20, 2), (INLINE, 0, 2, 0x20, 2), (f"_eqd_va_0x{GLOBAL:08X}", 0, 0, 0, 2)]
+    return make_obj(tmp_path / "inl.obj", [(".text", code(b"\0\0\0\0", b"\0\0\0\0"), TEXT,
+                                            [(CALL_OFF, 1, 0x14), (GLOBAL_OFF, 2, 0x06)]),
+                                           (".text", b"\xc3", TEXT, [])], syms)
+
+
+def inline_result(tmp_path, by_name, xtu):
+    ann = SimpleNamespace(va=FN, name="user", line=1)
+    (res,) = context().compare_obj(rewrite_calling_own_inline(tmp_path), Path("inl.cpp"), [ann], by_name, xtu=xtu)
+    return res
+
+
+def test_defined_inline_is_not_keyed_by_another_overloads_annotation(tmp_path):
+    """tu_009 annotates CXStr::CXStr(const char*); a TU whose object defines the inline CXStr() must not key
+    it to that VA by the shared undecorated name (it did only when both TUs ran in one compare: the full sweep)."""
+    wrong = CALLEE + 0x10
+    res = inline_result(tmp_path, {"Callee_guess": {wrong}}, {"?Callee_guess@@YAXPBD@Z": wrong})
+    assert f"F:{wrong:x}" not in "\n".join(res.diff), res.diff
+    # its own decorated name in the map still keys it
+    assert C.match_status(inline_result(tmp_path, {"Callee_guess": {wrong}}, {INLINE: CALLEE})) == "identical"
+    # without a map (permute's scoring) the old undecorated rule still applies
+    assert C.match_status(inline_result(tmp_path, {"Callee_guess": {CALLEE}}, None)) == "identical"
+
+
 def test_annotated_defs_rules(tmp_path):
     """Only external function definitions, an annotated name with one VA, defined once in the object."""
     a = lambda name, va: SimpleNamespace(name=name, va=va)      # noqa: E731

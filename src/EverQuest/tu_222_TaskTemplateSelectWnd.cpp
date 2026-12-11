@@ -113,8 +113,8 @@ struct StatsPane_guess {
     Point_guess pos_20_guess; // 0x20
     char pad_0028[0x3c];
     unsigned int style_64_guess; // 0x64
-    // EXTERNAL: TITANIUM 0x005A2490 StatsPane_guess::GetChild_guess
-    Controller_guess* GetChild_guess(const CXStr& name_guess);
+    // EXTERNAL: TITANIUM 0x005A2490 StatsPane_guess::GetSidlPiece
+    Controller_guess* GetSidlPiece(const CXStr& name_guess);
 };
 
 struct TaskPart_guess {
@@ -1017,7 +1017,7 @@ CTaskTemplateSelectWnd_guess::CTaskTemplateSelectWnd_guess(CXWnd* parent_guess)
     topLayout_guess = (Widget_guess*)sidl_guess->GetChildItem("TaskTemplateTopLayout");
     selectionLayout_guess = (Widget_guess*)sidl_guess->GetChildItem("TaskTemplateSelectListLayout");
     if (statsPane_guess != 0) {
-        controller_guess = statsPane_guess->GetChild_guess("TaskTemplate_StatClassAnim");
+        controller_guess = statsPane_guess->GetSidlPiece("TaskTemplate_StatClassAnim");
         statsPane_guess->style_64_guess &= ~0x800;
         if (controller_guess != 0) {
             controller_guess->timer_guess = new Timer_guess;

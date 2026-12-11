@@ -1,0 +1,78 @@
+{
+  "function": "SidlLoader033_guess::BuildPiece4C_guess",
+  "original": "0x1005b8c0",
+  "sources": [
+    "src/Suite/tu_033_CSidlManager.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loader",
+  "args": [
+    {"name": "ret_guess", "type": "ptr"},
+    {"name": "src_guess", "type": "ptr"}
+  ],
+  "ret": "u32",
+  "objects": {
+    "loader": {"size": "0x10", "fill": "random"},
+    "out": {"size": "0x4c", "fill": "random"},
+    "blk0": {"size": "0x1d0", "fill": "random"},
+    "blk1": {"size": "0x1d0", "fill": "random"},
+    "table": {"size": "0x8", "fill": "zero",
+              "init": [{"offset": "0x0", "u32": "@blk0"}, {"offset": "0x4", "u32": "@blk1"}]},
+    "src": {"size": "0x40", "fill": "random",
+            "init": [{"offset": "0x2c", "u32": 3},
+                     {"offset": "0x34", "u32": 1},
+                     {"offset": "0x38", "u32": 1},
+                     {"offset": "0x3c", "u32": "@table"}]}
+  },
+  "memory": [],
+  "callees": {
+    "0x10074850": {"name": "Piece4C033_guess::Piece4C033_guess(name)", "conv": "thiscall", "args": ["ptr"], "ret": "this"},
+    "0x10059010": {"name": "SidlLoader033_guess::FindNameEntry_guess", "conv": "thiscall", "args": ["ptr"],
+                   "ret": [0, 4096, 0]},
+    "0x10074b10": {"name": "Piece4C033_guess::AddFrame_guess", "conv": "thiscall", "args": ["int", "u32", "u32"], "ret": 0},
+    "0x10057a30": {"name": "CopyPair033_guess", "conv": "cdecl", "args": ["ignore", "ptr"], "ret": "arg0",
+                   "writes": [
+                     {"arg": 0, "offset": 0, "call": 0, "hex": "1100000012000000"},
+                     {"arg": 0, "offset": 0, "call": 1, "hex": "2100000023000000"},
+                     {"arg": 0, "offset": 0, "call": 2, "hex": "3500000037000000"},
+                     {"arg": 0, "offset": 0, "call": 3, "hex": "4100000043000000"},
+                     {"arg": 0, "offset": 0, "call": 4, "hex": "5300000059000000"},
+                     {"arg": 0, "offset": 0, "call": 5, "hex": "6100000067000000"},
+                     {"arg": 0, "offset": 0, "call": 6, "hex": "710000007b000000"},
+                     {"arg": 0, "offset": 0, "call": 7, "hex": "8300000085000000"},
+                     {"arg": 0, "offset": 0, "call": 8, "hex": "9700000099000000"}
+                   ]},
+    "0x10074c00": {"name": "Piece4C033_guess::AddFrame2_guess", "conv": "thiscall",
+                   "args": ["ptr", "mem:16", "int", "u32", "u32"], "ret": 0},
+    "0x100745a0": {"name": "Piece4C033_guess::SetCurCell_guess", "conv": "thiscall", "args": ["int"], "ret": 0},
+    "0x1005a9e0": {"name": "Piece4C033_guess::Piece4C033_guess(copy)", "conv": "thiscall", "args": ["mem:76"], "ret": "this"},
+    "0x10074900": {"name": "Piece4C033_guess::~Piece4C033_guess", "conv": "thiscall", "args": [], "ret": 0}
+  },
+  "cases": [
+    {"name": "three frames, middle found", "args": ["@out", "@src"]},
+    {"name": "empty list", "args": ["@out", "@src"],
+     "memory": [{"addr": "@src", "offset": "0x2c", "u32": 0}]},
+    {"name": "negative count", "args": ["@out", "@src"],
+     "memory": [{"addr": "@src", "offset": "0x2c", "u32": "0xffffffff"}]},
+    {"name": "one frame", "args": ["@out", "@src"],
+     "memory": [{"addr": "@src", "offset": "0x2c", "u32": 1}]},
+    {"name": "all found", "args": ["@out", "@src"],
+     "callees": {"0x10059010": {"name": "SidlLoader033_guess::FindNameEntry_guess", "conv": "thiscall", "args": ["ptr"],
+                                "ret": [8192, 12288, 16384]}}},
+    {"name": "flags and strides", "args": ["@out", "@src"],
+     "memory": [{"addr": "@src", "offset": "0x20", "hex": "0a0b0c0d"},
+                {"addr": "@src", "offset": "0x24", "u32": 17},
+                {"addr": "@src", "offset": "0x28", "u32": 29}]}
+  ],
+  "fuzz": {
+    "seed": 374976,
+    "count": 100,
+    "args": [{"choices": ["@out"]}, {"choices": ["@src"]}],
+    "memory": [
+      {"addr": "@src", "offset": "0x2c", "type": "int", "choices": [-1, 0, 1, 2, 3]},
+      {"addr": "@src", "offset": "0x20", "type": "int", "range": [-2147483648, 2147483647]},
+      {"addr": "@src", "offset": "0x24", "type": "int", "range": [-1000, 1000]},
+      {"addr": "@src", "offset": "0x28", "type": "int", "range": [-1000, 1000]}
+    ]
+  }
+}

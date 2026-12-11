@@ -1,0 +1,57 @@
+{
+  "function": "Utf8ToUtf16_guess",
+  "original": "0x10042e20",
+  "sources": [
+    "src/SoeLib/tu_009_CXStr.cpp"
+  ],
+  "conv": "cdecl",
+  "args": [
+    {"name": "src_guess", "type": "ptr"},
+    {"name": "dst_guess", "type": "ptr"},
+    {"name": "len_guess", "type": "int"}
+  ],
+  "ret": "int",
+  "objects": {
+    "src": {"size": "0x40", "fill": "zero"},
+    "dst": {"size": "0x60", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {},
+  "_survivors": "L371: a_guess < 0 vs <= 0 is equivalent; a_guess == 0 already returned on the line above",
+  "cases": [
+    {"name": "src null", "args": [0, "@dst", 10], "expect": {"ret": -2}},
+    {"name": "dst null", "args": ["@src", 0, 10], "expect": {"ret": -2}},
+    {"name": "len zero", "args": ["@src", "@dst", 0], "expect": {"ret": -2}},
+    {"name": "len negative", "args": ["@src", "@dst", -1], "expect": {"ret": -2}},
+    {"name": "empty len 1", "args": ["@src", "@dst", 1], "expect": {"ret": -1}},
+    {"name": "empty len 2", "args": ["@src", "@dst", 2], "expect": {"ret": 0}},
+    {"name": "ascii fits", "memory": [{"addr": "@src", "hex": "61627f00"}], "args": ["@src", "@dst", 10], "expect": {"ret": 3}},
+    {"name": "ascii head full", "memory": [{"addr": "@src", "hex": "61626300"}], "args": ["@src", "@dst", 3], "expect": {"ret": -1}},
+    {"name": "ascii nul past end", "memory": [{"addr": "@src", "hex": "61626300"}], "args": ["@src", "@dst", 4], "expect": {"ret": -1}},
+    {"name": "ascii exact", "memory": [{"addr": "@src", "hex": "61626300"}], "args": ["@src", "@dst", 5], "expect": {"ret": 3}},
+    {"name": "lone continuation", "memory": [{"addr": "@src", "hex": "80bf4100"}], "args": ["@src", "@dst", 10], "expect": {"ret": 3}},
+    {"name": "two byte ok", "memory": [{"addr": "@src", "hex": "c3a9dfbf00"}], "args": ["@src", "@dst", 10], "expect": {"ret": 2}},
+    {"name": "two byte overlong lead", "memory": [{"addr": "@src", "hex": "c0804100"}], "args": ["@src", "@dst", 10]},
+    {"name": "two byte bad cont", "memory": [{"addr": "@src", "hex": "c341c3c000"}], "args": ["@src", "@dst", 10]},
+    {"name": "three byte ok", "memory": [{"addr": "@src", "hex": "e282acefbfbde0a08000"}], "args": ["@src", "@dst", 10], "expect": {"ret": 3}},
+    {"name": "three byte overlong", "memory": [{"addr": "@src", "hex": "e080804100"}], "args": ["@src", "@dst", 10]},
+    {"name": "three byte low bits only", "memory": [{"addr": "@src", "hex": "e0c0804100"}], "args": ["@src", "@dst", 10]},
+    {"name": "three byte bad c1", "memory": [{"addr": "@src", "hex": "e241e2c1808000"}], "args": ["@src", "@dst", 10]},
+    {"name": "three byte bad c2", "memory": [{"addr": "@src", "hex": "e28241e282c000"}], "args": ["@src", "@dst", 10]},
+    {"name": "four byte lead", "memory": [{"addr": "@src", "hex": "f041f8ff00"}], "args": ["@src", "@dst", 10]},
+    {"name": "multi byte fills buffer", "memory": [{"addr": "@src", "hex": "e282ace282ace282ac00"}], "args": ["@src", "@dst", 2], "expect": {"ret": -1}}
+  ],
+  "fuzz": {
+    "seed": 273952,
+    "count": 200,
+    "args": [
+      {"choices": ["@src"]},
+      {"choices": ["@dst"]},
+      {"range": [-1, 24]}
+    ],
+    "memory": [
+      {"addr": "@src", "type": "u8", "count": 20,
+       "choices": [0, 1, 65, 127, 128, 160, 130, 172, 191, 192, 193, 195, 223, 224, 226, 239, 240, 248, 255, 64]}
+    ]
+  }
+}

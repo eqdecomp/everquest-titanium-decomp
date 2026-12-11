@@ -1,0 +1,94 @@
+{
+  "function": "CXWndManager_guess::AddWndToList_guess",
+  "original": "0x10055ab0",
+  "sources": [
+    "src/Suite/tu_024_CXWndManager.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@mgr",
+  "args": [
+    {
+      "name": "wnd_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "mgr": {
+      "size": "0x150",
+      "fill": "random",
+      "init": [
+        {"offset": "0x4", "u32": 4},
+        {"offset": "0x8", "u32": "@arr"}
+      ]
+    },
+    "arr": {
+      "size": "0x40",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@w0"},
+        {"offset": "0x4", "u32": "@w1"},
+        {"offset": "0x8", "u32": "@w2"},
+        {"offset": "0xc", "u32": "@w3"}
+      ]
+    },
+    "w0": {"size": "0x100", "fill": "random", "init": [{"offset": "0xc0", "u32": 10}]},
+    "w1": {"size": "0x100", "fill": "random", "init": [{"offset": "0xc0", "u32": 20}]},
+    "w2": {"size": "0x100", "fill": "random", "init": [{"offset": "0xc0", "u32": 30}]},
+    "w3": {"size": "0x100", "fill": "random", "init": [{"offset": "0xc0", "u32": 40}]},
+    "wnd": {"size": "0x100", "fill": "random", "init": [{"offset": "0xc0", "u32": 25}]}
+  },
+  "memory": [],
+  "callees": {
+    "0x10058d60": {
+      "name": "Reserve28",
+      "conv": "thiscall",
+      "args": ["int"]
+    },
+    "0x10054930": {
+      "name": "CheckInvalidateLastFoundWnd",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x100554c0": {
+      "name": "Insert",
+      "conv": "thiscall",
+      "args": ["int", "mem:4"]
+    },
+    "0x10003550": {
+      "name": "Fail",
+      "conv": "thiscall",
+      "args": [],
+      "noreturn": true
+    }
+  },
+  "cases": [
+    {"name": "insert middle", "args": ["@wnd"]},
+    {"name": "insert front", "args": ["@wnd"], "memory": [{"addr": "@wnd", "offset": "0xc0", "u32": 5}]},
+    {"name": "equal order goes after", "args": ["@wnd"], "memory": [{"addr": "@wnd", "offset": "0xc0", "u32": 20}]},
+    {"name": "one below", "args": ["@wnd"], "memory": [{"addr": "@wnd", "offset": "0xc0", "u32": 19}]},
+    {"name": "last below", "args": ["@wnd"], "memory": [{"addr": "@wnd", "offset": "0xc0", "u32": 39}]},
+    {"name": "append equal last", "args": ["@wnd"], "memory": [{"addr": "@wnd", "offset": "0xc0", "u32": 40}]},
+    {"name": "append big", "args": ["@wnd"], "memory": [{"addr": "@wnd", "offset": "0xc0", "u32": 1000}]},
+    {"name": "negative order front", "args": ["@wnd"], "memory": [{"addr": "@wnd", "offset": "0xc0", "u32": "0xfffffff0"}]},
+    {"name": "empty list append", "args": ["@wnd"], "memory": [{"addr": "@mgr", "offset": "0x4", "u32": 0}]},
+    {"name": "one item append", "args": ["@wnd"], "memory": [{"addr": "@mgr", "offset": "0x4", "u32": 1}]},
+    {"name": "negative count", "args": ["@wnd"], "memory": [{"addr": "@mgr", "offset": "0x4", "u32": "0xffffffff"}]},
+    {"name": "empty list no items", "args": ["@wnd"], "memory": [{"addr": "@mgr", "offset": "0x4", "u32": 0}, {"addr": "@mgr", "offset": "0x8", "u32": 0}]},
+    {"name": "null items fails", "args": ["@wnd"], "memory": [{"addr": "@mgr", "offset": "0x8", "u32": 0}]}
+  ],
+  "fuzz": {
+    "seed": 350896,
+    "count": 120,
+    "args": [
+      {"choices": ["@wnd"]}
+    ],
+    "memory": [
+      {"addr": "@mgr", "offset": "0x4", "type": "int", "range": [-2, 4]},
+      {"addr": "@mgr", "offset": "0x8", "type": "ptr", "choices": ["@arr", "@arr", "@arr", 0]},
+      {"addr": "@wnd", "offset": "0xc0", "type": "int", "range": [-5, 50]},
+      {"addr": "@w0", "offset": "0xc0", "type": "int", "range": [0, 50]},
+      {"addr": "@w2", "offset": "0xc0", "type": "int", "range": [0, 50]}
+    ]
+  }
+}

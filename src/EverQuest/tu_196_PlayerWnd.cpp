@@ -294,8 +294,8 @@ struct CPlayerWndView_guess : SidlBase_guess
     // EXTERNAL: TITANIUM 0x005A1890 CPlayerWndView_guess::RefreshSettingAlt_guess
     void RefreshSettingAlt_guess();
     void CreateContextMenu_guess();
-    // EXTERNAL: TITANIUM 0x005A2490 CPlayerWndView_guess::GetChildAnimation_guess
-    Controller_guess* GetChildAnimation_guess(const CXStr& name);
+    // EXTERNAL: TITANIUM 0x005A2490 CPlayerWndView_guess::GetSidlPiece
+    Controller_guess* GetSidlPiece(const CXStr& name);
     void LoadIniInfo_guess();
     void StoreIniInfo_guess();
     // EXTERNAL: TITANIUM 0x0059DD30 CPlayerWndView_guess::IsActive_guess
@@ -495,7 +495,7 @@ CPlayerWndView_guess::CPlayerWndView_guess(CXWnd* parent)
         flag_018_guess = 0;
         ((CSidlScreenWnd*)this)->CreateChildrenFromSidl();
         petHp_guess = ((CSidlScreenWnd*)this)->GetChildItem("PetHP");
-        controller = GetChildAnimation_guess("A_AttackIndicatorAnim");
+        controller = GetSidlPiece("A_AttackIndicatorAnim");
         petDisplay_0178_guess = 1;
         CreateContextMenu_guess();
         ResetAttackIndicator_guess();

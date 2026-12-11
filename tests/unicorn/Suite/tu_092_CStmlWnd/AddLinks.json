@@ -1,0 +1,189 @@
+{
+  "function": "PairTable092_guess::AddLinks_guess",
+  "original": "0x1008cc00",
+  "sources": [
+    "src/Suite/tu_092_CStmlWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@tbl",
+  "args": [
+    {
+      "name": "list_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "tbl": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0c", "u32": 1},
+        {"offset": "0x10", "u32": 1},
+        {"offset": "0x14", "u32": "@dir"}
+      ]
+    },
+    "dir": {
+      "size": "0x8",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@rows"},
+        {"offset": "0x4", "u32": "@rows+0x80"}
+      ]
+    },
+    "rows": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        {"offset": "0x3c", "u8": 1},
+        {"offset": "0x7c", "u8": 0},
+        {"offset": "0xbc", "u8": 128},
+        {"offset": "0xfc", "u8": 1}
+      ]
+    },
+    "blk": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "blk2": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "out": {
+      "size": "0x1c",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 0},
+        {"offset": "0x8", "u32": 15},
+        {"offset": "0xc", "u32": 4},
+        {"offset": "0x10", "u32": "@oblocks"},
+        {"offset": "0x18", "u8": 1}
+      ]
+    },
+    "oblocks": {
+      "size": "0x8",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@obuf0"},
+        {"offset": "0x4", "u32": "@obuf1"}
+      ]
+    },
+    "obuf0": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "obuf1": {
+      "size": "0x40",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10039150": {
+      "name": "Count_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 4
+    },
+    "0x1008c700": {
+      "name": "Find_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": ["@blk", "@blk2", "@blk", "@blk2"]
+    },
+    "0x1008c930": {
+      "name": "LinkCount_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": [2, 3, 1, 4]
+    },
+    "0x1008c6b0": {
+      "name": "LinkFlag_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": [0, 1, 0, 0, 1, 0, 256, 0, 1, 0]
+    },
+    "0x10089790": {
+      "name": "Grow_guess",
+      "conv": "thiscall",
+      "args": ["int"]
+    }
+  },
+  "cases": [
+    {
+      "name": "typical_all_rows",
+      "args": ["@out"]
+    },
+    {
+      "name": "count_zero",
+      "args": ["@out"],
+      "callees": {"0x10039150": {"name": "Count_guess", "conv": "thiscall", "args": [], "ret": 0}}
+    },
+    {
+      "name": "count_negative",
+      "args": ["@out"],
+      "callees": {"0x10039150": {"name": "Count_guess", "conv": "thiscall", "args": [], "ret": -1}}
+    },
+    {
+      "name": "count_one_flag_off",
+      "args": ["@out"],
+      "memory": [{"addr": "@rows", "offset": "0x3c", "u8": 0}],
+      "callees": {"0x10039150": {"name": "Count_guess", "conv": "thiscall", "args": [], "ret": 1}}
+    },
+    {
+      "name": "count_two_second_flag",
+      "args": ["@out"],
+      "memory": [{"addr": "@rows", "offset": "0x3c", "u8": 0}, {"addr": "@rows", "offset": "0x7c", "u8": 1}],
+      "callees": {"0x10039150": {"name": "Count_guess", "conv": "thiscall", "args": [], "ret": 2}}
+    },
+    {
+      "name": "find_null",
+      "args": ["@out"],
+      "callees": {"0x1008c700": {"name": "Find_guess", "conv": "thiscall", "args": ["int"], "ret": [0, "@blk", 0, "@blk2"]}}
+    },
+    {
+      "name": "no_links",
+      "args": ["@out"],
+      "callees": {"0x1008c930": {"name": "LinkCount_guess", "conv": "thiscall", "args": ["int"], "ret": [0, -3, 1, 0]}}
+    },
+    {
+      "name": "out_count_negative",
+      "args": ["@out"],
+      "memory": [{"addr": "@out", "offset": "0x0", "u32": -1}]
+    },
+    {
+      "name": "out_count_three",
+      "args": ["@out"],
+      "memory": [{"addr": "@out", "offset": "0x0", "u32": 3}]
+    },
+    {
+      "name": "not_growable",
+      "args": ["@out"],
+      "memory": [{"addr": "@out", "offset": "0x18", "u8": 0}]
+    },
+    {
+      "name": "mask_shift_other",
+      "args": ["@out"],
+      "memory": [
+        {"addr": "@tbl", "offset": "0xc", "u32": 0},
+        {"addr": "@tbl", "offset": "0x10", "u32": 0},
+        {"addr": "@out", "offset": "0x8", "u32": 3},
+        {"addr": "@out", "offset": "0xc", "u32": 2},
+        {"addr": "@out", "offset": "0x0", "u32": 2}
+      ],
+      "callees": {"0x10039150": {"name": "Count_guess", "conv": "thiscall", "args": [], "ret": 2}}
+    }
+  ],
+  "fuzz": {
+    "seed": 576512,
+    "count": 120,
+    "args": [
+      {"choices": ["@out"]}
+    ],
+    "memory": [
+      {"addr": "@rows", "offset": "0x3c", "type": "u8", "choices": [0, 1, 255], "count": 4, "stride": 64},
+      {"addr": "@out", "offset": "0x0", "type": "int", "choices": [-2, -1, 0, 1, 2, 5]},
+      {"addr": "@out", "offset": "0x18", "type": "u8", "choices": [0, 1, 1]}
+    ]
+  }
+}

@@ -396,8 +396,8 @@ struct GuildMgmtWnd_guess : GuildMgmtBase_guess {
     void LoadPersonalNotes_guess();
     // EXTERNAL: TITANIUM 0x005A3100 GuildMgmtWnd_guess::FUN_005a3100_guess
     void FUN_005a3100_guess();
-    // EXTERNAL: TITANIUM 0x005A1EF0 GuildMgmtWnd_guess::FUN_005a1ef0_guess
-    void FUN_005a1ef0_guess(int list, const char* name);
+    // EXTERNAL: TITANIUM 0x005A1EF0 GuildMgmtWnd_guess::LoadIniListWnd
+    void LoadIniListWnd(int list, const char* name);
     // EXTERNAL: TITANIUM 0x005A1FE0 GuildMgmtWnd_guess::StoreIniListWnd_guess
     void StoreIniListWnd_guess(int list, const char* name);
 
@@ -982,13 +982,13 @@ void GuildMgmtWnd_guess::LoadSettings_guess() {
                        value, 0xff, 1);
     showOffline_1c5 = (value[0] == '1' || value[0] == 't' || value[0] == 'T');
     if (membersList_16c != 0) {
-        FUN_005a1ef0_guess(membersList_16c, "MembersList");
+        LoadIniListWnd(membersList_16c, "MembersList");
     }
     if (notesList_194 != 0) {
-        FUN_005a1ef0_guess(notesList_194, "NotesList");
+        LoadIniListWnd(notesList_194, "NotesList");
     }
     if (tributeList_1a8 != 0) {
-        FUN_005a1ef0_guess(tributeList_1a8, "TributeList");
+        LoadIniListWnd(tributeList_1a8, "TributeList");
     }
 }
 

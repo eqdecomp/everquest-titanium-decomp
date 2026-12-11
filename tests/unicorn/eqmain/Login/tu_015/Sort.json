@@ -1,0 +1,221 @@
+{
+  "function": "NameSorter_guess::Sort_guess",
+  "original": "0x100285b0",
+  "sources": [
+    "src/eqmain/Login/tu_015.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@namesorter",
+  "args": [
+    {"name": "table_guess", "type": "ptr"},
+    {"name": "outA_guess", "type": "ptr"},
+    {"name": "outB_guess", "type": "ptr"},
+    {"name": "outC_guess", "type": "ptr"}
+  ],
+  "ret": "void",
+  "objects": {
+    "namesorter": {"size": "0x10", "fill": "random"},
+    "mgr": {"size": "0x400", "fill": "random"},
+    "table": {
+      "size": "0x8",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@bk"},
+        {"offset": "0x4", "u32": 4}
+      ]
+    },
+    "bk": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@e1"},
+        {"offset": "0x4", "u32": "@e3"},
+        {"offset": "0xc", "u32": "@e4"}
+      ]
+    },
+    "e1": {"size": "0x10", "fill": "zero", "init": [
+      {"offset": "0x0", "u32": "@r1"}, {"offset": "0x4", "u32": 11}, {"offset": "0x8", "u32": 0}, {"offset": "0xc", "u32": "@e2"}]},
+    "e2": {"size": "0x10", "fill": "zero", "init": [
+      {"offset": "0x0", "u32": "@r2"}, {"offset": "0x4", "u32": 22}, {"offset": "0x8", "u32": 4}]},
+    "e3": {"size": "0x10", "fill": "zero", "init": [
+      {"offset": "0x0", "u32": "@r3"}, {"offset": "0x4", "u32": 33}, {"offset": "0x8", "u32": 5}]},
+    "e4": {"size": "0x10", "fill": "zero", "init": [
+      {"offset": "0x0", "u32": "@r4"}, {"offset": "0x4", "u32": 44}, {"offset": "0x8", "u32": 7}, {"offset": "0xc", "u32": "@e5"}]},
+    "e5": {"size": "0x10", "fill": "zero", "init": [
+      {"offset": "0x0", "u32": "@r5"}, {"offset": "0x4", "u32": 55}, {"offset": "0x8", "u32": 3}]},
+    "r1": {"size": "0x10", "fill": "zero", "init": [{"offset": "0x0", "u32": 1}]},
+    "r2": {"size": "0x10", "fill": "zero", "init": [{"offset": "0x0", "u32": 2}]},
+    "r3": {"size": "0x10", "fill": "zero", "init": [{"offset": "0x0", "u32": 3}]},
+    "r4": {"size": "0x10", "fill": "zero", "init": [{"offset": "0x0", "u32": 4}]},
+    "r5": {"size": "0x10", "fill": "zero", "init": [{"offset": "0x0", "u32": "0xffffffff"}]},
+    "outa": {"size": "0x18", "fill": "zero"},
+    "outb": {"size": "0x18", "fill": "zero"},
+    "outc": {"size": "0x18", "fill": "zero"},
+    "nd1": {"size": "0xc", "fill": "random"},
+    "nd2": {"size": "0xc", "fill": "random"},
+    "nd3": {"size": "0xc", "fill": "random"},
+    "nd4": {"size": "0xc", "fill": "random"},
+    "nd5": {"size": "0xc", "fill": "random"},
+    "nd6": {"size": "0xc", "fill": "random"},
+    "nd7": {"size": "0xc", "fill": "random"},
+    "nd8": {"size": "0xc", "fill": "random"},
+    "nd9": {"size": "0xc", "fill": "random"},
+    "nd10": {"size": "0xc", "fill": "random"},
+    "nd11": {"size": "0xc", "fill": "random"},
+    "nd12": {"size": "0xc", "fill": "random"}
+  },
+  "memory": [
+    {"addr": "0x100F108C", "u32": "@mgr"}
+  ],
+  "callees": {
+    "0x10031de0": {
+      "name": "NameTable_First",
+      "conv": "thiscall",
+      "args": [],
+      "passthrough": true
+    },
+    "0x1000bec0": {
+      "name": "LoginManager_Get",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": [2, 0, 1, 2, 5, 0, 1, 1, 1, 0, 2, 7, 0]
+    },
+    "0x10019a90": {
+      "name": "EntryList_Add",
+      "conv": "thiscall",
+      "args": ["mem:4"],
+      "passthrough": true
+    },
+    "0x100450d0": {
+      "name": "CXStr_Compare",
+      "conv": "thiscall",
+      "args": ["ptr", "int"],
+      "ret": [1, -1, 0, 1, -1, 1, 0, -1]
+    },
+    "0x10016f90": {
+      "name": "EntryList_Remove",
+      "conv": "thiscall",
+      "args": ["mem:4"],
+      "passthrough": true
+    },
+    "0x1000c820": {
+      "name": "EntryList_dtor",
+      "conv": "thiscall",
+      "args": [],
+      "passthrough": true
+    },
+    "kernel32.dll!HeapAlloc": {
+      "name": "HeapAlloc",
+      "conv": "stdcall",
+      "args": ["u32", "u32", "u32"],
+      "ret": ["@nd1", "@nd2", "@nd3", "@nd4", "@nd5", "@nd6", "@nd7", "@nd8", "@nd9", "@nd10", "@nd11", "@nd12"]
+    },
+    "kernel32.dll!HeapFree": {
+      "name": "HeapFree",
+      "conv": "stdcall",
+      "args": ["u32", "u32", "u32"],
+      "ret": 1
+    }
+  },
+  "coverage_ok": {
+    "1002878F-10028795": "group A: count>0 with a null head; the real Add/Remove (passthrough) never produce it, and it would spin the while loop forever",
+    "10028799-100287AF": "group A: Next with a null cursor; the walk stops when Next returns null, so the cursor is never null when Next runs",
+    "1002884A-10028850": "group B: count>0 with a null head; unreachable with the real list code, and an endless loop",
+    "10028854-1002886A": "group B: Next with a null cursor; unreachable, the walk ends on the first null node",
+    "1002890A-10028910": "group C: count>0 with a null head; unreachable with the real list code, and an endless loop",
+    "10028914-1002892A": "group C: Next with a null cursor; unreachable, the walk ends on the first null node"
+  },
+  "rewrite_inline": [
+    "?Next_guess@NameTable_guess@@QAEPAUNameEntry_guess@@PAU2@@Z",
+    "?Next_guess@EntryList_guess@@QAEPAUEntryNode_guess@@XZ",
+    "?First_guess@EntryList_guess@@QAEPAUEntryNode_guess@@XZ",
+    "??0EntryList_guess@@QAE@XZ"
+  ],
+  "cases": [
+    {"name": "null_table", "args": [0, "@outa", "@outb", "@outc"]},
+    {"name": "null_outA", "args": ["@table", 0, "@outb", "@outc"]},
+    {"name": "null_outB", "args": ["@table", "@outa", 0, "@outc"]},
+    {"name": "null_outC", "args": ["@table", "@outa", "@outb", 0]},
+    {
+      "name": "empty_table",
+      "args": ["@table", "@outa", "@outb", "@outc"],
+      "memory": [
+        {"addr": "@bk", "offset": "0x0", "u32": 0},
+        {"addr": "@bk", "offset": "0x4", "u32": 0},
+        {"addr": "@bk", "offset": "0xc", "u32": 0}
+      ]
+    },
+    {
+      "name": "five_mixed",
+      "args": ["@table", "@outa", "@outb", "@outc"]
+    },
+    {
+      "name": "one_in_last_bucket_null_name",
+      "args": ["@table", "@outa", "@outb", "@outc"],
+      "memory": [
+        {"addr": "@bk", "offset": "0x0", "u32": 0},
+        {"addr": "@bk", "offset": "0x4", "u32": 0},
+        {"addr": "@e4", "offset": "0xc", "u32": 0},
+        {"addr": "@e4", "offset": "0x0", "u32": 0}
+      ],
+      "callees": {
+        "0x1000bec0": {"name": "LoginManager_Get", "conv": "thiscall", "args": ["u32"], "ret": [2]}
+      }
+    },
+    {
+      "name": "all_status_one",
+      "args": ["@table", "@outa", "@outb", "@outc"],
+      "callees": {
+        "0x1000bec0": {"name": "LoginManager_Get", "conv": "thiscall", "args": ["u32"], "ret": [0, 1]},
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [1, 0, -1, 1, 1, 0, 2, -1, 1, 0]}
+      }
+    },
+    {
+      "name": "all_status_other",
+      "args": ["@table", "@outa", "@outb", "@outc"],
+      "callees": {
+        "0x1000bec0": {"name": "LoginManager_Get", "conv": "thiscall", "args": ["u32"], "ret": [3]},
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [-1, 1, 0, 1, -2, 1, 1, 0, -1, 1]}
+      }
+    },
+    {
+      "name": "all_status_two",
+      "args": ["@table", "@outa", "@outb", "@outc"],
+      "callees": {
+        "0x1000bec0": {"name": "LoginManager_Get", "conv": "thiscall", "args": ["u32"], "ret": [2]},
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [0, 1, 1, -1, 1, 0, -1, 1, 1, 1]}
+      }
+    },
+    {
+      "name": "names_null",
+      "args": ["@table", "@outa", "@outb", "@outc"],
+      "memory": [
+        {"addr": "@e1", "offset": "0x0", "u32": 0},
+        {"addr": "@e3", "offset": "0x0", "u32": 0},
+        {"addr": "@e5", "offset": "0x0", "u32": 0}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 165296,
+    "count": 120,
+    "args": [
+      {"choices": ["@table"]},
+      {"choices": ["@outa"]},
+      {"choices": ["@outb"]},
+      {"choices": ["@outc"]}
+    ],
+    "memory": [
+      {"addr": "@bk", "offset": "0x0", "type": "ptr", "choices": [0, "@e1"]},
+      {"addr": "@bk", "offset": "0x4", "type": "ptr", "choices": [0, "@e3"]},
+      {"addr": "@bk", "offset": "0xc", "type": "ptr", "choices": [0, "@e4"]},
+      {"addr": "@e1", "offset": "0xc", "type": "ptr", "choices": [0, "@e2"]},
+      {"addr": "@e4", "offset": "0xc", "type": "ptr", "choices": [0, "@e5"]},
+      {"addr": "@e1", "offset": "0x0", "type": "ptr", "choices": [0, "@r1"]},
+      {"addr": "@e2", "offset": "0x0", "type": "ptr", "choices": [0, "@r2"]},
+      {"addr": "@e3", "offset": "0x0", "type": "ptr", "choices": [0, "@r3"]},
+      {"addr": "@e4", "offset": "0x0", "type": "ptr", "choices": [0, "@r4"]},
+      {"addr": "@e5", "offset": "0x0", "type": "ptr", "choices": [0, "@r5"]}
+    ]
+  }
+}

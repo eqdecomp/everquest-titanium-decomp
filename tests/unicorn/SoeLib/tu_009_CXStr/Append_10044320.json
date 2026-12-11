@@ -1,0 +1,328 @@
+{
+  "function": "CXStrConcat_guess::Append_guess",
+  "original": "0x10044320",
+  "sources": [
+    "src/SoeLib/tu_009_CXStr.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "0x100d8000",
+  "args": [
+    {
+      "name": "x_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "memory": [
+    {"addr": "0x100d8000", "size": 16, "fill": "zero"},
+    {"addr": "0x100d8010", "size": 16, "fill": "zero"},
+    {"addr": "0x100d8100", "size": 256, "fill": "zero"},
+    {"addr": "0x100d8200", "size": 256, "fill": "zero"},
+    {"addr": "0x100d8300", "size": 256, "fill": "zero"},
+    {"addr": "0x100d8000", "offset": 0, "u32": "0x100d8100"},
+    {"addr": "0x100d8010", "offset": 0, "u32": "0x100d8200"},
+    {"addr": "0x100d8100", "offset": 0, "u32": 1},
+    {"addr": "0x100d8100", "offset": 4, "u32": 128},
+    {"addr": "0x100d8100", "offset": 8, "u32": 3},
+    {"addr": "0x100d8100", "offset": 12, "u32": 0},
+    {"addr": "0x100d8100", "offset": 20, "cstr": "abc"},
+    {"addr": "0x100d8200", "offset": 0, "u32": 1},
+    {"addr": "0x100d8200", "offset": 4, "u32": 128},
+    {"addr": "0x100d8200", "offset": 8, "u32": 3},
+    {"addr": "0x100d8200", "offset": 12, "u32": 0},
+    {"addr": "0x100d8200", "offset": 20, "cstr": "def"},
+    {"addr": "0x100d8300", "offset": 0, "u32": 1},
+    {"addr": "0x100d8300", "offset": 4, "u32": 128},
+    {"addr": "0x100d8300", "offset": 8, "u32": 5},
+    {"addr": "0x100d8300", "offset": 12, "u32": 0},
+    {"addr": "0x100d8300", "offset": 20, "cstr": "ABCDE"}
+  ],
+  "callees": {
+    "0x10042ac0": {
+      "name": "CXStr::GetEncoding",
+      "conv": "thiscall",
+      "args": [],
+      "passthrough": true
+    },
+    "0x10043060": {
+      "name": "CXStr::AllocRep",
+      "conv": "thiscall",
+      "args": ["int", "int"],
+      "ret": "keep"
+    },
+    "0x1009b140": {
+      "name": "_memmove",
+      "conv": "cdecl",
+      "args": ["ptr", "ptr", "u32"],
+      "passthrough": true
+    },
+    "0x10001010": {
+      "name": "CXStr::CXStr(copy)",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "passthrough": true
+    },
+    "0x100438e0": {
+      "name": "CXStr::SetEncoding",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": "keep"
+    },
+    "0x10019380": {
+      "name": "CXStr::~CXStr",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "keep"
+    }
+  },
+  "rewrite_aliases": {
+    "_memmove": "0x1009b140"
+  },
+  "coverage_ok": {
+    "10044489-1004448B": "this->Ptr was checked non-null when this encoding was read and no call before this length read can change it; the ternary's null arm is dead",
+    "10044498-1004449A": "tmp.Ptr is the copy of x.Ptr, which is non-null (x length was checked non-zero); the ternary's null arm is dead"
+  },
+  "cases": [
+    {
+      "name": "x rep null",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8010", "offset": 0, "u32": 0}
+      ]
+    },
+    {
+      "name": "x length zero",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8200", "offset": 8, "u32": 0},
+        {"addr": "0x100d8200", "offset": 20, "cstr": ""}
+      ]
+    },
+    {
+      "name": "equal ascii narrow",
+      "args": ["0x100d8010"]
+    },
+    {
+      "name": "equal ascii narrow this length zero",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8100", "offset": 8, "u32": 0},
+        {"addr": "0x100d8100", "offset": 20, "cstr": ""}
+      ]
+    },
+    {
+      "name": "equal ascii narrow this length 8",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8100", "offset": 8, "u32": 8},
+        {"addr": "0x100d8100", "offset": 20, "cstr": "abcdefgh"}
+      ]
+    },
+    {
+      "name": "equal ascii alloc changes rep",
+      "args": ["0x100d8010"],
+      "callees": {
+        "0x10043060": {
+          "name": "CXStr::AllocRep",
+          "conv": "thiscall",
+          "args": ["int", "int"],
+          "ret": "keep",
+          "writes": [{"addr": "0x100d8000", "offset": 0, "hex": "00830d10"}]
+        }
+      }
+    },
+    {
+      "name": "equal wide",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8100", "offset": 8, "u32": 2},
+        {"addr": "0x100d8100", "offset": 12, "u32": 1},
+        {"addr": "0x100d8100", "offset": 20, "u16": 97},
+        {"addr": "0x100d8100", "offset": 22, "u16": 98},
+        {"addr": "0x100d8100", "offset": 24, "u16": 0},
+        {"addr": "0x100d8200", "offset": 8, "u32": 2},
+        {"addr": "0x100d8200", "offset": 12, "u32": 1},
+        {"addr": "0x100d8200", "offset": 20, "u16": 99},
+        {"addr": "0x100d8200", "offset": 22, "u16": 100},
+        {"addr": "0x100d8200", "offset": 24, "u16": 0}
+      ]
+    },
+    {
+      "name": "equal wide this length zero",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8100", "offset": 8, "u32": 0},
+        {"addr": "0x100d8100", "offset": 12, "u32": 1},
+        {"addr": "0x100d8100", "offset": 20, "u16": 0},
+        {"addr": "0x100d8200", "offset": 8, "u32": 2},
+        {"addr": "0x100d8200", "offset": 12, "u32": 1},
+        {"addr": "0x100d8200", "offset": 20, "u16": 99},
+        {"addr": "0x100d8200", "offset": 22, "u16": 100},
+        {"addr": "0x100d8200", "offset": 24, "u16": 0}
+      ]
+    },
+    {
+      "name": "equal encoding 2 returns",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8100", "offset": 12, "u32": 2},
+        {"addr": "0x100d8200", "offset": 12, "u32": 2}
+      ]
+    },
+    {
+      "name": "equal this rep null",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8000", "offset": 0, "u32": 0}
+      ]
+    },
+    {
+      "name": "this ascii x wide",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8200", "offset": 8, "u32": 2},
+        {"addr": "0x100d8200", "offset": 12, "u32": 1},
+        {"addr": "0x100d8200", "offset": 20, "u16": 99},
+        {"addr": "0x100d8200", "offset": 22, "u16": 100},
+        {"addr": "0x100d8200", "offset": 24, "u16": 0}
+      ]
+    },
+    {
+      "name": "this ascii x wide this rep null",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8000", "offset": 0, "u32": 0},
+        {"addr": "0x100d8200", "offset": 8, "u32": 2},
+        {"addr": "0x100d8200", "offset": 12, "u32": 1},
+        {"addr": "0x100d8200", "offset": 20, "u16": 99},
+        {"addr": "0x100d8200", "offset": 22, "u16": 100},
+        {"addr": "0x100d8200", "offset": 24, "u16": 0}
+      ]
+    },
+    {
+      "name": "this ascii x encoding 2 returns",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8200", "offset": 12, "u32": 2}
+      ]
+    },
+    {
+      "name": "this encoding 2 returns",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8100", "offset": 12, "u32": 2}
+      ]
+    },
+    {
+      "name": "this wide x ascii mixed",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8100", "offset": 8, "u32": 2},
+        {"addr": "0x100d8100", "offset": 12, "u32": 1},
+        {"addr": "0x100d8100", "offset": 20, "u16": 97},
+        {"addr": "0x100d8100", "offset": 22, "u16": 98},
+        {"addr": "0x100d8100", "offset": 24, "u16": 0}
+      ]
+    },
+    {
+      "name": "this wide length zero x ascii mixed",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8100", "offset": 8, "u32": 0},
+        {"addr": "0x100d8100", "offset": 12, "u32": 1},
+        {"addr": "0x100d8100", "offset": 20, "u16": 0}
+      ]
+    },
+    {
+      "name": "this wide x ascii x length 8 mixed",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8100", "offset": 8, "u32": 2},
+        {"addr": "0x100d8100", "offset": 12, "u32": 1},
+        {"addr": "0x100d8100", "offset": 20, "u16": 97},
+        {"addr": "0x100d8100", "offset": 22, "u16": 98},
+        {"addr": "0x100d8100", "offset": 24, "u16": 0},
+        {"addr": "0x100d8200", "offset": 8, "u32": 8},
+        {"addr": "0x100d8200", "offset": 20, "cstr": "ABCDEFGH"}
+      ]
+    },
+    {
+      "name": "this wide x ascii alloc changes rep",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8100", "offset": 8, "u32": 2},
+        {"addr": "0x100d8100", "offset": 12, "u32": 1},
+        {"addr": "0x100d8100", "offset": 20, "u16": 97},
+        {"addr": "0x100d8100", "offset": 22, "u16": 98},
+        {"addr": "0x100d8100", "offset": 24, "u16": 0},
+        {"addr": "0x100d8300", "offset": 8, "u32": 4},
+        {"addr": "0x100d8300", "offset": 12, "u32": 1},
+        {"addr": "0x100d8300", "offset": 20, "u16": 87},
+        {"addr": "0x100d8300", "offset": 22, "u16": 88},
+        {"addr": "0x100d8300", "offset": 24, "u16": 89},
+        {"addr": "0x100d8300", "offset": 26, "u16": 90},
+        {"addr": "0x100d8300", "offset": 28, "u16": 0}
+      ],
+      "callees": {
+        "0x10043060": {
+          "name": "CXStr::AllocRep",
+          "conv": "thiscall",
+          "args": ["int", "int"],
+          "ret": "keep",
+          "writes": [{"addr": "0x100d8000", "offset": 0, "hex": "00830d10"}]
+        }
+      }
+    },
+    {
+      "name": "this wide x ascii this rep null after alloc",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8100", "offset": 8, "u32": 2},
+        {"addr": "0x100d8100", "offset": 12, "u32": 1},
+        {"addr": "0x100d8100", "offset": 20, "u16": 97},
+        {"addr": "0x100d8100", "offset": 22, "u16": 98},
+        {"addr": "0x100d8100", "offset": 24, "u16": 0}
+      ],
+      "callees": {
+        "0x10043060": {
+          "name": "CXStr::AllocRep",
+          "conv": "thiscall",
+          "args": ["int", "int"],
+          "ret": "keep",
+          "writes": [{"addr": "0x100d8000", "offset": 0, "hex": "00000000"}]
+        }
+      }
+    },
+    {
+      "name": "this wide x encoding 2 returns",
+      "args": ["0x100d8010"],
+      "memory": [
+        {"addr": "0x100d8100", "offset": 8, "u32": 2},
+        {"addr": "0x100d8100", "offset": 12, "u32": 1},
+        {"addr": "0x100d8100", "offset": 20, "u16": 97},
+        {"addr": "0x100d8100", "offset": 22, "u16": 98},
+        {"addr": "0x100d8100", "offset": 24, "u16": 0},
+        {"addr": "0x100d8200", "offset": 12, "u32": 2}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 10044320,
+    "count": 200,
+    "args": [
+      {"choices": ["0x100d8010"]}
+    ],
+    "memory": [
+      {"addr": "0x100d8000", "offset": 0, "type": "ptr", "choices": ["0x100d8100", 0]},
+      {"addr": "0x100d8010", "offset": 0, "type": "ptr", "choices": ["0x100d8200", 0]},
+      {"addr": "0x100d8100", "offset": 8, "type": "u32", "range": [0, 8]},
+      {"addr": "0x100d8100", "offset": 12, "type": "u32", "choices": [0, 1, 2]},
+      {"addr": "0x100d8100", "offset": 20, "type": "u8", "count": 8,
+       "choices": [0, 0, 0, 1, 65, 97, 98, 99, 127, 128, 255]},
+      {"addr": "0x100d8200", "offset": 8, "type": "u32", "range": [0, 8]},
+      {"addr": "0x100d8200", "offset": 12, "type": "u32", "choices": [0, 1, 2]},
+      {"addr": "0x100d8200", "offset": 20, "type": "u8", "count": 8,
+       "choices": [0, 0, 0, 1, 65, 97, 98, 99, 127, 128, 255]}
+    ]
+  }
+}

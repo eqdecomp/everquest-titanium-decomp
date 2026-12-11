@@ -1,0 +1,277 @@
+{
+  "function": "LoginWebOrderWnd_guess::OpenWebOrder_guess",
+  "original": "0x100364b0",
+  "sources": [
+    "src/eqmain/Login/tu_033.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@order",
+  "args": [
+    {
+      "name": "unused_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "order": {
+      "size": "0x160",
+      "fill": "zero"
+    },
+    "client": {
+      "size": "0x320",
+      "fill": "random"
+    },
+    "event": {
+      "size": "0x4",
+      "fill": "zero"
+    },
+    "mgr": {
+      "size": "0x4",
+      "fill": "zero"
+    }
+  },
+  "memory": [
+    {
+      "addr": "0x100f108c",
+      "u32": "@client"
+    },
+    {
+      "addr": "0x100f1084",
+      "u32": "@event"
+    },
+    {
+      "addr": "0x100f1090",
+      "u32": "@mgr"
+    },
+    {
+      "addr": "0x100bba18",
+      "cstr": "action"
+    }
+  ],
+  "rewrite_aliases": {
+    "_sprintf": "0x100996e9",
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "callees": {
+    "0x100996e9": {
+      "name": "sprintf",
+      "conv": "cdecl",
+      "args": [
+        "ignore",
+        "cstr"
+      ],
+      "varargs": "printf",
+      "ret": 0
+    },
+    "0x1001bb30": {
+      "name": "GetText",
+      "conv": "thiscall",
+      "args": [
+        "cstr",
+        "ignore",
+        "cstr",
+        "bool"
+      ],
+      "ret": "0x100bd600"
+    },
+    "0x100433c0": {
+      "name": "CXStr_ctor",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": "keep"
+    },
+    "0x1000aaf0": {
+      "name": "SetWebLink",
+      "conv": "thiscall",
+      "args": [
+        "u32"
+      ],
+      "ret": 0
+    },
+    "0x10036140": {
+      "name": "SetViewedWebOrder",
+      "conv": "thiscall",
+      "args": [
+        "int",
+        "int"
+      ],
+      "ret": 0
+    },
+    "0x10012750": {
+      "name": "RequestValue15",
+      "conv": "thiscall",
+      "args": [
+        "int",
+        "int",
+        "int"
+      ],
+      "ret": 0
+    },
+    "0x10014a10": {
+      "name": "Detach",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x10014600": {
+      "name": "Request",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "int",
+        "int",
+        "u32",
+        "u32",
+        "int"
+      ],
+      "ret": 0
+    },
+    "0x100432c0": {
+      "name": "FreeRep",
+      "conv": "thiscall",
+      "args": [
+        "u32"
+      ],
+      "ret": 0
+    },
+    "0x10099772": {
+      "name": "__security_check_cookie",
+      "conv": "fastcall",
+      "args": [
+        "u32"
+      ],
+      "ret": "keep"
+    }
+  },
+  "cases": [
+    {
+      "name": "field_zero",
+      "args": [
+        1
+      ],
+      "memory": [
+        {
+          "addr": "@client",
+          "offset": "0x31c",
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "name": "field_one",
+      "args": [
+        0
+      ],
+      "memory": [
+        {
+          "addr": "@client",
+          "offset": "0x31c",
+          "u32": 1
+        }
+      ]
+    },
+    {
+      "name": "field_max",
+      "args": [
+        1
+      ],
+      "memory": [
+        {
+          "addr": "@client",
+          "offset": "0x31c",
+          "u32": 2147483647
+        }
+      ]
+    },
+    {
+      "name": "field_negative",
+      "args": [
+        0
+      ],
+      "memory": [
+        {
+          "addr": "@client",
+          "offset": "0x31c",
+          "u32": 4294967295
+        }
+      ]
+    },
+    {
+      "name": "null_this",
+      "this": "0x0",
+      "args": [
+        1
+      ],
+      "memory": [
+        {
+          "addr": "@client",
+          "offset": "0x31c",
+          "u32": 5
+        }
+      ]
+    },
+    {
+      "name": "url_nonnull",
+      "args": [
+        1
+      ],
+      "memory": [
+        {
+          "addr": "@client",
+          "offset": "0x31c",
+          "u32": 7
+        }
+      ],
+      "callees": {
+        "0x100996e9": {
+          "name": "sprintf",
+          "conv": "cdecl",
+          "args": [
+            "ignore",
+            "cstr"
+          ],
+          "varargs": "printf",
+          "ret": 0,
+          "writes": [
+            {
+              "arg": 0,
+              "offset": -12,
+              "hex": "00d60b10"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 340033,
+    "count": 120,
+    "args": [
+      {
+        "choices": [
+          0,
+          1
+        ]
+      }
+    ],
+    "memory": [
+      {
+        "addr": "@client",
+        "offset": "0x31c",
+        "type": "u32",
+        "choices": [
+          0,
+          1,
+          2,
+          100,
+          2147483647,
+          4294967295
+        ]
+      }
+    ]
+  }
+}

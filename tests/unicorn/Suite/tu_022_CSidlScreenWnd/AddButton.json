@@ -1,0 +1,244 @@
+{
+  "function": "SuiteGroupHost22_guess::AddButton_guess",
+  "original": "0x10053ba0",
+  "sources": [
+    "src/Suite/tu_022_CSidlScreenWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@host",
+  "args": [
+    {
+      "name": "name_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "button_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "host": {
+      "size": "0x140",
+      "fill": "zero",
+      "init": [{"offset": "0x12c", "u32": "@grouparr"}]
+    },
+    "grouparr": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [{"offset": 0, "u32": "@grp0"}, {"offset": 4, "u32": "@grp1"}]
+    },
+    "grp0": {
+      "size": "0x1c",
+      "fill": "zero",
+      "init": [{"offset": 12, "u32": "@btns0"}]
+    },
+    "grp1": {
+      "size": "0x1c",
+      "fill": "zero",
+      "init": [{"offset": 12, "u32": "@btns1"}]
+    },
+    "btns0": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "btns1": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "newgroup": {
+      "size": "0x1c",
+      "fill": "zero",
+      "init": [{"offset": 12, "u32": "@btnsn"}]
+    },
+    "btnsn": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "name": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [{"offset": 0, "u32": "@rep"}]
+    },
+    "rep": {
+      "size": "0x20",
+      "fill": "zero"
+    },
+    "button": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [{"offset": 0, "u32": "@vtbl"}]
+    },
+    "vtbl": {
+      "size": "0x120",
+      "fill": "zero",
+      "init": [{"offset": "0x118", "u32": "@hookfn"}]
+    },
+    "hookfn": {
+      "size": "0x10",
+      "fill": "zero"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x100520c0": {
+      "name": "GetText",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "00100000"}]
+    },
+    "0x10043d60": {
+      "name": "Match",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": [0]
+    },
+    "0x100432c0": {
+      "name": "FreeRep",
+      "conv": "thiscall",
+      "args": ["u32"]
+    },
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": "@newgroup"
+    },
+    "0x10053820": {
+      "name": "SuiteGroup22_ctor",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": "this"
+    },
+    "0x10058d60": {
+      "name": "Reserve",
+      "conv": "thiscall",
+      "args": ["int"]
+    },
+    "0x1006a970": {
+      "name": "SetCheck",
+      "conv": "thiscall",
+      "args": ["bool"]
+    },
+    "0x10003550": {
+      "name": "Fail",
+      "conv": "thiscall",
+      "args": [],
+      "noreturn": true
+    },
+    "0x10052a10": {
+      "name": "Select",
+      "conv": "thiscall",
+      "args": ["ptr"]
+    },
+    "@hookfn": {
+      "name": "Hook118",
+      "conv": "thiscall",
+      "args": ["ptr"]
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993"
+  },
+  "cases": [
+    {
+      "name": "empty list",
+      "args": ["@name", "@button"]
+    },
+    {
+      "name": "count negative",
+      "args": ["@name", "@button"],
+      "memory": [{"addr": "@host", "offset": "0x128", "u32": 4294967295}]
+    },
+    {
+      "name": "one group found",
+      "args": ["@name", "@button"],
+      "memory": [{"addr": "@host", "offset": "0x128", "u32": 1}],
+      "callees": {"0x10043d60": {"name": "Match", "conv": "thiscall", "args": ["ptr"], "ret": [1]}}
+    },
+    {
+      "name": "second group found",
+      "args": ["@name", "@button"],
+      "memory": [{"addr": "@host", "offset": "0x128", "u32": 2}],
+      "callees": {"0x10043d60": {"name": "Match", "conv": "thiscall", "args": ["ptr"], "ret": [0, 1]}}
+    },
+    {
+      "name": "no group matches",
+      "args": ["@name", "@button"],
+      "memory": [{"addr": "@host", "offset": "0x128", "u32": 2}],
+      "callees": {"0x10043d60": {"name": "Match", "conv": "thiscall", "args": ["ptr"], "ret": [0, 0]}}
+    },
+    {
+      "name": "found, buttons data null",
+      "args": ["@name", "@button"],
+      "memory": [
+        {"addr": "@host", "offset": "0x128", "u32": 1},
+        {"addr": "@grp0", "offset": 12, "u32": 0}
+      ],
+      "callees": {"0x10043d60": {"name": "Match", "conv": "thiscall", "args": ["ptr"], "ret": [1]}}
+    },
+    {
+      "name": "found, buttons count negative",
+      "args": ["@name", "@button"],
+      "memory": [
+        {"addr": "@host", "offset": "0x128", "u32": 1},
+        {"addr": "@grp0", "offset": 8, "u32": 4294967295}
+      ],
+      "callees": {"0x10043d60": {"name": "Match", "conv": "thiscall", "args": ["ptr"], "ret": [1]}}
+    },
+    {
+      "name": "groups data null",
+      "args": ["@name", "@button"],
+      "memory": [
+        {"addr": "@host", "offset": "0x128", "u32": 1},
+        {"addr": "@host", "offset": "0x12c", "u32": 0}
+      ]
+    },
+    {
+      "name": "name rep null",
+      "args": ["@name", "@button"],
+      "memory": [{"addr": "@name", "offset": 0, "u32": 0}]
+    },
+    {
+      "name": "text rep null",
+      "args": ["@name", "@button"],
+      "memory": [{"addr": "@host", "offset": "0x128", "u32": 1}],
+      "callees": {
+        "0x10043d60": {"name": "Match", "conv": "thiscall", "args": ["ptr"], "ret": [1]},
+        "0x100520c0": {"name": "GetText", "conv": "thiscall", "args": ["ignore"], "ret": "arg0", "writes": [{"arg": 0, "offset": 0, "hex": "00000000"}]}
+      }
+    },
+    {
+      "name": "new group data null",
+      "args": ["@name", "@button"],
+      "memory": [{"addr": "@newgroup", "offset": 12, "u32": 0}]
+    },
+    {
+      "name": "new group count negative",
+      "args": ["@name", "@button"],
+      "memory": [{"addr": "@newgroup", "offset": 8, "u32": 4294967295}]
+    },
+    {
+      "name": "groups push data null",
+      "args": ["@name", "@button"],
+      "memory": [{"addr": "@host", "offset": "0x12c", "u32": 0}]
+    }
+  ],
+  "fuzz": {
+    "seed": 342944,
+    "count": 100,
+    "args": [
+      {
+        "choices": ["@name"]
+      },
+      {
+        "choices": ["@button"]
+      }
+    ],
+    "memory": [
+      {"addr": "@host", "offset": "0x128", "type": "int", "choices": [-1, 0, 1, 2]},
+      {"addr": "@grp0", "offset": 8, "type": "int", "choices": [-1, 0, 1]}
+    ]
+  }
+}

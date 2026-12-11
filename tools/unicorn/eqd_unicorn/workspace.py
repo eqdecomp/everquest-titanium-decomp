@@ -49,6 +49,19 @@ class Workspace:
                 return Path(self.cfg["toolchain"][k])
         return Path(DEFAULT_VC6)
 
+    def sdk_includes(self, client: str | None = None) -> list:
+        """Include/ folders of the client's SDKs (clients.py `sdks`, [toolchain] keys). A configured SDK that is
+        missing on disk is an error, not a silent fall back to the toolchain's older header of the same name."""
+        out = []
+        for key in (_clients.get(client).sdks if client else ()):
+            if not self.cfg.has_option("toolchain", key):
+                raise FileNotFoundError(f"paths.local.ini [toolchain] {key} is not set (needed by {client})")
+            inc = Path(self.cfg["toolchain"][key]) / "Include"
+            if not inc.is_dir():
+                raise FileNotFoundError(f"{inc} not found ([toolchain] {key}, needed by {client})")
+            out.append(inc)
+        return out
+
     def vc6(self, client: str | None = None) -> Path:
         """Backward-compatible name for toolchain()."""
         return self.toolchain(client)

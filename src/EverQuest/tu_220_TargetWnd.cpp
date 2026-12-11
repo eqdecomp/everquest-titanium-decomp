@@ -1,7 +1,7 @@
 // CFLAGS: /O1 /GS /GX /Gy /MT /GR-
 // Estimated object 220: a hint from compare/tumap.py.
 // CTargetWnd (screen "TargetWindow", vtable 0x65D6C0): the target's HP labels and the target box
-// animation, tinted by how the target cons. CTargetWndView_guess is CTargetWnd; g_905d04_guess is pinstTarget,
+// animation, tinted by how the target cons. CTargetWndView_guess is CTargetWnd; pinstTarget is pinstTarget,
 // g_classifier_guess pCharData and g_info_guess (0x9917E4) CChatManager.
 #include "titanium/types.h"
 
@@ -120,8 +120,8 @@ struct CTargetWndView_guess : TargetBase_guess {
     CTargetWndView_guess(CXWnd* parent);
     void Reset();
     void OnProcessFrame_guess();
-    // EXTERNAL: TITANIUM 0x005A2490 CTargetWndView_guess::FindHolder_guess
-    Holder_guess* FindHolder_guess(const CXStr& name);
+    // EXTERNAL: TITANIUM 0x005A2490 CTargetWndView_guess::GetSidlPiece
+    Holder_guess* GetSidlPiece(const CXStr& name);
     // EXTERNAL: TITANIUM 0x005A0E50 CTargetWndView_guess::OnProcessFrame
     void OnProcessFrame();
     // EXTERNAL: TITANIUM 0x0059D6C0 CTargetWndView_guess::GetClientClipRect
@@ -192,7 +192,7 @@ char __cdecl Check_guess();
 int __cdecl GetConColor_guess(int);
 
 #define g_classifier_guess EQ_GLOBAL(EQ_CharacterView_guess*, 0x00905D00)
-#define g_905d04_guess EQ_GLOBAL(int, 0x00905D04)
+#define pinstTarget EQ_GLOBAL(int, 0x00905D04)
 
 // CTargetWnd constructor: binds HPLabel, HPPercLabel and the A_TargetBoxStaticAnim piece, then resets.
 // FUNCTION: TITANIUM 0x0055BA0F
@@ -208,7 +208,7 @@ CTargetWndView_guess::CTargetWndView_guess(CXWnd* parent) : TargetBase_guess(par
         ((CSidlScreenWnd*)this)->CreateChildrenFromSidl();
         hpPercLabel_0160_guess = (Interface_guess*)((CSidlScreenWnd*)this)->GetChildItem("HPPercLabel");
         hpLabel_015c_guess = (Interface_guess*)((CSidlScreenWnd*)this)->GetChildItem("HPLabel");
-        holder164 = FindHolder_guess("A_TargetBoxStaticAnim");
+        holder164 = GetSidlPiece("A_TargetBoxStaticAnim");
         Reset();
     }
 }
@@ -238,15 +238,15 @@ void CTargetWndView_guess::Reset() {
 // recomputes the tint, then the base CXWnd::OnProcessFrame.
 // FUNCTION: TITANIUM 0x0055B8DF
 void CTargetWndView_guess::OnProcessFrame_guess() {
-    if (Check_guess() && lastTarget_0168_guess != g_905d04_guess) {
+    if (Check_guess() && lastTarget_0168_guess != pinstTarget) {
         if (hpLabel_015c_guess != 0) {
-            hpLabel_015c_guess->Slot48(g_905d04_guess != 0, 1);
+            hpLabel_015c_guess->Slot48(pinstTarget != 0, 1);
         }
         if (hpPercLabel_0160_guess != 0) {
-            hpPercLabel_0160_guess->Slot48(g_905d04_guess != 0, 1);
+            hpPercLabel_0160_guess->Slot48(pinstTarget != 0, 1);
         }
-        if (g_classifier_guess != 0 && g_905d04_guess != 0) {
-            int kind = g_classifier_guess->Classify(g_905d04_guess);
+        if (g_classifier_guess != 0 && pinstTarget != 0) {
+            int kind = g_classifier_guess->Classify(pinstTarget);
             // 0x4BC20B probably rates the target against the player (con level); kind 6 means no tint. The
             // kind maps through 0x491E30 to a colour index for CChatManager::GetRGBAFromIndex.
             if (kind != 6) {
@@ -255,7 +255,7 @@ void CTargetWndView_guess::OnProcessFrame_guess() {
                 tintColor_016c_guess = 0;
             }
         }
-        lastTarget_0168_guess = g_905d04_guess;
+        lastTarget_0168_guess = pinstTarget;
     }
     return OnProcessFrame();
 }
@@ -265,7 +265,7 @@ void CTargetWndView_guess::OnProcessFrame_guess() {
 // FUNCTION: TITANIUM 0x0055B98C
 // @early-stop: unknown, diff ndiff=6
 int CTargetWndView_guess::Draw_guess() {
-    if (g_905d04_guess != 0 && holder164 != 0 && holder164->timer != 0) {
+    if (pinstTarget != 0 && holder164 != 0 && holder164->timer != 0) {
         Timer_guess* timer = holder164->timer;
         Rect_guess view;
         Rect_guess rect;

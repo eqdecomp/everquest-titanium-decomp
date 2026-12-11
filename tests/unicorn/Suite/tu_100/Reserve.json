@@ -1,0 +1,341 @@
+{
+  "function": "SuiteSlotArray_guess::Reserve_guess",
+  "original": "0x10094f00",
+  "sources": [
+    "src/Suite/tu_100.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@slots",
+  "args": [
+    {
+      "name": "n_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "slots": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 2},
+        {"offset": "0x4", "u32": "@oldblock+4"},
+        {"offset": "0x8", "u32": 2},
+        {"offset": "0xc", "u8": 1}
+      ]
+    },
+    "oldblock": {
+      "size": "0x404",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 4}
+      ]
+    },
+    "newblock": {
+      "size": "0x800",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": [
+        "u32"
+      ],
+      "ret": "@newblock"
+    },
+    "0x10099845": {
+      "name": "`eh_vector_constructor_iterator'",
+      "conv": "stdcall",
+      "args": [
+        "ptr",
+        "u32",
+        "u32",
+        "ignore",
+        "ignore"
+      ],
+      "ret": 0
+    },
+    "0x10043580": {
+      "name": "CXStr::operator=",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ],
+      "ret": "this"
+    },
+    "0x10098a04": {
+      "name": "`eh_vector_destructor_iterator'",
+      "conv": "stdcall",
+      "args": [
+        "ptr",
+        "u32",
+        "u32",
+        "ignore"
+      ],
+      "ret": 0
+    },
+    "0x100989a1": {
+      "name": "_free",
+      "conv": "cdecl",
+      "args": [
+        "ptr"
+      ],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993",
+    "??3@YAXPAX@Z": "0x100989a1",
+    "??_V@YAXPAX@Z": "0x100989a1",
+    "??4CXStr@@QAEAAU0@ABU0@@Z": "0x10043580",
+    "??_L@YGXPAXIHP6EX0@Z1@Z": "0x10099845",
+    "??_M@YGXPAXIHP6EX0@Z@Z": "0x10098a04"
+  },
+  "cases": [
+    {
+      "name": "n_zero",
+      "args": [0],
+      "memory": [
+        {"addr": "@slots", "offset": "0x0", "u32": 2},
+        {"addr": "@slots", "offset": "0x4", "u32": "@oldblock+4"},
+        {"addr": "@slots", "offset": "0x8", "u32": 2},
+        {"addr": "@slots", "offset": "0xc", "u8": 1},
+        {"addr": "@oldblock", "offset": "0x0", "u32": 4}
+      ]
+    },
+    {
+      "name": "fits_equal_capacity",
+      "args": [2],
+      "memory": [
+        {"addr": "@slots", "offset": "0x0", "u32": 2},
+        {"addr": "@slots", "offset": "0x4", "u32": "@oldblock+4"},
+        {"addr": "@slots", "offset": "0x8", "u32": 2},
+        {"addr": "@slots", "offset": "0xc", "u8": 1},
+        {"addr": "@oldblock", "offset": "0x0", "u32": 4}
+      ]
+    },
+    {
+      "name": "fits_below_capacity",
+      "args": [1],
+      "memory": [
+        {"addr": "@slots", "offset": "0x0", "u32": 2},
+        {"addr": "@slots", "offset": "0x4", "u32": "@oldblock+4"},
+        {"addr": "@slots", "offset": "0x8", "u32": 5},
+        {"addr": "@slots", "offset": "0xc", "u8": 1},
+        {"addr": "@oldblock", "offset": "0x0", "u32": 4}
+      ]
+    },
+    {
+      "name": "grow_copy_two",
+      "args": [4],
+      "memory": [
+        {"addr": "@slots", "offset": "0x0", "u32": 2},
+        {"addr": "@slots", "offset": "0x4", "u32": "@oldblock+4"},
+        {"addr": "@slots", "offset": "0x8", "u32": 3},
+        {"addr": "@slots", "offset": "0xc", "u8": 1},
+        {"addr": "@oldblock", "offset": "0x0", "u32": 4}
+      ]
+    },
+    {
+      "name": "grow_copy_one",
+      "args": [2],
+      "memory": [
+        {"addr": "@slots", "offset": "0x0", "u32": 1},
+        {"addr": "@slots", "offset": "0x4", "u32": "@oldblock+4"},
+        {"addr": "@slots", "offset": "0x8", "u32": 0},
+        {"addr": "@slots", "offset": "0xc", "u8": 1},
+        {"addr": "@oldblock", "offset": "0x0", "u32": 1}
+      ]
+    },
+    {
+      "name": "grow_copy_ten",
+      "args": [1],
+      "memory": [
+        {"addr": "@slots", "offset": "0x0", "u32": 10},
+        {"addr": "@slots", "offset": "0x4", "u32": "@oldblock+4"},
+        {"addr": "@slots", "offset": "0x8", "u32": 0},
+        {"addr": "@slots", "offset": "0xc", "u8": 0},
+        {"addr": "@oldblock", "offset": "0x0", "u32": 10}
+      ]
+    },
+    {
+      "name": "grow_no_copy_zero_count",
+      "args": [3],
+      "memory": [
+        {"addr": "@slots", "offset": "0x0", "u32": 0},
+        {"addr": "@slots", "offset": "0x4", "u32": "@oldblock+4"},
+        {"addr": "@slots", "offset": "0x8", "u32": 0},
+        {"addr": "@slots", "offset": "0xc", "u8": 0},
+        {"addr": "@oldblock", "offset": "0x0", "u32": 0}
+      ]
+    },
+    {
+      "name": "grow_no_copy_negative_count",
+      "args": [3],
+      "memory": [
+        {"addr": "@slots", "offset": "0x0", "u32": -1},
+        {"addr": "@slots", "offset": "0x4", "u32": "@oldblock+4"},
+        {"addr": "@slots", "offset": "0x8", "u32": 0},
+        {"addr": "@slots", "offset": "0xc", "u8": 0},
+        {"addr": "@oldblock", "offset": "0x0", "u32": 2}
+      ]
+    },
+    {
+      "name": "grow_data_null",
+      "args": [3],
+      "memory": [
+        {"addr": "@slots", "offset": "0x0", "u32": 5},
+        {"addr": "@slots", "offset": "0x4", "u32": 0},
+        {"addr": "@slots", "offset": "0x8", "u32": 0},
+        {"addr": "@slots", "offset": "0xc", "u8": 1},
+        {"addr": "@oldblock", "offset": "0x0", "u32": 4}
+      ]
+    },
+    {
+      "name": "alloc_fail_with_old",
+      "args": [5],
+      "memory": [
+        {"addr": "@slots", "offset": "0x0", "u32": 2},
+        {"addr": "@slots", "offset": "0x4", "u32": "@oldblock+4"},
+        {"addr": "@slots", "offset": "0x8", "u32": 1},
+        {"addr": "@slots", "offset": "0xc", "u8": 1},
+        {"addr": "@oldblock", "offset": "0x0", "u32": 3}
+      ],
+      "callees": {
+        "0x10098993": {
+          "name": "operator_new",
+          "conv": "cdecl",
+          "args": ["u32"],
+          "ret": 0
+        }
+      }
+    },
+    {
+      "name": "alloc_fail_no_copy",
+      "args": [5],
+      "memory": [
+        {"addr": "@slots", "offset": "0x0", "u32": 0},
+        {"addr": "@slots", "offset": "0x4", "u32": "@oldblock+4"},
+        {"addr": "@slots", "offset": "0x8", "u32": 1},
+        {"addr": "@slots", "offset": "0xc", "u8": 1},
+        {"addr": "@oldblock", "offset": "0x0", "u32": 0}
+      ],
+      "callees": {
+        "0x10098993": {
+          "name": "operator_new",
+          "conv": "cdecl",
+          "args": ["u32"],
+          "ret": 0
+        }
+      }
+    },
+    {
+      "name": "alloc_fail_no_old",
+      "args": [5],
+      "memory": [
+        {"addr": "@slots", "offset": "0x0", "u32": 3},
+        {"addr": "@slots", "offset": "0x4", "u32": 0},
+        {"addr": "@slots", "offset": "0x8", "u32": 10},
+        {"addr": "@slots", "offset": "0xc", "u8": 1},
+        {"addr": "@oldblock", "offset": "0x0", "u32": 4}
+      ],
+      "callees": {
+        "0x10098993": {
+          "name": "operator_new",
+          "conv": "cdecl",
+          "args": ["u32"],
+          "ret": 0
+        }
+      }
+    },
+    {
+      "name": "negative_n_null_data",
+      "args": [-2],
+      "memory": [
+        {"addr": "@slots", "offset": "0x0", "u32": 0},
+        {"addr": "@slots", "offset": "0x4", "u32": 0},
+        {"addr": "@slots", "offset": "0x8", "u32": 0},
+        {"addr": "@slots", "offset": "0xc", "u8": 1},
+        {"addr": "@oldblock", "offset": "0x0", "u32": 4}
+      ]
+    },
+    {
+      "name": "negative_n_with_data",
+      "args": [-3],
+      "memory": [
+        {"addr": "@slots", "offset": "0x0", "u32": 2},
+        {"addr": "@slots", "offset": "0x4", "u32": "@oldblock+4"},
+        {"addr": "@slots", "offset": "0x8", "u32": 0},
+        {"addr": "@slots", "offset": "0xc", "u8": 1},
+        {"addr": "@oldblock", "offset": "0x0", "u32": 2}
+      ]
+    },
+    {
+      "name": "zero_cap_with_data",
+      "args": [-4],
+      "memory": [
+        {"addr": "@slots", "offset": "0x0", "u32": 0},
+        {"addr": "@slots", "offset": "0x4", "u32": "@oldblock+4"},
+        {"addr": "@slots", "offset": "0x8", "u32": 0},
+        {"addr": "@slots", "offset": "0xc", "u8": 0},
+        {"addr": "@oldblock", "offset": "0x0", "u32": 2}
+      ]
+    },
+    {
+      "name": "big_grow",
+      "args": [20],
+      "memory": [
+        {"addr": "@slots", "offset": "0x0", "u32": 4},
+        {"addr": "@slots", "offset": "0x4", "u32": "@oldblock+4"},
+        {"addr": "@slots", "offset": "0x8", "u32": 4},
+        {"addr": "@slots", "offset": "0xc", "u8": 1},
+        {"addr": "@oldblock", "offset": "0x0", "u32": 4}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 610048,
+    "count": 150,
+    "args": [
+      {
+        "range": [-4, 24]
+      }
+    ],
+    "memory": [
+      {
+        "addr": "@slots",
+        "offset": "0x0",
+        "type": "int",
+        "range": [-2, 12]
+      },
+      {
+        "addr": "@slots",
+        "offset": "0x4",
+        "type": "ptr",
+        "choices": ["@oldblock+4", "0x0"]
+      },
+      {
+        "addr": "@slots",
+        "offset": "0x8",
+        "type": "int",
+        "range": [-2, 24]
+      },
+      {
+        "addr": "@slots",
+        "offset": "0xc",
+        "type": "u8",
+        "range": [0, 1]
+      },
+      {
+        "addr": "@oldblock",
+        "offset": "0x0",
+        "type": "u32",
+        "range": [0, 12]
+      }
+    ]
+  },
+  "_survivors": "L169: `0 <= count_guess` differs only when count_guess == 0, where the for loop still runs zero iterations, so no case can observe it"
+}

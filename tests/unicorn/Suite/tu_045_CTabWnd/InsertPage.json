@@ -1,0 +1,158 @@
+{
+  "function": "SuiteTabWnd45_guess::InsertPage_guess",
+  "original": "0x1006c7b0",
+  "sources": [
+    "src/Suite/tu_045_CTabWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@tab",
+  "args": [
+    {
+      "name": "arg_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "index_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "tab": {
+      "size": "0x150",
+      "fill": "random",
+      "init": [
+        {"offset": "0x11C", "u32": "@owner"},
+        {"offset": "0x124", "u32": 2},
+        {"offset": "0x128", "u32": "@elems"},
+        {"offset": "0x134", "u32": "0xFFFFFFFF"},
+        {"offset": "0x138", "u32": 10}
+      ]
+    },
+    "owner": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": "0x8", "u32": "@ownpart"}
+      ]
+    },
+    "ownpart": {
+      "size": "0x30",
+      "fill": "random",
+      "init": [
+        {"offset": "0x28", "u32": 5}
+      ]
+    },
+    "page": {
+      "size": "0x170",
+      "fill": "random",
+      "init": [
+        {"offset": "0x28", "u32": "@tab"},
+        {"offset": "0x168", "u32": "@pagepart"}
+      ]
+    },
+    "pagepart": {
+      "size": "0x30",
+      "fill": "random",
+      "init": [
+        {"offset": "0x28", "u32": 20}
+      ]
+    },
+    "elems": {
+      "size": "0x40",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x1006bc00": {
+      "name": "GetNumTabs",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 2
+    },
+    "0x1006bea0": {
+      "name": "GetTab",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": 0
+    },
+    "0x10058d60": {
+      "name": "Reserve",
+      "conv": "thiscall",
+      "args": ["int"]
+    },
+    "0x100554c0": {
+      "name": "Insert",
+      "conv": "thiscall",
+      "args": ["int", "mem:4"]
+    },
+    "0x1006c730": {
+      "name": "UpdatePage",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x1006c3f0": {
+      "name": "SetPage",
+      "conv": "thiscall",
+      "args": ["int", "char"]
+    }
+  },
+  "cases": [
+    {"name": "null page", "args": [0, -1]},
+    {"name": "other parent", "args": ["@page", -1],
+     "memory": [{"addr": "@page", "offset": "0x28", "u32": "@owner"}]},
+    {"name": "already a tab", "args": ["@page", -1],
+     "callees": {"0x1006bc00": {"name": "GetNumTabs", "conv": "thiscall", "args": [], "ret": 3},
+                 "0x1006bea0": {"name": "GetTab", "conv": "thiscall", "args": ["int"], "ret": [0, "@page"]}}},
+    {"name": "already the last tab", "args": ["@page", 2],
+     "callees": {"0x1006bc00": {"name": "GetNumTabs", "conv": "thiscall", "args": [], "ret": 3},
+                 "0x1006bea0": {"name": "GetTab", "conv": "thiscall", "args": ["int"], "ret": [0, "@elems", "@page"]}}},
+    {"name": "no tabs, append", "args": ["@page", -1],
+     "callees": {"0x1006bc00": {"name": "GetNumTabs", "conv": "thiscall", "args": [], "ret": 0}}},
+    {"name": "append, taller page", "args": ["@page", -1]},
+    {"name": "append, no elements", "args": ["@page", -1],
+     "memory": [{"addr": "@tab", "offset": "0x128", "u32": 0}]},
+    {"name": "append, negative count", "args": ["@page", -5],
+     "memory": [{"addr": "@tab", "offset": "0x124", "u32": "0xFFFFFFFF"}]},
+    {"name": "append, empty array", "args": ["@page", -1],
+     "memory": [{"addr": "@tab", "offset": "0x124", "u32": 0}]},
+    {"name": "insert at 0", "args": ["@page", 0]},
+    {"name": "insert at 3", "args": ["@page", 3]},
+    {"name": "no page part", "args": ["@page", -1],
+     "memory": [{"addr": "@page", "offset": "0x168", "u32": 0}]},
+    {"name": "page height equal", "args": ["@page", -1],
+     "memory": [{"addr": "@pagepart", "offset": "0x28", "u32": 10}]},
+    {"name": "page height one more", "args": ["@page", -1],
+     "memory": [{"addr": "@pagepart", "offset": "0x28", "u32": 11}]},
+    {"name": "page height negative", "args": ["@page", 1],
+     "memory": [{"addr": "@pagepart", "offset": "0x28", "u32": "0xFFFFFFF0"}]},
+    {"name": "current tab set", "args": ["@page", -1],
+     "memory": [{"addr": "@tab", "offset": "0x134", "u32": 0}]},
+    {"name": "current tab -2", "args": ["@page", 1],
+     "memory": [{"addr": "@tab", "offset": "0x134", "u32": "0xFFFFFFFE"}]},
+    {"name": "style all ones", "args": ["@page", -1],
+     "memory": [{"addr": "@page", "offset": "0x64", "u32": "0xFFFFFFFF"}]},
+    {"name": "style zero", "args": ["@page", 1],
+     "memory": [{"addr": "@page", "offset": "0x64", "u32": 0}]}
+  ],
+  "fuzz": {
+    "seed": 444336,
+    "count": 150,
+    "args": [
+      {"choices": ["@page", "@page", "@page", 0]},
+      {"range": [-3, 4]}
+    ],
+    "memory": [
+      {"addr": "@tab", "offset": "0x124", "type": "int", "choices": [-1, 0, 1, 2, 5]},
+      {"addr": "@tab", "offset": "0x128", "type": "ptr", "choices": ["@elems", "@elems", 0]},
+      {"addr": "@tab", "offset": "0x134", "type": "int", "choices": [-1, -1, 0, 1, -2]},
+      {"addr": "@tab", "offset": "0x138", "type": "int", "range": [-5, 30]},
+      {"addr": "@ownpart", "offset": "0x28", "type": "int", "range": [-10, 10]},
+      {"addr": "@pagepart", "offset": "0x28", "type": "int", "range": [-5, 30]},
+      {"addr": "@page", "offset": "0x168", "type": "ptr", "choices": ["@pagepart", "@pagepart", 0]},
+      {"addr": "@page", "offset": "0x28", "type": "ptr", "choices": ["@tab", "@tab", "@tab", "@owner"]},
+      {"addr": "@page", "offset": "0x64", "type": "u32"}
+    ]
+  }
+}

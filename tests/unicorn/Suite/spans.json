@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "client": ["titanium_eqmain", "titanium"],
+  "source": "a local working folder (eqmain spans and their /GS), a local working folder (eqgame spans), a local working folder (objects)",
+  "ranges_are_half_open": true,
+  "note": "The Suite and SOE lib spans of the two images that link src/Suite and src/SoeLib. An object (TU) never crosses a span edge; its /GS comes from its span (Suite A) or from a cookie in one of its functions, and is written as the file's CFLAGS line by the TU map. eqgame's Suite objects interleave in another link order: the TU map follows the exact twins, not these ranges.",
+  "titanium_eqmain": [
+    {"name": "suite_a", "start": "0x10038F00", "end": "0x10042730", "folder": "Suite", "cflags": "/O2 /GS /GX /Gy /MT /GR-"},
+    {"name": "lib_a", "start": "0x10042730", "end": "0x100455F0", "folder": "SoeLib", "cflags": "/O2 /GS- /GX /Gy /MT /GR-", "what": "CXStr, UTF-8"},
+    {"name": "suite_b", "start": "0x100455F0", "end": "0x1008F860", "folder": "Suite", "cflags": "/O2 /GS- /GX /Gy /MT /GR-"},
+    {"name": "suite_c", "start": "0x10094E90", "end": "0x10096AB0", "folder": "Suite", "cflags": "/O2 /GS- /GX /Gy /MT /GR-"},
+    {"name": "lib_b", "start": "0x10096AB0", "end": "0x10098306", "folder": "SoeLib", "cflags": "/O2 /GS- /GX /Gy /MT /GR-", "what": "dbg.txt log, paths, time"}
+  ],
+  "titanium": [
+    {"name": "lib", "start": "0x00571290", "end": "0x00579E80", "folder": "SoeLib", "what": "CXStr, UTF-8, dbg, EQpfs; some Suite objects (twins of eqmain Suite B) too"},
+    {"name": "lib_tail", "start": "0x0057F6A0", "end": "0x005803E1", "folder": "SoeLib"},
+    {"name": "suite", "start": "0x00591280", "end": "0x0060D071", "folder": "Suite"}
+  ]
+}

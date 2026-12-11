@@ -204,8 +204,8 @@ struct BufferOwner_guess {
 };
 
 struct SubObject_guess {
-    // EXTERNAL: TITANIUM 0x005BC3A0 SubObject_guess::Apply_guess
-    void Apply_guess(int value, int flags);
+    // EXTERNAL: TITANIUM 0x005BC3A0 SubObject_guess::SetPage
+    void SetPage(int value, int flags);
 };
 
 struct Object_guess {
@@ -1001,7 +1001,7 @@ void QueueOwner_guess::DeselectAllRoles_guess() {
 // FUNCTION: TITANIUM 0x00508A5A
 void Object_guess::Handle_guess(int value) {
     if (subObject_guess != 0) {
-        subObject_guess->Apply_guess(value, 0);
+        subObject_guess->SetPage(value, 0);
     }
     Update_guess(1, 1);
 }

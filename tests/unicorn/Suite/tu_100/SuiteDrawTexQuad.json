@@ -1,0 +1,140 @@
+{
+  "function": "SuiteDrawTexQuad_guess",
+  "original": "0x10095d20",
+  "sources": [
+    "src/Suite/tu_100.cpp"
+  ],
+  "conv": "cdecl",
+  "args": [
+    {"name": "tex_guess", "type": "ptr"},
+    {"name": "rect_guess", "type": "ptr"},
+    {"name": "key_guess", "type": "ptr"}
+  ],
+  "ret": "int",
+  "objects": {
+    "tex": {"size": "0x20", "fill": "random"},
+    "rect": {"size": "0x10", "fill": "random"},
+    "key": {"size": "0x10", "fill": "random"},
+    "langsvc": {"size": "0x100", "fill": "random", "init": [{"offset": "0x0", "u32": "@vtbl"}]},
+    "vtbl": {"size": "0x100", "fill": "random", "init": [{"offset": "0x80", "u32": "@fn_vt80"}]},
+    "fn_vt80": {"size": "4"}
+  },
+  "memory": [
+    {"addr": "0x102E31D4", "u32": "@langsvc"}
+  ],
+  "callees": {
+    "0x100955b0": {"name": "SuiteTexCache_Load", "conv": "thiscall", "args": ["ptr"], "ret": 0},
+    "0x10095170": {"name": "SuiteTexCache_Lookup", "conv": "thiscall", "args": ["ptr"], "ret": 4660},
+    "0x10095880": {"name": "SuiteTexColorKey", "conv": "cdecl", "args": ["u32"], "ret": 11259375},
+    "@fn_vt80": {"name": "LangSvc_vt80", "conv": "thiscall", "args": ["mem:48", "mem:32", "u32", "u32"], "ret": 0}
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": ["@tex", "@rect", "@key"],
+      "memory": [
+        {"addr": "@tex", "offset": "0xc", "u32": 64},
+        {"addr": "@tex", "offset": "0x10", "u32": 32},
+        {"addr": "@tex", "offset": "0x14", "u32": 0},
+        {"addr": "@rect", "offset": "0x0", "u32": 10},
+        {"addr": "@rect", "offset": "0x4", "u32": 20},
+        {"addr": "@rect", "offset": "0x8", "u32": 74},
+        {"addr": "@rect", "offset": "0xc", "u32": 52},
+        {"addr": "@key", "offset": "0x0", "u32": 287454020}
+      ]
+    },
+    {
+      "name": "state -1 loads first",
+      "args": ["@tex", "@rect", "@key"],
+      "memory": [
+        {"addr": "@tex", "offset": "0xc", "u32": 64},
+        {"addr": "@tex", "offset": "0x10", "u32": 32},
+        {"addr": "@tex", "offset": "0x14", "u32": -1},
+        {"addr": "@rect", "offset": "0x0", "u32": 10},
+        {"addr": "@rect", "offset": "0x4", "u32": 20},
+        {"addr": "@rect", "offset": "0x8", "u32": 74},
+        {"addr": "@rect", "offset": "0xc", "u32": 52},
+        {"addr": "@key", "offset": "0x0", "u32": 287454020}
+      ]
+    },
+    {
+      "name": "zero width",
+      "args": ["@tex", "@rect", "@key"],
+      "memory": [
+        {"addr": "@tex", "offset": "0xc", "u32": 0},
+        {"addr": "@tex", "offset": "0x10", "u32": 32},
+        {"addr": "@tex", "offset": "0x14", "u32": 0},
+        {"addr": "@rect", "offset": "0x0", "u32": 10},
+        {"addr": "@rect", "offset": "0x4", "u32": 20},
+        {"addr": "@rect", "offset": "0x8", "u32": 74},
+        {"addr": "@rect", "offset": "0xc", "u32": 52}
+      ]
+    },
+    {
+      "name": "zero height",
+      "args": ["@tex", "@rect", "@key"],
+      "memory": [
+        {"addr": "@tex", "offset": "0xc", "u32": 64},
+        {"addr": "@tex", "offset": "0x10", "u32": 0},
+        {"addr": "@tex", "offset": "0x14", "u32": 0},
+        {"addr": "@rect", "offset": "0x0", "u32": 10},
+        {"addr": "@rect", "offset": "0x4", "u32": 20},
+        {"addr": "@rect", "offset": "0x8", "u32": 74},
+        {"addr": "@rect", "offset": "0xc", "u32": 52}
+      ]
+    },
+    {
+      "name": "lookup returns zero",
+      "args": ["@tex", "@rect", "@key"],
+      "callees": {
+        "0x10095170": {"name": "SuiteTexCache_Lookup", "conv": "thiscall", "args": ["ptr"], "ret": 0}
+      },
+      "memory": [
+        {"addr": "@tex", "offset": "0xc", "u32": 64},
+        {"addr": "@tex", "offset": "0x10", "u32": 32},
+        {"addr": "@tex", "offset": "0x14", "u32": 0},
+        {"addr": "@rect", "offset": "0x0", "u32": 10},
+        {"addr": "@rect", "offset": "0x4", "u32": 20},
+        {"addr": "@rect", "offset": "0x8", "u32": 74},
+        {"addr": "@rect", "offset": "0xc", "u32": 52}
+      ]
+    },
+    {
+      "name": "state -1 and lookup returns zero",
+      "args": ["@tex", "@rect", "@key"],
+      "callees": {
+        "0x10095170": {"name": "SuiteTexCache_Lookup", "conv": "thiscall", "args": ["ptr"], "ret": 0}
+      },
+      "memory": [
+        {"addr": "@tex", "offset": "0xc", "u32": 64},
+        {"addr": "@tex", "offset": "0x10", "u32": 32},
+        {"addr": "@tex", "offset": "0x14", "u32": -1},
+        {"addr": "@rect", "offset": "0x0", "u32": 10},
+        {"addr": "@rect", "offset": "0x4", "u32": 20},
+        {"addr": "@rect", "offset": "0x8", "u32": 74},
+        {"addr": "@rect", "offset": "0xc", "u32": 52}
+      ]
+    },
+    {
+      "name": "null tex",
+      "args": [0, 0, 0]
+    }
+  ],
+  "fuzz": {
+    "seed": 613664,
+    "count": 200,
+    "args": [
+      {"choices": ["@tex"]},
+      {"choices": ["@rect"]},
+      {"choices": ["@key"]}
+    ],
+    "memory": [
+      {"addr": "@tex", "offset": "0xc", "type": "int", "choices": [0, 1, 2, 7, 64, -3]},
+      {"addr": "@tex", "offset": "0x10", "type": "int", "choices": [0, 1, 5, 33, -2]},
+      {"addr": "@tex", "offset": "0x14", "type": "int", "choices": [-1, 0, 1, 7]},
+      {"addr": "@rect", "offset": "0x0", "type": "int", "count": 4, "stride": 4, "range": [-50, 300]},
+      {"addr": "@key", "offset": "0x0", "type": "int", "range": [-100, 100]}
+    ]
+  },
+  "_survivors": "L1219: uv_guess[0][1] = 0.0f deleted; the emulator's stack starts zeroed, so the slot reads 0 either way and no case can see the store (FIXTURES item 6). On a real call the slot holds garbage, so the store is needed."
+}

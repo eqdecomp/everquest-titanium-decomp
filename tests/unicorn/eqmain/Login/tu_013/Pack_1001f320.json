@@ -1,0 +1,194 @@
+{
+  "function": "Vt100BB0B4_guess::Pack_guess",
+  "original": "0x1001f320",
+  "sources": [
+    "src/eqmain/Login/tu_013.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@vt100bb0b4",
+  "args": [
+    {
+      "name": "dest_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "size_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "vt100bb0b4": {
+      "size": "0x60",
+      "fill": "random",
+      "init": [
+        {"offset": "0x24", "u32": "@node1"},
+        {"offset": "0x38", "u32": 2},
+        {"offset": "0x3c", "u32": "0x11111111"},
+        {"offset": "0x48", "u32": "@intnode1"},
+        {"offset": "0x5c", "u32": 2}
+      ]
+    },
+    "dest": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "node1": {
+      "size": "0x44",
+      "fill": "random",
+      "init": [
+        {"offset": "0x3c", "u32": "@node2"},
+        {"offset": "0x40", "u32": 0}
+      ]
+    },
+    "node2": {
+      "size": "0x44",
+      "fill": "random",
+      "init": [
+        {"offset": "0x3c", "u32": 0},
+        {"offset": "0x40", "u32": "@node1"}
+      ]
+    },
+    "intnode1": {
+      "size": "0x0c",
+      "fill": "random",
+      "init": [
+        {"offset": "0x00", "u32": "0x22222222"},
+        {"offset": "0x04", "u32": "@intnode2"},
+        {"offset": "0x08", "u32": 0}
+      ]
+    },
+    "intnode2": {
+      "size": "0x0c",
+      "fill": "random",
+      "init": [
+        {"offset": "0x00", "u32": "0x33333333"},
+        {"offset": "0x04", "u32": 0},
+        {"offset": "0x08", "u32": "@intnode1"}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x100181c0": {
+      "name": "StringPacker_guess::PutInt_guess",
+      "conv": "thiscall",
+      "args": ["ptr", "int"],
+      "ret": [4, 4, 4, 5, 6]
+    },
+    "0x10018320": {
+      "name": "StringPacker_guess::PutValueAndStrings_guess",
+      "conv": "thiscall",
+      "args": ["ptr", "ptr"],
+      "ret": [9]
+    },
+    "0x10018390": {
+      "name": "StringPacker_guess::PutLoginRecord_guess",
+      "conv": "thiscall",
+      "args": ["ptr", "ptr"],
+      "ret": [6, 7]
+    }
+  },
+  "cases": [
+    {
+      "name": "two records and two ints",
+      "args": ["@dest", 1],
+      "expect": {"ret": 45}
+    },
+    {
+      "name": "one record and one int",
+      "args": ["@dest", 1],
+      "memory": [
+        {"addr": "@vt100bb0b4", "offset": "0x38", "u32": 1},
+        {"addr": "@vt100bb0b4", "offset": "0x5c", "u32": 1},
+        {"addr": "@node1", "offset": "0x3c", "u32": 0},
+        {"addr": "@intnode1", "offset": "0x04", "u32": 0}
+      ],
+      "expect": {"ret": 32}
+    },
+    {
+      "name": "empty lists",
+      "args": ["@dest", 1],
+      "memory": [
+        {"addr": "@vt100bb0b4", "offset": "0x24", "u32": 0},
+        {"addr": "@vt100bb0b4", "offset": "0x38", "u32": 0},
+        {"addr": "@vt100bb0b4", "offset": "0x48", "u32": 0},
+        {"addr": "@vt100bb0b4", "offset": "0x5c", "u32": 0}
+      ],
+      "expect": {"ret": 21}
+    },
+    {
+      "name": "zero returns",
+      "args": ["@dest", 1],
+      "callees": {
+        "0x100181c0": {
+          "name": "StringPacker_guess::PutInt_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "int"],
+          "ret": [0]
+        },
+        "0x10018320": {
+          "name": "StringPacker_guess::PutValueAndStrings_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0]
+        },
+        "0x10018390": {
+          "name": "StringPacker_guess::PutLoginRecord_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "null destination",
+      "args": [0, 1],
+      "callees": {
+        "0x100181c0": {
+          "name": "StringPacker_guess::PutInt_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "int"],
+          "ret": [0]
+        },
+        "0x10018320": {
+          "name": "StringPacker_guess::PutValueAndStrings_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0]
+        },
+        "0x10018390": {
+          "name": "StringPacker_guess::PutLoginRecord_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0]
+        }
+      },
+      "expect": {"ret": 0}
+    }
+  ],
+  "fuzz": {
+    "seed": 127776,
+    "count": 120,
+    "args": [
+      {
+        "choices": ["@dest"]
+      },
+      {}
+    ],
+    "memory": [
+      {"addr": "@vt100bb0b4", "offset": "0x3c", "type": "u32"},
+      {"addr": "@vt100bb0b4", "offset": "0x38", "type": "int", "range": [0, 10]},
+      {"addr": "@vt100bb0b4", "offset": "0x5c", "type": "int", "range": [0, 10]},
+      {"addr": "@vt100bb0b4", "offset": "0x24", "type": "ptr", "choices": [0, "@node1"]},
+      {"addr": "@vt100bb0b4", "offset": "0x48", "type": "ptr", "choices": [0, "@intnode1"]},
+      {"addr": "@node1", "offset": "0x3c", "type": "ptr", "choices": [0, "@node2"]},
+      {"addr": "@intnode1", "offset": "0x04", "type": "ptr", "choices": [0, "@intnode2"]}
+    ]
+  },
+  "coverage_ok": {
+    "1001F3AF-1001F3C6": "Next's else arm needs cur null with next set; First clears next when the head is null and Pack calls Next only with a non-null cursor",
+    "1001F43B-1001F452": "same for the int list: First clears next when the head is null and Next is only called with a non-null cursor"
+  }
+}

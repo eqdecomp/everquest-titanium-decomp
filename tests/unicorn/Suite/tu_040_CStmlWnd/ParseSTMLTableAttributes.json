@@ -1,0 +1,134 @@
+{
+  "function": "StmlScanner_guess::ParseSTMLTableAttributes_guess",
+  "original": "0x10063500",
+  "sources": [
+    "src/Suite/tu_040_CStmlWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@stmlscanner",
+  "args": [
+    {"name": "text_guess", "type": "ptr"},
+    {"name": "attrs_guess", "type": "ptr"}
+  ],
+  "ret": "void",
+  "objects": {
+    "stmlscanner": {"size": "0x10", "fill": "random"},
+    "text": {"size": "0x4", "fill": "zero", "init": [{"offset": "0x0", "u32": "@textrep"}]},
+    "textrep": {"size": "0x20", "fill": "zero", "init": [{"offset": "0x8", "u32": 8}]},
+    "temprep": {"size": "0x20", "fill": "zero", "init": [{"offset": "0x8", "u32": 0}]},
+    "ctorself": {"size": "0x4", "fill": "zero", "init": [{"offset": "0x0", "u32": "@temprep"}]},
+    "attrs": {"size": "0x3c", "fill": "random", "init": [{"offset": "0x2c", "u32": "0x11223344"}]},
+    "str": {"size": "0x10", "fill": "zero", "init": [{"offset": "0x0", "cstr": "42"}]}
+  },
+  "memory": [],
+  "callees": {
+    "0x100433c0": {"name": "CXStr_ctor", "conv": "thiscall", "args": ["cstr"], "ret": "this"},
+    "0x100432c0": {"name": "CXStr_FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x10063110": {"name": "SkipSpace", "conv": "thiscall", "args": ["ptr", "ptr"], "ret": [87]},
+    "0x1009aa70": {"name": "_iswspace", "conv": "cdecl", "args": ["int"], "ret": [0, 1]},
+    "0x10063190": {
+      "name": "GetNextTagPiece",
+      "conv": "thiscall",
+      "args": ["ptr", "ptr", "ptr", "ignore", "char"],
+      "ret": [32],
+      "writes": [{"arg": 2, "offset": 0, "hex": "08000000"}]
+    },
+    "0x10063150": {"name": "SkipTo", "conv": "thiscall", "args": ["ptr", "ptr"], "ret": [32]},
+    "0x10063230": {
+      "name": "ReadTagPiece",
+      "conv": "thiscall",
+      "args": ["ptr", "ptr", "ptr", "char"],
+      "ret": [32],
+      "writes": [{"arg": 2, "offset": 0, "hex": "08000000"}]
+    },
+    "0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [1]},
+    "0x10043910": {"name": "CXStr_cstr", "conv": "thiscall", "args": [], "ret": "@str"},
+    "0x10099808": {"name": "atoi", "conv": "cdecl", "args": ["cstr"], "ret": [42]},
+    "0x10043580": {"name": "CXStr_assign", "conv": "thiscall", "args": ["ptr"], "ret": "this"},
+    "0x10062260": {
+      "name": "ParseAlign",
+      "conv": "thiscall",
+      "args": ["ptr", "ptr"],
+      "ret": 0,
+      "writes": [{"arg": 1, "offset": 0, "hex": "01000000"}]
+    },
+    "0x10061e10": {
+      "name": "ParseColor",
+      "conv": "thiscall",
+      "args": ["ptr", "ptr"],
+      "ret": 0,
+      "writes": [{"arg": 1, "offset": 0, "hex": "0000ff00"}]
+    },
+    "0x10062c30": {
+      "name": "NextChar",
+      "conv": "thiscall",
+      "args": ["ptr", "ptr"],
+      "ret": [62],
+      "writes": [{"arg": 0, "offset": 0, "hex": "08000000"}]
+    }
+  },
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "??4CXStr@@QAEAAU0@ABU0@@Z": "0x10043580",
+    "??BCXStr@@QBEPADXZ": "0x10043910",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "cases": [
+    {"name": "width", "args": ["@text", "@attrs"]},
+    {"name": "width_compare_neg", "args": ["@text", "@attrs"],
+     "callees": {"0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [-1]}}},
+    {"name": "summary", "args": ["@text", "@attrs"],
+     "callees": {"0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [0, 1]}}},
+    {"name": "cellspacing", "args": ["@text", "@attrs"],
+     "callees": {"0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [0, 0, 1]}}},
+    {"name": "cellpadding", "args": ["@text", "@attrs"],
+     "callees": {"0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [0, 0, 0, 1]}}},
+    {"name": "border", "args": ["@text", "@attrs"],
+     "callees": {"0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [0, 0, 0, 0, 1]}}},
+    {"name": "align", "args": ["@text", "@attrs"],
+     "callees": {"0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [0, 0, 0, 0, 0, 1]}}},
+    {"name": "bgcolor", "args": ["@text", "@attrs"],
+     "callees": {"0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [0, 0, 0, 0, 0, 0, 1]}}},
+    {"name": "bgcolor_invalid", "args": ["@text", "@attrs"],
+     "callees": {
+       "0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [0, 0, 0, 0, 0, 0, 1]},
+       "0x10061e10": {"name": "ParseColor", "conv": "thiscall", "args": ["ptr", "ptr"], "ret": 0}
+     }},
+    {"name": "no_attribute", "args": ["@text", "@attrs"],
+     "callees": {"0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [0, 0, 0, 0, 0, 0, 0]}}},
+    {"name": "inner_loop_twice", "args": ["@text", "@attrs"],
+     "callees": {
+       "0x1009aa70": {"name": "_iswspace", "conv": "cdecl", "args": ["int"], "ret": [0, 0, 0, 1]},
+       "0x10063190": {
+         "name": "GetNextTagPiece", "conv": "thiscall", "args": ["ptr", "ptr", "ptr", "ignore", "char"],
+         "ret": [120, 32], "writes": [{"arg": 2, "offset": 0, "hex": "08000000"}]
+       },
+       "0x10043f70": {"name": "Compare", "conv": "thiscall", "args": ["cstr"], "ret": [0, 0, 0, 0, 0, 0, 0]}
+     }},
+    {"name": "skipspace_space", "args": ["@text", "@attrs"],
+     "callees": {
+       "0x10063110": {"name": "SkipSpace", "conv": "thiscall", "args": ["ptr", "ptr"], "ret": [32]},
+       "0x1009aa70": {"name": "_iswspace", "conv": "cdecl", "args": ["int"], "ret": [1]}
+     }},
+    {"name": "skipspace_zero", "args": ["@text", "@attrs"],
+     "callees": {"0x10063110": {"name": "SkipSpace", "conv": "thiscall", "args": ["ptr", "ptr"], "ret": [0]}}},
+    {"name": "text_null", "args": ["@text", "@attrs"],
+     "memory": [{"addr": "@text", "offset": "0x0", "u32": 0}]},
+    {"name": "text_empty", "args": ["@text", "@attrs"],
+     "memory": [{"addr": "@textrep", "offset": "0x8", "u32": 0}]},
+    {"name": "ctor_returns_rep", "args": ["@text", "@attrs"],
+     "callees": {"0x100433c0": {"name": "CXStr_ctor", "conv": "thiscall", "args": ["cstr"], "ret": "@ctorself"}}}
+  ],
+  "fuzz": {
+    "seed": 406784,
+    "count": 120,
+    "args": [
+      {"choices": ["@text"]},
+      {"choices": ["@attrs"]}
+    ],
+    "memory": [
+      {"addr": "@textrep", "offset": "0x8", "type": "u32", "choices": [0, 1, 4, 8]},
+      {"addr": "@attrs", "offset": "0x2c", "type": "u32", "choices": [0, "0xffffffff", "0x11223344"]}
+    ]
+  }
+}

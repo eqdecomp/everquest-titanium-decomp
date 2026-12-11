@@ -1,0 +1,100 @@
+{
+  "function": "DrawRectQuad_guess",
+  "original": "0x100958b0",
+  "sources": [
+    "src/Suite/tu_100.cpp"
+  ],
+  "conv": "cdecl",
+  "args": [
+    {
+      "name": "rect_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "color_guess",
+      "type": "u32"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "rect": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 10},
+        {"offset": "0x4", "u32": 20},
+        {"offset": "0x8", "u32": 110},
+        {"offset": "0xc", "u32": 70}
+      ]
+    },
+    "svc": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"}
+      ]
+    },
+    "fn_draw": {
+      "size": "0x10"
+    },
+    "vtbl": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        {"offset": "0x84", "u32": "@fn_draw"}
+      ]
+    }
+  },
+  "memory": [
+    {"addr": "0x102E31D4", "u32": "@svc"}
+  ],
+  "callees": {
+    "@fn_draw": {
+      "name": "SuiteLangSvc::vt84",
+      "conv": "thiscall",
+      "args": ["mem:48", "u32"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": ["@rect", "0x80FF4020"]
+    },
+    {
+      "name": "zero color",
+      "args": ["@rect", 0]
+    },
+    {
+      "name": "all-ones color, negative rect",
+      "args": ["@rect", "0xFFFFFFFF"],
+      "memory": [
+        {"addr": "@rect", "offset": "0x0", "u32": "0xFFFFFF9C"},
+        {"addr": "@rect", "offset": "0x4", "u32": "0xFFFFFFF6"},
+        {"addr": "@rect", "offset": "0x8", "u32": "0xFFFFFFFB"},
+        {"addr": "@rect", "offset": "0xc", "u32": 300}
+      ]
+    },
+    {
+      "name": "distinct bytes",
+      "args": ["@rect", "0x12345678"],
+      "memory": [
+        {"addr": "@rect", "offset": "0x0", "u32": 3},
+        {"addr": "@rect", "offset": "0x4", "u32": 7},
+        {"addr": "@rect", "offset": "0x8", "u32": 1000},
+        {"addr": "@rect", "offset": "0xc", "u32": 2000}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 612528,
+    "count": 150,
+    "args": [
+      {"choices": ["@rect"]},
+      {}
+    ],
+    "memory": [
+      {"addr": "@rect", "offset": "0x0", "type": "int", "range": [-5000, 5000], "count": 4}
+    ]
+  }
+}

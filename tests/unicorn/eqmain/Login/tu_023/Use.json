@@ -1,0 +1,177 @@
+{
+  "function": "Vt100BCC40_guess::Use_guess",
+  "original": "0x1002f240",
+  "sources": [
+    "src/eqmain/Login/tu_023.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@vt100bcc40",
+  "args": [],
+  "ret": "void",
+  "objects": {
+    "vt100bcc40": {
+      "size": "0x1dc",
+      "fill": "random",
+      "init": [
+        { "offset": "0x1c4", "u32": "@macroList" }
+      ]
+    },
+    "macroList": {
+      "size": "0x164",
+      "fill": "random"
+    },
+    "loginMgr023": {
+      "size": "0x2dc",
+      "fill": "random"
+    },
+    "loginMgr": {
+      "size": "0x10",
+      "fill": "random"
+    },
+    "entry": {
+      "size": "0x18",
+      "fill": "random"
+    }
+  },
+  "memory": [
+    { "addr": "0x100f108c", "u32": "@loginMgr023" },
+    { "addr": "0x100f1090", "u32": "@loginMgr" }
+  ],
+  "callees": {
+    "0x1005d4b0": {
+      "name": "GetCurSel",
+      "conv": "thiscall",
+      "args": [],
+      "ret": [2]
+    },
+    "0x1002e8e0": {
+      "name": "FindAt",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": [0]
+    },
+    "0x100078e0": {
+      "name": "Select",
+      "conv": "thiscall",
+      "args": ["u32"]
+    },
+    "0x10014a10": {
+      "name": "Detach",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x1002e670": {
+      "name": "Set",
+      "conv": "thiscall",
+      "args": ["int"]
+    }
+  },
+  "rewrite_aliases": {
+    "?GetCurSel@CListWnd@@QBEHXZ": "0x1005d4b0"
+  },
+  "cases": [
+    {
+      "name": "list_null",
+      "args": [],
+      "memory": [
+        { "addr": "@vt100bcc40", "offset": "0x1c4", "u32": 0 }
+      ]
+    },
+    {
+      "name": "list_default_no_entry",
+      "args": []
+    },
+    {
+      "name": "cur_sel_minus1",
+      "args": [],
+      "callees": {
+        "0x1005d4b0": { "name": "GetCurSel", "conv": "thiscall", "args": [], "ret": [-1] }
+      }
+    },
+    {
+      "name": "cur_sel_minus2",
+      "args": [],
+      "callees": {
+        "0x1005d4b0": { "name": "GetCurSel", "conv": "thiscall", "args": [], "ret": [-2] }
+      }
+    },
+    {
+      "name": "cur_sel_min_int",
+      "args": [],
+      "callees": {
+        "0x1005d4b0": { "name": "GetCurSel", "conv": "thiscall", "args": [], "ret": [-2147483648] }
+      }
+    },
+    {
+      "name": "cur_sel_minus1_entry_present",
+      "args": [],
+      "callees": {
+        "0x1005d4b0": { "name": "GetCurSel", "conv": "thiscall", "args": [], "ret": [-1] },
+        "0x1002e8e0": { "name": "FindAt", "conv": "thiscall", "args": ["u32"], "ret": "@entry" }
+      }
+    },
+    {
+      "name": "cur_sel_zero_not_found",
+      "args": [],
+      "callees": {
+        "0x1005d4b0": { "name": "GetCurSel", "conv": "thiscall", "args": [], "ret": [0] },
+        "0x1002e8e0": { "name": "FindAt", "conv": "thiscall", "args": ["u32"], "ret": [0] }
+      }
+    },
+    {
+      "name": "cur_sel_five_not_found",
+      "args": [],
+      "callees": {
+        "0x1005d4b0": { "name": "GetCurSel", "conv": "thiscall", "args": [], "ret": [5] },
+        "0x1002e8e0": { "name": "FindAt", "conv": "thiscall", "args": ["u32"], "ret": [0] }
+      }
+    },
+    {
+      "name": "cur_sel_zero_entry",
+      "args": [],
+      "callees": {
+        "0x1005d4b0": { "name": "GetCurSel", "conv": "thiscall", "args": [], "ret": [0] },
+        "0x1002e8e0": { "name": "FindAt", "conv": "thiscall", "args": ["u32"], "ret": "@entry" }
+      }
+    },
+    {
+      "name": "cur_sel_five_entry",
+      "args": [],
+      "callees": {
+        "0x1005d4b0": { "name": "GetCurSel", "conv": "thiscall", "args": [], "ret": [5] },
+        "0x1002e8e0": { "name": "FindAt", "conv": "thiscall", "args": ["u32"], "ret": "@entry" }
+      }
+    },
+    {
+      "name": "cur_sel_max_int_entry",
+      "args": [],
+      "callees": {
+        "0x1005d4b0": { "name": "GetCurSel", "conv": "thiscall", "args": [], "ret": [2147483647] },
+        "0x1002e8e0": { "name": "FindAt", "conv": "thiscall", "args": ["u32"], "ret": "@entry" }
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 1002240,
+    "count": 100,
+    "args": [],
+    "memory": [
+      {
+        "addr": "@vt100bcc40",
+        "offset": "0x1c4",
+        "type": "u32",
+        "choices": [0, "@macroList"]
+      },
+      {
+        "addr": "0x100f108c",
+        "type": "u32",
+        "choices": [0, "@loginMgr023"]
+      },
+      {
+        "addr": "0x100f1090",
+        "type": "u32",
+        "choices": [0, "@loginMgr"]
+      }
+    ]
+  }
+}

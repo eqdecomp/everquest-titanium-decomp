@@ -759,8 +759,8 @@ struct Node_guess {
 
 	// EXTERNAL: TITANIUM 0x005E0A30 Node_guess::Ready_guess
 	char Ready_guess(int value_guess);
-	// EXTERNAL: TITANIUM 0x005EC760 Node_guess::IsStackable_guess
-	char IsStackable_guess();
+	// EXTERNAL: TITANIUM 0x005EC760 Node_guess::IsStackable
+	char IsStackable();
 	// EXTERNAL: TITANIUM 0x005ECCC0 Node_guess::GetItemClass_guess
 	int GetItemClass_guess();
 	// EXTERNAL: TITANIUM 0x005E0F30 Node_guess::GetItemId_guess
@@ -923,7 +923,7 @@ void Window_guess::Process_guess(char flag_guess)
 			message_guess = 0x182f;
 			break;
 		}
-		if (node_guess->IsStackable_guess() == 0 || flag_guess == 0) {
+		if (node_guess->IsStackable() == 0 || flag_guess == 0) {
 			slot_index_guess = 0;
 			if (0 < count_01d8_guess) {
 				do {

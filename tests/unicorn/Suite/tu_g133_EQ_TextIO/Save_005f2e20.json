@@ -1,0 +1,101 @@
+{
+  "function": "TextIoRec5F2E20_guess::Save_guess",
+  "original": "0x005f2e20",
+  "sources": [
+    "src/Suite/tu_g133_EQ_TextIO.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@rec",
+  "args": [
+    {
+      "name": "out_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "rec": {
+      "size": "0x6c",
+      "fill": "random"
+    },
+    "out": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 0},
+        {"offset": "0x4", "u32": "@buf"}
+      ]
+    },
+    "buf": {
+      "size": "0x100",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x005ec4d0": {
+      "name": "TextIoSink_guess::Append_guess",
+      "conv": "thiscall",
+      "args": [
+        "mem:4",
+        "int"
+      ]
+    },
+    "0x005ec030": {
+      "name": "TextIoSink_guess::Grow_guess",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "typical, pos 0, buffer present",
+      "args": ["@out"]
+    },
+    {
+      "name": "pos mid-buffer",
+      "args": ["@out"],
+      "memory": [{"addr": "@out", "offset": "0x0", "u32": 37}]
+    },
+    {
+      "name": "pos -1: closed, nothing written but totals advance",
+      "args": ["@out"],
+      "memory": [{"addr": "@out", "offset": "0x0", "u32": "0xffffffff"}]
+    },
+    {
+      "name": "pos very negative",
+      "args": ["@out"],
+      "memory": [{"addr": "@out", "offset": "0x0", "u32": "0x80000000"}]
+    },
+    {
+      "name": "buffer null: grow called, nothing stored",
+      "args": ["@out"],
+      "memory": [{"addr": "@out", "offset": "0x4", "u32": 0}]
+    },
+    {
+      "name": "zero record",
+      "args": ["@out"],
+      "memory": [{"addr": "@rec", "size": "0x6c", "fill": "zero"},
+                 {"addr": "@out", "offset": "0x10", "u32": 0}]
+    }
+  ],
+  "fuzz": {
+    "seed": 6237728,
+    "count": 120,
+    "args": [
+      {
+        "choices": [
+          "@out"
+        ]
+      }
+    ],
+    "memory": [
+      {"addr": "@out", "offset": "0x0", "type": "int", "choices": [-100, -2, -1, 0, 1, 2, 13, 64, 100]},
+      {"addr": "@out", "offset": "0x4", "type": "ptr", "choices": ["@buf", 0]},
+      {"addr": "@out", "offset": "0x10", "type": "int"},
+      {"addr": "@rec", "size": "0x6c"}
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "function": "SuiteTabGet45_guess::GetTab_guess",
+  "original": "0x1006bea0",
+  "sources": [
+    "src/Suite/tu_045_CTabWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@tabwnd",
+  "args": [
+    {
+      "name": "index_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "tabwnd": {
+      "size": "0x140",
+      "fill": "random",
+      "init": [
+        {"offset": "0x124", "u32": 4},
+        {"offset": "0x128", "u32": "@pages"}
+      ]
+    },
+    "pages": {
+      "size": "0x40",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x1006bd10": {
+      "name": "IndexInBounds",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ],
+      "passthrough": true
+    },
+    "0x1006bc00": {
+      "name": "GetNumTabs",
+      "conv": "thiscall",
+      "args": [],
+      "passthrough": true
+    },
+    "0x10003550": {
+      "name": "Fail",
+      "conv": "thiscall",
+      "args": [],
+      "noreturn": true
+    }
+  },
+  "cases": [
+    {"name": "first", "args": [0]},
+    {"name": "middle", "args": [2]},
+    {"name": "last", "args": [3]},
+    {"name": "index == count", "args": [4]},
+    {"name": "index > count", "args": [7]},
+    {"name": "index -1", "args": [-1]},
+    {"name": "large negative", "args": [-100]},
+    {"name": "null data", "args": [1], "memory": [{"addr": "@tabwnd", "offset": "0x128", "u32": 0}]},
+    {"name": "null data, index 0", "args": [0], "memory": [{"addr": "@tabwnd", "offset": "0x128", "u32": 0}]},
+    {"name": "null data, out of range", "args": [5], "memory": [{"addr": "@tabwnd", "offset": "0x128", "u32": 0}]},
+    {"name": "count 0", "args": [0], "memory": [{"addr": "@tabwnd", "offset": "0x124", "u32": 0}]},
+    {"name": "count 1, index 0", "args": [0], "memory": [{"addr": "@tabwnd", "offset": "0x124", "u32": 1}]},
+    {"name": "count 1, index 1", "args": [1], "memory": [{"addr": "@tabwnd", "offset": "0x124", "u32": 1}]},
+    {"name": "negative count", "args": [0], "memory": [{"addr": "@tabwnd", "offset": "0x124", "u32": 4294967295}]}
+  ],
+  "fuzz": {
+    "seed": 442016,
+    "count": 150,
+    "args": [
+      {"range": [-3, 12]}
+    ],
+    "memory": [
+      {"addr": "@tabwnd", "offset": "0x124", "type": "int", "choices": [-1, 0, 1, 2, 4, 8, 12]},
+      {"addr": "@tabwnd", "offset": "0x128", "type": "ptr", "choices": ["@pages", 0], "p": 0.3}
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "function": "Picker57_guess::Pick_guess",
+  "original": "0x10074310",
+  "sources": [
+    "src/Suite/tu_057_vt100C0C00.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@picker",
+  "args": [],
+  "ret": "int",
+  "objects": {
+    "picker": {
+      "size": "0x30",
+      "fill": "random",
+      "init": [
+        {"offset": "0x8", "u32": 4},
+        {"offset": "0xc", "u32": "@data"},
+        {"offset": "0x18", "u32": 100},
+        {"offset": "0x1c", "u32": 0},
+        {"offset": "0x20", "u32": 0},
+        {"offset": "0x2c", "u8": 0},
+        {"offset": "0x2d", "u8": 1},
+        {"offset": "0x2e", "u8": 0}
+      ]
+    },
+    "data": {
+      "size": "0x1a0",
+      "fill": "random",
+      "init": [
+        {"offset": "0x28", "u32": 10},
+        {"offset": "0x5c", "u32": 20},
+        {"offset": "0x90", "u32": 30},
+        {"offset": "0xc4", "u32": 40},
+        {"offset": "0xf8", "u32": 50},
+        {"offset": "0x12c", "u32": 60},
+        {"offset": "0x160", "u32": 70},
+        {"offset": "0x194", "u32": 80}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "kernel32.dll!GetTickCount": {
+      "name": "GetTickCount",
+      "conv": "stdcall",
+      "args": [],
+      "ret": 175
+    },
+    "0x10058cd0": {
+      "name": "PickArray57_guess::At_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": ["@data", "@data+0x34", "@data+0x68", "@data+0x9c", "@data+0xd0", "@data+0x104", "@data+0x138", "@data+0x16c"]
+    },
+    "0x10003550": {
+      "name": "PickArray57_guess::Fail_guess",
+      "conv": "thiscall",
+      "args": [],
+      "noreturn": true
+    }
+  },
+  "cases": [
+    {"name": "count0", "memory": [{"addr": "@picker", "offset": "0x8", "u32": 0}], "expect": {"ret": -1}},
+    {"name": "count1", "memory": [{"addr": "@picker", "offset": "0x8", "u32": 1}], "expect": {"ret": 0}},
+    {"name": "flag2e_1", "memory": [{"addr": "@picker", "offset": "0x2e", "u8": 1}, {"addr": "@picker", "offset": "0x1c", "u32": 7}], "expect": {"ret": 7}},
+    {"name": "flag2e_2", "memory": [{"addr": "@picker", "offset": "0x2e", "u8": 2}], "expect": {"ret": 3}},
+    {"name": "period0", "memory": [{"addr": "@picker", "offset": "0x18", "u32": 0}, {"addr": "@picker", "offset": "0x1c", "u32": 5}], "expect": {"ret": 5}},
+    {"name": "flag2c", "memory": [{"addr": "@picker", "offset": "0x2c", "u8": 1}, {"addr": "@picker", "offset": "0x1c", "u32": 2}], "expect": {"ret": 2}},
+    {"name": "find_last", "expect": {"ret": 3}},
+    {"name": "find_wrap", "memory": [{"addr": "@picker", "offset": "0x1c", "u32": 2}],
+     "callees": {"kernel32.dll!GetTickCount": {"name": "GetTickCount", "conv": "stdcall", "args": [], "ret": 95}}, "expect": {"ret": 1}},
+    {"name": "find_first_exact", "callees": {"kernel32.dll!GetTickCount": {"name": "GetTickCount", "conv": "stdcall", "args": [], "ret": 110}}, "expect": {"ret": 1}},
+    {"name": "find_mod_base", "memory": [{"addr": "@picker", "offset": "0x20", "u32": 50}],
+     "callees": {"kernel32.dll!GetTickCount": {"name": "GetTickCount", "conv": "stdcall", "args": [], "ret": 359}}, "expect": {"ret": 0}},
+    {"name": "sum_less", "memory": [{"addr": "@picker", "offset": "0x2d", "u8": 0}, {"addr": "@picker", "offset": "0x1c", "u32": 1}],
+     "callees": {"kernel32.dll!GetTickCount": {"name": "GetTickCount", "conv": "stdcall", "args": [], "ret": 91},
+                 "0x10058cd0": {"name": "PickArray57_guess::At_guess", "conv": "thiscall", "args": ["int"], "ret": ["@data+0x34", "@data+0x68", "@data+0x9c"]}},
+     "expect": {"ret": 3}},
+    {"name": "sum_equal", "memory": [{"addr": "@picker", "offset": "0x2d", "u8": 0}, {"addr": "@picker", "offset": "0x1c", "u32": 1}],
+     "callees": {"kernel32.dll!GetTickCount": {"name": "GetTickCount", "conv": "stdcall", "args": [], "ret": 90},
+                 "0x10058cd0": {"name": "PickArray57_guess::At_guess", "conv": "thiscall", "args": ["int"], "ret": ["@data+0x34", "@data+0x68", "@data+0x9c"]}},
+     "expect": {"ret": 0}},
+    {"name": "sum_greater", "memory": [{"addr": "@picker", "offset": "0x2d", "u8": 0}],
+     "callees": {"kernel32.dll!GetTickCount": {"name": "GetTickCount", "conv": "stdcall", "args": [], "ret": 60}}, "expect": {"ret": 3}},
+    {"name": "sum_empty_loop", "memory": [{"addr": "@picker", "offset": "0x2d", "u8": 0}, {"addr": "@picker", "offset": "0x1c", "u32": 4}],
+     "callees": {"kernel32.dll!GetTickCount": {"name": "GetTickCount", "conv": "stdcall", "args": [], "ret": 1}}, "expect": {"ret": 3}},
+    {"name": "fail_cursor_end", "memory": [{"addr": "@picker", "offset": "0x1c", "u32": 4}]},
+    {"name": "fail_cursor_neg", "memory": [{"addr": "@picker", "offset": "0x1c", "u32": "0xffffffff"}]},
+    {"name": "fail_null_data", "memory": [{"addr": "@picker", "offset": "0xc", "u32": 0}]},
+    {"name": "count_neg", "memory": [{"addr": "@picker", "offset": "0x8", "u32": "0xfffffffe"}, {"addr": "@picker", "offset": "0x2d", "u8": 0}], "expect": {"ret": -3}},
+    {"name": "count8_mid", "memory": [{"addr": "@picker", "offset": "0x8", "u32": 8}, {"addr": "@picker", "offset": "0x1c", "u32": 5}, {"addr": "@picker", "offset": "0x18", "u32": 1000}],
+     "callees": {"kernel32.dll!GetTickCount": {"name": "GetTickCount", "conv": "stdcall", "args": [], "ret": 200}}, "expect": {"ret": 7}}
+  ],
+  "fuzz": {
+    "seed": 475920,
+    "count": 150,
+    "args": [],
+    "memory": [
+      {"addr": "@picker", "offset": "0x8", "type": "int", "range": [-2, 8]},
+      {"addr": "@picker", "offset": "0xc", "type": "u32", "choices": ["@data", "@data", "@data", 0]},
+      {"addr": "@picker", "offset": "0x18", "type": "u32", "choices": [0, 1, 7, 100, 1000, 5000]},
+      {"addr": "@picker", "offset": "0x1c", "type": "int", "range": [-2, 9]},
+      {"addr": "@picker", "offset": "0x20", "type": "u32", "range": [0, 400]},
+      {"addr": "@picker", "offset": "0x2c", "type": "u8", "choices": [0, 0, 0, 1, 2]},
+      {"addr": "@picker", "offset": "0x2d", "type": "u8", "choices": [0, 1, 2]},
+      {"addr": "@picker", "offset": "0x2e", "type": "u8", "choices": [0, 0, 0, 1, 2]},
+      {"addr": "@data", "offset": "0x28", "type": "u32", "range": [1, 300], "count": 8, "stride": "0x34"}
+    ]
+  }
+}

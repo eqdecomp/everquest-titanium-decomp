@@ -1,0 +1,90 @@
+{
+  "function": "PackFsSharedPointerData_guess::Clone_guess",
+  "original": "0x005dddd0",
+  "sources": [
+    "src/Suite/tu_g127_PackFsSharedPointerData.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@src",
+  "args": [],
+  "ret": "ptr",
+  "objects": {
+    "src": {
+      "size": "0x58",
+      "fill": "random",
+      "init": [
+        {"offset": "0x1c", "u32": "0x12345678"},
+        {"offset": "0x20", "u32": 5},
+        {"offset": "0x30", "u32": "0xCAFEBABE"}
+      ]
+    },
+    "newobj": {
+      "size": "0x58",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x0060d071": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": "@newobj"
+    },
+    "0x005dc8e0": {
+      "name": "PackFsShared_guess::PackFsShared_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": "this"
+    },
+    "0x005df390": {
+      "name": "Buffer_guess::SetStr_guess",
+      "conv": "thiscall",
+      "args": ["ptr"]
+    },
+    "0x005df410": {
+      "name": "Buffer_guess::SetFrom_guess",
+      "conv": "thiscall",
+      "args": ["ptr"]
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x0060d071"
+  },
+  "rewrite_data_aliases": {
+    "??_7PackFsSharedPointerData_guess@@6B@": "0x00667064"
+  },
+  "cases": [
+    {
+      "name": "has_text",
+      "args": []
+    },
+    {
+      "name": "empty_text",
+      "args": [],
+      "memory": [{"addr": "@src", "offset": "0x20", "u32": 0}]
+    },
+    {
+      "name": "size_one",
+      "args": [],
+      "memory": [{"addr": "@src", "offset": "0x20", "u32": 1}]
+    },
+    {
+      "name": "new_fails",
+      "args": [],
+      "callees": {
+        "0x0060d071": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 6151632,
+    "count": 100,
+    "args": [],
+    "memory": [
+      {"addr": "@src", "offset": "0x20", "type": "u32", "choices": [0, 1, 2, 4096, 4294967295]},
+      {"addr": "@src", "offset": "0x30", "type": "u32"},
+      {"addr": "@src", "offset": "0x1c", "type": "u32"}
+    ]
+  }
+}

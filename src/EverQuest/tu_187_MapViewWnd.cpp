@@ -921,8 +921,8 @@ struct AtlasLoader_guess {
     void AddFolder_guess(ResourceText_guess* folder_guess);
     // EXTERNAL: TITANIUM 0x0059C390 AtlasLoader_guess::Count_guess
     int Count_guess();
-    // EXTERNAL: TITANIUM 0x0059C360 AtlasLoader_guess::RemoveAt_guess
-    void RemoveAt_guess(int index_guess);
+    // EXTERNAL: TITANIUM 0x0059C360 AtlasLoader_guess::SetChoice
+    void SetChoice(int index_guess);
     // EXTERNAL: TITANIUM 0x0059C3B0 AtlasLoader_guess::GetText_guess
     CXStr GetText_guess();
 };
@@ -3543,7 +3543,7 @@ void OffsetOwner_guess::ScanAtlas_guess() {
                         path_guess.Append_guess("\\");
                         path_guess.Unshare_guess();
                         if (path_guess.Find_guess(root_guess) != 0) {
-                            atlas_guess->RemoveAt_guess(atlas_guess->Count_guess() - 1);
+                            atlas_guess->SetChoice(atlas_guess->Count_guess() - 1);
                         }
                     }
                 }

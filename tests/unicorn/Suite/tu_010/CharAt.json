@@ -1,0 +1,74 @@
+{
+  "function": "CXStrChar010_guess::CharAt_guess",
+  "original": "0x10045b00",
+  "sources": [
+    "src/Suite/tu_010.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@str",
+  "args": [
+    {
+      "name": "index_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "char",
+  "objects": {
+    "str": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@rep"}]
+    },
+    "rep": {
+      "size": "0x60",
+      "fill": "random",
+      "init": [
+        {"offset": "0x8", "u32": 16},
+        {"offset": "0xc", "u32": 0},
+        {"offset": "0x14", "hex": "41425f43c4e5ff00102030405060708090a0b0c0d0e0f0"}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10042a30": {
+      "name": "GetChar_guess",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ],
+      "ret": 90
+    }
+  },
+  "cases": [
+    {"name": "null rep", "args": [0], "memory": [{"addr": "@str", "u32": 0}], "expect": {"ret": 0}},
+    {"name": "narrow first", "args": [0], "expect": {"ret": 65}},
+    {"name": "narrow second", "args": [1], "expect": {"ret": 66}},
+    {"name": "narrow high byte", "args": [5], "expect": {"ret": -27}},
+    {"name": "narrow last", "args": [15]},
+    {"name": "at length", "args": [16], "expect": {"ret": 0}},
+    {"name": "past length", "args": [17], "expect": {"ret": 0}},
+    {"name": "negative index narrow", "args": [-1]},
+    {"name": "length zero", "args": [0], "memory": [{"addr": "@rep", "offset": "0x8", "u32": 0}], "expect": {"ret": 0}},
+    {"name": "negative length", "args": [-5], "memory": [{"addr": "@rep", "offset": "0x8", "u32": "0xfffffffa"}], "expect": {"ret": 0}},
+    {"name": "wide first", "args": [0], "memory": [{"addr": "@rep", "offset": "0xc", "u32": 1}], "expect": {"ret": 90}},
+    {"name": "wide last", "args": [15], "memory": [{"addr": "@rep", "offset": "0xc", "u32": 1}],
+     "callees": {"0x10042a30": {"name": "GetChar_guess", "conv": "thiscall", "args": ["int"], "ret": 200}}},
+    {"name": "wide at length", "args": [16], "memory": [{"addr": "@rep", "offset": "0xc", "u32": 1}], "expect": {"ret": 0}},
+    {"name": "encoding other", "args": [3], "memory": [{"addr": "@rep", "offset": "0xc", "u32": 2}],
+     "callees": {"0x10042a30": {"name": "GetChar_guess", "conv": "thiscall", "args": ["int"], "ret": "0x1234ab"}}},
+    {"name": "regs dirty", "args": [2], "regs": {"esi": "0x5a5a5a5a", "edx": "0x77777777"}}
+  ],
+  "fuzz": {
+    "seed": 285440,
+    "count": 150,
+    "args": [
+      {"range": [-4, 24]}
+    ],
+    "memory": [
+      {"addr": "@rep", "offset": "0x8", "type": "int", "range": [-2, 20]},
+      {"addr": "@rep", "offset": "0xc", "type": "int", "choices": [0, 0, 1, 2, -1]},
+      {"addr": "@str", "type": "ptr", "choices": ["@rep", "@rep", "@rep", "0x0"]}
+    ]
+  }
+}

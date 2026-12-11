@@ -539,7 +539,7 @@ struct GlobalFlags_guess {
 };
 
 // CDisplay (0x00905D24): +0x10 the cursor holds an item, +0x11 it holds coins (probably).
-#define g_flags_905d24_guess EQ_GLOBAL(GlobalFlags_guess*, 0x00905D24)
+#define pinstCDisplay EQ_GLOBAL(GlobalFlags_guess*, 0x00905D24)
 
 // The complete EQ_PC. Fields below 0xC280 are often read on the GetCharInfo2 object cast to this view
 // (skills, tints, mana), so their offsets are CHARINFO2 offsets. Slot numbers: 0-21 worn (11 range,
@@ -2061,8 +2061,8 @@ void ClearD30_guess::Clear_guess() {
 // Item views. Read by use: Valid_guess = stackable, IsBlocked_guess = item class (0 common, 1 container,
 // 2 book; misnamed), GetValue_guess = item type, GetMask_guess = equip slot mask.
 struct ItemInstanceView_guess {
-    // EXTERNAL: TITANIUM 0x005EC760 ItemInstanceView_guess::IsStackable_guess
-    char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 ItemInstanceView_guess::IsStackable
+    char IsStackable();
     // EXTERNAL: TITANIUM 0x005ECC00 ItemInstanceView_guess::GetItemType_guess
     int GetItemType_guess();
     // EXTERNAL: TITANIUM 0x005ECCC0 ItemInstanceView_guess::GetItemClass_guess
@@ -2095,8 +2095,8 @@ struct PlayerCall_guess {
 };
 
 struct EQ_ItemView_guess {
-    // EXTERNAL: TITANIUM 0x005EC760 EQ_ItemView_guess::IsStackable_guess
-    char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 EQ_ItemView_guess::IsStackable
+    char IsStackable();
     // EXTERNAL: TITANIUM 0x005ECCC0 EQ_ItemView_guess::GetItemClass_guess
     int GetItemClass_guess();
     // EXTERNAL: TITANIUM 0x005ECC30 EQ_ItemView_guess::GetCount_guess
@@ -2118,8 +2118,8 @@ struct EQ_ItemView_guess {
     int GetItemId_guess();
     // EXTERNAL: TITANIUM 0x005EC790 EQ_ItemView_guess::CheckB_guess
     char CheckB_guess();
-    // EXTERNAL: TITANIUM 0x005ACF60 EQ_ItemView_guess::GetTag_guess
-    int GetTag_guess();
+    // EXTERNAL: TITANIUM 0x005ACF60 EQ_ItemView_guess::GetMode_guess
+    int GetMode_guess();
 };
 
 struct RankPrefix_guess {
@@ -2165,8 +2165,8 @@ struct RankKey_guess {
 };
 
 struct RankKeyEntry_guess {
-    // EXTERNAL: TITANIUM 0x005ACF60 RankKeyEntry_guess::GetKey_guess
-    RankKey_guess* GetKey_guess();
+    // EXTERNAL: TITANIUM 0x005ACF60 RankKeyEntry_guess::GetMode_guess
+    RankKey_guess* GetMode_guess();
 };
 
 // EXTERNAL: TITANIUM 0x00464D26 AdjustItemStackCount_guess
@@ -2206,7 +2206,7 @@ bool EQ_PCView_guess::ConsumeSlotItem_guess(int value, int amount) {
             slot = reinterpret_cast<EQ_ItemView_guess**>(node->GetValue_guess(value));
         }
         result = true;
-        if (object->IsStackable_guess()) {
+        if (object->IsStackable()) {
             AdjustItemStackCount_guess(slot, -amount);
         } else {
             object->Free_guess(1);
@@ -2595,10 +2595,10 @@ int EQ_PCView_guess::AutoInventoryItem_guess(ItemInstanceView_guess** pp_guess, 
     if (player_guess == 0) {
         return -1;
     }
-    if (player_guess->IsStackable_guess()) {
+    if (player_guess->IsStackable()) {
         for (int i_guess = InvSlot_General1; i_guess <= InvSlot_General8; ++i_guess) {
             if (player_guess != 0 && ProfileBase_guess()->GetEntry_guess(i_guess) != 0) {
-                if (ProfileBase_guess()->GetEntry_guess(i_guess)->IsStackable_guess()) {
+                if (ProfileBase_guess()->GetEntry_guess(i_guess)->IsStackable()) {
                     if (SwapCombine_guess(&player_guess, Profile_guess()->FUN_00434777_guess(i_guess),
                                            value_guess, i_guess) != 0) {
                         result_guess = i_guess;
@@ -2620,7 +2620,7 @@ int EQ_PCView_guess::AutoInventoryItem_guess(ItemInstanceView_guess** pp_guess, 
                                 do {
                                     if (player_guess != 0 && entry_guess->GetEntry_guess(sub_guess) != 0 &&
                                         reinterpret_cast<PlayerCall_guess*>(player_guess)->Slot05_guess(entry_guess, 0)) {
-                                        if (entry_guess->GetEntry_guess(sub_guess)->IsStackable_guess()) {
+                                        if (entry_guess->GetEntry_guess(sub_guess)->IsStackable()) {
                                             key_guess = slot_guess + sub_guess;
                                             if (SwapCombine_guess(&player_guess, entry_guess->GetValue_guess(sub_guess),
                                                                    value_guess, key_guess) != 0) {
@@ -2795,8 +2795,8 @@ void PcProfileView_guess::DelLoreItemDup_guess(int index_guess, int subindex_gue
                         do {
                             if (index != index_guess || subindex != subindex_guess) {
                                 if (GetEntry_guess(index)->GetEntry_guess(subindex) != 0) {
-                                    RankKey_guess* key = reinterpret_cast<RankKeyEntry_guess*>(entry_guess)->GetKey_guess();
-                                    if (reinterpret_cast<RankKeyEntry_guess*>(GetEntry_guess(index)->GetEntry_guess(subindex))->GetKey_guess()->Same_guess(key) != 0) {
+                                    RankKey_guess* key = reinterpret_cast<RankKeyEntry_guess*>(entry_guess)->GetMode_guess();
+                                    if (reinterpret_cast<RankKeyEntry_guess*>(GetEntry_guess(index)->GetEntry_guess(subindex))->GetMode_guess()->Same_guess(key) != 0) {
                                         RankStorage_guess* storage = reinterpret_cast<RankStorage_guess*>(this);
                                         token_string_to_client_guess(&storage->inner_c280, 0x66, 0xd, 0);
                                         GetEntry_guess(index)->ReleaseEntry_guess(subindex);
@@ -2807,8 +2807,8 @@ void PcProfileView_guess::DelLoreItemDup_guess(int index_guess, int subindex_gue
                         } while (subindex < GetEntry_guess(index)->GetCount_guess());
                     }
                 }
-                RankKey_guess* key = reinterpret_cast<RankKeyEntry_guess*>(entry_guess)->GetKey_guess();
-                if (reinterpret_cast<RankKeyEntry_guess*>(GetEntry_guess(index))->GetKey_guess()->Same_guess(key) != 0 && index != index_guess) {
+                RankKey_guess* key = reinterpret_cast<RankKeyEntry_guess*>(entry_guess)->GetMode_guess();
+                if (reinterpret_cast<RankKeyEntry_guess*>(GetEntry_guess(index))->GetMode_guess()->Same_guess(key) != 0 && index != index_guess) {
                     RankStorage_guess* storage = reinterpret_cast<RankStorage_guess*>(this);
                     token_string_to_client_guess(&storage->inner_c280, 0x66, 0xd, 0);
                     EQ_ItemView_guess* slot = GetEntry_guess(index);
@@ -2829,8 +2829,8 @@ void PcProfileView_guess::DelLoreItemDup_guess(int index_guess, int subindex_gue
                     index_guess = 0;
                     while (index_guess < storage->cached_entries_cf0[cache_offset].GetPointer_guess()->GetCount_guess()) {
                         if (storage->cached_entries_cf0[cache_offset].GetPointer_guess()->GetEntry_guess(index_guess) != 0) {
-                            RankKey_guess* key = reinterpret_cast<RankKeyEntry_guess*>(entry_guess)->GetKey_guess();
-                            if (reinterpret_cast<RankKeyEntry_guess*>(storage->cached_entries_cf0[cache_offset].GetPointer_guess()->GetEntry_guess(index_guess))->GetKey_guess()->Same_guess(key) != 0) {
+                            RankKey_guess* key = reinterpret_cast<RankKeyEntry_guess*>(entry_guess)->GetMode_guess();
+                            if (reinterpret_cast<RankKeyEntry_guess*>(storage->cached_entries_cf0[cache_offset].GetPointer_guess()->GetEntry_guess(index_guess))->GetMode_guess()->Same_guess(key) != 0) {
                                 token_string_to_client_guess(&storage->inner_c280, 0x67, 0xd, 0);
                                 storage->cached_entries_cf0[cache_offset].GetPointer_guess()->ReleaseEntry_guess(index_guess);
                             }
@@ -2838,8 +2838,8 @@ void PcProfileView_guess::DelLoreItemDup_guess(int index_guess, int subindex_gue
                         ++index_guess;
                     }
                 }
-                RankKey_guess* key = reinterpret_cast<RankKeyEntry_guess*>(entry_guess)->GetKey_guess();
-                if (reinterpret_cast<RankKeyEntry_guess*>(storage->cached_entries_cf0[cache_offset].GetPointer_guess())->GetKey_guess()->Same_guess(key) != 0) {
+                RankKey_guess* key = reinterpret_cast<RankKeyEntry_guess*>(entry_guess)->GetMode_guess();
+                if (reinterpret_cast<RankKeyEntry_guess*>(storage->cached_entries_cf0[cache_offset].GetPointer_guess())->GetMode_guess()->Same_guess(key) != 0) {
                     token_string_to_client_guess(&storage->inner_c280, 0x67, 0xd, 0);
                     storage->cached_entries_cf0[cache_offset].GetPointer_guess()->Free_guess(1);
                     storage->cached_entries_cf0[cache_offset].ClearPointer_guess();
@@ -2867,8 +2867,8 @@ struct ListNode_guess {
 struct Effect_guess {
     char pad_0[4];
     Effect_guess* next_4;
-    // EXTERNAL: TITANIUM 0x005FE6D0 Effect_guess::FUN_005fe6d0_guess
-    char FUN_005fe6d0_guess(Param_guess* param);
+    // EXTERNAL: TITANIUM 0x005FE6D0 Effect_guess::HasMatchingSub_guess
+    char HasMatchingSub_guess(Param_guess* param);
     // EXTERNAL: TITANIUM 0x005DFD50 Effect_guess::FUN_005dfd50_guess
     char FUN_005dfd50_guess(Param_guess* param);
 };
@@ -2895,7 +2895,7 @@ int PcProfileView_guess::HasLoreItem_guess(int value_guess) {
     while (node != 0) {
         Effect_guess* effect = node->FUN_005d99d0_guess();
         while (effect != 0) {
-            if (effect->FUN_005fe6d0_guess(param)) {
+            if (effect->HasMatchingSub_guess(param)) {
                 return 1;
             }
             effect = effect->next_4;
@@ -2956,7 +2956,7 @@ int PcProfileView_guess::WouldDuplicateLore_guess(EQ_ItemView_guess* entry_guess
     if (entry_guess->CheckB_guess() == 0) {
         return 0;
     }
-    return HasLoreItem_guess(entry_guess->GetTag_guess());
+    return HasLoreItem_guess(entry_guess->GetMode_guess());
 }
 
 // Runs the duplicate-lore cleanup (0x004BD6CE) for the item in each of slots 0-30 and, for a container
@@ -3362,7 +3362,7 @@ void EQ_PCView_guess::DestroyHeldItemOrMoney() {
         message.type = 0x1e;
         message.unused = 0;
         EQSendMessage(EQ_ARRAY(int, 0x00905CA0), OP_MoveItem, &message, 0xc, 1);
-        g_flags_905d24_guess->value_10 = 0;
+        pinstCDisplay->value_10 = 0;
         slot = &FindCounts_guess()->slot_10;
         Owned_guess* owned = slot->owned_78;
         if (owned != 0) {
@@ -3371,7 +3371,7 @@ void EQ_PCView_guess::DestroyHeldItemOrMoney() {
         slot = &FindCounts_guess()->slot_10;
         slot->owned_78 = 0;
     } else {
-        if (g_flags_905d24_guess->value_11 != 0) {
+        if (pinstCDisplay->value_11 != 0) {
             struct Packet_guess {
                 int zero_0;
                 int minus_one_4;
@@ -3399,7 +3399,7 @@ void EQ_PCView_guess::DestroyHeldItemOrMoney() {
             if (packet.count_10 > 0) {
                 packet.kind_c = packet.kind_8;
                 EQSendMessage(EQ_ARRAY(int, 0x00905CA0), OP_MoveCoin, &packet, 0x14, 1);
-                g_flags_905d24_guess->value_11 = 0;
+                pinstCDisplay->value_11 = 0;
                 FindCounts_guess()->value_11e4 = 0;
                 FindCounts_guess()->value_11e8 = 0;
                 FindCounts_guess()->value_11ec = 0;
@@ -3842,7 +3842,7 @@ struct EQ_PC_guess : PcBase_guess {
 // EXTERNAL: TITANIUM 0x00576E80 FUN_00576e80_guess
 int __cdecl FUN_00576e80_guess();
 
-#define g_value923834_guess EQ_GLOBAL(int, 0x00923834)
+#define g_tickLastMinute_guess EQ_GLOBAL(int, 0x00923834)
 #define g_emptyText_guess EQ_ARRAY(char, 0x0063F53F)
 
 // FUNCTION: TITANIUM 0x004BEF02
@@ -3959,7 +3959,7 @@ EQ_PC_guess::EQ_PC_guess() {
     field_0fc = 0;
     SetPos_guess(0.0f, 0.0f, 9.0f);
     heading_038 = 0.0f;
-    g_value923834_guess = 0;
+    g_tickLastMinute_guess = 0;
     field_e18 = FUN_00576e80_guess();
     field_104 = 100;
     GetProfile_guess()->gender_1194_guess = 0;

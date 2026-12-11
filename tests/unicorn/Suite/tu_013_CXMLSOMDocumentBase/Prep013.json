@@ -1,0 +1,238 @@
+{
+  "function": "XMLSOMDocumentBase_guess::Prep013_guess",
+  "original": "0x10048f30",
+  "sources": [
+    "src/Suite/tu_013_CXMLSOMDocumentBase.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@xmlsomdocumentbase",
+  "args": [],
+  "ret": "void",
+  "objects": {
+    "heldnode": {
+      "size": "0x50",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x4c", "u32": 1}
+      ]
+    },
+    "xmlsomdocumentbase": {
+      "size": "0x100",
+      "fill": "random"
+    },
+    "lastref": {
+      "size": "0x8",
+      "fill": "zero"
+    },
+    "node": {
+      "size": "0x50",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x30", "u32": 15},
+        {"offset": "0x34", "u32": 31},
+        {"offset": "0x38", "u32": "@chunkobj+0x4"},
+        {"offset": "0x4c", "u32": 1}
+      ]
+    },
+    "newnode": {
+      "size": "0x50",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x30", "u32": 15},
+        {"offset": "0x34", "u32": 31},
+        {"offset": "0x38", "u32": "@chunkobj+0x4"}
+      ]
+    },
+    "node2": {
+      "size": "0x50",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x4c", "u32": 1}
+      ]
+    },
+    "chunkobj": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@chunk0"},
+        {"offset": "0x4", "u32": "@chunk0"},
+        {"offset": "0x8", "u32": "@chunk0"}
+      ]
+    },
+    "chunk0": {
+      "size": "0x40",
+      "fill": "zero"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10046df0": {
+      "name": "FUN_10046df0",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@lastref"
+    },
+    "0x10046550": {
+      "name": "FUN_10046550",
+      "conv": "cdecl",
+      "args": [
+        "u32"
+      ],
+      "ret": "@newnode"
+    },
+    "0x100480f0": {
+      "name": "FUN_100480f0",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "this"
+    },
+    "0x10047e60": {
+      "name": "FUN_10047e60",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ]
+    },
+    "0x10048a20": {
+      "name": "FUN_10048a20",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ],
+      "writes": [
+        {"arg": 0, "offset": 0, "hex": "00000060"}
+      ]
+    },
+    "0x10048ca0": {
+      "name": "FUN_10048ca0",
+      "conv": "thiscall",
+      "args": [
+        "int",
+        "ptr"
+      ]
+    },
+    "0x10002a20": {
+      "name": "FUN_10002a20",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10046650": {
+      "name": "FUN_10046650",
+      "conv": "cdecl",
+      "args": [
+        "u32"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "null_ref_alloc_flag0",
+      "args": []
+    },
+    {
+      "name": "null_ref_alloc_flag1_held_delete",
+      "args": [],
+      "memory": [
+        {"addr": "@newnode", "offset": "0x40", "u8": 1}
+      ]
+    },
+    {
+      "name": "count_negative",
+      "args": [],
+      "memory": [
+        {"addr": "@lastref", "u32": "@node"},
+        {"addr": "@node", "offset": "0x28", "hex": "ffffffff"}
+      ]
+    },
+    {
+      "name": "flag0_elem_nonnull",
+      "args": [],
+      "memory": [
+        {"addr": "@lastref", "u32": "@node"},
+        {"addr": "@node", "offset": "0x28", "u32": 2},
+        {"addr": "@chunk0", "offset": "0x4", "u32": "@node2"}
+      ]
+    },
+    {
+      "name": "flag1_elem_refs_to_zero",
+      "args": [],
+      "memory": [
+        {"addr": "@lastref", "u32": "@node"},
+        {"addr": "@node", "offset": "0x28", "u32": 2},
+        {"addr": "@node", "offset": "0x40", "u8": 1},
+        {"addr": "@chunk0", "offset": "0x8", "u32": "@node2"},
+        {"addr": "@node2", "offset": "0x4c", "hex": "ffffffff"}
+      ]
+    },
+    {
+      "name": "flag1_held_refs_two",
+      "args": [],
+      "memory": [
+        {"addr": "@lastref", "u32": "@node"},
+        {"addr": "@node", "offset": "0x28", "u32": 2},
+        {"addr": "@node", "offset": "0x40", "u8": 1},
+        {"addr": "@chunk0", "offset": "0x8", "u32": "@node2"},
+        {"addr": "@heldnode", "offset": "0x4c", "u32": 2}
+      ]
+    },
+    {
+      "name": "block1_alloc_fails",
+      "args": [],
+      "callees": {
+        "0x10046550": {
+          "name": "FUN_10046550",
+          "conv": "cdecl",
+          "args": ["u32"],
+          "ret": 0
+        }
+      }
+    },
+    {
+      "name": "elem_alloc_fails",
+      "args": [],
+      "memory": [
+        {"addr": "@lastref", "u32": "@node"}
+      ],
+      "callees": {
+        "0x10046550": {
+          "name": "FUN_10046550",
+          "conv": "cdecl",
+          "args": ["u32"],
+          "ret": 0
+        }
+      }
+    },
+    {
+      "name": "flag1_shift2_count5",
+      "args": [],
+      "memory": [
+        {"addr": "@lastref", "u32": "@node"},
+        {"addr": "@node", "offset": "0x28", "u32": 5},
+        {"addr": "@node", "offset": "0x34", "u32": 2},
+        {"addr": "@node", "offset": "0x40", "u8": 1}
+      ]
+    },
+    {
+      "name": "null_ref_alloc_elem_nonnull",
+      "args": [],
+      "memory": [
+        {"addr": "@chunk0", "offset": "0x3c", "u32": "@node2"}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 298800,
+    "count": 100,
+    "args": [],
+    "memory": [
+      {"addr": "@node", "offset": "0x28", "type": "int", "range": [-2, 5]},
+      {"addr": "@node", "offset": "0x40", "type": "u8", "choices": [0, 1]},
+      {"addr": "@lastref", "offset": "0x0", "type": "u32", "choices": [0, "@node"]}
+    ]
+  },
+  "_survivors": "L661: the harness starts the stack zeroed, so deleting held's zeroing is not observable; L683: the second null check's alloc is dead (the first check made the ref non-null), so no input reaches this store",
+  "coverage_ok": {
+    "10048FDC-10048FFE": "the first check made the last ref's node non-null, so the second null check's alloc is dead",
+    "1004900E-10049030": "the first check made the last ref's node non-null, so the third null check's alloc is dead"
+  }
+}

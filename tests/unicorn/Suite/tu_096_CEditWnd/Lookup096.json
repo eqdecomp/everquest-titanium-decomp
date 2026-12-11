@@ -1,0 +1,127 @@
+{
+  "function": "Lookup096_guess",
+  "original": "0x1008d510",
+  "sources": [
+    "src/Suite/tu_096_CEditWnd.cpp"
+  ],
+  "conv": "cdecl",
+  "args": [
+    {"name": "text_guess", "type": "ptr"},
+    {"name": "out_guess", "type": "ptr"},
+    {"name": "sep_guess", "type": "int"}
+  ],
+  "ret": "void",
+  "memory": [
+    {"addr": "0x100D5768", "size": 256, "fill": "zero"},
+    {"addr": "0x100D5764", "u32": 0},
+    {"addr": "0x100D5868", "size": 16, "fill": "zero"},
+    {"addr": "0x100D5878", "size": 32, "fill": "zero"},
+    {"addr": "0x100D5880", "u32": 5}
+  ],
+  "callees": {
+    "0x10098a04": {"name": "`eh_vector_destructor_iterator'", "conv": "stdcall", "args": ["u32", "u32", "u32", "ignore"], "ret": 0},
+    "0x100989a1": {"name": "_free", "conv": "cdecl", "args": ["u32"]},
+    "0x10043990": {"name": "FindFrom_guess", "conv": "thiscall", "args": ["int", "ignore"],
+                   "ret": [1, 1, 0],
+                   "writes": [
+                     {"arg": 1, "offset": 0, "hex": "01000000", "call": 0},
+                     {"arg": 1, "offset": 0, "hex": "03000000", "call": 1}
+                   ]},
+    "0x10001040": {"name": "Left_guess", "conv": "thiscall", "args": ["ignore", "int"], "ret": "arg0",
+                   "writes": [{"arg": 0, "offset": 0, "hex": "00900000"}]},
+    "0x10057770": {"name": "Mid_guess", "conv": "thiscall", "args": ["ignore", "int", "int"], "ret": "arg0",
+                   "writes": [{"arg": 0, "offset": 0, "hex": "00a00000"}]},
+    "0x10043580": {"name": "CXStr_operator_assign", "conv": "thiscall", "args": ["u32"], "ret": "keep"},
+    "0x100432c0": {"name": "FreeRep_guess", "conv": "thiscall", "args": ["u32"], "ret": "keep"},
+    "0x10058df0": {"name": "ReserveStr_guess", "conv": "thiscall", "args": ["int"], "ret": "keep",
+                   "writes": [{"addr": "0x100D586C", "hex": "68570d10"}]}
+  },
+  "cases": [
+    {
+      "name": "typical: two separators, tail appended",
+      "args": ["0x100D5878", "0x100D5868", 44]
+    },
+    {
+      "name": "no separator: tail only",
+      "args": ["0x100D5878", "0x100D5868", 44],
+      "callees": {
+        "0x10043990": {"name": "FindFrom_guess", "conv": "thiscall", "args": ["int", "ignore"], "ret": 0}
+      }
+    },
+    {
+      "name": "null text: nothing appended",
+      "args": [0, "0x100D5868", 44],
+      "callees": {
+        "0x10043990": {"name": "FindFrom_guess", "conv": "thiscall", "args": ["int", "ignore"], "ret": 0}
+      }
+    },
+    {
+      "name": "empty tail: text length 0",
+      "args": ["0x100D5878", "0x100D5868", 44],
+      "memory": [{"addr": "0x100D5880", "u32": 0}],
+      "callees": {
+        "0x10043990": {"name": "FindFrom_guess", "conv": "thiscall", "args": ["int", "ignore"], "ret": [1, 0],
+                       "writes": [{"arg": 1, "offset": 0, "hex": "01000000", "call": 0}]}
+      }
+    },
+    {
+      "name": "out holds an array: delete[] first",
+      "args": ["0x100D5878", "0x100D5868", 44],
+      "memory": [
+        {"addr": "0x100D5764", "u32": 2},
+        {"addr": "0x100D586C", "u32": "0x100D5768"}
+      ],
+      "callees": {
+        "0x10043990": {"name": "FindFrom_guess", "conv": "thiscall", "args": ["int", "ignore"], "ret": [1, 0],
+                       "writes": [{"arg": 1, "offset": 0, "hex": "01000000", "call": 0}]}
+      }
+    },
+    {
+      "name": "reserve leaves no array: nothing stored",
+      "args": ["0x100D5878", "0x100D5868", 44],
+      "callees": {
+        "0x10058df0": {"name": "ReserveStr_guess", "conv": "thiscall", "args": ["int"], "ret": "keep"}
+      }
+    },
+    {
+      "name": "FindFrom true without setting pos: Left gets the initial -1",
+      "args": ["0x100D5878", "0x100D5868", 44],
+      "callees": {
+        "0x10043990": {"name": "FindFrom_guess", "conv": "thiscall", "args": ["int", "ignore"], "ret": [1, 0]}
+      }
+    },
+    {
+      "name": "many separators",
+      "args": ["0x100D5878", "0x100D5868", 44],
+      "callees": {
+        "0x10043990": {"name": "FindFrom_guess", "conv": "thiscall", "args": ["int", "ignore"], "ret": [1, 1, 1, 0],
+                       "writes": [
+                         {"arg": 1, "offset": 0, "hex": "01000000", "call": 0},
+                         {"arg": 1, "offset": 0, "hex": "03000000", "call": 1},
+                         {"arg": 1, "offset": 0, "hex": "05000000", "call": 2}
+                       ]}
+      }
+    },
+    {
+      "name": "empty tail and no separator",
+      "args": ["0x100D5878", "0x100D5868", 44],
+      "memory": [{"addr": "0x100D5880", "u32": 0}],
+      "callees": {
+        "0x10043990": {"name": "FindFrom_guess", "conv": "thiscall", "args": ["int", "ignore"], "ret": 0}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 578832,
+    "count": 100,
+    "args": [
+      {"choices": [0, "0x100D5878"]},
+      {"choices": ["0x100D5868"]},
+      {"range": [-1, 50]}
+    ],
+    "memory": [
+      {"addr": "0x100D5880", "type": "int", "range": [0, 6]},
+      {"addr": "0x100D586C", "type": "ptr", "choices": [0, "0x100D5768"]}
+    ]
+  }
+}

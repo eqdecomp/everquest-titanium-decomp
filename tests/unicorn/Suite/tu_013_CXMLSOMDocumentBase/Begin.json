@@ -1,0 +1,101 @@
+{
+  "function": "SomDoc013_guess::Begin_guess",
+  "original": "0x10048e60",
+  "sources": [
+    "src/Suite/tu_013_CXMLSOMDocumentBase.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@doc",
+  "args": [],
+  "ret": "void",
+  "objects": {
+    "doc": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [
+        {"offset": "0x4", "u32": "@node"},
+        {"offset": "0x8", "u32": 3}
+      ]
+    },
+    "node": {
+      "size": "0x50",
+      "fill": "random",
+      "init": [
+        {"offset": "0x4c", "u32": 5}
+      ]
+    },
+    "newnode": {
+      "size": "0x50",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10047da0": {
+      "name": "SubObj_guess::Cleanup_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10046550": {
+      "name": "Alloc013_guess",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": "@newnode"
+    },
+    "0x100480f0": {
+      "name": "SomNode013_guess::Init_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "this"
+    },
+    "0x10048ca0": {
+      "name": "SomChunkList_guess::SetAt_guess",
+      "conv": "thiscall",
+      "args": ["int", "mem:8"]
+    },
+    "0x10002a20": {
+      "name": "SomNode013_guess::~SomNode013_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10046650": {
+      "name": "SomNode013_guess::operator delete",
+      "conv": "cdecl",
+      "args": ["u32"]
+    }
+  },
+  "coverage_ok": {
+    "10048EC5-10048EC7": "allocation failure: both sides then store refs through a null node and fault"
+  },
+  "cases": [
+    {"name": "slot set, refs 5, kept"},
+    {"name": "slot set, refs 0, deleted after release",
+     "memory": [{"addr": "@node", "offset": "0x4c", "u32": 0}]},
+    {"name": "slot set, refs 1, kept",
+     "memory": [{"addr": "@node", "offset": "0x4c", "u32": 1}]},
+    {"name": "slot set, refs -1, deleted",
+     "memory": [{"addr": "@node", "offset": "0x4c", "u32": "0xffffffff"}]},
+    {"name": "slot set, count 0",
+     "memory": [{"addr": "@doc", "offset": "0x8", "u32": 0}]},
+    {"name": "slot null, node made",
+     "memory": [{"addr": "@doc", "offset": "0x4", "u32": 0}]},
+    {"name": "slot null, node made, SetAt drops a count so the release deletes",
+     "memory": [{"addr": "@doc", "offset": "0x4", "u32": 0}],
+     "callees": {"0x10048ca0": {"name": "SomChunkList_guess::SetAt_guess", "conv": "thiscall", "args": ["int", "mem:8"],
+                                "writes": [{"addr": "@newnode+0x4c", "hex": "01000000"}]}}},
+    {"name": "SetAt clears the ref's node",
+     "callees": {"0x10048ca0": {"name": "SomChunkList_guess::SetAt_guess", "conv": "thiscall", "args": ["int", "mem:8"],
+                                "writes": [{"arg": 1, "offset": 0, "hex": "00000000"}]}}}
+  ],
+  "fuzz": {
+    "seed": 298592,
+    "count": 100,
+    "args": [],
+    "memory": [
+      {"addr": "@doc", "offset": "0x4", "type": "u32", "choices": ["@node", 0]},
+      {"addr": "@doc", "offset": "0x8", "type": "int", "range": [-2, 40]},
+      {"addr": "@node", "offset": "0x4c", "type": "int", "range": [-3, 4]},
+      {"addr": "@newnode", "offset": "0x4c", "type": "int", "range": [-3, 4]}
+    ]
+  }
+}

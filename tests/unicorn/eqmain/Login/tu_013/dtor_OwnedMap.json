@@ -1,0 +1,164 @@
+{
+  "function": "OwnedMap_guess::~OwnedMap_guess",
+  "original": "0x10022740",
+  "sources": [
+    "src/eqmain/Login/tu_013.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@ownedmap",
+  "args": [],
+  "ret": "void",
+  "objects": {
+    "ownedmap": {"size": "0x1c", "fill": "zero"},
+    "buckets": {"size": "0x10", "fill": "zero"},
+    "n1": {"size": "0xc", "fill": "zero", "init": [{"offset": "0x0", "u32": "@v1"}]},
+    "n2": {"size": "0xc", "fill": "zero", "init": [{"offset": "0x0", "u32": "@v2"}]},
+    "n3": {"size": "0xc", "fill": "zero", "init": [{"offset": "0x0", "u32": "@v3"}]},
+    "v1": {"size": "0x4", "fill": "zero"},
+    "v2": {"size": "0x4", "fill": "zero"},
+    "v3": {"size": "0x4", "fill": "zero"},
+    "b1": {"size": "0x18", "fill": "zero"},
+    "b2": {"size": "0x18", "fill": "zero"},
+    "b3": {"size": "0x18", "fill": "zero"}
+  },
+  "memory": [],
+  "rewrite_aliases": {
+    "??3@YAXPAX@Z": "0x100989a1",
+    "??_V@YAXPAX@Z": "0x100989a1"
+  },
+  "callees": {
+    "0x100989a1": {"name": "operator_delete", "conv": "cdecl", "args": ["u32"], "ret": 0},
+    "0x100224a0": {"name": "MapBlockList_dtor", "conv": "thiscall", "args": [], "passthrough": true},
+    "0x10016b40": {"name": "MapTable_Clear", "conv": "thiscall", "args": []}
+  },
+  "cases": [
+    {"name": "empty", "args": []},
+    {"name": "empty_buckets_with_count", "args": [],
+     "memory": [
+       {"addr": "@ownedmap", "offset": "0x0", "u32": "@buckets"},
+       {"addr": "@ownedmap", "offset": "0x4", "u32": 3}
+     ]},
+    {"name": "one_node", "args": [],
+     "memory": [
+       {"addr": "@ownedmap", "offset": "0x0", "u32": "@buckets"},
+       {"addr": "@ownedmap", "offset": "0x4", "u32": 1},
+       {"addr": "@buckets", "offset": "0x0", "u32": "@n1"}
+     ]},
+    {"name": "chain_two", "args": [],
+     "memory": [
+       {"addr": "@ownedmap", "offset": "0x0", "u32": "@buckets"},
+       {"addr": "@ownedmap", "offset": "0x4", "u32": 1},
+       {"addr": "@buckets", "offset": "0x0", "u32": "@n1"},
+       {"addr": "@n1", "offset": "0x8", "u32": "@n2"}
+     ]},
+    {"name": "chain_three", "args": [],
+     "memory": [
+       {"addr": "@ownedmap", "offset": "0x0", "u32": "@buckets"},
+       {"addr": "@ownedmap", "offset": "0x4", "u32": 1},
+       {"addr": "@buckets", "offset": "0x0", "u32": "@n1"},
+       {"addr": "@n1", "offset": "0x8", "u32": "@n2"},
+       {"addr": "@n2", "offset": "0x8", "u32": "@n3"}
+     ]},
+    {"name": "scan_second_bucket", "args": [],
+     "memory": [
+       {"addr": "@ownedmap", "offset": "0x0", "u32": "@buckets"},
+       {"addr": "@ownedmap", "offset": "0x4", "u32": 3},
+       {"addr": "@buckets", "offset": "0x0", "u32": "@n1"},
+       {"addr": "@n1", "offset": "0x4", "u32": 0},
+       {"addr": "@n2", "offset": "0x4", "u32": 2},
+       {"addr": "@buckets", "offset": "0x8", "u32": "@n2"}
+     ]},
+    {"name": "scan_last_bucket", "args": [],
+     "memory": [
+       {"addr": "@ownedmap", "offset": "0x0", "u32": "@buckets"},
+       {"addr": "@ownedmap", "offset": "0x4", "u32": 4},
+       {"addr": "@buckets", "offset": "0x0", "u32": "@n1"},
+       {"addr": "@n1", "offset": "0x4", "u32": 0},
+       {"addr": "@n2", "offset": "0x4", "u32": 3},
+       {"addr": "@buckets", "offset": "0xc", "u32": "@n2"}
+     ]},
+    {"name": "first_in_later_bucket", "args": [],
+     "memory": [
+       {"addr": "@ownedmap", "offset": "0x0", "u32": "@buckets"},
+       {"addr": "@ownedmap", "offset": "0x4", "u32": 3},
+       {"addr": "@buckets", "offset": "0x4", "u32": "@n1"},
+       {"addr": "@n1", "offset": "0x4", "u32": 1}
+     ]},
+    {"name": "null_value", "args": [],
+     "memory": [
+       {"addr": "@ownedmap", "offset": "0x0", "u32": "@buckets"},
+       {"addr": "@ownedmap", "offset": "0x4", "u32": 1},
+       {"addr": "@buckets", "offset": "0x0", "u32": "@n1"},
+       {"addr": "@n1", "offset": "0x0", "u32": 0}
+     ]},
+    {"name": "null_value_chain", "args": [],
+     "memory": [
+       {"addr": "@ownedmap", "offset": "0x0", "u32": "@buckets"},
+       {"addr": "@ownedmap", "offset": "0x4", "u32": 1},
+       {"addr": "@buckets", "offset": "0x0", "u32": "@n1"},
+       {"addr": "@n1", "offset": "0x0", "u32": 0},
+       {"addr": "@n1", "offset": "0x8", "u32": "@n2"}
+     ]},
+    {"name": "pool_one", "args": [],
+     "memory": [
+       {"addr": "@ownedmap", "offset": "0x10", "u32": "@b1"},
+       {"addr": "@ownedmap", "offset": "0x18", "u32": 7}
+     ]},
+    {"name": "pool_two", "args": [],
+     "memory": [
+       {"addr": "@ownedmap", "offset": "0x10", "u32": "@b1"},
+       {"addr": "@ownedmap", "offset": "0x18", "u32": 2},
+       {"addr": "@b1", "offset": "0x14", "u32": "@b2"}
+     ]},
+    {"name": "pool_three", "args": [],
+     "memory": [
+       {"addr": "@ownedmap", "offset": "0x10", "u32": "@b1"},
+       {"addr": "@ownedmap", "offset": "0x18", "u32": 3},
+       {"addr": "@b1", "offset": "0x14", "u32": "@b2"},
+       {"addr": "@b2", "offset": "0x14", "u32": "@b3"}
+     ]},
+    {"name": "pool_tail_nonzero", "args": [],
+     "memory": [
+       {"addr": "@ownedmap", "offset": "0x14", "u32": "@b1"},
+       {"addr": "@ownedmap", "offset": "0x18", "u32": 5}
+     ]},
+    {"name": "values_and_blocks", "args": [],
+     "memory": [
+       {"addr": "@ownedmap", "offset": "0x0", "u32": "@buckets"},
+       {"addr": "@ownedmap", "offset": "0x4", "u32": 2},
+       {"addr": "@ownedmap", "offset": "0x10", "u32": "@b1"},
+       {"addr": "@ownedmap", "offset": "0x18", "u32": 3},
+       {"addr": "@buckets", "offset": "0x0", "u32": "@n1"},
+       {"addr": "@n1", "offset": "0x8", "u32": "@n2"},
+       {"addr": "@n2", "offset": "0x0", "u32": 0},
+       {"addr": "@b1", "offset": "0x14", "u32": "@b2"}
+     ]},
+    {"name": "hash_high", "args": [],
+     "memory": [
+       {"addr": "@ownedmap", "offset": "0x0", "u32": "@buckets"},
+       {"addr": "@ownedmap", "offset": "0x4", "u32": 2},
+       {"addr": "@buckets", "offset": "0x0", "u32": "@n1"},
+       {"addr": "@n1", "offset": "0x4", "u32": "0x7fffffff"}
+     ]}
+  ],
+  "fuzz": {
+    "seed": 22740,
+    "count": 150,
+    "args": [],
+    "memory": [
+      {"addr": "@ownedmap", "offset": "0x0", "type": "ptr", "choices": ["@buckets"]},
+      {"addr": "@ownedmap", "offset": "0x4", "type": "u32", "choices": [0, 1]},
+      {"addr": "@ownedmap", "offset": "0x10", "type": "ptr", "choices": [0, "@b1", "@b2"]},
+      {"addr": "@ownedmap", "offset": "0x18", "type": "u32", "choices": [0, 1, 9]},
+      {"addr": "@buckets", "offset": "0x0", "type": "ptr", "choices": [0, "@n1", "@n2"]},
+      {"addr": "@n1", "offset": "0x0", "type": "ptr", "choices": [0, "@v1"]},
+      {"addr": "@n1", "offset": "0x4", "type": "u32", "choices": [0, 1, 2]},
+      {"addr": "@n1", "offset": "0x8", "type": "ptr", "choices": [0, "@n2"]},
+      {"addr": "@n2", "offset": "0x0", "type": "ptr", "choices": [0, "@v2"]},
+      {"addr": "@n2", "offset": "0x8", "type": "ptr", "choices": [0, "@n3"]},
+      {"addr": "@n3", "offset": "0x0", "type": "ptr", "choices": [0, "@v3"]},
+      {"addr": "@b1", "offset": "0x14", "type": "ptr", "choices": [0, "@b2"]},
+      {"addr": "@b2", "offset": "0x14", "type": "ptr", "choices": [0, "@b3"]}
+    ]
+  }
+}

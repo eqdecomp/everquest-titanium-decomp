@@ -1,0 +1,148 @@
+{
+  "function": "SuiteWndMinSize016_guess::GetMinSize_guess",
+  "original": "0x1004f790",
+  "sources": [
+    "src/Suite/tu_016_CXWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@wnd",
+  "args": [
+    {
+      "name": "out",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "wnd": {
+      "size": "0xd0",
+      "fill": "random",
+      "init": [
+        {"offset": "0x20", "u32": 100},
+        {"offset": "0x24", "u32": 200},
+        {"offset": "0x5e", "u8": 0},
+        {"offset": "0x64", "u32": "0x1007d"},
+        {"offset": "0xc8", "u32": "@block"}
+      ]
+    },
+    "block": {
+      "size": "0x298",
+      "fill": "random"
+    },
+    "border": {
+      "size": "0x10",
+      "fill": "random"
+    },
+    "blk": {
+      "size": "0x10",
+      "fill": "random"
+    },
+    "vals": {
+      "size": "0x14",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 3},
+        {"offset": "0x4", "u32": 5},
+        {"offset": "0x8", "u32": 7},
+        {"offset": "0xc", "u32": 11},
+        {"offset": "0x10", "u32": 13}
+      ]
+    },
+    "out": {
+      "size": "0x8",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x1004d120": {
+      "name": "GetBorderFrame",
+      "conv": "thiscall",
+      "args": [],
+      "passthrough": true
+    },
+    "0x1004d140": {
+      "name": "GetBlock294",
+      "conv": "thiscall",
+      "args": [],
+      "passthrough": true
+    },
+    "0x1004c440": {
+      "name": "GetBorderSize",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": 0,
+      "writes": [{"arg": 0, "offset": 0, "hex": "0501000007020000"}]
+    },
+    "0x10071100": {
+      "name": "MaxValue24",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 48
+    },
+    "0x10071160": {
+      "name": "SumValue28",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 64
+    },
+    "0x1004c740": {
+      "name": "GetPair",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": ["@vals", "@vals+4", "@vals+8", "@vals+12", "@vals+16"]
+    }
+  },
+  "cases": [
+    {"name": "all bits", "args": ["@out"]},
+    {"name": "flag 5E set", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x5e", "u8": 1}]},
+    {"name": "no border (style without 0x40)", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x64", "u32": "0x1003d"}]},
+    {"name": "border only (style 0x40|1)", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x64", "u32": "0x41"}]},
+    {"name": "no block at all", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0xc8", "u32": 0}]},
+    {"name": "style 4 only, c == minX", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x64", "u32": 4}, {"addr": "@wnd", "offset": "0x20", "u32": 64}]},
+    {"name": "style 4 only, c < minX", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x64", "u32": 4}, {"addr": "@wnd", "offset": "0x20", "u32": 65}]},
+    {"name": "style 4 only, c > minX", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x64", "u32": 4}, {"addr": "@wnd", "offset": "0x20", "u32": 63}]},
+    {"name": "style 0, negative minX", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x64", "u32": 0}, {"addr": "@wnd", "offset": "0x20", "u32": "0xfffffffb"}]},
+    {"name": "style 1 only", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x64", "u32": 1}]},
+    {"name": "style 1 null block", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x64", "u32": 1}, {"addr": "@wnd", "offset": "0xc8", "u32": 0}]},
+    {"name": "style c, null block", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x64", "u32": "0x1000c"}, {"addr": "@wnd", "offset": "0xc8", "u32": 0}]},
+    {"name": "style 8 without 4", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x64", "u32": "0x10039"}]},
+    {"name": "style 4|10", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x64", "u32": "0x14"}]},
+    {"name": "style 4|20", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x64", "u32": "0x24"}]},
+    {"name": "style 4|10000", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x64", "u32": "0x10004"}]},
+    {"name": "style 4|8", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x64", "u32": "0xc"}]}
+  ],
+  "_survivors": "L2004: (style & 4) is implied by blk != 0 (GetBlock294 at 0x1004D140 returns non-null only when WindowStyle bit 4 is set, and nothing writes +0x64 between the reads), so both mutants of that test cannot be observed",
+  "fuzz": {
+    "seed": 325520,
+    "count": 150,
+    "args": [
+      {"choices": ["@out"]}
+    ],
+    "memory": [
+      {"addr": "@wnd", "offset": "0x5e", "type": "u8", "choices": [0, 1, 255]},
+      {"addr": "@wnd", "offset": "0x64", "type": "u32", "choices": [0, 1, 4, 5, 8, 12, 16, 20, 32, 36, 52, 61, 64, 68, 69, 125, 65536, 65540, 65597, 65661, 4294967295]},
+      {"addr": "@wnd", "offset": "0x20", "type": "int", "choices": [-1000, -1, 0, 63, 64, 65, 100, 120, 200, 2147483647]},
+      {"addr": "@wnd", "offset": "0x24", "type": "int", "choices": [-7, 0, 1, 300]},
+      {"addr": "@wnd", "offset": "0xc8", "type": "u32", "choices": ["@block", 0]},
+      {"addr": "@vals", "offset": "0x0", "type": "int", "choices": [-50, 0, 3, 90]},
+      {"addr": "@vals", "offset": "0x10", "type": "int", "choices": [-9, 0, 13, 400]}
+    ]
+  }
+}

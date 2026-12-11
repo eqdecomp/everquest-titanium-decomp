@@ -1,0 +1,134 @@
+{
+  "function": "XMLRead_guess",
+  "original": "0x10070ee0",
+  "sources": [
+    "src/Suite/tu_052_CXMLSOMParser.cpp"
+  ],
+  "conv": "cdecl",
+  "args": [
+    {
+      "name": "name",
+      "type": "ptr"
+    },
+    {
+      "name": "doc",
+      "type": "ptr"
+    }
+  ],
+  "ret": "bool",
+  "objects": {
+    "name": {
+      "size": "0x4",
+      "fill": "random"
+    },
+    "doc": {
+      "size": "0x80",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x100467b0": {
+      "name": "XmlSomList_guess::XmlSomList_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "this"
+    },
+    "0x10070ea0": {
+      "name": "CXMLSOMParser_guess::ParseFile_guess",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ],
+      "ret": 1
+    },
+    "0x10043580": {
+      "name": "CXStr::operator=",
+      "conv": "thiscall",
+      "args": [
+        "mem:44"
+      ],
+      "ret": "this"
+    },
+    "0x10070500": {
+      "name": "XmlSomOwner_guess::~XmlSomOwner_guess",
+      "conv": "thiscall",
+      "args": []
+    }
+  },
+  "cases": [
+    {
+      "name": "parse ok",
+      "args": [
+        "@name",
+        "@doc"
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "parse fails: error text copied to doc+0x7c",
+      "args": [
+        "@name",
+        "@doc"
+      ],
+      "callees": {
+        "0x10070ea0": {
+          "name": "CXMLSOMParser_guess::ParseFile_guess",
+          "conv": "thiscall",
+          "args": ["ptr"],
+          "ret": 0
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "parse result only in AL (0x100 = false)",
+      "args": [
+        "@name",
+        "@doc"
+      ],
+      "callees": {
+        "0x10070ea0": {
+          "name": "CXMLSOMParser_guess::ParseFile_guess",
+          "conv": "thiscall",
+          "args": ["ptr"],
+          "ret": 256
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "parse true with high bits",
+      "args": [
+        "@name",
+        "@doc"
+      ],
+      "callees": {
+        "0x10070ea0": {
+          "name": "CXMLSOMParser_guess::ParseFile_guess",
+          "conv": "thiscall",
+          "args": ["ptr"],
+          "ret": 513
+        }
+      },
+      "expect": {"ret": 1}
+    }
+  ],
+  "fuzz": {
+    "seed": 462560,
+    "count": 60,
+    "args": [
+      {
+        "choices": [
+          "@name"
+        ]
+      },
+      {
+        "choices": [
+          "@doc"
+        ]
+      }
+    ],
+    "memory": []
+  }
+}

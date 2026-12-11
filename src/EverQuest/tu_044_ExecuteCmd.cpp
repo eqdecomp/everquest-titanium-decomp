@@ -396,8 +396,8 @@ struct Wnd_guess {
 };
 
 struct EditWnd_guess {
-    // EXTERNAL: TITANIUM 0x005B90E0 EditWnd_guess::Replace_guess
-    void Replace_guess(CXStr text_guess, int flag_guess);
+    // EXTERNAL: TITANIUM 0x005B90E0 EditWnd_guess::ReplaceSelection_guess
+    void ReplaceSelection_guess(CXStr text_guess, int flag_guess);
 };
 
 // Extra CXStr members, reached through a cast.
@@ -2261,7 +2261,7 @@ bool __cdecl ExecuteCmd(unsigned int command_guess, bool keyDown_guess, int data
                 }
                 GlobalUnlock(handle_guess);
                 char* pasted_guess = text_guess;
-                edit_guess->Replace_guess(pasted_guess, 0);
+                edit_guess->ReplaceSelection_guess(pasted_guess, 0);
             }
         }
         // No break follows: a paste also toggles the PvP stats window (0x991EB0). Original; kept.

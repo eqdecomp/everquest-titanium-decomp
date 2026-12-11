@@ -1,0 +1,113 @@
+{
+  "function": "TextIoSave39C0_guess::Save_guess",
+  "original": "0x005f39c0",
+  "sources": [
+    "src/Suite/tu_g133_EQ_TextIO.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@textiosave39c0",
+  "args": [
+    {
+      "name": "out_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "textiosave39c0": {
+      "size": "0x154",
+      "fill": "random"
+    },
+    "out": {
+      "size": "0x14",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 0},
+        {"offset": "0x4", "u32": "@buf"},
+        {"offset": "0x10", "u32": 0}
+      ]
+    },
+    "buf": {
+      "size": "0x800",
+      "fill": "zero"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x005ec030": {
+      "name": "TextIoSink_guess::Grow_guess",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "open sink, pos 0",
+      "args": ["@out"],
+      "memory": [
+        {"addr": "@out", "offset": "0x0", "u32": 0},
+        {"addr": "@out", "offset": "0x10", "u32": 0}
+      ]
+    },
+    {
+      "name": "open sink, pos 7",
+      "args": ["@out"],
+      "memory": [
+        {"addr": "@out", "offset": "0x0", "u32": 7},
+        {"addr": "@out", "offset": "0x10", "u32": 12345}
+      ]
+    },
+    {
+      "name": "closed sink, pos -1",
+      "args": ["@out"],
+      "memory": [
+        {"addr": "@out", "offset": "0x0", "u32": "0xffffffff"},
+        {"addr": "@out", "offset": "0x10", "u32": 32}
+      ]
+    },
+    {
+      "name": "open sink, no buffer",
+      "args": ["@out"],
+      "memory": [
+        {"addr": "@out", "offset": "0x0", "u32": 0},
+        {"addr": "@out", "offset": "0x4", "u32": 0},
+        {"addr": "@out", "offset": "0x10", "u32": 0}
+      ]
+    },
+    {
+      "name": "buffer dropped by grow after 3 bytes",
+      "args": ["@out"],
+      "memory": [
+        {"addr": "@out", "offset": "0x0", "u32": 0},
+        {"addr": "@out", "offset": "0x10", "u32": 0}
+      ],
+      "callees": {
+        "0x005ec030": {
+          "name": "TextIoSink_guess::Grow_guess",
+          "conv": "thiscall",
+          "args": ["int"],
+          "writes": [{"addr": "@out+4", "hex": "00000000", "call": 3}]
+        }
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 6240704,
+    "count": 100,
+    "args": [
+      {
+        "choices": [
+          "@out"
+        ]
+      }
+    ],
+    "memory": [
+      {"addr": "@out", "offset": "0x0", "type": "int", "range": [-5, 32]},
+      {"addr": "@out", "offset": "0x4", "type": "u32", "choices": ["@buf", 0], "p": 0.15},
+      {"addr": "@out", "offset": "0x10", "type": "int", "range": [-100000, 100000]},
+      {"addr": "@textiosave39c0", "size": 340}
+    ]
+  }
+}

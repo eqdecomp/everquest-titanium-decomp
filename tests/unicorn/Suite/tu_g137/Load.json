@@ -1,0 +1,155 @@
+{
+  "function": "Big132_guess::Load_guess",
+  "original": "0x00605680",
+  "sources": [
+    "src/Suite/tu_g137.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@big132",
+  "args": [
+    {
+      "name": "reader_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "char",
+  "max_insns": 5000000,
+  "rewrite_inline": ["?ReadText_guess@StrReader_guess@@QAEXPADI@Z"],
+  "objects": {
+    "big132": {
+      "size": "0xb65c",
+      "fill": "random"
+    },
+    "reader": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@stream"},
+        {"offset": "0x4", "u32": 65536}
+      ]
+    },
+    "stream": {
+      "size": "0x10000",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "kernel32.dll!GetTickCount": {
+      "conv": "stdcall",
+      "args": [],
+      "ret": 305419896
+    },
+    "0x005fdc50": {
+      "name": "Big132_guess::Probe_guess",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 1
+    },
+    "0x00454fcd": {
+      "name": "Words5_137_guess::Read_guess",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": "keep"
+    },
+    "0x00604e50": {
+      "name": "Rec_guess::Read_guess",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "passthrough": true
+    },
+    "0x00454f79": {
+      "name": "StrReader_guess::ReadString_guess",
+      "conv": "thiscall",
+      "args": ["ptr", "u32"],
+      "passthrough": true
+    }
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": ["@reader"]
+    },
+    {
+      "name": "probe fails",
+      "args": ["@reader"],
+      "callees": {
+        "0x005fdc50": {
+          "name": "Big132_guess::Probe_guess",
+          "conv": "thiscall",
+          "args": ["ptr"],
+          "ret": 0
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "zero stream",
+      "args": ["@reader"],
+      "objects": {
+        "stream": {"size": "0x10000", "fill": "zero"}
+      }
+    },
+    {
+      "name": "tiny stream",
+      "args": ["@reader"],
+      "memory": [
+        {"addr": "@reader", "offset": "0x4", "u32": 4}
+      ]
+    },
+    {
+      "name": "sum boundary (pos + 4 == size on the first sum read)",
+      "args": ["@reader"],
+      "memory": [
+        {"addr": "@reader", "offset": "0x4", "u32": 10640}
+      ]
+    },
+    {
+      "name": "middle of stream",
+      "args": ["@reader"],
+      "memory": [
+        {"addr": "@reader", "offset": "0x4", "u32": 512},
+        {"addr": "@reader", "offset": "0x8", "u32": 256}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 6313600,
+    "count": 150,
+    "args": [
+      {
+        "choices": ["@reader"]
+      }
+    ],
+    "memory": [
+      {
+        "addr": "@reader",
+        "offset": "0x4",
+        "type": "u32",
+        "choices": [0, 1, 3, 4, 7, 32, 64, 256, 4096, 8192, 65520, 65536]
+      },
+      {
+        "addr": "@reader",
+        "offset": "0x8",
+        "type": "u32",
+        "choices": [0, 4, 16, 32, 256, 4096]
+      }
+    ]
+  },
+  "coverage_ok": {
+    "006056AB-006056AC": "bounds check on the constant loop bound: the int3 is unreachable",
+    "006056CE-006056CF": "bounds check on the constant loop bound: the int3 is unreachable",
+    "006056FD-006056FE": "bounds check on the constant loop bound: the int3 is unreachable",
+    "0060574A-0060574B": "bounds check on the constant loop bound: the int3 is unreachable",
+    "00605778-00605779": "bounds check on the constant loop bound: the int3 is unreachable",
+    "006057A8-006057A9": "bounds check on the constant loop bound: the int3 is unreachable",
+    "006057EE-006057EF": "bounds check on the constant loop bound: the int3 is unreachable",
+    "0060580B-0060580C": "bounds check on the constant loop bound: the int3 is unreachable",
+    "00605837-00605838": "bounds check on the constant loop bound: the int3 is unreachable",
+    "00605863-00605864": "bounds check on the constant loop bound: the int3 is unreachable",
+    "0060588F-00605890": "bounds check on the constant loop bound: the int3 is unreachable",
+    "006058BE-006058BF": "bounds check on the constant loop bound: the int3 is unreachable",
+    "006058E8-006058E9": "bounds check on the constant loop bound: the int3 is unreachable",
+    "0060599F-006059A0": "bounds check on the constant loop bound: the int3 is unreachable"
+  }
+}

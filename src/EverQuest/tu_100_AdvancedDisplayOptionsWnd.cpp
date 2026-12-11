@@ -143,8 +143,8 @@ struct Widget_guess {
     void SetCheck(int on);
     // EXTERNAL: TITANIUM 0x005BCD10 Widget_guess::SetValue_guess
     void SetValue_guess(int value);
-    // EXTERNAL: TITANIUM 0x0059C3A0 Widget_guess::GetCurChoice_guess
-    int GetCurChoice_guess();
+    // EXTERNAL: TITANIUM 0x0059C3A0 Widget_guess::GetCurChoice
+    int GetCurChoice();
     // EXTERNAL: TITANIUM 0x005BC390 Widget_guess::GetHandle_guess
     int GetHandle_guess();
 
@@ -281,7 +281,7 @@ void Pane_guess::WndNotification_guess(Widget_guess* child_guess, int kind_guess
         } else if (child_guess == w_guess[9]) {
             Setting_guess* setting_guess = mgr_guess->Find_guess("Graphics.Scene.SkyCubeUpdateInterval");
             int ms_guess;
-            switch (w_guess[9]->GetCurChoice_guess()) {
+            switch (w_guess[9]->GetCurChoice()) {
             case 1: ms_guess = 10000; break;
             case 2: ms_guess = 1000; break;
             case 3: ms_guess = 200; break;
@@ -295,7 +295,7 @@ void Pane_guess::WndNotification_guess(Widget_guess* child_guess, int kind_guess
             g_ini_guess->SetInt_guess(ms_guess, "Defaults", "SkyUpdateInterval");
         } else if (child_guess == w_guess[10]) {
             Setting_guess* setting_guess = mgr_guess->Find_guess("Graphics.Scene.SkyCubeMapSizeNext");
-            int size_guess = w_guess[10]->GetCurChoice_guess();
+            int size_guess = w_guess[10]->GetCurChoice();
             // The driver setting is the choice + 5, probably log2 of the cube size (32 up); the ini keeps
             // the choice.
             setting_guess->Slot17_guess(size_guess + 5);
@@ -322,8 +322,8 @@ struct AdvChild_guess {
     void SetValue_guess(int value);
     // EXTERNAL: TITANIUM 0x0059C8D0 AdvChild_guess::InsertChoice_guess
     void InsertChoice_guess(const CXStr& text);
-    // EXTERNAL: TITANIUM 0x0059C360 AdvChild_guess::SetChoice_guess
-    void SetChoice_guess(int index);
+    // EXTERNAL: TITANIUM 0x0059C360 AdvChild_guess::SetChoice
+    void SetChoice(int index);
     char pad_guess[0x66];
     unsigned char flags_guess; // 0x66
 };
@@ -530,7 +530,7 @@ void CAdvancedDisplayOptionsWnd_guess::LoadSettings_guess() {
                 // 32-99 ms reads as choice 5 (33 ms), under 32 ms as choice 6 (every frame).
                 index_guess = (ms_guess < 32) + 5;
             }
-            skyUpdateInterval_0180_guess->SetChoice_guess(index_guess);
+            skyUpdateInterval_0180_guess->SetChoice(index_guess);
         }
         if (skyReflectionSize_0184_guess != 0) {
             // Five reflection sizes, strings 0xFEC-0xFF0; the setting is the choice + 5 (capped at 9).
@@ -544,7 +544,7 @@ void CAdvancedDisplayOptionsWnd_guess::LoadSettings_guess() {
             if (size_guess > 8) {
                 size_guess = 9;
             }
-            skyReflectionSize_0184_guess->SetChoice_guess(size_guess > 4 ? size_guess - 5 : 0);
+            skyReflectionSize_0184_guess->SetChoice(size_guess > 4 ? size_guess - 5 : 0);
         }
     }
 }

@@ -63,8 +63,8 @@ struct CNoteWnd_guess : CSidlScreenWnd {
 };
 
 struct Inner_guess {
-    // EXTERNAL: TITANIUM 0x005BC3A0 Inner_guess::Invoke_guess
-    void Invoke_guess(int value_guess, int zero_guess);
+    // EXTERNAL: TITANIUM 0x005BC3A0 Inner_guess::SetPage
+    void SetPage(int value_guess, int zero_guess);
     // EXTERNAL: TITANIUM 0x005BCD10 Inner_guess::Process_guess
     void Process_guess(int value_guess);
     // EXTERNAL: TITANIUM 0x005BCB90 Inner_guess::GetValue_guess
@@ -557,7 +557,7 @@ int __cdecl RoundToInt_guess(float value_guess) {
 // Switches the page tabs (OPTW_OptionsSubwindows, +0x160) to page `value_guess`.
 // FUNCTION: TITANIUM 0x0053ACDF
 void Outer_guess::Dispatch_guess(int value_guess) {
-    inner_guess->Invoke_guess(value_guess, 0);
+    inner_guess->SetPage(value_guess, 0);
 }
 
 #define g_listA_guess EQ_GLOBAL(int, 0x009254CC)
@@ -1725,8 +1725,8 @@ struct Widget_guess {
     void SetCheck(bool value_guess);
     // EXTERNAL: TITANIUM 0x005BCD10 Widget_guess::Process_guess
     void Process_guess(int value_guess);
-    // EXTERNAL: TITANIUM 0x0059C360 Widget_guess::SetCurSel_guess
-    void SetCurSel_guess(int index_guess);
+    // EXTERNAL: TITANIUM 0x0059C360 Widget_guess::SetChoice
+    void SetChoice(int index_guess);
 };
 
 struct FlagPanel_guess {
@@ -1793,12 +1793,12 @@ struct CharData_guess {
 #define g_panelValueC_guess EQ_GLOBAL(int, 0x00924984)
 #define g_byte254EC_guess EQ_GLOBAL(unsigned char, 0x009254EC)
 #define g_byte254ED_guess EQ_GLOBAL(unsigned char, 0x009254ED)
-#define g_byte254EE_guess EQ_GLOBAL(unsigned char, 0x009254EE)
+#define g_sendSystemInfo_guess EQ_GLOBAL(unsigned char, 0x009254EE)
 #define g_byte254EF_guess EQ_GLOBAL(unsigned char, 0x009254EF)
-#define g_byte254F4_guess EQ_GLOBAL(unsigned char, 0x009254F4)
+#define g_tellWindows_guess EQ_GLOBAL(unsigned char, 0x009254F4)
 #define g_byte254F6_guess EQ_GLOBAL(unsigned char, 0x009254F6)
-#define g_byte254F7_guess EQ_GLOBAL(unsigned char, 0x009254F7)
-#define g_byte254F8_guess EQ_GLOBAL(unsigned char, 0x009254F8)
+#define g_magicStandFlag_guess EQ_GLOBAL(unsigned char, 0x009254F7)
+#define g_channelsEnabled_guess EQ_GLOBAL(unsigned char, 0x009254F8)
 
 // General page controls from their globals. Anonymous and roleplaying share 0x00924954 (bit 0 anon,
 // bit 1 roleplay); fast destroy, guild invites and the confirm boxes are 0/1 ints; loot autosplit is a
@@ -1835,7 +1835,7 @@ void FlagPanel_guess::RefreshGeneralPage_guess() {
         f184_guess->SetCheck(g_panelFlagC_guess == one_guess);
     }
     if (f19c_guess != 0) {
-        f19c_guess->SetCheck(g_byte254EE_guess);
+        f19c_guess->SetCheck(g_sendSystemInfo_guess);
     }
     if (f1a0_guess != 0) {
         f1a0_guess->SetCheck(g_byte254EF_guess);
@@ -1853,16 +1853,16 @@ void FlagPanel_guess::RefreshGeneralPage_guess() {
         f194_guess->SetCheck(g_byte254ED_guess);
     }
     if (f1a4_guess != 0) {
-        f1a4_guess->SetCheck(g_byte254F4_guess);
+        f1a4_guess->SetCheck(g_tellWindows_guess);
     }
     if (f1a8_guess != 0) {
         f1a8_guess->SetCheck(g_byte254F6_guess);
     }
     if (f1ac_guess != 0) {
-        f1ac_guess->SetCheck(g_byte254F7_guess);
+        f1ac_guess->SetCheck(g_magicStandFlag_guess);
     }
     if (f1b0_guess != 0) {
-        f1b0_guess->SetCheck(g_byte254F8_guess);
+        f1b0_guess->SetCheck(g_channelsEnabled_guess);
     }
     if (f1b4_guess != 0) {
         f1b4_guess->SetCheck(g_charData_guess->field1A21_guess);
@@ -1882,7 +1882,7 @@ void FlagPanel_guess::RefreshGeneralPage_guess() {
         } else {
             mode_guess = zero_guess;
         }
-        f1c0_guess->SetCurSel_guess(mode_guess);
+        f1c0_guess->SetChoice(mode_guess);
     }
     if (f1c4_guess != 0) {
         int select_guess;
@@ -1893,7 +1893,7 @@ void FlagPanel_guess::RefreshGeneralPage_guess() {
         } else {
             select_guess = one_guess;
         }
-        f1c4_guess->SetCurSel_guess(select_guess);
+        f1c4_guess->SetChoice(select_guess);
     }
     if (f1c8_guess != 0) {
         f1c8_guess->Process_guess(g_panelValueA_guess);
@@ -2089,13 +2089,13 @@ struct RowData_guess {
 };
 
 struct EntryRows_guess : RowList_guess {
-    // EXTERNAL: TITANIUM 0x0059B800 EntryRows_guess::AddRow_guess
-    void AddRow_guess(RowData_guess* row_guess);
+    // EXTERNAL: TITANIUM 0x0059B800 EntryRows_guess::AddLine
+    void AddLine(RowData_guess* row_guess);
 };
 
 struct ResultSelection_guess {
-    // EXTERNAL: TITANIUM 0x0059C3A0 ResultSelection_guess::GetCurChoice_guess
-    int GetCurChoice_guess();
+    // EXTERNAL: TITANIUM 0x0059C3A0 ResultSelection_guess::GetCurChoice
+    int GetCurChoice();
 };
 
 // Scalar deleting destructor of the window as seen through EntryList_guess.
@@ -2998,7 +2998,7 @@ void RebuildCallback_guess::OnConfirmationResult_guess(int event_guess, unsigned
 void EntryList_guess::Update_guess() {
     if (results_guess != 0) {
         int mask_guess;
-        switch (((ResultSelection_guess*)results_guess)->GetCurChoice_guess()) {
+        switch (((ResultSelection_guess*)results_guess)->GetCurChoice()) {
         case 0: mask_guess = 1; break;
         case 1: mask_guess = 2; break;
         case 2: mask_guess = 4; break;
@@ -3029,7 +3029,7 @@ void EntryList_guess::Update_guess() {
                 row_guess.Append_guess(row_guess.field00_guess, &first_guess);
                 row_guess.Append_guess(row_guess.field00_guess, &second_guess);
                 row_guess.index_guess = i;
-                list_guess->AddRow_guess(&row_guess);
+                list_guess->AddLine(&row_guess);
             }
         }
     }
@@ -3073,8 +3073,8 @@ int Route_guess::KeyboardPageWndNotification_guess(int wnd_guess, int msg_guess,
 
 // EXTERNAL: TITANIUM 0x005738B0 FUN_005738b0_guess
 void __cdecl FUN_005738b0_guess(CXStr* output_guess, const char* format_guess, ...);
-// EXTERNAL: TITANIUM 0x0060BFA0 FUN_0060bfa0_guess
-void __cdecl FUN_0060bfa0_guess(const char* section_guess, const char* key_guess,
+// EXTERNAL: TITANIUM 0x0060BFA0 GetIniValueWithDefaults_guess
+void __cdecl GetIniValueWithDefaults_guess(const char* section_guess, const char* key_guess,
                                 const char* default_guess, char* output_guess, unsigned int size_guess);
 // EXTERNAL: TITANIUM 0x0060C030 FUN_0060c030_guess
 int __cdecl FUN_0060c030_guess(const char* section_guess, const char* key_guess, int default_guess);
@@ -3096,7 +3096,7 @@ void Route_guess::LoadAddressBook_guess() {
     CXStr addressBookPath_guess;
     FUN_005738b0_guess(&addressBookPath_guess, "%s\\userdata\\AddressBook.txt", currentDirectory_guess);
     char addressBookText_guess[0x100];
-    FUN_0060bfa0_guess("MailOptions", "AddressBook", addressBookPath_guess, addressBookText_guess, 0xff);
+    GetIniValueWithDefaults_guess("MailOptions", "AddressBook", addressBookPath_guess, addressBookText_guess, 0xff);
 
     if (sink_guess != 0) {
         sink_guess->addressBookFilter_guess = CXStr("/\\:~");
@@ -3151,7 +3151,7 @@ int Route_guess::DisplayPageWndNotification_guess(int wnd_guess, int msg_guess, 
     // Display page clicks: each control applies its setting at once and saves it ([Options] or [Defaults]).
     if (msg_guess == 1) {
         if (wnd_guess == (int)loadScreen_guess) {
-            g_loadScreenMode_guess = loadScreen_guess->GetCurChoice_guess();
+            g_loadScreenMode_guess = loadScreen_guess->GetCurChoice();
             g_iniConfig_guess->WriteInt_guess(g_loadScreenMode_guess, "Options", "LoadScreenMode");
         } else if (wnd_guess == (int)pcNames_guess) {
             if (pcNames_guess->Checked) {
@@ -3584,8 +3584,8 @@ int Route_guess::GeneralPageWndNotification_guess(int wnd_guess, int msg_guess, 
             g_byte254ED_guess = contextMenusBox_guess->Checked;
             g_iniConfig_guess->WriteMainBool_guess(g_byte254ED_guess, "Main", "ContextMenus");
         } else if (wnd_guess == (int)tellWindowsBox_guess) {
-            g_byte254F4_guess = tellWindowsBox_guess->Checked;
-            g_iniConfig_guess->WriteMainBool_guess(g_byte254F4_guess, "Main", "UseTellWindows");
+            g_tellWindows_guess = tellWindowsBox_guess->Checked;
+            g_iniConfig_guess->WriteMainBool_guess(g_tellWindows_guess, "Main", "UseTellWindows");
         } else if (wnd_guess == (int)roleplayBox_guess) {
             if (roleplayBox_guess->Checked) {
                 g_panelState_guess += 2;
@@ -3639,8 +3639,8 @@ int Route_guess::GeneralPageWndNotification_guess(int wnd_guess, int msg_guess, 
                     pinstCSystemInfoDialogBox_guess->Activate();
                 }
             } else {
-                g_byte254EE_guess = 0;
-                g_iniConfig_guess->WriteBool_guess(g_byte254EE_guess, "Defaults", "SendSystemInfo");
+                g_sendSystemInfo_guess = 0;
+                g_iniConfig_guess->WriteBool_guess(g_sendSystemInfo_guess, "Defaults", "SendSystemInfo");
             }
         } else if (wnd_guess == (int)leftClickBox_guess) {
             g_byte254EF_guess = leftClickBox_guess->Checked;
@@ -3649,11 +3649,11 @@ int Route_guess::GeneralPageWndNotification_guess(int wnd_guess, int msg_guess, 
             g_byte254F6_guess = autoDuckBox_guess->Checked;
             g_iniConfig_guess->WriteBool_guess(g_byte254F6_guess, "Defaults", "AllowAutoDuck");
         } else if (wnd_guess == (int)autoStandBox_guess) {
-            g_byte254F7_guess = autoStandBox_guess->Checked;
-            g_iniConfig_guess->WriteBool_guess(g_byte254F7_guess, "Defaults", "AllowAutoStand");
+            g_magicStandFlag_guess = autoStandBox_guess->Checked;
+            g_iniConfig_guess->WriteBool_guess(g_magicStandFlag_guess, "Defaults", "AllowAutoStand");
         } else if (wnd_guess == (int)autojoinBox_guess) {
-            g_byte254F8_guess = autojoinBox_guess->Checked;
-            g_iniConfig_guess->WriteBool_guess(g_byte254F8_guess, "Defaults", "AutojoinHelp");
+            g_channelsEnabled_guess = autojoinBox_guess->Checked;
+            g_iniConfig_guess->WriteBool_guess(g_channelsEnabled_guess, "Defaults", "AutojoinHelp");
             g_chatLayout_guess->UpdateAutoJoinChannels_guess(g_charOptions_guess);
         } else if (wnd_guess == (int)charOptionABox_guess) {
             if (charOptionABox_guess->Checked) {
@@ -3782,8 +3782,8 @@ struct OptionsSlider_guess {
 };
 
 struct OptionsEdit_guess {
-    // EXTERNAL: TITANIUM 0x005B7EA0 OptionsEdit_guess::FUN_005b7ea0_guess
-    void FUN_005b7ea0_guess(int value_guess);
+    // EXTERNAL: TITANIUM 0x005B7EA0 OptionsEdit_guess::SetEditable
+    void SetEditable(int value_guess);
 };
 
 struct OptionsList_guess : CListWnd {
@@ -4316,7 +4316,7 @@ OptionsWnd_guess::OptionsWnd_guess(CXWnd* parent_guess)
         mailPage_guess = ((CSidlScreenWnd*)this)->GetChildItem("OptionsMailPage");
         pathEdit_guess = (OptionsEdit_guess*)((CSidlScreenWnd*)this)->GetChildItem("PathToAddressBookField");
         if (pathEdit_guess != 0) {
-            pathEdit_guess->FUN_005b7ea0_guess(0);
+            pathEdit_guess->SetEditable(0);
         }
         wad0_guess = ((CSidlScreenWnd*)this)->GetChildItem("FileDialogButton");
         wad4_guess = ((CSidlScreenWnd*)this)->GetChildItem("MailForwardingCheckbox");

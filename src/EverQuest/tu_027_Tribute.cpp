@@ -487,8 +487,8 @@ struct Entry_guess {
     unsigned char pad_guess[0x44];
     int field48_guess; // 0x48
 
-    // EXTERNAL: TITANIUM 0x005EC760 Entry_guess::IsStackable_guess
-    unsigned char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 Entry_guess::IsStackable
+    unsigned char IsStackable();
     // EXTERNAL: TITANIUM 0x005E0EC0 Entry_guess::GetText_guess
     char *GetText_guess();
     // EXTERNAL: TITANIUM 0x005ECD80 Entry_guess::SetStackCount_guess
@@ -625,7 +625,7 @@ void __stdcall SendTributeItem_guess(int first_guess, unsigned int second_guess)
                     int msg_guess[4];
                     msg_guess[0] = i_guess + 0x1f + first_guess * 10;
                     msg_guess[1] = 1;
-                    if (entry_guess->IsStackable_guess())
+                    if (entry_guess->IsStackable())
                         msg_guess[1] = entry_guess->field48_guess;
                     EQSendMessage(EQ_ARRAY(char, 0x00905CA0), OP_TributeItem, msg_guess, 0x10, 1);
                     if (g_pending_guess != 0) {
@@ -1037,7 +1037,7 @@ void MessageRouter_guess::OnItemDonated_guess(Owner_guess* owner_guess, int* dat
                         __itoa(data_guess[3], g_digits_guess, 10),
                         0, 0, 0, 0, 0, 0, 0, 0);
         g_sender_guess->dsp_chat(text_guess, 0x113, 1);
-        if (entry_guess->IsStackable_guess() && data_guess[1] < entry_guess->field48_guess) {
+        if (entry_guess->IsStackable() && data_guess[1] < entry_guess->field48_guess) {
             entry_guess->SetStackCount_guess(entry_guess->field48_guess - data_guess[1]);
         } else {
             *slot_guess = 0;

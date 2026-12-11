@@ -568,8 +568,8 @@ struct SellItem_guess {
     const char* GetName_guess();
     // EXTERNAL: TITANIUM 0x005ECD20 SellItem_guess::GetItemType_guess
     int GetItemType_guess(int index);
-    // EXTERNAL: TITANIUM 0x005EC760 SellItem_guess::IsStackable_guess
-    char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 SellItem_guess::IsStackable
+    char IsStackable();
 };
 
 struct SellMessage_guess {
@@ -818,7 +818,7 @@ char CBazaarWndView_guess::SetPriceForSelectedItem_guess() {
                 if (item->GetItemId_guess() != selected->GetItemId_guess() ||
                     item->c_0058_guess != selected->c_0058_guess) {
                     if (item->GetItemId_guess() != selected->GetItemId_guess() ||
-                        selected->IsStackable_guess() == 0) {
+                        selected->IsStackable() == 0) {
                         continue;
                     }
                 }

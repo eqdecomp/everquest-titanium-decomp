@@ -1,0 +1,789 @@
+{
+  "function": "CListWnd037_guess::HandleLButtonDown_guess",
+  "original": "0x100604b0",
+  "sources": [
+    "src/Suite/tu_037_CListWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@clistwnd037",
+  "args": [
+    {
+      "name": "pt_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "flags_guess",
+      "type": "u32"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "clistwnd037": {
+      "size": "0x200",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl_list"}
+      ]
+    },
+    "vtbl_list": {
+      "size": "0x140",
+      "fill": "zero",
+      "init": [
+        {"offset": "0xC0", "u32": "@fn_list_show"},
+        {"offset": "0xE4", "u32": "@fn_screen"},
+        {"offset": "0x118", "u32": "@fn_header"}
+      ]
+    },
+    "fn_list_show": {"size": "0x10", "fill": "zero"},
+    "fn_screen": {"size": "0x10", "fill": "zero"},
+    "fn_header": {"size": "0x10", "fill": "zero"},
+    "notifier": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl_notify"}
+      ]
+    },
+    "vtbl_notify": {
+      "size": "0x90",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x80", "u32": "@fn_notify"}
+      ]
+    },
+    "fn_notify": {"size": "0x10", "fill": "zero"},
+    "edit": {
+      "size": "0x254",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl_edit"},
+        {"offset": "0x38", "u32": 0},
+        {"offset": "0x5C", "u8": 1},
+        {"offset": "0x64", "u32": 0}
+      ]
+    },
+    "vtbl_edit": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [
+        {"offset": "0xC0", "u32": "@fn_edit_show"},
+        {"offset": "0xFC", "u32": "@fn_settext"}
+      ]
+    },
+    "fn_edit_show": {"size": "0x10", "fill": "zero"},
+    "fn_settext": {"size": "0x10", "fill": "zero"},
+    "font": {"size": "0x20", "fill": "random"},
+    "items": {"size": "0x30", "fill": "random"},
+    "cols": {"size": "0x30", "fill": "random"},
+    "ui": {
+      "size": "0x4",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@mgr"}
+      ]
+    },
+    "mgr": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        {"offset": "0x48", "u32": 0},
+        {"offset": "0x6C", "u32": 0},
+        {"offset": "0x84", "u32": 0},
+        {"offset": "0xD8", "u32": 0}
+      ]
+    },
+    "pt": {
+      "size": "0x8",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 10},
+        {"offset": "0x4", "u32": 10}
+      ]
+    }
+  },
+  "memory": [
+    {"addr": "0x102E27EC", "u32": "@ui"},
+    {"addr": "@clistwnd037", "offset": "0x28", "u32": 0},
+    {"addr": "@clistwnd037", "offset": "0x64", "u32": 0},
+    {"addr": "@clistwnd037", "offset": "0x68", "u32": "@font"},
+    {"addr": "@clistwnd037", "offset": "0x11C", "u32": 0},
+    {"addr": "@clistwnd037", "offset": "0x120", "u32": "@items"},
+    {"addr": "@clistwnd037", "offset": "0x12C", "u32": 0},
+    {"addr": "@clistwnd037", "offset": "0x130", "u32": "@cols"},
+    {"addr": "@clistwnd037", "offset": "0x140", "u32": 0},
+    {"addr": "@clistwnd037", "offset": "0x144", "u32": 0},
+    {"addr": "@clistwnd037", "offset": "0x164", "u32": 4294967295},
+    {"addr": "@clistwnd037", "offset": "0x168", "u32": 4294967295},
+    {"addr": "@clistwnd037", "offset": "0x19C", "u32": 0}
+  ],
+  "callees": {
+    "@fn_screen": {
+      "name": "GetScreenRect",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0,
+      "writes": [{"arg": 0, "offset": 0, "hex": "00000000000000000010000000100000"}]
+    },
+    "@fn_header": {
+      "name": "HeaderClick",
+      "conv": "thiscall",
+      "args": ["u32", "u32"],
+      "ret": [7]
+    },
+    "@fn_list_show": {
+      "name": "Show",
+      "conv": "thiscall",
+      "args": ["int", "int"]
+    },
+    "@fn_notify": {
+      "name": "Notify",
+      "conv": "thiscall",
+      "args": ["ptr", "int", "int"],
+      "ret": [0]
+    },
+    "@fn_edit_show": {
+      "name": "EditShow",
+      "conv": "thiscall",
+      "args": ["int", "int"]
+    },
+    "@fn_settext": {
+      "name": "SetWindowText",
+      "conv": "thiscall",
+      "args": ["ptr"]
+    },
+    "0x10051380": {
+      "name": "FontHeight",
+      "conv": "thiscall",
+      "args": [],
+      "ret": [10]
+    },
+    "0x1005e080": {
+      "name": "IsLineEnabled",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": [1]
+    },
+    "0x1005e820": {
+      "name": "GetItemRect",
+      "conv": "thiscall",
+      "args": ["ptr", "int", "int"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "00000000000000000010000000100000"}]
+    },
+    "0x1005ed20": {
+      "name": "CloseAndUpdateEditWindow",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x1005db40": {
+      "name": "GetColumnFlags",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": [1]
+    },
+    "0x1005d4f0": {
+      "name": "SetCurSel",
+      "conv": "thiscall",
+      "args": ["int"]
+    },
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": "@edit"
+    },
+    "0x1006e040": {
+      "name": "EditCtor",
+      "conv": "thiscall",
+      "args": ["ptr", "int", "ptr", "u32"],
+      "ret": "this"
+    },
+    "0x1004f350": {
+      "name": "SetCellRect",
+      "conv": "thiscall",
+      "args": ["ptr"]
+    },
+    "0x1005d930": {
+      "name": "GetItemText",
+      "conv": "thiscall",
+      "args": ["ptr", "int", "int"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "00000000"}]
+    },
+    "0x100432c0": {
+      "name": "CXStrFreeRep",
+      "conv": "thiscall",
+      "args": ["ptr"]
+    },
+    "0x1008d490": {
+      "name": "SetSel",
+      "conv": "thiscall",
+      "args": ["int", "int"]
+    },
+    "0x1004e640": {
+      "name": "SetFocus",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x1005dfa0": {
+      "name": "ClearAllSel",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x1005f740": {
+      "name": "ExtendSel",
+      "conv": "thiscall",
+      "args": ["int"]
+    },
+    "0x1005df10": {
+      "name": "ToggleSel",
+      "conv": "thiscall",
+      "args": ["int"]
+    },
+    "0x1005e750": {
+      "name": "EnsureVisible",
+      "conv": "thiscall",
+      "args": ["int"]
+    },
+    "0x10003550": {
+      "name": "Fail",
+      "conv": "thiscall",
+      "args": [],
+      "noreturn": true
+    },
+    "0x10019380": {
+      "name": "CXStrDtor",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "keep"
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993"
+  },
+  "rewrite_inline": [
+    "??1CXStr@@QAE@XZ"
+  ],
+  "cases": [
+    {
+      "name": "outside_style_clear",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@pt", "offset": "0x0", "u32": 5000},
+        {"addr": "@pt", "offset": "0x4", "u32": 5000}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "outside_style_close_other_list",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x64", "u32": 1048576},
+        {"addr": "@pt", "offset": "0x0", "u32": 5000},
+        {"addr": "@pt", "offset": "0x4", "u32": 5000},
+        {"addr": "@mgr", "offset": "0x48", "u32": "@edit"}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "outside_close_show_notify",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x64", "u32": 1048576},
+        {"addr": "@clistwnd037", "offset": "0x28", "u32": "@notifier"},
+        {"addr": "@pt", "offset": "0x0", "u32": 5000},
+        {"addr": "@pt", "offset": "0x4", "u32": 5000},
+        {"addr": "@mgr", "offset": "0x48", "u32": "@clistwnd037"},
+        {"addr": "@mgr", "offset": "0x6C", "u32": 2}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "outside_notify_veto",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x64", "u32": 1048576},
+        {"addr": "@clistwnd037", "offset": "0x28", "u32": "@notifier"},
+        {"addr": "@pt", "offset": "0x0", "u32": 5000},
+        {"addr": "@pt", "offset": "0x4", "u32": 5000},
+        {"addr": "@mgr", "offset": "0x48", "u32": "@clistwnd037"},
+        {"addr": "@mgr", "offset": "0x6C", "u32": 1}
+      ],
+      "callees": {
+        "@fn_notify": {
+          "name": "Notify",
+          "conv": "thiscall",
+          "args": ["ptr", "int", "int"],
+          "ret": [-1]
+        }
+      },
+      "expect": {"ret": -1}
+    },
+    {
+      "name": "focus_claim_new",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x164", "u32": 4294967295},
+        {"addr": "@clistwnd037", "offset": "0x168", "u32": 3}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "focus_claim_same_list",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x168", "u32": 3},
+        {"addr": "@mgr", "offset": "0x48", "u32": "@clistwnd037"},
+        {"addr": "@mgr", "offset": "0x6C", "u32": 5}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "focus_claim_other_list",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x168", "u32": 3},
+        {"addr": "@mgr", "offset": "0x48", "u32": "@edit"},
+        {"addr": "@mgr", "offset": "0x6C", "u32": 5}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "header_click",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x64", "u32": 2097152},
+        {"addr": "@pt", "offset": "0x0", "u32": 10},
+        {"addr": "@pt", "offset": "0x4", "u32": 5}
+      ],
+      "expect": {"ret": 7}
+    },
+    {
+      "name": "header_miss_row_empty",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x64", "u32": 2097152},
+        {"addr": "@pt", "offset": "0x0", "u32": 10},
+        {"addr": "@pt", "offset": "0x4", "u32": 50}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_disabled",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1}
+      ],
+      "callees": {
+        "0x1005e080": {
+          "name": "IsLineEnabled",
+          "conv": "thiscall",
+          "args": ["int"],
+          "ret": [0]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_enabled_miss",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1}
+      ],
+      "callees": {
+        "0x1005e820": {
+          "name": "GetItemRect",
+          "conv": "thiscall",
+          "args": ["ptr", "int", "int"],
+          "ret": "arg0",
+          "writes": [{"arg": 0, "offset": 0, "hex": "6400000064000000c8000000c8000000"}]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_hit_edit_new_notify4",
+      "args": ["@pt", 16],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x28", "u32": "@notifier"}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_hit_edit_existing_same",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x19C", "u32": "@edit"},
+        {"addr": "@edit", "offset": "0x38", "u32": 0}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_hit_edit_existing_other",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x19C", "u32": "@edit"},
+        {"addr": "@edit", "offset": "0x38", "u32": 5}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_hit_edit_new_text_nonnull",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 1}
+      ],
+      "callees": {
+        "0x1005d930": {
+          "name": "GetItemText",
+          "conv": "thiscall",
+          "args": ["ptr", "int", "int"],
+          "ret": "arg0",
+          "writes": [{"arg": 0, "offset": 0, "hex": "01000000"}]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_hit_col_flags0_sel_clear_toggle",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x64", "u32": 131072},
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 1}
+      ],
+      "callees": {
+        "0x1005db40": {
+          "name": "GetColumnFlags",
+          "conv": "thiscall",
+          "args": ["int"],
+          "ret": [0]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_hit_col_flags0_sel_toggle",
+      "args": ["@pt", 2],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x64", "u32": 131072},
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 1}
+      ],
+      "callees": {
+        "0x1005db40": {
+          "name": "GetColumnFlags",
+          "conv": "thiscall",
+          "args": ["int"],
+          "ret": [0]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_hit_col_flags0_sel_extend",
+      "args": ["@pt", 1],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x64", "u32": 131072},
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 1}
+      ],
+      "callees": {
+        "0x1005db40": {
+          "name": "GetColumnFlags",
+          "conv": "thiscall",
+          "args": ["int"],
+          "ret": [0]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_hit_col_flags0_sel_both_clear",
+      "args": ["@pt", 3],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x64", "u32": 131072},
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 1}
+      ],
+      "callees": {
+        "0x1005db40": {
+          "name": "GetColumnFlags",
+          "conv": "thiscall",
+          "args": ["int"],
+          "ret": [0]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_hit_col_flags0_no_style_setsel",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 1}
+      ],
+      "callees": {
+        "0x1005db40": {
+          "name": "GetColumnFlags",
+          "conv": "thiscall",
+          "args": ["int"],
+          "ret": [0]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_hit_notify_veto1",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x28", "u32": "@notifier"}
+      ],
+      "callees": {
+        "@fn_notify": {
+          "name": "Notify",
+          "conv": "thiscall",
+          "args": ["ptr", "int", "int"],
+          "ret": [-1]
+        }
+      },
+      "expect": {"ret": -1}
+    },
+    {
+      "name": "row_hit_notify_veto4",
+      "args": ["@pt", 16],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x28", "u32": "@notifier"}
+      ],
+      "callees": {
+        "@fn_notify": {
+          "name": "Notify",
+          "conv": "thiscall",
+          "args": ["ptr", "int", "int"],
+          "ret": [0, -1]
+        }
+      },
+      "expect": {"ret": -1}
+    },
+    {
+      "name": "row_hit_manager_suppresses_hit",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 1},
+        {"addr": "@mgr", "offset": "0x84", "u32": 23},
+        {"addr": "@mgr", "offset": "0xD8", "u32": 1}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_hit_manager_sets_hit",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 1},
+        {"addr": "@mgr", "offset": "0x84", "u32": 23},
+        {"addr": "@mgr", "offset": "0xD8", "u32": 0}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_hit_columns_zero",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 0}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_hit_columns_two_second",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 2}
+      ],
+      "callees": {
+        "0x1005e820": {
+          "name": "GetItemRect",
+          "conv": "thiscall",
+          "args": ["ptr", "int", "int"],
+          "ret": "arg0",
+          "writes": [
+            {"arg": 0, "offset": 0, "hex": "00000000000000000010000000100000", "call": 0},
+            {"arg": 0, "offset": 0, "hex": "6400000064000000c8000000c8000000", "call": 1},
+            {"arg": 0, "offset": 0, "hex": "00000000000000000010000000100000", "call": 2}
+          ]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "boundary_left_plus_one_inside",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@pt", "offset": "0x0", "u32": 1},
+        {"addr": "@pt", "offset": "0x4", "u32": 10}
+      ],
+      "callees": {
+        "@fn_screen": {
+          "name": "GetScreenRect",
+          "conv": "thiscall",
+          "args": ["ptr"],
+          "ret": 0,
+          "writes": [{"arg": 0, "offset": 0, "hex": "00000000000000006400000064000000"}]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_hit_cell_x_in_y_out",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 1},
+        {"addr": "@pt", "offset": "0x0", "u32": 50},
+        {"addr": "@pt", "offset": "0x4", "u32": 200}
+      ],
+      "callees": {
+        "0x1005e820": {
+          "name": "GetItemRect",
+          "conv": "thiscall",
+          "args": ["ptr", "int", "int"],
+          "ret": "arg0",
+          "writes": [
+            {"arg": 0, "offset": 0, "hex": "00000000000000000010000000100000", "call": 0},
+            {"arg": 0, "offset": 0, "hex": "00000000000000006400000064000000", "call": 1}
+          ]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_hit_columns_two_no_cell",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 2}
+      ],
+      "callees": {
+        "0x1005e820": {
+          "name": "GetItemRect",
+          "conv": "thiscall",
+          "args": ["ptr", "int", "int"],
+          "ret": "arg0",
+          "writes": [
+            {"arg": 0, "offset": 0, "hex": "00000000000000000010000000100000", "call": 0},
+            {"arg": 0, "offset": 0, "hex": "6400000064000000c8000000c8000000", "call": 1},
+            {"arg": 0, "offset": 0, "hex": "6400000064000000c8000000c8000000", "call": 2}
+          ]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_hit_new_null",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 1}
+      ],
+      "callees": {
+        "0x10098993": {
+          "name": "operator_new",
+          "conv": "cdecl",
+          "args": ["u32"],
+          "ret": 0
+        }
+      }
+    },
+    {
+      "name": "row_throw_bad_data",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 1},
+        {"addr": "@clistwnd037", "offset": "0x120", "u32": 0}
+      ]
+    },
+    {
+      "name": "row_second_entry_disabled",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 2}
+      ],
+      "callees": {
+        "0x1005e080": {
+          "name": "IsLineEnabled",
+          "conv": "thiscall",
+          "args": ["int"],
+          "ret": [0, 0]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "row_second_entry_hit",
+      "args": ["@pt", 0],
+      "memory": [
+        {"addr": "@clistwnd037", "offset": "0x11C", "u32": 2},
+        {"addr": "@clistwnd037", "offset": "0x12C", "u32": 1}
+      ],
+      "callees": {
+        "0x1005e080": {
+          "name": "IsLineEnabled",
+          "conv": "thiscall",
+          "args": ["int"],
+          "ret": [0, 1]
+        },
+        "0x1005e820": {
+          "name": "GetItemRect",
+          "conv": "thiscall",
+          "args": ["ptr", "int", "int"],
+          "ret": "arg0",
+          "writes": [
+            {"arg": 0, "offset": 0, "hex": "6400000064000000c8000000c8000000", "call": 0},
+            {"arg": 0, "offset": 0, "hex": "00000000000000000010000000100000", "call": 1}
+          ]
+        }
+      },
+      "expect": {"ret": 0}
+    }
+  ],
+  "fuzz": {
+    "seed": 394416,
+    "count": 120,
+    "args": [
+      {
+        "choices": ["@pt"]
+      },
+      {}
+    ],
+    "memory": [
+      {"addr": "@pt", "offset": "0x0", "type": "int", "choices": [10, 0, 50, 5000, -1]},
+      {"addr": "@pt", "offset": "0x4", "type": "int", "choices": [10, 0, 5, 50, 5000, -1]},
+      {"addr": "@clistwnd037", "offset": "0x64", "type": "u32", "choices": [0, 131072, 1048576, 2097152, 3145728]},
+      {"addr": "@clistwnd037", "offset": "0x11C", "type": "int", "choices": [0, 1, 2]},
+      {"addr": "@clistwnd037", "offset": "0x12C", "type": "int", "choices": [0, 1, 2]},
+      {"addr": "@clistwnd037", "offset": "0x164", "type": "int", "choices": [-1, 0, 1]},
+      {"addr": "@clistwnd037", "offset": "0x168", "type": "int", "choices": [-1, 0, 3]},
+      {"addr": "@clistwnd037", "offset": "0x19C", "type": "u32", "choices": [0, "@edit"]},
+      {"addr": "@clistwnd037", "offset": "0x28", "type": "u32", "choices": [0, "@notifier"]},
+      {"addr": "@mgr", "offset": "0x48", "type": "u32", "choices": [0, "@clistwnd037", "@edit"]},
+      {"addr": "@mgr", "offset": "0x6C", "type": "int", "choices": [0, 1, 2]},
+      {"addr": "@mgr", "offset": "0x84", "type": "u32", "choices": [0, 23]},
+      {"addr": "@mgr", "offset": "0xD8", "type": "u32", "choices": [0, 1]},
+      {"addr": "@edit", "offset": "0x38", "type": "int", "choices": [-1, 0, 1, 5]}
+    ]
+  }
+}

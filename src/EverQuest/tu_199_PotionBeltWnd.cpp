@@ -430,7 +430,7 @@ struct CharDataRoot_guess : CharDataPrefix_guess, virtual CharDataVirtual_guess 
 
 #define g_charRoot_guess EQ_GLOBAL(CharDataRoot_guess*, 0x00905D00)
 #define pinstCXWndManager_guess EQ_GLOBAL(CXWndManager*, 0x0099D3EC)
-#define g_object_905CE4_guess EQ_GLOBAL(void*, 0x00905CE4)
+#define pinstLocalPlayer EQ_GLOBAL(void*, 0x00905CE4)
 
 // EXTERNAL: TITANIUM 0x00475CE4 do_autoinventory_guess
 void __cdecl do_autoinventory_guess(void* object_guess, int value_guess);
@@ -473,7 +473,7 @@ int CPotionBeltWnd_guess::WndNotification_guess(CXWnd* sender_guess, unsigned in
 						if (g_charRoot_guess->Lookup_guess()->sub_guess.GetRef_guess() != 0) {
 							g_charData_guess->AddPotionBeltItem_guess(i,
 								g_charRoot_guess->Lookup_guess()->sub_guess.GetRef_guess()->GetItemId_guess());
-							do_autoinventory_guess(g_object_905CE4_guess, 0);
+							do_autoinventory_guess(pinstLocalPlayer, 0);
 							Refresh_guess();
 						}
 						break;

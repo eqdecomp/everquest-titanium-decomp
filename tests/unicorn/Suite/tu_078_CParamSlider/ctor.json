@@ -1,0 +1,71 @@
+{
+  "function": "CParamSpellGem_guess::CParamSpellGem_guess",
+  "original": "0x1007ef40",
+  "sources": [
+    "src/Suite/tu_078_CParamSlider.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@combownd2500",
+  "args": [],
+  "ret": "ptr",
+  "objects": {
+    "combownd2500": {
+      "size": "0x138",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x1007eb70": {
+      "name": "CParamControl_guess::CParamControl_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "this"
+    },
+    "0x1007a0f0": {
+      "name": "CParamSpellGemDrawTemplate_guess::CParamSpellGemDrawTemplate_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "this"
+    },
+    "0x100467b0": {
+      "name": "ComboList11C_guess::ComboList11C_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "this"
+    },
+    "0x100435d0": {
+      "name": "CXStr::operator=",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": "this"
+    }
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": []
+    },
+    {
+      "name": "zeros",
+      "args": [],
+      "memory": [
+        {"addr": "@combownd2500", "offset": "0x08", "u32": 0},
+        {"addr": "@combownd2500", "offset": "0x114", "u32": 0},
+        {"addr": "@combownd2500", "offset": "0x118", "u32": 0}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 520000,
+    "count": 50,
+    "args": [],
+    "memory": [
+      {"addr": "@combownd2500", "offset": "0x08", "type": "int", "choices": [0, 25, -1, 2147483647]},
+      {"addr": "@combownd2500", "offset": "0x114", "type": "int", "choices": [0, 1, -1]},
+      {"addr": "@combownd2500", "offset": "0x118", "type": "int", "choices": [0, 1, -1]}
+    ]
+  }
+}

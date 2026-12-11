@@ -203,8 +203,8 @@ struct TextService_guess {
 };
 
 struct ValueSink_guess {
-    // EXTERNAL: TITANIUM 0x0059DBF0 ValueSink_guess::set_guess
-    void set_guess(int flags);
+    // EXTERNAL: TITANIUM 0x0059DBF0 ValueSink_guess::SetKeyTooltip
+    void SetKeyTooltip(int flags);
 };
 
 #define g_textService_guess EQ_GLOBAL(TextService_guess*, 0x0098599C)
@@ -782,7 +782,7 @@ void CActionsWnd_guess::UpdateKeyCombos_guess() {
         int id;
         id = 0x85;
         service = g_textService_guess;
-        ((ValueSink_guess*)actionsMainPage_0160_guess)->set_guess(
+        ((ValueSink_guess*)actionsMainPage_0160_guess)->SetKeyTooltip(
             service->second_guess(id,
                 service->first_guess(id)->toFlags_guess())->toFlags_guess());
     }
@@ -791,7 +791,7 @@ void CActionsWnd_guess::UpdateKeyCombos_guess() {
         int id;
         id = 0x82;
         service = g_textService_guess;
-        ((ValueSink_guess*)actionsAbilitiesPage_0190_guess)->set_guess(
+        ((ValueSink_guess*)actionsAbilitiesPage_0190_guess)->SetKeyTooltip(
             service->second_guess(id,
                 service->first_guess(id)->toFlags_guess())->toFlags_guess());
     }
@@ -800,7 +800,7 @@ void CActionsWnd_guess::UpdateKeyCombos_guess() {
         int id;
         id = 0x83;
         service = g_textService_guess;
-        ((ValueSink_guess*)actionsCombatPage_01b0_guess)->set_guess(
+        ((ValueSink_guess*)actionsCombatPage_01b0_guess)->SetKeyTooltip(
             service->second_guess(id,
                 service->first_guess(id)->toFlags_guess())->toFlags_guess());
     }
@@ -809,7 +809,7 @@ void CActionsWnd_guess::UpdateKeyCombos_guess() {
         int id;
         id = 0x84;
         service = g_textService_guess;
-        ((ValueSink_guess*)actionsSocialsPage_01d0_guess)->set_guess(
+        ((ValueSink_guess*)actionsSocialsPage_01d0_guess)->SetKeyTooltip(
             service->second_guess(id,
                 service->first_guess(id)->toFlags_guess())->toFlags_guess());
     }
@@ -818,7 +818,7 @@ void CActionsWnd_guess::UpdateKeyCombos_guess() {
         int id;
         id = 0x86;
         service = g_textService_guess;
-        ((ValueSink_guess*)whoButton_0164_guess)->set_guess(
+        ((ValueSink_guess*)whoButton_0164_guess)->SetKeyTooltip(
             service->second_guess(id,
                 service->first_guess(id)->toFlags_guess())->toFlags_guess());
     }
@@ -827,7 +827,7 @@ void CActionsWnd_guess::UpdateKeyCombos_guess() {
         int id;
         id = 0x87;
         service = g_textService_guess;
-        ((ValueSink_guess*)inviteButton_0170_guess)->set_guess(
+        ((ValueSink_guess*)inviteButton_0170_guess)->SetKeyTooltip(
             service->second_guess(id,
                 service->first_guess(id)->toFlags_guess())->toFlags_guess());
     }
@@ -836,7 +836,7 @@ void CActionsWnd_guess::UpdateKeyCombos_guess() {
         int id;
         id = 0x87;
         service = g_textService_guess;
-        ((ValueSink_guess*)followButton_0174_guess)->set_guess(
+        ((ValueSink_guess*)followButton_0174_guess)->SetKeyTooltip(
             service->second_guess(id,
                 service->first_guess(id)->toFlags_guess())->toFlags_guess());
     }
@@ -845,7 +845,7 @@ void CActionsWnd_guess::UpdateKeyCombos_guess() {
         int id;
         id = 0x88;
         service = g_textService_guess;
-        ((ValueSink_guess*)disbandButton_0178_guess)->set_guess(
+        ((ValueSink_guess*)disbandButton_0178_guess)->SetKeyTooltip(
             service->second_guess(id,
                 service->first_guess(id)->toFlags_guess())->toFlags_guess());
     }
@@ -854,7 +854,7 @@ void CActionsWnd_guess::UpdateKeyCombos_guess() {
         int id;
         id = 0x89;
         service = g_textService_guess;
-        ((ValueSink_guess*)campButton_017c_guess)->set_guess(
+        ((ValueSink_guess*)campButton_017c_guess)->SetKeyTooltip(
             service->second_guess(id,
                 service->first_guess(id)->toFlags_guess())->toFlags_guess());
     }
@@ -863,7 +863,7 @@ void CActionsWnd_guess::UpdateKeyCombos_guess() {
         int id;
         id = 0x8a;
         service = g_textService_guess;
-        ((ValueSink_guess*)sitButton_0180_guess)->set_guess(
+        ((ValueSink_guess*)sitButton_0180_guess)->SetKeyTooltip(
             service->second_guess(id,
                 service->first_guess(id)->toFlags_guess())->toFlags_guess());
     }
@@ -872,7 +872,7 @@ void CActionsWnd_guess::UpdateKeyCombos_guess() {
         int id;
         id = 0x8a;
         service = g_textService_guess;
-        ((ValueSink_guess*)standButton_0184_guess)->set_guess(
+        ((ValueSink_guess*)standButton_0184_guess)->SetKeyTooltip(
             service->second_guess(id,
                 service->first_guess(id)->toFlags_guess())->toFlags_guess());
     }
@@ -881,7 +881,7 @@ void CActionsWnd_guess::UpdateKeyCombos_guess() {
         int id;
         id = 0x8b;
         service = g_textService_guess;
-        ((ValueSink_guess*)runButton_0188_guess)->set_guess(
+        ((ValueSink_guess*)runButton_0188_guess)->SetKeyTooltip(
             service->second_guess(id,
                 service->first_guess(id)->toFlags_guess())->toFlags_guess());
     }
@@ -890,7 +890,7 @@ void CActionsWnd_guess::UpdateKeyCombos_guess() {
         int id;
         id = 0x8b;
         service = g_textService_guess;
-        ((ValueSink_guess*)walkButton_018c_guess)->set_guess(
+        ((ValueSink_guess*)walkButton_018c_guess)->SetKeyTooltip(
             service->second_guess(id,
                 service->first_guess(id)->toFlags_guess())->toFlags_guess());
     }
@@ -899,7 +899,7 @@ void CActionsWnd_guess::UpdateKeyCombos_guess() {
         int id;
         id = 0xc9;
         service = g_textService_guess;
-        ((ValueSink_guess*)findButton_0168_guess)->set_guess(
+        ((ValueSink_guess*)findButton_0168_guess)->SetKeyTooltip(
             service->second_guess(id,
                 service->first_guess(id)->toFlags_guess())->toFlags_guess());
     }
@@ -908,7 +908,7 @@ void CActionsWnd_guess::UpdateKeyCombos_guess() {
         int id;
         id = 0xc9;
         service = g_textService_guess;
-        ((ValueSink_guess*)endFindButton_016c_guess)->set_guess(
+        ((ValueSink_guess*)endFindButton_016c_guess)->SetKeyTooltip(
             service->second_guess(id,
                 service->first_guess(id)->toFlags_guess())->toFlags_guess());
     }
@@ -917,7 +917,7 @@ void CActionsWnd_guess::UpdateKeyCombos_guess() {
         int id;
         id = 10;
         service = g_textService_guess;
-        ((ValueSink_guess*)values_01b4_guess[0])->set_guess(
+        ((ValueSink_guess*)values_01b4_guess[0])->SetKeyTooltip(
             service->second_guess(id,
                 service->first_guess(id)->toFlags_guess())->toFlags_guess());
     }

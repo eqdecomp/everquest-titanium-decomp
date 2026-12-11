@@ -1,0 +1,170 @@
+{
+  "function": "SuiteSliderDtor_guess::SuiteSliderDtor_guess",
+  "original": "0x1006ba60",
+  "sources": [
+    "src/Suite/tu_044_CSliderWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@slider",
+  "args": [
+    {
+      "name": "parent_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "id_guess",
+      "type": "int"
+    },
+    {
+      "name": "rect_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "init_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "slider": {
+      "size": "0x170",
+      "fill": "random"
+    },
+    "parent": {
+      "size": "0x20",
+      "fill": "random"
+    },
+    "rect": {
+      "size": "0x10",
+      "fill": "random"
+    },
+    "init": {
+      "size": "0x70",
+      "fill": "random",
+      "init": [
+        {"offset": "0x6c", "u32": "@sub"}
+      ]
+    },
+    "sub": {
+      "size": "0x3c",
+      "fill": "random",
+      "init": [
+        {"offset": "0x30", "u32": "@child148"},
+        {"offset": "0x34", "u32": "@child150"},
+        {"offset": "0x38", "u32": "@child14c"}
+      ]
+    },
+    "child148": {
+      "size": "0x2c",
+      "fill": "random"
+    },
+    "child14c": {
+      "size": "0x2c",
+      "fill": "random"
+    },
+    "child150": {
+      "size": "0x2c",
+      "fill": "random",
+      "init": [
+        {"offset": "0x24", "u32": 40}
+      ]
+    },
+    "pair1": {
+      "size": "0x8",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 100}
+      ]
+    },
+    "pair2": {
+      "size": "0x8",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 123}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10050740": {
+      "name": "CXWnd_ctor",
+      "conv": "thiscall",
+      "args": ["ptr", "int", "u32", "u32", "u32", "u32"],
+      "ret": "this"
+    },
+    "0x10053d80": {
+      "name": "Push_guess",
+      "conv": "thiscall",
+      "args": ["int"]
+    },
+    "0x100036f0": {
+      "name": "CopyFrom_guess",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": "this"
+    },
+    "0x1004c740": {
+      "name": "GetPair_guess",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": ["@pair1", "@pair2"]
+    },
+    "0x1006ba30": {
+      "name": "SetStepCount_guess",
+      "conv": "thiscall",
+      "args": ["int"]
+    },
+    "0x1006b5c0": {
+      "name": "SetValue_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "full init, width less than pair",
+      "args": ["@parent", 7, "@rect", "@init"]
+    },
+    {
+      "name": "pair equals width",
+      "args": ["@parent", 1, "@rect", "@init"],
+      "memory": [{"addr": "@pair1", "u32": 40}]
+    },
+    {
+      "name": "pair one above width",
+      "args": ["@parent", 1, "@rect", "@init"],
+      "memory": [{"addr": "@pair1", "u32": 41}]
+    },
+    {
+      "name": "pair below width, negative",
+      "args": ["@parent", 2, "@rect", "@init"],
+      "memory": [{"addr": "@pair1", "u32": -5}]
+    },
+    {
+      "name": "no sub-object",
+      "args": ["@parent", 3, "@rect", "@init"],
+      "memory": [{"addr": "@init", "offset": "0x6c", "u32": 0}]
+    },
+    {
+      "name": "no init",
+      "args": ["@parent", 0, "@rect", 0]
+    }
+  ],
+  "fuzz": {
+    "seed": 440928,
+    "count": 150,
+    "args": [
+      {"choices": ["@parent", 0]},
+      {},
+      {"choices": ["@rect"]},
+      {"choices": ["@init", "@init", "@init", 0]}
+    ],
+    "memory": [
+      {"addr": "@init", "offset": "0x6c", "type": "ptr", "choices": ["@sub", "@sub", "@sub", 0]},
+      {"addr": "@pair1", "type": "int", "range": [-50, 150]},
+      {"addr": "@pair2", "type": "int", "range": [-50, 150]},
+      {"addr": "@child150", "offset": "0x24", "type": "int", "range": [-50, 150]}
+    ]
+  }
+}

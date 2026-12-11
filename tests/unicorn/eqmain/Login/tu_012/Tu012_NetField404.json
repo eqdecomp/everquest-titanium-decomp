@@ -1,0 +1,104 @@
+{
+  "function": "Tu012_NetField404_guess",
+  "original": "0x10017bb0",
+  "sources": [
+    "src/eqmain/Login/tu_012.cpp"
+  ],
+  "conv": "cdecl",
+  "args": [],
+  "ret": "int",
+  "objects": {
+    "net": {
+      "size": "0x0C",
+      "fill": "random",
+      "init": [{"offset": "0x8", "u32": "@sub"}]
+    },
+    "sub": {
+      "size": "0x408",
+      "fill": "random",
+      "init": [{"offset": "0x404", "u32": 0}]
+    }
+  },
+  "memory": [
+    {"addr": "0x100f108c", "u32": "@net"}
+  ],
+  "callees": {},
+  "cases": [
+    {
+      "name": "net_null",
+      "args": [],
+      "memory": [{"addr": "0x100f108c", "u32": 0}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "net_null_ignores_sub",
+      "args": [],
+      "memory": [
+        {"addr": "0x100f108c", "u32": 0},
+        {"addr": "@net", "offset": "0x8", "u32": "@sub"},
+        {"addr": "@sub", "offset": "0x404", "u32": 305419896}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "sub_null",
+      "args": [],
+      "memory": [{"addr": "@net", "offset": "0x8", "u32": 0}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "field_zero",
+      "args": [],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "field_one",
+      "args": [],
+      "memory": [{"addr": "@sub", "offset": "0x404", "u32": 1}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "field_minus_one",
+      "args": [],
+      "memory": [{"addr": "@sub", "offset": "0x404", "u32": 4294967295}],
+      "expect": {"ret": -1}
+    },
+    {
+      "name": "field_max_int",
+      "args": [],
+      "memory": [{"addr": "@sub", "offset": "0x404", "u32": 2147483647}],
+      "expect": {"ret": 2147483647}
+    },
+    {
+      "name": "field_high_bit",
+      "args": [],
+      "memory": [{"addr": "@sub", "offset": "0x404", "u32": 2147483648}],
+      "expect": {"ret": -2147483648}
+    },
+    {
+      "name": "field_pointer_bits",
+      "args": [],
+      "memory": [{"addr": "@sub", "offset": "0x404", "u32": 305419896}],
+      "expect": {"ret": 305419896}
+    },
+    {
+      "name": "sub_null_after_net_present",
+      "args": [],
+      "memory": [
+        {"addr": "@net", "offset": "0x8", "u32": 0},
+        {"addr": "@sub", "offset": "0x404", "u32": 1234}
+      ],
+      "expect": {"ret": 0}
+    }
+  ],
+  "fuzz": {
+    "seed": 120121,
+    "count": 150,
+    "args": [],
+    "memory": [
+      {"addr": "0x100f108c", "type": "ptr", "choices": [0, "@net"]},
+      {"addr": "@net", "offset": "0x8", "type": "ptr", "choices": [0, "@sub"]},
+      {"addr": "@sub", "offset": "0x404", "type": "int", "choices": [0, 1, -1, 2147483647, -2147483648, 305419896, 4660]}
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "function": "SuiteHost016_guess::SuiteHost016_guess",
+  "original": "0x1004d650",
+  "sources": [
+    "src/Suite/tu_016_CXWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@suitehost016",
+  "args": [],
+  "ret": "ptr",
+  "objects": {
+    "suitehost016": {
+      "size": "0x2dc",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x1004d590": {
+      "name": "SuiteHostSub016_guess::SuiteHostSub016_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "this"
+    },
+    "0x100433c0": {
+      "name": "CXStr::CXStr(const char*)",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": "this"
+    },
+    "0x10070fb0": {
+      "name": "SuiteHostSlots016_guess::SuiteHostSlots016_guess",
+      "conv": "thiscall",
+      "args": [
+        "ignore"
+      ],
+      "ret": "this"
+    }
+  },
+  "cases": [
+    {
+      "name": "random_fill",
+      "args": []
+    },
+    {
+      "name": "ones_fill",
+      "args": [],
+      "objects": {
+        "suitehost016": {
+          "size": "0x2dc",
+          "fill": "0xff"
+        }
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 317008,
+    "count": 50,
+    "args": [],
+    "memory": [
+      {"addr": "@suitehost016", "offset": "0x0", "type": "int", "choices": [0, 1, -1]},
+      {"addr": "@suitehost016", "offset": "0x248", "type": "int", "choices": [0, 7, -1]}
+    ]
+  }
+}

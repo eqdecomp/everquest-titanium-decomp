@@ -1,0 +1,454 @@
+{
+  "function": "Table40_guess::Finish_guess",
+  "original": "0x10017450",
+  "sources": [
+    "src/eqmain/Login/tu_010.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@table40",
+  "args": [
+    {
+      "name": "list",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "table40": {"size": "0x40", "fill": "zero"},
+    "list": {"size": "0x18", "fill": "zero"},
+    "buckets": {"size": "0x1000", "fill": "zero"},
+    "ln0": {"size": "0xc", "fill": "zero"},
+    "ln1": {"size": "0xc", "fill": "zero"},
+    "ln2": {"size": "0xc", "fill": "zero"},
+    "ln3": {"size": "0xc", "fill": "zero"},
+    "rec0": {"size": "0x3c", "fill": "zero"},
+    "rec1": {"size": "0x3c", "fill": "zero"},
+    "rec2": {"size": "0x3c", "fill": "zero"},
+    "rec3": {"size": "0x3c", "fill": "zero"},
+    "n0": {"size": "0xc", "fill": "zero"},
+    "n1": {"size": "0xc", "fill": "zero"},
+    "n2": {"size": "0xc", "fill": "zero"},
+    "n3": {"size": "0xc", "fill": "zero"},
+    "n4": {"size": "0xc", "fill": "zero"},
+    "n5": {"size": "0xc", "fill": "zero"},
+    "n6": {"size": "0xc", "fill": "zero"},
+    "n7": {"size": "0xc", "fill": "zero"},
+    "n8": {"size": "0xc", "fill": "zero"},
+    "n9": {"size": "0xc", "fill": "zero"},
+    "n10": {"size": "0xc", "fill": "zero"},
+    "n11": {"size": "0xc", "fill": "zero"},
+    "n12": {"size": "0xc", "fill": "zero"},
+    "n13": {"size": "0xc", "fill": "zero"},
+    "n14": {"size": "0xc", "fill": "zero"},
+    "n15": {"size": "0xc", "fill": "zero"},
+    "n16": {"size": "0xc", "fill": "zero"},
+    "n17": {"size": "0xc", "fill": "zero"},
+    "n18": {"size": "0xc", "fill": "zero"},
+    "n19": {"size": "0xc", "fill": "zero"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10004a50": {
+      "name": "RecHashTable_guess::Rehash_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "passthrough": true
+    },
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": ["@n0", "@n1", "@n2", "@n3", "@n4", "@n5", "@n6", "@n7",
+              "@n8", "@n9", "@n10", "@n11", "@n12", "@n13", "@n14", "@n15",
+              "@n16", "@n17", "@n18", "@n19"]
+    },
+    "0x1000c820": {
+      "name": "NodeList_guess::RemoveAll_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0,
+      "writes": [
+        {"addr": "@list", "offset": 0, "hex": "00000000"},
+        {"addr": "@list", "offset": 4, "hex": "00000000"},
+        {"addr": "@list", "offset": 20, "hex": "00000000"}
+      ]
+    },
+    "0x10017230": {
+      "name": "Table40_guess::Process_guess",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "0x10016b40": {
+      "name": "RecHashTable_guess::Clear_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100989a1": {
+      "name": "operator_delete",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "kernel32.dll!HeapAlloc": {
+      "name": "HeapAlloc",
+      "conv": "stdcall",
+      "args": ["ptr", "u32", "u32"],
+      "ret": "@buckets"
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993",
+    "??3@YAXPAX@Z": "0x100989a1"
+  },
+  "coverage_ok": {
+    "1001753A-10017552": "the list walk's else branch needs cur_08 == 0 with cur_0C non-zero; First_guess/Next_guess never leave that state",
+    "1001760D-10017629": "node->hash_04 is set from the record's value_04 and neither changes after insertion, so the lookup's second key check can never fail",
+    "10017708-1001771F": "same unreachable else branch in the second walk"
+  },
+  "cases": [
+    {
+      "name": "empty list",
+      "args": ["@list"]
+    },
+    {
+      "name": "null list",
+      "args": [0]
+    },
+    {
+      "name": "one root",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln0"},
+        {"addr": "@list", "offset": 20, "u32": 1},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@rec0", "offset": 4, "u32": 5},
+        {"addr": "@rec0", "offset": 8, "u32": 0},
+        {"addr": "@rec0", "offset": 56, "u32": 286331153}
+      ]
+    },
+    {
+      "name": "two roots",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln1"},
+        {"addr": "@list", "offset": 20, "u32": 2},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@ln0", "offset": 4, "u32": "@ln1"},
+        {"addr": "@ln0", "offset": 8, "u32": 0},
+        {"addr": "@ln1", "offset": 0, "u32": "@rec1"},
+        {"addr": "@ln1", "offset": 4, "u32": 0},
+        {"addr": "@ln1", "offset": 8, "u32": "@ln0"},
+        {"addr": "@rec0", "offset": 4, "u32": 1},
+        {"addr": "@rec1", "offset": 4, "u32": 2}
+      ]
+    },
+    {
+      "name": "same key chain",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln1"},
+        {"addr": "@list", "offset": 20, "u32": 2},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@ln0", "offset": 4, "u32": "@ln1"},
+        {"addr": "@ln1", "offset": 0, "u32": "@rec1"},
+        {"addr": "@ln1", "offset": 8, "u32": "@ln0"},
+        {"addr": "@rec0", "offset": 4, "u32": 5},
+        {"addr": "@rec1", "offset": 4, "u32": 5}
+      ]
+    },
+    {
+      "name": "parent and child",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln1"},
+        {"addr": "@list", "offset": 20, "u32": 2},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@ln0", "offset": 4, "u32": "@ln1"},
+        {"addr": "@ln1", "offset": 0, "u32": "@rec1"},
+        {"addr": "@ln1", "offset": 8, "u32": "@ln0"},
+        {"addr": "@rec0", "offset": 4, "u32": 10},
+        {"addr": "@rec0", "offset": 8, "u32": 0},
+        {"addr": "@rec1", "offset": 4, "u32": 11},
+        {"addr": "@rec1", "offset": 8, "u32": 10},
+        {"addr": "@rec1", "offset": 56, "u32": 0}
+      ]
+    },
+    {
+      "name": "parent missing",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln0"},
+        {"addr": "@list", "offset": 20, "u32": 1},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@rec0", "offset": 4, "u32": 12},
+        {"addr": "@rec0", "offset": 8, "u32": 99},
+        {"addr": "@rec0", "offset": 56, "u32": 286331153}
+      ]
+    },
+    {
+      "name": "parent missing in chain",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln1"},
+        {"addr": "@list", "offset": 20, "u32": 2},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@ln0", "offset": 4, "u32": "@ln1"},
+        {"addr": "@ln1", "offset": 0, "u32": "@rec1"},
+        {"addr": "@ln1", "offset": 8, "u32": "@ln0"},
+        {"addr": "@rec0", "offset": 4, "u32": 19},
+        {"addr": "@rec1", "offset": 4, "u32": 12},
+        {"addr": "@rec1", "offset": 8, "u32": 99}
+      ]
+    },
+    {
+      "name": "lookup second in bucket",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln1"},
+        {"addr": "@list", "offset": 20, "u32": 2},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@ln0", "offset": 4, "u32": "@ln1"},
+        {"addr": "@ln1", "offset": 0, "u32": "@rec1"},
+        {"addr": "@ln1", "offset": 8, "u32": "@ln0"},
+        {"addr": "@rec0", "offset": 4, "u32": 1},
+        {"addr": "@rec1", "offset": 4, "u32": 21},
+        {"addr": "@rec1", "offset": 8, "u32": 1}
+      ]
+    },
+    {
+      "name": "lookup chain diff 23",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln2"},
+        {"addr": "@list", "offset": 20, "u32": 3},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@ln0", "offset": 4, "u32": "@ln1"},
+        {"addr": "@ln1", "offset": 0, "u32": "@rec1"},
+        {"addr": "@ln1", "offset": 4, "u32": "@ln2"},
+        {"addr": "@ln1", "offset": 8, "u32": "@ln0"},
+        {"addr": "@ln2", "offset": 0, "u32": "@rec2"},
+        {"addr": "@ln2", "offset": 8, "u32": "@ln1"},
+        {"addr": "@rec0", "offset": 4, "u32": 1},
+        {"addr": "@rec1", "offset": 4, "u32": 24},
+        {"addr": "@rec1", "offset": 8, "u32": 1},
+        {"addr": "@rec2", "offset": 4, "u32": 34},
+        {"addr": "@rec2", "offset": 8, "u32": 47}
+      ]
+    },
+    {
+      "name": "lookup chain diff 29",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln2"},
+        {"addr": "@list", "offset": 20, "u32": 3},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@ln0", "offset": 4, "u32": "@ln1"},
+        {"addr": "@ln1", "offset": 0, "u32": "@rec1"},
+        {"addr": "@ln1", "offset": 4, "u32": "@ln2"},
+        {"addr": "@ln1", "offset": 8, "u32": "@ln0"},
+        {"addr": "@ln2", "offset": 0, "u32": "@rec2"},
+        {"addr": "@ln2", "offset": 8, "u32": "@ln1"},
+        {"addr": "@rec0", "offset": 4, "u32": 2},
+        {"addr": "@rec1", "offset": 4, "u32": 31},
+        {"addr": "@rec1", "offset": 8, "u32": 2},
+        {"addr": "@rec2", "offset": 4, "u32": 41},
+        {"addr": "@rec2", "offset": 8, "u32": 60}
+      ]
+    },
+    {
+      "name": "lookup chain diff 31",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln2"},
+        {"addr": "@list", "offset": 20, "u32": 3},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@ln0", "offset": 4, "u32": "@ln1"},
+        {"addr": "@ln1", "offset": 0, "u32": "@rec1"},
+        {"addr": "@ln1", "offset": 4, "u32": "@ln2"},
+        {"addr": "@ln1", "offset": 8, "u32": "@ln0"},
+        {"addr": "@ln2", "offset": 0, "u32": "@rec2"},
+        {"addr": "@ln2", "offset": 8, "u32": "@ln1"},
+        {"addr": "@rec0", "offset": 4, "u32": 3},
+        {"addr": "@rec1", "offset": 4, "u32": 34},
+        {"addr": "@rec1", "offset": 8, "u32": 3},
+        {"addr": "@rec2", "offset": 4, "u32": 44},
+        {"addr": "@rec2", "offset": 8, "u32": 65}
+      ]
+    },
+    {
+      "name": "lookup chain diff 37",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln2"},
+        {"addr": "@list", "offset": 20, "u32": 3},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@ln0", "offset": 4, "u32": "@ln1"},
+        {"addr": "@ln1", "offset": 0, "u32": "@rec1"},
+        {"addr": "@ln1", "offset": 4, "u32": "@ln2"},
+        {"addr": "@ln1", "offset": 8, "u32": "@ln0"},
+        {"addr": "@ln2", "offset": 0, "u32": "@rec2"},
+        {"addr": "@ln2", "offset": 8, "u32": "@ln1"},
+        {"addr": "@rec0", "offset": 4, "u32": 4},
+        {"addr": "@rec1", "offset": 4, "u32": 41},
+        {"addr": "@rec1", "offset": 8, "u32": 4},
+        {"addr": "@rec2", "offset": 4, "u32": 51},
+        {"addr": "@rec2", "offset": 8, "u32": 78}
+      ]
+    },
+    {
+      "name": "lookup chain diff 41",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln2"},
+        {"addr": "@list", "offset": 20, "u32": 3},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@ln0", "offset": 4, "u32": "@ln1"},
+        {"addr": "@ln1", "offset": 0, "u32": "@rec1"},
+        {"addr": "@ln1", "offset": 4, "u32": "@ln2"},
+        {"addr": "@ln1", "offset": 8, "u32": "@ln0"},
+        {"addr": "@ln2", "offset": 0, "u32": "@rec2"},
+        {"addr": "@ln2", "offset": 8, "u32": "@ln1"},
+        {"addr": "@rec0", "offset": 4, "u32": 5},
+        {"addr": "@rec1", "offset": 4, "u32": 46},
+        {"addr": "@rec1", "offset": 8, "u32": 5},
+        {"addr": "@rec2", "offset": 4, "u32": 56},
+        {"addr": "@rec2", "offset": 8, "u32": 87}
+      ]
+    },
+    {
+      "name": "lookup chain diff 47",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln2"},
+        {"addr": "@list", "offset": 20, "u32": 3},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@ln0", "offset": 4, "u32": "@ln1"},
+        {"addr": "@ln1", "offset": 0, "u32": "@rec1"},
+        {"addr": "@ln1", "offset": 4, "u32": "@ln2"},
+        {"addr": "@ln1", "offset": 8, "u32": "@ln0"},
+        {"addr": "@ln2", "offset": 0, "u32": "@rec2"},
+        {"addr": "@ln2", "offset": 8, "u32": "@ln1"},
+        {"addr": "@rec0", "offset": 4, "u32": 6},
+        {"addr": "@rec1", "offset": 4, "u32": 53},
+        {"addr": "@rec1", "offset": 8, "u32": 6},
+        {"addr": "@rec2", "offset": 4, "u32": 63},
+        {"addr": "@rec2", "offset": 8, "u32": 100}
+      ]
+    },
+    {
+      "name": "lookup chain diff 53",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln2"},
+        {"addr": "@list", "offset": 20, "u32": 3},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@ln0", "offset": 4, "u32": "@ln1"},
+        {"addr": "@ln1", "offset": 0, "u32": "@rec1"},
+        {"addr": "@ln1", "offset": 4, "u32": "@ln2"},
+        {"addr": "@ln1", "offset": 8, "u32": "@ln0"},
+        {"addr": "@ln2", "offset": 0, "u32": "@rec2"},
+        {"addr": "@ln2", "offset": 8, "u32": "@ln1"},
+        {"addr": "@rec0", "offset": 4, "u32": 7},
+        {"addr": "@rec1", "offset": 4, "u32": 60},
+        {"addr": "@rec1", "offset": 8, "u32": 7},
+        {"addr": "@rec2", "offset": 4, "u32": 70},
+        {"addr": "@rec2", "offset": 8, "u32": 114}
+      ]
+    },
+    {
+      "name": "two children",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln2"},
+        {"addr": "@list", "offset": 20, "u32": 3},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@ln0", "offset": 4, "u32": "@ln1"},
+        {"addr": "@ln1", "offset": 0, "u32": "@rec1"},
+        {"addr": "@ln1", "offset": 4, "u32": "@ln2"},
+        {"addr": "@ln1", "offset": 8, "u32": "@ln0"},
+        {"addr": "@ln2", "offset": 0, "u32": "@rec2"},
+        {"addr": "@ln2", "offset": 8, "u32": "@ln1"},
+        {"addr": "@rec0", "offset": 4, "u32": 10},
+        {"addr": "@rec0", "offset": 8, "u32": 0},
+        {"addr": "@rec1", "offset": 4, "u32": 11},
+        {"addr": "@rec1", "offset": 8, "u32": 10},
+        {"addr": "@rec2", "offset": 4, "u32": 12},
+        {"addr": "@rec2", "offset": 8, "u32": 10}
+      ]
+    },
+    {
+      "name": "child node allocation fails",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln1"},
+        {"addr": "@list", "offset": 20, "u32": 2},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@ln0", "offset": 4, "u32": "@ln1"},
+        {"addr": "@ln1", "offset": 0, "u32": "@rec1"},
+        {"addr": "@ln1", "offset": 8, "u32": "@ln0"},
+        {"addr": "@rec0", "offset": 4, "u32": 10},
+        {"addr": "@rec0", "offset": 8, "u32": 0},
+        {"addr": "@rec1", "offset": 4, "u32": 11},
+        {"addr": "@rec1", "offset": 8, "u32": 10}
+      ],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@n0", "@n1", "@n2", 0]}
+      }
+    },
+    {
+      "name": "list node allocation fails",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln0"},
+        {"addr": "@list", "offset": 20, "u32": 1},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@rec0", "offset": 4, "u32": 7},
+        {"addr": "@rec0", "offset": 8, "u32": 0}
+      ],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@n0", 0]}
+      }
+    },
+    {
+      "name": "hash node allocation fails",
+      "args": ["@list"],
+      "memory": [
+        {"addr": "@list", "offset": 0, "u32": "@ln0"},
+        {"addr": "@list", "offset": 4, "u32": "@ln0"},
+        {"addr": "@list", "offset": 20, "u32": 1},
+        {"addr": "@ln0", "offset": 0, "u32": "@rec0"},
+        {"addr": "@rec0", "offset": 4, "u32": 5}
+      ],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": [0]}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 95312,
+    "count": 0,
+    "args": [
+      {"choices": ["@list"]}
+    ],
+    "memory": []
+  }
+}

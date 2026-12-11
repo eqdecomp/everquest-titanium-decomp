@@ -1,0 +1,137 @@
+{
+  "function": "XMLSOMDocumentBase_guess::ValidateDataElements_guess",
+  "original": "0x1004b760",
+  "sources": [
+    "src/Suite/tu_013_CXMLSOMDocumentBase.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@doc",
+  "args": [
+    {"name": "unused_guess", "type": "int"}
+  ],
+  "ret": "bool",
+  "objects": {
+    "doc": {"size": "0x100", "fill": "random"},
+    "ref": {"size": "0x8", "fill": "random", "init": [{"offset": 0, "u32": "@node"}]},
+    "ref2": {"size": "0x8", "fill": "random", "init": [{"offset": 0, "u32": "@node2"}]},
+    "refnull": {"size": "0x8", "fill": "random", "init": [{"offset": 0, "u32": 0}]},
+    "node": {"size": "0x50", "fill": "random", "init": [{"offset": "0xc", "u32": 0}]},
+    "node2": {"size": "0x50", "fill": "random", "init": [{"offset": "0xc", "u32": 1}]},
+    "newnode": {"size": "0x50", "fill": "random", "init": [{"offset": "0xc", "u32": 0}]}
+  },
+  "memory": [],
+  "callees": {
+    "0x10049270": {"name": "SetErrorMsgAtCursor", "conv": "thiscall", "args": [], "ret": 1},
+    "0x10048c30": {"name": "Next", "conv": "thiscall", "args": [], "ret": [1, 0]},
+    "0x10046df0": {"name": "Last", "conv": "thiscall", "args": [], "ret": "@ref"},
+    "0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": "@newnode"},
+    "0x100467b0": {"name": "ChunkList_ctor", "conv": "thiscall", "args": [], "ret": "this"},
+    "0x100433c0": {"name": "CXStr_ctor_cstr", "conv": "thiscall", "args": ["cstr"], "ret": "this"},
+    "0x100489d0": {"name": "Error", "conv": "thiscall", "args": ["ignore"],
+                   "writes": [{"arg": 0, "offset": 0, "hex": "78563412"}]},
+    "0x100432c0": {"name": "CXStr_FreeRep", "conv": "thiscall", "args": ["u32"]},
+    "0x10048c00": {"name": "Step", "conv": "thiscall", "args": [], "ret": 1}
+  },
+  "cases": [
+    {
+      "name": "no children",
+      "args": [1],
+      "callees": {"0x10049270": {"name": "SetErrorMsgAtCursor", "conv": "thiscall", "args": [], "ret": 0}},
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "one element, no attributes, next false",
+      "args": [0],
+      "callees": {"0x10048c30": {"name": "Next", "conv": "thiscall", "args": [], "ret": 0}},
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "two elements, no attributes",
+      "args": [7],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "negative count is no attributes",
+      "args": [7],
+      "memory": [{"addr": "@node", "offset": "0xc", "u32": "0xffffffff"}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "attributes on first element",
+      "args": [3],
+      "memory": [{"addr": "@node", "offset": "0xc", "u32": 1}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "attributes, error leaves an empty message",
+      "args": [3],
+      "memory": [{"addr": "@node", "offset": "0xc", "u32": 2}],
+      "callees": {"0x100489d0": {"name": "Error", "conv": "thiscall", "args": ["ignore"]}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "attributes on second element",
+      "args": [3],
+      "callees": {
+        "0x10046df0": {"name": "Last", "conv": "thiscall", "args": [], "ret": ["@ref", "@ref", "@ref2"]},
+        "0x10048c30": {"name": "Next", "conv": "thiscall", "args": [], "ret": 1}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "node made on first use, no attributes",
+      "args": [2],
+      "memory": [{"addr": "@ref", "offset": 0, "u32": 0}],
+      "callees": {"0x10048c30": {"name": "Next", "conv": "thiscall", "args": [], "ret": 0}},
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "node made on first use, attributes",
+      "args": [2],
+      "memory": [{"addr": "@ref", "offset": 0, "u32": 0}, {"addr": "@newnode", "offset": "0xc", "u32": 1}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "second lookup makes the node",
+      "args": [2],
+      "callees": {
+        "0x10046df0": {"name": "Last", "conv": "thiscall", "args": [], "ret": ["@ref", "@refnull"]},
+        "0x10048c30": {"name": "Next", "conv": "thiscall", "args": [], "ret": 0}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "second lookup makes the node, attributes",
+      "args": [2],
+      "memory": [{"addr": "@newnode", "offset": "0xc", "u32": 5}],
+      "callees": {
+        "0x10046df0": {"name": "Last", "conv": "thiscall", "args": [], "ret": ["@ref", "@refnull"]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "alloc fails on first lookup",
+      "args": [2],
+      "memory": [{"addr": "@ref", "offset": 0, "u32": 0}],
+      "callees": {"0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": 0}}
+    },
+    {
+      "name": "alloc fails on second lookup",
+      "args": [2],
+      "callees": {
+        "0x10046df0": {"name": "Last", "conv": "thiscall", "args": [], "ret": ["@ref", "@refnull"]},
+        "0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": 0}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 309088,
+    "count": 120,
+    "args": [{}],
+    "memory": [
+      {"addr": "@node", "offset": "0xc", "type": "int", "choices": [-1, 0, 0, 1, 2]},
+      {"addr": "@newnode", "offset": "0xc", "type": "int", "choices": [-1, 0, 0, 1]},
+      {"addr": "@ref", "offset": 0, "type": "ptr", "choices": ["@node", "@node", 0]}
+    ]
+  }
+}

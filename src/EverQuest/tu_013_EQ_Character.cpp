@@ -4010,8 +4010,8 @@ struct ItemInstance_guess {
     int FUN_005e0e00_guess();
     // EXTERNAL: TITANIUM 0x005E0F30 ItemInstance_guess::GetItemId_guess
     int GetItemId_guess();
-    // EXTERNAL: TITANIUM 0x005EC760 ItemInstance_guess::IsStackable_guess
-    char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 ItemInstance_guess::IsStackable
+    char IsStackable();
     // EXTERNAL: TITANIUM 0x005DFD00 ItemInstance_guess::Matches_guess
     char Matches_guess(int value_guess);
     // EXTERNAL: TITANIUM 0x005E2F90 ItemInstance_guess::GetRankFor_guess
@@ -6111,7 +6111,7 @@ int InventoryView_guess::CountItem_guess(int value_guess) {
                                         reinterpret_cast<int>(this) + offset_holder_guess->vbaseOffset_0004_guess + 4)
                                         ->GetEntry_guess(outer_guess)
                                         ->GetEntry_guess(inner_guess)
-                                        ->IsStackable_guess() != 0) {
+                                        ->IsStackable() != 0) {
                                     result_guess += reinterpret_cast<InventorySlots_guess*>(
                                                         reinterpret_cast<int>(this) + offset_holder_guess->vbaseOffset_0004_guess + 4)
                                                         ->GetEntry_guess(outer_guess)
@@ -6135,7 +6135,7 @@ int InventoryView_guess::CountItem_guess(int value_guess) {
                     reinterpret_cast<InventorySlots_guess*>(
                         reinterpret_cast<int>(this) + offset_holder_guess->vbaseOffset_0004_guess + 4)
                         ->GetEntry_guess(outer_guess)
-                        ->IsStackable_guess() != 0) {
+                        ->IsStackable() != 0) {
                     result_guess += reinterpret_cast<InventorySlots_guess*>(
                                         reinterpret_cast<int>(this) + offset_holder_guess->vbaseOffset_0004_guess + 4)
                                         ->GetEntry_guess(outer_guess)
@@ -6181,7 +6181,7 @@ char InventoryView_guess::RemoveOneItem_guess(int index_guess, int value_guess) 
                                 reinterpret_cast<int>(this) + offset_holder_guess->vbaseOffset_0004_guess + 4)
                                 ->GetEntry_guess(index_guess)
                                 ->GetEntry_guess(subindex_value_guess)
-                                ->IsStackable_guess()) {
+                                ->IsStackable()) {
                             message_guess.first_guess = -1;
                             message_guess.second_guess = -1;
                             message_guess.value_guess = index_guess * 10 + subindex_value_guess + 0x1f;
@@ -6222,7 +6222,7 @@ char InventoryView_guess::RemoveOneItem_guess(int index_guess, int value_guess) 
                 if (reinterpret_cast<InventorySlots_guess*>(
                         reinterpret_cast<int>(this) + offset_holder_guess->vbaseOffset_0004_guess + 4)
                         ->GetEntry_guess(index_guess)
-                        ->IsStackable_guess()) {
+                        ->IsStackable()) {
                     message_guess.first_guess = -1;
                     message_guess.second_guess = -1;
                     message_guess.value_guess = index_guess;

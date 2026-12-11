@@ -32,15 +32,15 @@ struct RefObject_guess {
     int key_04c_guess;
     // EXTERNAL: TITANIUM 0x005E0F30 RefObject_guess::GetItemId_guess
     int GetItemId_guess();
-    // EXTERNAL: TITANIUM 0x005E3850 RefObject_guess::GetDescription_guess
-    void GetDescription_guess(char* text_guess, int size_guess);
+    // EXTERNAL: TITANIUM 0x005E3850 RefObject_guess::GetItemLinkHash
+    void GetItemLinkHash(char* text_guess, int size_guess);
     // EXTERNAL: TITANIUM 0x005E0EC0 RefObject_guess::GetName_guess
     const char* GetName_guess();
 };
 
 struct TextSink_guess {
-    // EXTERNAL: TITANIUM 0x005B90E0 TextSink_guess::SetText_guess
-    void SetText_guess(CXStr text_guess, int flags_guess);
+    // EXTERNAL: TITANIUM 0x005B90E0 TextSink_guess::ReplaceSelection_guess
+    void ReplaceSelection_guess(CXStr text_guess, int flags_guess);
     // EXTERNAL: TITANIUM 0x005B9670 TextSink_guess::AddEntry_guess
     void AddEntry_guess(const char* name_guess, char* text_guess);
 };
@@ -246,7 +246,7 @@ struct SystemState_guess {
 #define pinstCXWndManager_guess EQ_GLOBAL(CXWndManagerView_guess*, 0x0099D3EC)
 #define g_modeManager_guess EQ_GLOBAL(ModeManager_guess*, 0x00851390)
 #define g_systemState_guess EQ_GLOBAL(SystemState_guess*, 0x00905CE4)
-#define g_value_905d04_guess EQ_GLOBAL(int, 0x00905D04)
+#define pinstTarget EQ_GLOBAL(int, 0x00905D04)
 #define g_value_905d18_guess EQ_GLOBAL(int, 0x00905D18)
 #define g_buffer_905d18_guess EQ_GLOBAL(const char*, 0x00905D18)
 #define g_value_923d94_guess EQ_GLOBAL(int, 0x00923D94)
@@ -444,7 +444,7 @@ void Interface_guess::Handle_guess() {
 // FUNCTION: TITANIUM 0x0052B026
 void Interface_guess::FinishLoot_guess() {
     g_modeManager_guess->SetMusicSelection_guess(5, 0);
-    g_value_905d04_guess = 0;
+    pinstTarget = 0;
     g_value_905d18_guess = 0;
     g_value_923d94_guess = 0xb;
     g_messageManager_guess->Reset_guess(0, 1, 0x15);
@@ -565,9 +565,9 @@ void Interface_guess::InsertLootLinksInChat_guess() {
             RefObject_guess* object_guess = objects_1e8_guess[index_guess];
             if (object_guess != 0) {
                 if (index_guess != 0) {
-                    sink_guess->SetText_guess(g_separator_guess, 0);
+                    sink_guess->ReplaceSelection_guess(g_separator_guess, 0);
                 }
-                object_guess->GetDescription_guess(buffer_guess, 0x100);
+                object_guess->GetItemLinkHash(buffer_guess, 0x100);
                 sink_guess->AddEntry_guess(object_guess->GetName_guess(),
                                            buffer_guess);
             }

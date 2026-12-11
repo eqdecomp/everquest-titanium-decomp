@@ -1,0 +1,111 @@
+{
+  "function": "AnimHost58_guess::Build_guess",
+  "original": "0x10074b10",
+  "sources": [
+    "src/Suite/tu_058_CTextureAnimation.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@animhost58",
+  "args": [
+    {
+      "name": "a_guess",
+      "type": "int"
+    },
+    {
+      "name": "b_guess",
+      "type": "int"
+    },
+    {
+      "name": "c_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "animhost58": {
+      "size": "0x100",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10074270": {
+      "name": "Rec58_guess::Rec58_guess",
+      "conv": "thiscall",
+      "args": [
+        "ignore",
+        "ignore"
+      ],
+      "ret": "this",
+      "writes": [
+        {"arg": 0, "offset": 8, "hex": "78563412"}
+      ]
+    },
+    "0x10003630": {
+      "name": "Rec58_guess::Rec58_guess_copy",
+      "conv": "thiscall",
+      "args": [
+        "ignore"
+      ],
+      "ret": "this"
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": [
+        "u32"
+      ]
+    },
+    "0x10074990": {
+      "name": "AnimHost58_guess::Helper_guess",
+      "conv": "thiscall",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "ret": 4660
+    }
+  },
+  "coverage_ok": {
+    "10074BD3-10074BDD": "the record is built by stubbed ctor 0x10074270, which cannot write through ECX, so its CXStr handle stays null"
+  },
+  "cases": [
+    {
+      "name": "one two three",
+      "args": [1, 2, 3]
+    },
+    {
+      "name": "zeros",
+      "args": [0, 0, 0]
+    },
+    {
+      "name": "negative and extremes",
+      "args": [-1, "0x7fffffff", "0x80000000"]
+    },
+    {
+      "name": "mixed",
+      "args": ["0x11111111", "0x22222222", "0x33333333"]
+    }
+  ],
+  "fuzz": {
+    "seed": 477968,
+    "count": 120,
+    "args": [
+      {"range": [-50, 50]},
+      {"range": [-50, 50]},
+      {"range": [-50, 50]}
+    ],
+    "memory": []
+  }
+}

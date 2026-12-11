@@ -1,0 +1,88 @@
+{
+  "function": "Login024IfaceA_guess::Handle_guess",
+  "original": "0x1002f910",
+  "sources": [
+    "src/eqmain/Login/tu_024.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@page",
+  "args": [
+    {
+      "name": "code_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "int",
+  "_note": "The CXStr-from-int ctor (0x10043AD0) and the CXStr ctor (0x100433C0) are stubs, so the int ctor's stub writes the CXStr handle it would build into the caller's argument home space (entry ESP = 0x7F0F0000, slot at ESP+4). The CStrRep it points at is seeded at 0x60010000, so the inline copy-ctor refcount bump and the dtor's FreeRep call run the whole path. The seeded stack slot matches the original's reuse of the incoming argument slot (both keep the temporary there).",
+  "objects": {
+    "page": {
+      "size": "0x160",
+      "fill": "random"
+    },
+    "mgr": {
+      "size": "0x4",
+      "fill": "random"
+    }
+  },
+  "memory": [
+    {"addr": "0x100f1090", "u32": "@mgr"},
+    {"addr": "0x60010000", "hex": "0100000000000000010000000000000000000000310000000000000000000000"}
+  ],
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "callees": {
+    "0x10043ad0": {
+      "name": "CXStrInt_ctor",
+      "conv": "thiscall",
+      "args": ["int", "int", "int"],
+      "ret": "this",
+      "writes": [{"addr": "0x7f0f0004", "hex": "00000160"}]
+    },
+    "0x100433c0": {
+      "name": "CXStr_ctor",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": "this"
+    },
+    "0x100432c0": {
+      "name": "FreeRep",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "0x100147d0": {
+      "name": "Exit",
+      "conv": "thiscall",
+      "args": ["ptr", "int", "ignore", "mem:4", "ignore", "int", "int", "int", "int"],
+      "ret": 0
+    },
+    "0x10035e90": {
+      "name": "Event",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": 7
+    }
+  },
+  "cases": [
+    {"name": "code_one", "args": [1], "expect": {"ret": 1}},
+    {"name": "code_zero", "args": [0], "expect": {"ret": 7}},
+    {"name": "code_two", "args": [2], "expect": {"ret": 7}},
+    {"name": "code_minus_one", "args": [-1], "expect": {"ret": 7}},
+    {"name": "code_int_max", "args": [2147483647], "expect": {"ret": 7}},
+    {"name": "code_int_min", "args": [-2147483648], "expect": {"ret": 7}},
+    {"name": "this_at_page_adjust_boundary", "this": "0x15c", "args": [1], "expect": {"ret": 1}},
+    {"name": "code_one_no_manager", "args": [1], "memory": [{"addr": "0x100f1090", "u32": 0}], "expect": {"ret": 1}}
+  ],
+  "fuzz": {
+    "seed": 1002910,
+    "count": 150,
+    "args": [
+      {"choices": [1, 0, 2, -1, 3, 2147483647, -2147483648, 100]}
+    ],
+    "memory": [
+      {"addr": "0x100f1090", "type": "ptr", "choices": [0, "@mgr"]}
+    ]
+  }
+}

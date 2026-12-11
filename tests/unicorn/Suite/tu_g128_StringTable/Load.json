@@ -1,0 +1,121 @@
+{
+  "function": "SortedPtrs128_guess::load_guess",
+  "original": "0x005dfa60",
+  "sources": [
+    "src/Suite/tu_g128_StringTable.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@table",
+  "args": [
+    {"name": "path_guess", "type": "cstr"},
+    {"name": "flags_guess", "type": "u8"}
+  ],
+  "ret": "int",
+  "objects": {
+    "table": {"size": "0x10", "fill": "random",
+              "init": [{"offset": 0, "u32": "@arr"}, {"offset": 4, "u32": 64}, {"offset": 8, "u32": 2}]},
+    "arr": {"size": "0x100", "fill": "random"},
+    "file": {"size": "0x20", "fill": "random"},
+    "buf": {"size": "0x1064", "fill": "zero", "init": [{"offset": 0, "hex": "45515354203300"}]},
+    "s0": {"size": "0x8", "fill": "random"},
+    "s1": {"size": "0x8", "fill": "random"},
+    "s2": {"size": "0x8", "fill": "random"},
+    "s3": {"size": "0x8", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x0060e887": {"name": "_fopen", "conv": "cdecl", "args": ["cstr", "cstr"], "ret": "@file"},
+    "0x0060d5eb": {"name": "_sprintf", "conv": "cdecl", "args": ["u32", "cstr"], "varargs": "printf", "ret": 0},
+    "0x0060d071": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@buf", "@s0", "@s1", "@s2", "@s3"]},
+    "0x0060fbe1": {"name": "_fgets", "conv": "cdecl", "args": ["u32", "int", "u32"], "ret": "@buf"},
+    "0x00610837": {"name": "_sscanf", "conv": "cdecl", "args": ["u32", "cstr", "ignore", "ignore"], "ret": [1, 2],
+                   "writes": [
+                     {"arg": 2, "offset": 0, "hex": "07000000", "call": 0},
+                     {"arg": 2, "offset": 0, "hex": "55000000", "call": 1},
+                     {"arg": 3, "offset": 0, "hex": "04000000", "call": 1}
+                   ]},
+    "0x0060d0d5": {"name": "_free", "conv": "cdecl", "args": ["u32"], "ret": 0},
+    "0x005df790": {"name": "Slot::Parse", "conv": "thiscall", "args": ["u32", "int"], "ret": [0, 1, 0, 0],
+                   "writes": [
+                     {"addr": "@s0", "offset": 0, "hex": "11000000", "call": 0},
+                     {"addr": "@s0", "offset": 4, "hex": "00a01111", "call": 0},
+                     {"addr": "@s1", "offset": 0, "hex": "22000000", "call": 1},
+                     {"addr": "@s1", "offset": 4, "hex": "00a02222", "call": 1},
+                     {"addr": "@s2", "offset": 0, "hex": "33000000", "call": 2},
+                     {"addr": "@s2", "offset": 4, "hex": "00a03333", "call": 2},
+                     {"addr": "@s3", "offset": 0, "hex": "44000000", "call": 3},
+                     {"addr": "@s3", "offset": 4, "hex": "00a04444", "call": 3}
+                   ]},
+    "0x00574240": {"name": "SuiteWalkValid", "conv": "cdecl", "args": ["u32"], "ret": [0, 1, 0, 1]},
+    "0x005df900": {"name": "Add", "conv": "thiscall", "args": ["u32"]},
+    "0x005df840": {"name": "Grow", "conv": "thiscall", "args": []}
+  },
+  "rewrite_aliases": {
+    "_fopen": "0x0060e887",
+    "_sprintf": "0x0060d5eb",
+    "??2@YAPAXI@Z": "0x0060d071",
+    "_fgets": "0x0060fbe1",
+    "_sscanf": "0x00610837"
+  },
+  "cases": [
+    {"name": "loop_flags0", "args": ["strings.txt", 0]},
+    {"name": "loop_flags1", "args": ["strings.txt", 1]},
+    {"name": "loop_flags2", "args": ["strings.txt", 2]},
+    {"name": "loop_flags3", "args": ["strings.txt", 3]},
+    {"name": "loop_flags_high_bits", "args": ["strings.txt", 252]},
+    {"name": "open_fails", "args": ["missing.txt", 0],
+     "callees": {"0x0060e887": {"name": "_fopen", "conv": "cdecl", "args": ["cstr", "cstr"], "ret": 0}}},
+    {"name": "not_eqst", "args": ["bad.txt", 0],
+     "memory": [{"addr": "@buf", "hex": "45515358203300"}]},
+    {"name": "not_eqst_first_char", "args": ["bad.txt", 0],
+     "memory": [{"addr": "@buf", "hex": "41515354203300"}]},
+    {"name": "header_short", "args": ["strings.txt", 0],
+     "callees": {"0x00610837": {"name": "_sscanf", "conv": "cdecl", "args": ["u32", "cstr", "ignore", "ignore"], "ret": [1, 1],
+                                "writes": [{"arg": 2, "offset": 0, "hex": "07000000", "call": 0}]}}},
+    {"name": "header_three", "args": ["strings.txt", 0],
+     "callees": {"0x00610837": {"name": "_sscanf", "conv": "cdecl", "args": ["u32", "cstr", "ignore", "ignore"], "ret": [1, 3],
+                                "writes": [{"arg": 2, "offset": 0, "hex": "07000000", "call": 0}]}}},
+    {"name": "zero_items", "args": ["strings.txt", 3],
+     "callees": {"0x00610837": {"name": "_sscanf", "conv": "cdecl", "args": ["u32", "cstr", "ignore", "ignore"], "ret": [1, 2],
+                                "writes": [{"arg": 2, "offset": 0, "hex": "09000000", "call": 0},
+                                           {"arg": 2, "offset": 0, "hex": "12345678", "call": 1},
+                                           {"arg": 3, "offset": 0, "hex": "00000000", "call": 1}]}}},
+    {"name": "negative_items", "args": ["strings.txt", 0],
+     "callees": {"0x00610837": {"name": "_sscanf", "conv": "cdecl", "args": ["u32", "cstr", "ignore", "ignore"], "ret": [1, 2],
+                                "writes": [{"arg": 2, "offset": 0, "hex": "09000000", "call": 0},
+                                           {"arg": 2, "offset": 0, "hex": "01000000", "call": 1},
+                                           {"arg": 3, "offset": 0, "hex": "ffffffff", "call": 1}]}}},
+    {"name": "one_item", "args": ["strings.txt", 0],
+     "callees": {"0x00610837": {"name": "_sscanf", "conv": "cdecl", "args": ["u32", "cstr", "ignore", "ignore"], "ret": [1, 2],
+                                "writes": [{"arg": 2, "offset": 0, "hex": "02000000", "call": 0},
+                                           {"arg": 2, "offset": 0, "hex": "03000000", "call": 1},
+                                           {"arg": 3, "offset": 0, "hex": "01000000", "call": 1}]}}},
+    {"name": "new_null_parse_fails", "args": ["strings.txt", 0],
+     "callees": {"0x0060d071": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@buf", 0, "@s1", 0, "@s3"]},
+                 "0x005df790": {"name": "Slot::Parse", "conv": "thiscall", "args": ["u32", "int"], "ret": [1, 1, 0, 1]}}},
+    {"name": "new_null_parse_ok", "args": ["strings.txt", 2],
+     "callees": {"0x0060d071": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@buf", 0, "@s1", 0, "@s3"]},
+                 "0x005df790": {"name": "Slot::Parse", "conv": "thiscall", "args": ["u32", "int"], "ret": [0]}}},
+    {"name": "all_invalid_utf8", "args": ["strings.txt", 1],
+     "callees": {"0x00574240": {"name": "SuiteWalkValid", "conv": "cdecl", "args": ["u32"], "ret": [0]},
+                 "0x005df790": {"name": "Slot::Parse", "conv": "thiscall", "args": ["u32", "int"], "ret": [0],
+                                "writes": [{"addr": "@s0", "offset": 0, "hex": "11000000", "call": 0},
+                                           {"addr": "@s0", "offset": 4, "hex": "00a01111", "call": 0},
+                                           {"addr": "@s1", "offset": 0, "hex": "22000000", "call": 1},
+                                           {"addr": "@s1", "offset": 4, "hex": "00a02222", "call": 1}]}}},
+    {"name": "all_valid_flags1", "args": ["strings.txt", 1],
+     "callees": {"0x00574240": {"name": "SuiteWalkValid", "conv": "cdecl", "args": ["u32"], "ret": [5]},
+                 "0x005df790": {"name": "Slot::Parse", "conv": "thiscall", "args": ["u32", "int"], "ret": [0]}}}
+  ],
+  "fuzz": {
+    "seed": 6158944,
+    "count": 100,
+    "args": [
+      {"choices": ["a.txt", "strings.txt"]},
+      {"range": [0, 255]}
+    ],
+    "memory": [
+      {"addr": "@table", "offset": "0x8", "type": "int", "range": [0, 8]}
+    ]
+  }
+}

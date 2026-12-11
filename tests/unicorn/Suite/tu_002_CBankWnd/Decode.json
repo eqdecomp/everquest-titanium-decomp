@@ -1,0 +1,86 @@
+{
+  "function": "Decoder_guess::Decode_guess",
+  "original": "0x1003acc0",
+  "sources": [
+    "src/Suite/tu_002_CBankWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@decoder",
+  "args": [
+    {"name": "sender", "type": "ptr"},
+    {"name": "first_guess", "type": "int"},
+    {"name": "second_guess", "type": "int"}
+  ],
+  "ret": "ptr",
+  "objects": {
+    "decoder": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@slots"},
+        {"offset": "0x4", "u32": 4},
+        {"offset": "0x8", "u32": 2}
+      ]
+    },
+    "slots": {
+      "size": "0x40",
+      "fill": "random",
+      "init": [
+        {"offset": "0x10", "u32": "@other"},
+        {"offset": "0x18", "u32": 100},
+        {"offset": "0x1c", "u32": 200}
+      ]
+    },
+    "other": {"size": "0x20", "fill": "random"},
+    "sender": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [
+        {"offset": "0x10", "u32": 4294967295}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x1003a7c0": {
+      "name": "FUN_1003a7c0",
+      "conv": "thiscall",
+      "args": ["ptr"]
+    }
+  },
+  "cases": [
+    {"name": "insert with room", "args": ["@sender", 7, 9]},
+    {"name": "insert at last slot", "args": ["@sender", 7, 9],
+     "memory": [{"addr": "@decoder", "offset": "0x8", "u32": 3}]},
+    {"name": "insert full", "args": ["@sender", 7, 9],
+     "memory": [{"addr": "@decoder", "offset": "0x8", "u32": 4}]},
+    {"name": "insert over full", "args": ["@sender", 7, 9],
+     "memory": [{"addr": "@decoder", "offset": "0x8", "u32": 5}]},
+    {"name": "insert empty", "args": ["@sender", -1, 0],
+     "memory": [{"addr": "@decoder", "offset": "0x8", "u32": 0}]},
+    {"name": "update same key", "args": ["@sender", 100, 200],
+     "memory": [{"addr": "@sender", "offset": "0x10", "u32": 1}]},
+    {"name": "update low differs", "args": ["@sender", 101, 200],
+     "memory": [{"addr": "@sender", "offset": "0x10", "u32": 1}]},
+    {"name": "update high differs", "args": ["@sender", 100, 201],
+     "memory": [{"addr": "@sender", "offset": "0x10", "u32": 1}]},
+    {"name": "update both differ", "args": ["@sender", 5, 6],
+     "memory": [{"addr": "@sender", "offset": "0x10", "u32": 1}]},
+    {"name": "update slot 3", "args": ["@sender", 5, 6],
+     "memory": [{"addr": "@sender", "offset": "0x10", "u32": 3}]}
+  ],
+  "fuzz": {
+    "seed": 240832,
+    "count": 120,
+    "args": [
+      {"choices": ["@sender"]},
+      {"choices": [100, 101, 0, -1]},
+      {"choices": [200, 201, 0, -1]}
+    ],
+    "memory": [
+      {"addr": "@sender", "offset": "0x10", "type": "int", "choices": [-1, 0, 1, 2, 3]},
+      {"addr": "@decoder", "offset": "0x8", "type": "int", "choices": [0, 1, 2, 3, 4, 5]},
+      {"addr": "@decoder", "offset": "0x4", "type": "int", "choices": [2, 3, 4]}
+    ]
+  }
+}

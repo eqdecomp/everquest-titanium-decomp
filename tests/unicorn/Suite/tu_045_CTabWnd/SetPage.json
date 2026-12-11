@@ -1,0 +1,77 @@
+{
+  "function": "SuiteTabWnd45_guess::SetPage",
+  "original": "0x1006c3f0",
+  "sources": [
+    "src/Suite/tu_045_CTabWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@tab",
+  "args": [
+    {"name": "index_guess", "type": "int"},
+    {"name": "flag_guess", "type": "char"}
+  ],
+  "ret": "void",
+  "objects": {
+    "tab": {
+      "size": "0x150",
+      "fill": "random",
+      "init": [
+        {"offset": "0x28", "u32": "@owner"},
+        {"offset": "0x124", "u32": 3},
+        {"offset": "0x134", "u32": 1}
+      ]
+    },
+    "owner": {"size": "0x20", "fill": "random", "init": [{"offset": 0, "u32": "@owner_vtbl"}]},
+    "owner_vtbl": {"size": "0x100", "fill": "random", "init": [{"offset": "0x80", "u32": "@fn_notify"}]},
+    "fn_notify": {"size": "0x10"},
+    "fn_show": {"size": "0x10"},
+    "pageA": {"size": "0x20", "fill": "random", "init": [{"offset": 0, "u32": "@page_vtbl"}]},
+    "pageB": {"size": "0x20", "fill": "random", "init": [{"offset": 0, "u32": "@page_vtbl"}]},
+    "page_vtbl": {"size": "0x100", "fill": "random", "init": [{"offset": "0xc0", "u32": "@fn_show"}]}
+  },
+  "memory": [],
+  "callees": {
+    "0x1006bd10": {"name": "IndexInBounds", "conv": "thiscall", "args": ["int"], "passthrough": true},
+    "0x1006bc00": {"name": "GetNumTabs", "conv": "thiscall", "args": [], "passthrough": true},
+    "0x1006bc10": {"name": "GetCurrentTab", "conv": "thiscall", "args": [], "passthrough": true},
+    "0x1006c3e0": {"name": "GetCurrentPage", "conv": "thiscall", "args": [], "ret": "@pageA"},
+    "0x1006bea0": {"name": "GetTab", "conv": "thiscall", "args": ["int"], "ret": "@pageB"},
+    "@fn_show": {"name": "Show", "conv": "thiscall", "args": ["int", "int"]},
+    "@fn_notify": {"name": "Notify", "conv": "thiscall", "args": ["ptr", "int", "mem:16"]}
+  },
+  "cases": [
+    {"name": "switch_notify", "args": [2, 1]},
+    {"name": "switch_to_zero", "args": [0, 1]},
+    {"name": "old_tab_value", "args": [2, 1], "memory": [{"addr": "@tab", "offset": "0x134", "u32": 0}]},
+    {"name": "no_flag", "args": [2, 0]},
+    {"name": "flag_zero_low_byte", "args": [0, 0]},
+    {"name": "no_owner", "args": [2, 1], "memory": [{"addr": "@tab", "offset": "0x28", "u32": 0}]},
+    {"name": "same_tab", "args": [1, 1]},
+    {"name": "negative", "args": [-1, 1]},
+    {"name": "too_big", "args": [3, 1]},
+    {"name": "far_too_big", "args": [100, 1]},
+    {"name": "no_tabs", "args": [0, 1], "memory": [{"addr": "@tab", "offset": "0x124", "u32": 0}]},
+    {"name": "no_pages", "args": [2, 1], "callees": {
+      "0x1006c3e0": {"name": "GetCurrentPage", "conv": "thiscall", "args": [], "ret": 0},
+      "0x1006bea0": {"name": "GetTab", "conv": "thiscall", "args": ["int"], "ret": 0}}},
+    {"name": "no_old_page", "args": [0, 1], "callees": {
+      "0x1006c3e0": {"name": "GetCurrentPage", "conv": "thiscall", "args": [], "ret": 0}}},
+    {"name": "no_new_page", "args": [2, 1], "callees": {
+      "0x1006bea0": {"name": "GetTab", "conv": "thiscall", "args": ["int"], "ret": [0, "@pageA", "@pageB"]}}},
+    {"name": "event_pages", "args": [2, 1], "callees": {
+      "0x1006bea0": {"name": "GetTab", "conv": "thiscall", "args": ["int"], "ret": ["@pageB", "@pageA", "@pageB"]}}}
+  ],
+  "fuzz": {
+    "seed": 443376,
+    "count": 150,
+    "args": [
+      {"range": [-3, 5]},
+      {"choices": [0, 1, 2, 255]}
+    ],
+    "memory": [
+      {"addr": "@tab", "offset": "0x28", "type": "ptr", "choices": ["@owner", 0]},
+      {"addr": "@tab", "offset": "0x124", "type": "int", "range": [-1, 5]},
+      {"addr": "@tab", "offset": "0x134", "type": "int", "range": [-2, 5]}
+    ]
+  }
+}

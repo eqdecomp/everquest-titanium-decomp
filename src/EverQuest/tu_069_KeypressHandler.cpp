@@ -152,8 +152,8 @@ struct Owned_guess {
     ~Owned_guess();
 };
 
-// EXTERNAL: TITANIUM 0x005ACF60 ShouldCleanup_guess
-int __cdecl ShouldCleanup_guess();
+// EXTERNAL: TITANIUM 0x005ACF60 GetMode_guess
+int __cdecl GetMode_guess();
 
 // EXTERNAL: TITANIUM 0x0060D0D5 ??3@YAXPAX@Z
 void __cdecl operator delete(void* memory);
@@ -175,8 +175,8 @@ struct KeyState_guess {
 };
 
 struct KeyObject_guess {
-    // EXTERNAL: TITANIUM 0x005AE430 KeyObject_guess::Find_guess
-    int Find_guess(int handle);
+    // EXTERNAL: TITANIUM 0x005AE430 KeyObject_guess::HandleKeyboardMsg
+    int HandleKeyboardMsg(int handle);
 };
 
 #define pinstCXWndManager_guess EQ_GLOBAL(KeyObject_guess*, 0x0099D3EC)
@@ -501,8 +501,8 @@ struct EQ_Item_guess : ItemListBase_guess {
     void Load_guess(int arg);
     // EXTERNAL: TITANIUM 0x005EC690 EQ_Item_guess::Ready_guess
     bool Ready_guess();
-    // EXTERNAL: TITANIUM 0x005EC760 EQ_Item_guess::IsStackable_guess
-    bool IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 EQ_Item_guess::IsStackable
+    bool IsStackable();
     int CanPlaceInContainer_guess(int value, int option);
 };
 
@@ -584,7 +584,7 @@ int __cdecl ParseLong_guess(const char* input, long* output, int option) {
 // runs the base destructor (0x005EC720). 0x005ACF60 only reads that pointer.
 // FUNCTION: TITANIUM 0x004B20D3
 EQ_Item_guess::~EQ_Item_guess() {
-    if (ShouldCleanup_guess()) {
+    if (GetMode_guess()) {
         delete owned_guess;
         owned_guess = 0;
     }
@@ -641,7 +641,7 @@ EQ_Item_guess* CreateItemList_guess(int arg) {
         list->Load_guess(arg);
         if (list != 0) {
             if (list->Ready_guess()) {
-                if (list->IsStackable_guess() && list->field_48_guess <= 0) {
+                if (list->IsStackable() && list->field_48_guess <= 0) {
                     list->field_48_guess = 1;
                 }
                 return list;
@@ -725,7 +725,7 @@ struct KeyMap_guess {
 // FUNCTION: TITANIUM 0x004B23C4
 bool KeyMap_guess::HandleKeyDown(Key_guess* key) {
     bool pressed = false;
-    if (pinstCXWndManager_guess->Find_guess(key->Lookup_guess(1)) != 0) {
+    if (pinstCXWndManager_guess->HandleKeyboardMsg(key->Lookup_guess(1)) != 0) {
         for (int pass = 0; pass < 2; ++pass) {
             for (int index = 0; index < 0x10b; ++index) {
                 if (((KeyState_guess*)&slot_guess[pass * 0x10b + index])->Matches_guess(key) != 0 &&
@@ -749,7 +749,7 @@ bool KeyMap_guess::HandleKeyDown(Key_guess* key) {
 bool KeyMap_guess::HandleKeyUp(Key_guess* key) {
     bool state_guess = false;
     bool reset_guess = false;
-    if (pinstCXWndManager_guess->Find_guess(key->Lookup_guess(0)) == 0) {
+    if (pinstCXWndManager_guess->HandleKeyboardMsg(key->Lookup_guess(0)) == 0) {
         state_guess = true;
     }
 

@@ -1,0 +1,247 @@
+{
+  "function": "ServerSplit_guess::Split_guess",
+  "original": "0x100289a0",
+  "sources": [
+    "src/eqmain/Login/tu_015.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@serversplit",
+  "args": [
+    {"name": "table_guess", "type": "ptr"},
+    {"name": "outA_guess", "type": "ptr"},
+    {"name": "outB_guess", "type": "ptr"},
+    {"name": "outC_guess", "type": "ptr"}
+  ],
+  "ret": "void",
+  "objects": {
+    "serversplit": {"size": "0x10", "fill": "random"},
+    "mgr": {"size": "0x200", "fill": "random", "init": [{"offset": "0x14c", "u32": "@rep"}]},
+    "rep": {"size": "0x10", "fill": "zero", "init": [{"offset": "0x0", "u32": 1}, {"offset": "0x8", "u32": 5}]},
+    "table": {
+      "size": "0x8",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@bk"},
+        {"offset": "0x4", "u32": 4}
+      ]
+    },
+    "bk": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@e1"},
+        {"offset": "0x4", "u32": "@e3"},
+        {"offset": "0xc", "u32": "@e4"}
+      ]
+    },
+    "e1": {"size": "0x18", "fill": "zero", "init": [
+      {"offset": "0x0", "u32": 11}, {"offset": "0x8", "u32": 2}, {"offset": "0x10", "u32": 4}, {"offset": "0x14", "u32": "@e2"}]},
+    "e2": {"size": "0x18", "fill": "zero", "init": [
+      {"offset": "0x0", "u32": 22}, {"offset": "0x8", "u32": 0}, {"offset": "0x10", "u32": 0}]},
+    "e3": {"size": "0x18", "fill": "zero", "init": [
+      {"offset": "0x0", "u32": 33}, {"offset": "0x8", "u32": 3}, {"offset": "0x10", "u32": 5}]},
+    "e4": {"size": "0x18", "fill": "zero", "init": [
+      {"offset": "0x0", "u32": 44}, {"offset": "0x8", "u32": 1}, {"offset": "0x10", "u32": 3}, {"offset": "0x14", "u32": "@e5"}]},
+    "e5": {"size": "0x18", "fill": "zero", "init": [
+      {"offset": "0x0", "u32": 55}, {"offset": "0x8", "u32": 5}, {"offset": "0x10", "u32": 7}]},
+    "outa": {"size": "0x18", "fill": "zero"},
+    "outb": {"size": "0x18", "fill": "zero"},
+    "outc": {"size": "0x18", "fill": "zero"},
+    "pre": {"size": "0xc", "fill": "zero", "init": [{"offset": "0x0", "u32": 99}]},
+    "nd1": {"size": "0xc", "fill": "random"},
+    "nd2": {"size": "0xc", "fill": "random"},
+    "nd3": {"size": "0xc", "fill": "random"},
+    "nd4": {"size": "0xc", "fill": "random"},
+    "nd5": {"size": "0xc", "fill": "random"},
+    "nd6": {"size": "0xc", "fill": "random"},
+    "nd7": {"size": "0xc", "fill": "random"},
+    "nd8": {"size": "0xc", "fill": "random"},
+    "nd9": {"size": "0xc", "fill": "random"},
+    "nd10": {"size": "0xc", "fill": "random"},
+    "nd11": {"size": "0xc", "fill": "random"},
+    "nd12": {"size": "0xc", "fill": "random"}
+  },
+  "memory": [
+    {"addr": "0x100F108C", "u32": "@mgr"}
+  ],
+  "callees": {
+    "0x100433c0": {
+      "name": "CXStr::CXStr(const char*)",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": "this"
+    },
+    "0x10031de0": {
+      "name": "ServerTable_First",
+      "conv": "thiscall",
+      "args": [],
+      "passthrough": true
+    },
+    "0x100454c0": {
+      "name": "CompareN",
+      "conv": "thiscall",
+      "args": ["ignore", "int", "int"],
+      "ret": [1, 0, 1, 1, 5, 0, -1, 0]
+    },
+    "0x10019a90": {
+      "name": "ServerList_Add",
+      "conv": "thiscall",
+      "args": ["mem:4"],
+      "passthrough": true
+    },
+    "0x100450d0": {
+      "name": "CXStr_Compare",
+      "conv": "thiscall",
+      "args": ["ptr", "int"],
+      "ret": [1, -1, 0, 1, -1, 1, 0, -1]
+    },
+    "0x10016f90": {
+      "name": "ServerList_Remove",
+      "conv": "thiscall",
+      "args": ["mem:4"],
+      "passthrough": true
+    },
+    "0x1000c820": {
+      "name": "ServerList_dtor",
+      "conv": "thiscall",
+      "args": [],
+      "passthrough": true
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "passthrough": true
+    },
+    "kernel32.dll!HeapAlloc": {
+      "name": "HeapAlloc",
+      "conv": "stdcall",
+      "args": ["u32", "u32", "u32"],
+      "ret": ["@nd1", "@nd2", "@nd3", "@nd4", "@nd5", "@nd6", "@nd7", "@nd8", "@nd9", "@nd10", "@nd11", "@nd12"]
+    },
+    "kernel32.dll!HeapFree": {
+      "name": "HeapFree",
+      "conv": "stdcall",
+      "args": ["u32", "u32", "u32"],
+      "ret": 1
+    }
+  },
+  "coverage_ok": {
+    "10028A98-10028A9D": "admin string non-null: the scripted CXStr(const char*) stub can't write its this, so the local's rep stays 0",
+    "10028E6B-10028E75": "FreeRep of the admin string: same, its rep is never non-null under the scripted ctor",
+    "10028BA8-10028BB2": "group A: count>0 with a null head; the real Add/Remove (passthrough) never produce it, and the while loop would spin forever",
+    "10028BB6-10028BCC": "group A: Next with a null cursor; the walk stops when Next returns null, so the cursor is never null when Next runs",
+    "10028C98-10028CA2": "group B: count>0 with a null head; unreachable with the real list code, and an endless loop",
+    "10028CA6-10028CBC": "group B: Next with a null cursor; unreachable, the walk ends on the first null node",
+    "10028D8A-10028D90": "group C: count>0 with a null head; unreachable with the real list code, and an endless loop",
+    "10028D94-10028DAA": "group C: Next with a null cursor; unreachable, the walk ends on the first null node",
+    "10028BF2-10028BF4": "operator new returning null for outA: the test DLL links its own CRT operator new, which loops on a null heap instead of returning 0",
+    "10028CE2-10028CE4": "operator new returning null for outB: same CRT limitation",
+    "10028DD7-10028DD9": "operator new returning null for outC: same CRT limitation"
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993",
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "cases": [
+    {"name": "null_outA", "args": ["@table", 0, "@outb", "@outc"]},
+    {"name": "null_outB", "args": ["@table", "@outa", 0, "@outc"]},
+    {"name": "null_outC", "args": ["@table", "@outa", "@outb", 0]},
+    {
+      "name": "empty_table",
+      "args": ["@table", "@outa", "@outb", "@outc"],
+      "memory": [
+        {"addr": "@bk", "offset": "0x0", "u32": 0},
+        {"addr": "@bk", "offset": "0x4", "u32": 0},
+        {"addr": "@bk", "offset": "0xc", "u32": 0}
+      ]
+    },
+    {"name": "five_mixed", "args": ["@table", "@outa", "@outb", "@outc"]},
+    {
+      "name": "five_mixed_null_name",
+      "args": ["@table", "@outa", "@outb", "@outc"],
+      "memory": [{"addr": "@mgr", "offset": "0x14c", "u32": 0}]
+    },
+    {
+      "name": "outputs_not_empty",
+      "args": ["@table", "@outa", "@outb", "@outc"],
+      "memory": [
+        {"addr": "@outa", "offset": "0x0", "u32": "@pre"}, {"addr": "@outa", "offset": "0x4", "u32": "@pre"}, {"addr": "@outa", "offset": "0x14", "u32": 1},
+        {"addr": "@outb", "offset": "0x0", "u32": "@pre"}, {"addr": "@outb", "offset": "0x4", "u32": "@pre"}, {"addr": "@outb", "offset": "0x14", "u32": 1},
+        {"addr": "@outc", "offset": "0x0", "u32": "@pre"}, {"addr": "@outc", "offset": "0x4", "u32": "@pre"}, {"addr": "@outc", "offset": "0x14", "u32": 1}
+      ]
+    },
+    {
+      "name": "none_admin_none_self",
+      "args": ["@table", "@outa", "@outb", "@outc"],
+      "callees": {
+        "0x100454c0": {"name": "CompareN", "conv": "thiscall", "args": ["ignore", "int", "int"], "ret": [1]},
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [1, 0, -1, 1, 1, 0, 2, -1, 1, 0]}
+      }
+    },
+    {
+      "name": "all_admin",
+      "args": ["@table", "@outa", "@outb", "@outc"],
+      "callees": {
+        "0x100454c0": {"name": "CompareN", "conv": "thiscall", "args": ["ignore", "int", "int"], "ret": [0]}
+      }
+    },
+    {
+      "name": "all_self",
+      "args": ["@table", "@outa", "@outb", "@outc"],
+      "memory": [
+        {"addr": "@e2", "offset": "0x8", "u32": 2},
+        {"addr": "@e4", "offset": "0x8", "u32": 7}
+      ],
+      "callees": {
+        "0x100454c0": {"name": "CompareN", "conv": "thiscall", "args": ["ignore", "int", "int"], "ret": [1, 0]},
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [0, 1, 1, -1, 1, 0, -1, 1, 1, 1]}
+      }
+    },
+    {
+      "name": "levels_one_and_two",
+      "args": ["@table", "@outa", "@outb", "@outc"],
+      "memory": [
+        {"addr": "@e1", "offset": "0x8", "u32": 1},
+        {"addr": "@e2", "offset": "0x8", "u32": 2},
+        {"addr": "@e3", "offset": "0x8", "u32": "0xffffffff"},
+        {"addr": "@e4", "offset": "0x8", "u32": 2},
+        {"addr": "@e5", "offset": "0x8", "u32": 1}
+      ],
+      "callees": {
+        "0x100454c0": {"name": "CompareN", "conv": "thiscall", "args": ["ignore", "int", "int"], "ret": [1]},
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [-1, 1, 0, 1, -2, 1, 1, 0, -1, 1]}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 166304,
+    "count": 120,
+    "args": [
+      {"choices": ["@table"]},
+      {"choices": ["@outa"]},
+      {"choices": ["@outb"]},
+      {"choices": ["@outc"]}
+    ],
+    "memory": [
+      {"addr": "@bk", "offset": "0x0", "type": "ptr", "choices": [0, "@e1"]},
+      {"addr": "@bk", "offset": "0x4", "type": "ptr", "choices": [0, "@e3"]},
+      {"addr": "@bk", "offset": "0xc", "type": "ptr", "choices": [0, "@e4"]},
+      {"addr": "@e1", "offset": "0x14", "type": "ptr", "choices": [0, "@e2"]},
+      {"addr": "@e4", "offset": "0x14", "type": "ptr", "choices": [0, "@e5"]},
+      {"addr": "@e1", "offset": "0x8", "type": "int", "choices": [0, 1, 2, 3]},
+      {"addr": "@e2", "offset": "0x8", "type": "int", "choices": [0, 1, 2, 3]},
+      {"addr": "@e3", "offset": "0x8", "type": "int", "choices": [0, 1, 2, 3]},
+      {"addr": "@e4", "offset": "0x8", "type": "int", "choices": [0, 1, 2, 3]},
+      {"addr": "@e5", "offset": "0x8", "type": "int", "choices": [0, 1, 2, 3]},
+      {"addr": "@mgr", "offset": "0x14c", "type": "ptr", "choices": [0, "@rep"]}
+    ]
+  }
+}

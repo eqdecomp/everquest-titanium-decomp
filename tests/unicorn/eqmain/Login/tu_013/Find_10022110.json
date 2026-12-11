@@ -1,0 +1,114 @@
+{
+  "function": "PtrTable_guess::Find_guess",
+  "original": "0x10022110",
+  "sources": [
+    "src/eqmain/Login/tu_013.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@ptrtable",
+  "args": [
+    {"name": "key_guess", "type": "u32"},
+    {"name": "lo_guess", "type": "int"},
+    {"name": "count_guess", "type": "int"}
+  ],
+  "ret": "ptr",
+  "objects": {
+    "ptrtable": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@ptrs"},
+        {"offset": "0x4", "u32": 16},
+        {"offset": "0x8", "u32": 16},
+        {"offset": "0xc", "u32": 0}
+      ]
+    },
+    "ptrs": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x00", "u32": "@keys+0x00"},
+        {"offset": "0x04", "u32": "@keys+0x04"},
+        {"offset": "0x08", "u32": "@keys+0x08"},
+        {"offset": "0x0c", "u32": "@keys+0x0c"},
+        {"offset": "0x10", "u32": "@keys+0x10"},
+        {"offset": "0x14", "u32": "@keys+0x14"},
+        {"offset": "0x18", "u32": "@keys+0x18"},
+        {"offset": "0x1c", "u32": "@keys+0x1c"},
+        {"offset": "0x20", "u32": "@keys+0x20"},
+        {"offset": "0x24", "u32": "@keys+0x24"},
+        {"offset": "0x28", "u32": "@keys+0x28"},
+        {"offset": "0x2c", "u32": "@keys+0x2c"},
+        {"offset": "0x30", "u32": "@keys+0x30"},
+        {"offset": "0x34", "u32": "@keys+0x34"},
+        {"offset": "0x38", "u32": "@keys+0x38"},
+        {"offset": "0x3c", "u32": "@keys+0x3c"}
+      ]
+    },
+    "keys": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x00", "u32": 10},
+        {"offset": "0x04", "u32": 20},
+        {"offset": "0x08", "u32": 30},
+        {"offset": "0x0c", "u32": 40},
+        {"offset": "0x10", "u32": 50},
+        {"offset": "0x14", "u32": 60},
+        {"offset": "0x18", "u32": 70},
+        {"offset": "0x1c", "u32": 80},
+        {"offset": "0x20", "u32": 90},
+        {"offset": "0x24", "u32": 100},
+        {"offset": "0x28", "u32": 110},
+        {"offset": "0x2c", "u32": 120},
+        {"offset": "0x30", "u32": 130},
+        {"offset": "0x34", "u32": 140},
+        {"offset": "0x38", "u32": 150},
+        {"offset": "0x3c", "u32": 160}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {},
+  "_survivors": [
+    "L3859: the preceding `value_guess == key_guess` return handles equality, so `>` and `>=` take the same branch for every input"
+  ],
+  "cases": [
+    {"name": "empty", "args": [123, 0, 0], "expect": {"ret": 0}},
+    {"name": "empty_odd_lo", "args": [123, 7, 0], "expect": {"ret": 0}},
+    {"name": "first_entry", "args": [10, 0, 16]},
+    {"name": "last_entry", "args": [160, 0, 16]},
+    {"name": "middle_immediate", "args": [90, 0, 16]},
+    {"name": "hit_index_seven", "args": [80, 0, 16]},
+    {"name": "miss_between_75", "args": [75, 0, 16], "expect": {"ret": 0}},
+    {"name": "miss_below_all", "args": [0, 0, 16], "expect": {"ret": 0}},
+    {"name": "miss_above_all", "args": [999, 0, 16], "expect": {"ret": 0}},
+    {"name": "miss_unsigned_max", "args": [4294967295, 0, 16], "expect": {"ret": 0}},
+    {"name": "count_one_hit", "args": [60, 5, 1]},
+    {"name": "count_one_miss_low", "args": [55, 5, 1], "expect": {"ret": 0}},
+    {"name": "count_one_miss_high", "args": [65, 5, 1], "expect": {"ret": 0}},
+    {"name": "lo_offset_hit", "args": [80, 4, 4]},
+    {"name": "lo_offset_miss", "args": [75, 4, 4], "expect": {"ret": 0}},
+    {"name": "count_two_hit", "args": [70, 6, 2]},
+    {"name": "count_two_miss", "args": [75, 6, 2], "expect": {"ret": 0}},
+    {"name": "lo_high_hit", "args": [150, 10, 6]},
+    {"name": "lo_high_miss", "args": [145, 10, 6], "expect": {"ret": 0}}
+  ],
+  "fuzz": {
+    "seed": 139536,
+    "count": 180,
+    "args": [
+      {"choices": [0, 5, 9, 10, 11, 19, 20, 55, 59, 60, 61, 70, 75, 79, 80, 85, 89, 90, 95, 145, 149, 150, 159, 160, 161, 4294967295]},
+      {"range": [0, 4]},
+      {"range": [0, 12]}
+    ],
+    "memory": [
+      {"addr": "@keys", "offset": "0x00", "type": "u32", "choices": [10, 20, 80, 90, 160, 4294967295]},
+      {"addr": "@keys", "offset": "0x1c", "type": "u32", "choices": [10, 75, 80, 85, 160]},
+      {"addr": "@keys", "offset": "0x20", "type": "u32", "choices": [10, 85, 90, 95, 160]},
+      {"addr": "@keys", "offset": "0x3c", "type": "u32", "choices": [10, 155, 160, 161, 4294967295]},
+      {"addr": "@ptrs", "offset": "0x00", "type": "ptr", "choices": ["@keys+0x00", "@keys+0x20", "@keys+0x3c"]},
+      {"addr": "@ptrs", "offset": "0x20", "type": "ptr", "choices": ["@keys+0x00", "@keys+0x20", "@keys+0x3c"]}
+    ]
+  }
+}

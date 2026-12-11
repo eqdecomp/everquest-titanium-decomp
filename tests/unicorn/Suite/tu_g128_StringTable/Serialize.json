@@ -1,0 +1,162 @@
+{
+  "function": "StringTableFields_guess::Serialize_guess",
+  "original": "0x005dfe50",
+  "sources": [
+    "src/Suite/tu_g128_StringTable.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@fields",
+  "args": [
+    {
+      "name": "buf_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "fields": {
+      "size": "0xA4",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"},
+        {"offset": "0x1C", "u32": "@rec"},
+        {"offset": "0x20", "size": 40, "fill": "zero"},
+        {"offset": "0x60", "u8": 0}
+      ]
+    },
+    "vtbl": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {"offset": "0xC", "u32": "@fn_slot3"}
+      ]
+    },
+    "fn_slot3": {"size": "0x10", "fill": "zero"},
+    "rec": {"size": "0x10", "fill": "random"},
+    "c1": {
+      "size": "0xA4",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"},
+        {"offset": "0x1C", "u32": "@rec"},
+        {"offset": "0x20", "size": 40, "fill": "zero"},
+        {"offset": "0x60", "u8": 0}
+      ]
+    },
+    "c2": {
+      "size": "0xA4",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"},
+        {"offset": "0x1C", "u32": "@rec"},
+        {"offset": "0x20", "size": 40, "fill": "zero"},
+        {"offset": "0x60", "u8": 1}
+      ]
+    },
+    "buf": {
+      "size": "0x400",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x0060d5eb": {
+      "name": "_sprintf",
+      "conv": "cdecl",
+      "args": ["ptr", "cstr"],
+      "varargs": "printf",
+      "ret": [2, 3, 1, 4, 2, 5, 3, 6, 2, 7, 1, 3, 2, 4, 9, 2, 3]
+    },
+    "0x0060e27f": {
+      "name": "__CxxThrowException@8",
+      "conv": "stdcall",
+      "args": ["ignore", "u32"],
+      "noreturn": true
+    },
+    "0x00601300": {
+      "name": "StringTableRecord_guess::Serialize_guess",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": 0
+    },
+    "0x00576ae0": {
+      "name": "EscapeArg_guess",
+      "conv": "cdecl",
+      "args": ["ptr", "ignore", "char", "char", "char"],
+      "ret": [5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]
+    },
+    "@fn_slot3": {
+      "name": "Slot03_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret_float": 1.5
+    }
+  },
+  "rewrite_aliases": {
+    "_sprintf": "0x0060d5eb",
+    "__CxxThrowException@8": "0x0060e27f"
+  },
+  "rewrite_data_aliases": {"__TI1H": "0x00674bd8"},
+  "cases": [
+    {
+      "name": "flag off, no children",
+      "args": ["@buf"]
+    },
+    {
+      "name": "flag on, no children",
+      "args": ["@buf"],
+      "memory": [{"addr": "@fields", "offset": "0x60", "u8": 1}]
+    },
+    {
+      "name": "flag 0x80, some children",
+      "args": ["@buf"],
+      "memory": [
+        {"addr": "@fields", "offset": "0x60", "u8": 128},
+        {"addr": "@fields", "offset": "0x20", "u32": "@c1"},
+        {"addr": "@fields", "offset": "0x34", "u32": "@c2"},
+        {"addr": "@fields", "offset": "0x44", "u32": "@c1"}
+      ]
+    },
+    {
+      "name": "all children, flag off",
+      "args": ["@buf"],
+      "memory": [
+        {"addr": "@fields", "offset": "0x20", "u32": "@c1"},
+        {"addr": "@fields", "offset": "0x24", "u32": "@c2"},
+        {"addr": "@fields", "offset": "0x28", "u32": "@c1"},
+        {"addr": "@fields", "offset": "0x2C", "u32": "@c2"},
+        {"addr": "@fields", "offset": "0x30", "u32": "@c1"},
+        {"addr": "@fields", "offset": "0x34", "u32": "@c2"},
+        {"addr": "@fields", "offset": "0x38", "u32": "@c1"},
+        {"addr": "@fields", "offset": "0x3C", "u32": "@c2"},
+        {"addr": "@fields", "offset": "0x40", "u32": "@c1"},
+        {"addr": "@fields", "offset": "0x44", "u32": "@c2"}
+      ]
+    },
+    {
+      "name": "null record throws",
+      "args": ["@buf"],
+      "memory": [{"addr": "@fields", "offset": "0x1C", "u32": 0}]
+    },
+    {
+      "name": "null record throws, flag on",
+      "args": ["@buf"],
+      "memory": [
+        {"addr": "@fields", "offset": "0x1C", "u32": 0},
+        {"addr": "@fields", "offset": "0x60", "u8": 1}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 6159952,
+    "count": 100,
+    "args": [
+      {"choices": ["@buf"]}
+    ],
+    "memory": [
+      {"addr": "@fields", "offset": "0x60", "type": "u8", "choices": [0, 1, 2, 255]},
+      {"addr": "@fields", "offset": "0x1C", "type": "ptr", "choices": ["@rec", "@rec", "@rec", 0]},
+      {"addr": "@fields", "offset": "0x20", "type": "ptr", "count": 10, "choices": [0, "@c1", "@c2"]}
+    ]
+  }
+}

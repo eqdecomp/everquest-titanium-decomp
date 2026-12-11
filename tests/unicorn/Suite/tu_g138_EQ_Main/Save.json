@@ -1,0 +1,105 @@
+{
+  "function": "Save607F80_guess::Save_guess",
+  "original": "0x00607f80",
+  "sources": [
+    "src/Suite/tu_g138_EQ_Main.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@save607f80",
+  "args": [
+    {
+      "name": "s_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "save607f80": {
+      "size": "0x140",
+      "fill": "random"
+    },
+    "s": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 0},
+        {"offset": "0x4", "u32": "@buf"},
+        {"offset": "0x10", "u32": 100}
+      ]
+    },
+    "buf": {
+      "size": "0x100",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x005f2dc0": {
+      "name": "WriteByte_guess",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ]
+    },
+    "0x005ec030": {
+      "name": "Reserve_guess",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": ["@s"]
+    },
+    {
+      "name": "len 5",
+      "args": ["@s"],
+      "memory": [{"addr": "@s", "offset": "0x0", "u32": 5}]
+    },
+    {
+      "name": "negative len",
+      "args": ["@s"],
+      "memory": [{"addr": "@s", "offset": "0x0", "u32": -1}]
+    },
+    {
+      "name": "very negative len",
+      "args": ["@s"],
+      "memory": [{"addr": "@s", "offset": "0x0", "u32": "0x80000000"}]
+    },
+    {
+      "name": "null buffer",
+      "args": ["@s"],
+      "memory": [{"addr": "@s", "offset": "0x4", "u32": 0}]
+    },
+    {
+      "name": "null buffer len 7",
+      "args": ["@s"],
+      "memory": [{"addr": "@s", "offset": "0x0", "u32": 7}, {"addr": "@s", "offset": "0x4", "u32": 0}]
+    },
+    {
+      "name": "zeroed entries",
+      "args": ["@s"],
+      "memory": [{"addr": "@save607f80", "fill": "zero", "size": "0x140"}]
+    }
+  ],
+  "fuzz": {
+    "seed": 6324096,
+    "count": 100,
+    "args": [
+      {
+        "choices": [
+          "@s"
+        ]
+      }
+    ],
+    "memory": [
+      {"addr": "@s", "offset": "0x0", "type": "int", "range": [-3, 150]},
+      {"addr": "@s", "offset": "0x4", "type": "ptr", "choices": ["@buf", "@buf", "@buf", 0]},
+      {"addr": "@s", "offset": "0x10", "type": "int"},
+      {"addr": "@save607f80", "offset": "0x20", "size": 288}
+    ]
+  }
+}

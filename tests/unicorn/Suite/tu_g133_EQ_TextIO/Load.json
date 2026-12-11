@@ -1,0 +1,112 @@
+{
+  "function": "TextIoOwner_guess::Load_guess",
+  "original": "0x005f30a0",
+  "sources": [
+    "src/Suite/tu_g133_EQ_TextIO.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@owner",
+  "args": [
+    {
+      "name": "src_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "owner": {
+      "size": "0x80",
+      "fill": "random",
+      "init": [
+        {"offset": "0x74", "u32": 0},
+        {"offset": "0x78", "u32": "@elems"}
+      ]
+    },
+    "elems": {
+      "size": "0x400",
+      "fill": "random"
+    },
+    "buf": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "0x11223344"},
+        {"offset": "0x4", "u8": "0x5a"},
+        {"offset": "0x5", "u32": 3}
+      ]
+    },
+    "src": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@buf"},
+        {"offset": "0x4", "u32": 9},
+        {"offset": "0x8", "u32": 0}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x005edbc0": {
+      "name": "TextIoSub08_guess::Read_guess",
+      "conv": "thiscall",
+      "args": ["ptr"]
+    },
+    "0x005edcd0": {
+      "name": "TextIoTriple5F30A0_guess::Read_guess",
+      "conv": "thiscall",
+      "args": ["ptr"]    },
+    "0x00432827": {
+      "name": "TextIoArr74_guess::Grow_guess",
+      "conv": "thiscall",
+      "args": ["int"]
+    },
+    "0x00576fa0": {
+      "name": "StrncpyTerm_guess",
+      "conv": "cdecl",
+      "args": ["ptr", "mem:64", "int"]
+    }
+  },
+  "cases": [
+    {"name": "three entries, size exact", "args": ["@src"]},
+    {"name": "count read one byte short", "args": ["@src"],
+     "memory": [{"addr": "@src", "offset": "0x4", "u32": 8}]},
+    {"name": "empty buffer", "args": ["@src"],
+     "memory": [{"addr": "@src", "offset": "0x4", "u32": 0}]},
+    {"name": "only the int fits", "args": ["@src"],
+     "memory": [{"addr": "@src", "offset": "0x4", "u32": 4}]},
+    {"name": "int short by one, byte fits", "args": ["@src"],
+     "memory": [{"addr": "@src", "offset": "0x4", "u32": 3}]},
+    {"name": "pos past start", "args": ["@src"],
+     "memory": [{"addr": "@src", "offset": "0x4", "u32": 20}, {"addr": "@src", "offset": "0x8", "u32": 2},
+                {"addr": "@buf", "offset": "0x0", "hex": "000077665544a5020000000000"}]},
+    {"name": "count zero", "args": ["@src"],
+     "memory": [{"addr": "@buf", "offset": "0x5", "u32": 0}]},
+    {"name": "count one", "args": ["@src"],
+     "memory": [{"addr": "@buf", "offset": "0x5", "u32": 1}]},
+    {"name": "count negative", "args": ["@src"],
+     "memory": [{"addr": "@buf", "offset": "0x5", "u32": "0xffffffff"}]},
+    {"name": "array count negative", "args": ["@src"],
+     "memory": [{"addr": "@owner", "offset": "0x74", "u32": "0xffffffff"}]},
+    {"name": "array count already 2", "args": ["@src"],
+     "memory": [{"addr": "@owner", "offset": "0x74", "u32": 2}]},
+    {"name": "array data null", "args": ["@src"],
+     "memory": [{"addr": "@owner", "offset": "0x78", "u32": 0}]}
+  ],
+  "_survivors": "L1594: memset 0x3F leaves the last text byte of the stack temp unset; the emulated stack starts zeroed and the stubbed reader cannot write through its stack `this`, so the byte is 0 either way",
+  "fuzz": {
+    "seed": 6238368,
+    "count": 150,
+    "args": [
+      {"choices": ["@src"]}
+    ],
+    "memory": [
+      {"addr": "@src", "offset": "0x4", "type": "u32", "range": [0, 16]},
+      {"addr": "@buf", "offset": "0x0", "type": "u32", "p": 0.5},
+      {"addr": "@buf", "offset": "0x4", "type": "u8", "p": 0.5},
+      {"addr": "@buf", "offset": "0x5", "type": "int", "range": [-2, 4]},
+      {"addr": "@owner", "offset": "0x74", "type": "int", "range": [-2, 4]},
+      {"addr": "@owner", "offset": "0x78", "type": "ptr", "choices": ["@elems", "@elems", "@elems", 0]}
+    ]
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "function": "XMLSOMDocumentBase_guess::WriteList_guess",
+  "original": "0x10049a80",
+  "sources": [
+    "src/Suite/tu_013_CXMLSOMDocumentBase.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@xmlsomdocumentbase",
+  "args": [
+    {
+      "name": "key_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "values_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "bool",
+  "objects": {
+    "xmlsomdocumentbase": {
+      "size": "0x90",
+      "fill": "random"
+    },
+    "key": {
+      "size": "0x10",
+      "fill": "random"
+    },
+    "values": {
+      "size": "0x1c",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x10",
+          "u32": "@chunktable"
+        }
+      ]
+    },
+    "chunktable": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {
+          "offset": "0x0",
+          "u32": "@elems"
+        },
+        {
+          "offset": "0x4",
+          "u32": "@elems+0x10"
+        },
+        {
+          "offset": "0x8",
+          "u32": "@elems+0x20"
+        },
+        {
+          "offset": "0xc",
+          "u32": "@elems+0x30"
+        }
+      ]
+    },
+    "elems": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "ref": {
+      "size": "0x8",
+      "fill": "random"
+    },
+    "node": {
+      "size": "0x50",
+      "fill": "random"
+    },
+    "ref2": {
+      "size": "0x8",
+      "fill": "random"
+    },
+    "newnode2": {
+      "size": "0x50",
+      "fill": "random"
+    },
+    "newnode": {
+      "size": "0x50",
+      "fill": "random"
+    }
+  },
+  "memory": [
+    {
+      "addr": "@ref2",
+      "offset": "0x0",
+      "u32": 0
+    },
+    {
+      "addr": "@ref",
+      "offset": "0x0",
+      "u32": 0
+    },
+    {
+      "addr": "@values",
+      "offset": "0x0",
+      "u32": 1
+    },
+    {
+      "addr": "@values",
+      "offset": "0x8",
+      "u32": 1
+    },
+    {
+      "addr": "@values",
+      "offset": "0xc",
+      "u32": 1
+    }
+  ],
+  "callees": {
+    "0x10048db0": {
+      "name": "FUN_10048db0",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ],
+      "ret": "keep"
+    },
+    "0x10048f30": {
+      "name": "FUN_10048f30",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "keep"
+    },
+    "0x10049110": {
+      "name": "FUN_10049110",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "keep"
+    },
+    "0x10046df0": {
+      "name": "FUN_10046df0",
+      "conv": "thiscall",
+      "args": [],
+      "ret": ["@ref", "@ref2"]
+    },
+    "0x10046550": {
+      "name": "FUN_10046550",
+      "conv": "cdecl",
+      "args": [
+        "u32"
+      ],
+      "ret": ["@newnode", "@newnode2"]
+    },
+    "0x100467b0": {
+      "name": "FUN_100467b0",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "keep"
+    },
+    "0x10043580": {
+      "name": "FUN_10043580",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ],
+      "ret": "keep"
+    },
+    "0x10048d10": {
+      "name": "FUN_10048d10",
+      "conv": "thiscall",
+      "args": [
+        "ignore"
+      ],
+      "ret": "keep"
+    },
+    "0x10047da0": {
+      "name": "FUN_10047da0",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "keep"
+    }
+  },
+  "cases": [
+    {
+      "name": "empty list",
+      "args": [
+        "@key",
+        "@values"
+      ],
+      "memory": [
+        {
+          "addr": "@values",
+          "offset": "0x0",
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "name": "one element, new node",
+      "args": [
+        "@key",
+        "@values"
+      ]
+    },
+    {
+      "name": "one element, node present",
+      "args": [
+        "@key",
+        "@values"
+      ],
+      "memory": [
+        {
+          "addr": "@ref",
+          "offset": "0x0",
+          "u32": "@node"
+        }
+      ]
+    },
+    {
+      "name": "two elements, new node",
+      "args": [
+        "@key",
+        "@values"
+      ],
+      "memory": [
+        {
+          "addr": "@values",
+          "offset": "0x0",
+          "u32": 2
+        }
+      ]
+    },
+    {
+      "name": "three elements, node present",
+      "args": [
+        "@key",
+        "@values"
+      ],
+      "memory": [
+        {
+          "addr": "@values",
+          "offset": "0x0",
+          "u32": 3
+        },
+        {
+          "addr": "@ref",
+          "offset": "0x0",
+          "u32": "@node"
+        }
+      ]
+    },
+    {
+      "name": "four elements, shift 2 mask 3",
+      "args": [
+        "@key",
+        "@values"
+      ],
+      "memory": [
+        {
+          "addr": "@values",
+          "offset": "0x0",
+          "u32": 4
+        },
+        {
+          "addr": "@values",
+          "offset": "0xc",
+          "u32": 2
+        },
+        {
+          "addr": "@values",
+          "offset": "0x8",
+          "u32": 3
+        }
+      ]
+    },
+    {
+      "name": "alloc fails",
+      "args": [
+        "@key",
+        "@values"
+      ],
+      "callees": {
+        "0x10046550": {
+          "name": "FUN_10046550",
+          "conv": "cdecl",
+          "args": [
+            "u32"
+          ],
+          "ret": 0
+        }
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 301696,
+    "count": 100,
+    "args": [
+      {
+        "choices": [
+          "@key"
+        ]
+      },
+      {
+        "choices": [
+          "@values"
+        ]
+      }
+    ],
+    "memory": [
+      {
+        "addr": "@values",
+        "offset": "0x0",
+        "type": "int",
+        "range": [
+          0,
+          4
+        ]
+      },
+      {
+        "addr": "@values",
+        "offset": "0x8",
+        "type": "u32",
+        "choices": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "addr": "@values",
+        "offset": "0xc",
+        "type": "u32",
+        "choices": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "addr": "@ref",
+        "offset": "0x0",
+        "type": "u32",
+        "choices": [
+          0,
+          "@node"
+        ]
+      }
+    ]
+  }
+}

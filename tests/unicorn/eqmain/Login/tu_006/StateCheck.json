@@ -1,0 +1,276 @@
+{
+  "function": "LoginBig_guess::StateCheck_guess",
+  "original": "0x1000ccc0",
+  "sources": [
+    "src/eqmain/Login/tu_006.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loginbig",
+  "args": [
+    {"name": "key_guess", "type": "ptr"}
+  ],
+  "ret": "bool",
+  "objects": {
+    "loginbig": {
+      "size": "0x338",
+      "fill": "random",
+      "init": [
+        {"offset": "0x1c0", "u32": "@buckets"},
+        {"offset": "0x1c4", "u32": 4}
+      ]
+    },
+    "buckets": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "key": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x8", "u32": 5}
+      ]
+    },
+    "keyEmpty": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x8", "u32": 0}
+      ]
+    },
+    "nodeA": {
+      "size": "0x18",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@nameA"},
+        {"offset": "0x4", "u32": 4660},
+        {"offset": "0x8", "u32": 4660},
+        {"offset": "0xc", "u32": 0}
+      ]
+    },
+    "nodeB": {
+      "size": "0x18",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@nameB"},
+        {"offset": "0x4", "u32": 4661},
+        {"offset": "0x8", "u32": 4661},
+        {"offset": "0xc", "u32": 0}
+      ]
+    },
+    "nodeC": {
+      "size": "0x18",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@nameC"},
+        {"offset": "0x4", "u32": 4662},
+        {"offset": "0x8", "u32": 4662},
+        {"offset": "0xc", "u32": 0}
+      ]
+    },
+    "nameA": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x8", "u32": 5}
+      ]
+    },
+    "nameB": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x8", "u32": 5}
+      ]
+    },
+    "nameC": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x8", "u32": 5}
+      ]
+    }
+  },
+  "memory": [
+    {"addr": "@nameA", "offset": "0x14", "cstr": "alpha"},
+    {"addr": "@nameB", "offset": "0x14", "cstr": "bravo"},
+    {"addr": "@nameC", "offset": "0x14", "cstr": "charlie"}
+  ],
+  "rewrite_aliases": {
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "callees": {
+    "0x100207b0": {
+      "name": "HashCXStr",
+      "conv": "cdecl",
+      "args": ["ignore", "bool"],
+      "ret": 4660
+    },
+    "0x100432c0": {
+      "name": "CXStr_FreeRep",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "0x100450d0": {
+      "name": "CXStr_Compare",
+      "conv": "thiscall",
+      "args": ["ignore", "int"],
+      "ret": [1]
+    },
+    "0x1000c860": {
+      "name": "StrIntBuckets_Remove",
+      "conv": "thiscall",
+      "args": ["ptr", "u32"],
+      "ret": 0
+    },
+    "0x1000b900": {
+      "name": "LoginBig_NameAdded",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "null key",
+      "args": [0],
+      "expect": {"ret": false}
+    },
+    {
+      "name": "empty key",
+      "args": ["@keyEmpty"],
+      "expect": {"ret": false}
+    },
+    {
+      "name": "empty bucket",
+      "args": ["@key"],
+      "expect": {"ret": false}
+    },
+    {
+      "name": "hash skip then miss",
+      "args": ["@key"],
+      "memory": [
+        {"addr": "@buckets", "offset": "0x0", "u32": "@nodeA"},
+        {"addr": "@nodeA", "offset": "0x8", "u32": 4661},
+        {"addr": "@nodeA", "offset": "0xc", "u32": "@nodeB"},
+        {"addr": "@nodeB", "offset": "0x8", "u32": 4660},
+        {"addr": "@nodeB", "offset": "0xc", "u32": 0}
+      ],
+      "expect": {"ret": false}
+    },
+    {
+      "name": "hash skip then match",
+      "args": ["@key"],
+      "memory": [
+        {"addr": "@buckets", "offset": "0x0", "u32": "@nodeA"},
+        {"addr": "@nodeA", "offset": "0x8", "u32": 4661},
+        {"addr": "@nodeA", "offset": "0xc", "u32": "@nodeB"},
+        {"addr": "@nodeB", "offset": "0x8", "u32": 4660},
+        {"addr": "@nodeB", "offset": "0xc", "u32": 0}
+      ],
+      "callees": {
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ignore", "int"], "ret": [0]}
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "match first",
+      "args": ["@key"],
+      "memory": [
+        {"addr": "@buckets", "offset": "0x0", "u32": "@nodeA"}
+      ],
+      "callees": {
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ignore", "int"], "ret": [0]}
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "match second in chain",
+      "args": ["@key"],
+      "memory": [
+        {"addr": "@buckets", "offset": "0x0", "u32": "@nodeA"},
+        {"addr": "@nodeA", "offset": "0xc", "u32": "@nodeB"},
+        {"addr": "@nodeB", "offset": "0xc", "u32": 0}
+      ],
+      "callees": {
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ignore", "int"], "ret": [1, 0]}
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "match next bucket",
+      "args": ["@key"],
+      "memory": [
+        {"addr": "@buckets", "offset": "0x0", "u32": "@nodeA"},
+        {"addr": "@buckets", "offset": "0x4", "u32": "@nodeB"},
+        {"addr": "@nodeA", "offset": "0xc", "u32": 0}
+      ],
+      "callees": {
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ignore", "int"], "ret": [1, 0]}
+      },
+      "expect": {"ret": true}
+    },
+    {
+      "name": "last bucket no next",
+      "args": ["@key"],
+      "memory": [
+        {"addr": "@buckets", "offset": "0x0", "u32": 0},
+        {"addr": "@buckets", "offset": "0xc", "u32": "@nodeA"},
+        {"addr": "@nodeA", "offset": "0x8", "u32": 4663},
+        {"addr": "@nodeA", "offset": "0xc", "u32": 0}
+      ],
+      "callees": {
+        "0x100207b0": {"name": "HashCXStr", "conv": "cdecl", "args": ["ignore", "bool"], "ret": 4663}
+      },
+      "expect": {"ret": false}
+    },
+    {
+      "name": "all hashes differ",
+      "args": ["@key"],
+      "memory": [
+        {"addr": "@buckets", "offset": "0x0", "u32": "@nodeA"},
+        {"addr": "@nodeA", "offset": "0x8", "u32": 1},
+        {"addr": "@nodeA", "offset": "0xc", "u32": "@nodeB"},
+        {"addr": "@nodeB", "offset": "0x8", "u32": 2},
+        {"addr": "@nodeB", "offset": "0xc", "u32": 0}
+      ],
+      "expect": {"ret": false}
+    },
+    {
+      "name": "second bucket start",
+      "args": ["@key"],
+      "memory": [
+        {"addr": "@buckets", "offset": "0x4", "u32": "@nodeC"},
+        {"addr": "@nodeC", "offset": "0x8", "u32": 4661},
+        {"addr": "@nodeC", "offset": "0xc", "u32": 0}
+      ],
+      "callees": {
+        "0x100207b0": {"name": "HashCXStr", "conv": "cdecl", "args": ["ignore", "bool"], "ret": 4661},
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ignore", "int"], "ret": [0]}
+      },
+      "expect": {"ret": true}
+    }
+  ],
+  "fuzz": {
+    "seed": 52416,
+    "count": 150,
+    "args": [
+      {"choices": [0, "@key", "@keyEmpty"]}
+    ],
+    "memory": [
+      {"addr": "@key", "offset": "0x8", "type": "u32", "choices": [0, 1, 5, 4294967295]},
+      {"addr": "@keyEmpty", "offset": "0x8", "type": "u32", "choices": [0, 0, 1]},
+      {"addr": "@buckets", "offset": "0x0", "type": "ptr", "choices": [0, "@nodeA", "@nodeB", "@nodeC"]},
+      {"addr": "@buckets", "offset": "0x4", "type": "ptr", "choices": [0, "@nodeB", "@nodeC"]},
+      {"addr": "@buckets", "offset": "0x8", "type": "ptr", "choices": [0, "@nodeC"]},
+      {"addr": "@buckets", "offset": "0xc", "type": "ptr", "choices": [0]},
+      {"addr": "@nodeA", "offset": "0xc", "type": "ptr", "choices": [0, 0, "@nodeB", "@nodeC"]},
+      {"addr": "@nodeB", "offset": "0xc", "type": "ptr", "choices": [0, 0, "@nodeC"]},
+      {"addr": "@nodeC", "offset": "0xc", "type": "ptr", "choices": [0]}
+    ]
+  }
+}

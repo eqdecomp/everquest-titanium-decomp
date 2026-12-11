@@ -1,0 +1,183 @@
+{
+  "function": "Vt100BAD20_guess::ClearEntries_guess",
+  "original": "0x1001ad40",
+  "sources": ["src/eqmain/Login/tu_013.cpp"],
+  "conv": "thiscall",
+  "this": "@owner",
+  "args": [],
+  "ret": "void",
+  "objects": {
+    "owner": {"size": "0x28", "fill": "zero", "init": [{"offset": "0x4", "u32": "@buckets"}]},
+    "buckets": {"size": "0x18", "fill": "zero"},
+    "n1": {"size": "0xc", "fill": "zero"},
+    "n2": {"size": "0xc", "fill": "zero"},
+    "n3": {"size": "0xc", "fill": "zero"},
+    "n4": {"size": "0xc", "fill": "zero"},
+    "v1": {"size": "0x20", "fill": "zero"},
+    "v2": {"size": "0x20", "fill": "zero"},
+    "v3": {"size": "0x20", "fill": "zero"},
+    "v4": {"size": "0x20", "fill": "zero"},
+    "head": {"size": "0x20", "fill": "zero", "init": [{"offset": "0x0", "u32": "@vtbl"}]},
+    "vtbl": {"size": "0x4", "fill": "zero", "init": [{"offset": "0x0", "u32": "@fn_slot0"}]},
+    "fn_slot0": {"size": "0x4", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "@owner", "offset": "0x8", "u32": 4}
+  ],
+  "callees": {
+    "0x10014c10": {"name": "Remove_guess", "conv": "thiscall", "args": ["ignore", "u32"], "ret": 0},
+    "@fn_slot0": {"name": "Delete_guess", "conv": "thiscall", "args": ["u32"], "ret": 0}
+  },
+  "cases": [
+    {"name": "empty table", "args": []},
+    {
+      "name": "single node, scan finds nothing", "args": [],
+      "memory": [
+        {"addr": "@buckets", "offset": "0x4", "u32": "@n1"},
+        {"addr": "@n1", "offset": "0x0", "u32": "@v1"},
+        {"addr": "@n1", "offset": "0x4", "u32": 5},
+        {"addr": "@v1", "offset": "0x10", "u32": 5}
+      ]
+    },
+    {
+      "name": "chain of two in bucket 0", "args": [],
+      "memory": [
+        {"addr": "@buckets", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@n1", "offset": "0x0", "u32": "@v1"},
+        {"addr": "@n1", "offset": "0x4", "u32": 4},
+        {"addr": "@n1", "offset": "0x8", "u32": "@n2"},
+        {"addr": "@n2", "offset": "0x0", "u32": "@v2"},
+        {"addr": "@n2", "offset": "0x4", "u32": 8},
+        {"addr": "@v1", "offset": "0x10", "u32": 4},
+        {"addr": "@v2", "offset": "0x10", "u32": 8}
+      ]
+    },
+    {
+      "name": "scan crosses empty buckets", "args": [],
+      "memory": [
+        {"addr": "@buckets", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@buckets", "offset": "0xc", "u32": "@n2"},
+        {"addr": "@n1", "offset": "0x0", "u32": "@v1"},
+        {"addr": "@n1", "offset": "0x4", "u32": 0},
+        {"addr": "@n2", "offset": "0x0", "u32": "@v2"},
+        {"addr": "@n2", "offset": "0x4", "u32": 3},
+        {"addr": "@v1", "offset": "0x10", "u32": 0},
+        {"addr": "@v2", "offset": "0x10", "u32": 3}
+      ]
+    },
+    {
+      "name": "null value skipped", "args": [],
+      "memory": [
+        {"addr": "@buckets", "offset": "0x4", "u32": "@n1"},
+        {"addr": "@n1", "offset": "0x4", "u32": 1}
+      ]
+    },
+    {
+      "name": "head freed through vtable", "args": [],
+      "memory": [
+        {"addr": "@buckets", "offset": "0x4", "u32": "@n1"},
+        {"addr": "@n1", "offset": "0x0", "u32": "@v1"},
+        {"addr": "@n1", "offset": "0x4", "u32": 5},
+        {"addr": "@v1", "offset": "0x10", "u32": 5},
+        {"addr": "@owner", "offset": "0x18", "u32": "@head"},
+        {"addr": "@owner", "offset": "0x1c", "u32": "@head"}
+      ]
+    },
+    {
+      "name": "zero count skips the first loop", "args": [],
+      "memory": [
+        {"addr": "@owner", "offset": "0x8", "u32": 0},
+        {"addr": "@buckets", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@n1", "offset": "0x0", "u32": "@v1"},
+        {"addr": "@v1", "offset": "0x10", "u32": 0}
+      ]
+    },
+    {
+      "name": "last bucket, no scan", "args": [],
+      "memory": [
+        {"addr": "@buckets", "offset": "0xc", "u32": "@n1"},
+        {"addr": "@n1", "offset": "0x0", "u32": "@v1"},
+        {"addr": "@n1", "offset": "0x4", "u32": 3},
+        {"addr": "@v1", "offset": "0x10", "u32": 3}
+      ]
+    },
+    {
+      "name": "count one", "args": [],
+      "memory": [
+        {"addr": "@owner", "offset": "0x8", "u32": 1},
+        {"addr": "@buckets", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@n1", "offset": "0x0", "u32": "@v1"},
+        {"addr": "@n1", "offset": "0x4", "u32": 7},
+        {"addr": "@v1", "offset": "0x10", "u32": 7}
+      ]
+    },
+    {
+      "name": "null value in the middle of a chain", "args": [],
+      "memory": [
+        {"addr": "@buckets", "offset": "0x8", "u32": "@n1"},
+        {"addr": "@n1", "offset": "0x0", "u32": "@v1"},
+        {"addr": "@n1", "offset": "0x4", "u32": 2},
+        {"addr": "@n1", "offset": "0x8", "u32": "@n2"},
+        {"addr": "@n2", "offset": "0x0", "u32": 0},
+        {"addr": "@n2", "offset": "0x4", "u32": 6},
+        {"addr": "@n2", "offset": "0x8", "u32": "@n3"},
+        {"addr": "@n3", "offset": "0x0", "u32": "@v3"},
+        {"addr": "@n3", "offset": "0x4", "u32": 2},
+        {"addr": "@v1", "offset": "0x10", "u32": 2},
+        {"addr": "@v3", "offset": "0x10", "u32": 2}
+      ]
+    },
+    {
+      "name": "scan from a wrapped hash finds a later bucket", "args": [],
+      "memory": [
+        {"addr": "@buckets", "offset": "0x8", "u32": "@n1"},
+        {"addr": "@buckets", "offset": "0xc", "u32": "@n2"},
+        {"addr": "@n1", "offset": "0x0", "u32": "@v1"},
+        {"addr": "@n1", "offset": "0x4", "u32": 6},
+        {"addr": "@n2", "offset": "0x0", "u32": "@v2"},
+        {"addr": "@n2", "offset": "0x4", "u32": 3},
+        {"addr": "@v1", "offset": "0x10", "u32": 6},
+        {"addr": "@v2", "offset": "0x10", "u32": 3}
+      ]
+    },
+    {
+      "name": "slots past the bucket count are ignored", "args": [],
+      "memory": [
+        {"addr": "@buckets", "offset": "0xc", "u32": "@n2"},
+        {"addr": "@buckets", "offset": "0x10", "u32": "@n1"},
+        {"addr": "@n1", "offset": "0x0", "u32": "@v1"},
+        {"addr": "@n1", "offset": "0x4", "u32": 3},
+        {"addr": "@n2", "offset": "0x0", "u32": "@v2"},
+        {"addr": "@n2", "offset": "0x4", "u32": 3},
+        {"addr": "@v1", "offset": "0x10", "u32": 3},
+        {"addr": "@v2", "offset": "0x10", "u32": 3}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 1001,
+    "count": 200,
+    "args": [],
+    "memory": [
+      {"addr": "@owner", "offset": "0x8", "type": "u32", "choices": [0, 1, 2, 4]},
+      {"addr": "@owner", "offset": "0x18", "type": "u32", "choices": [0, "@head"]},
+      {"addr": "@owner", "offset": "0x1c", "type": "u32", "choices": [0, "@head"]},
+      {"addr": "@buckets", "offset": "0x0", "type": "u32", "count": 6, "choices": [0, "@n1", "@n2", "@n3", "@n4"]},
+      {"addr": "@n1", "offset": "0x0", "type": "u32", "choices": [0, "@v1", "@v2"]},
+      {"addr": "@n1", "offset": "0x4", "type": "u32", "choices": [3, 7]},
+      {"addr": "@n1", "offset": "0x8", "type": "u32", "choices": [0, "@n2", "@n3", "@n4"]},
+      {"addr": "@n2", "offset": "0x0", "type": "u32", "choices": [0, "@v1", "@v2", "@v3"]},
+      {"addr": "@n2", "offset": "0x4", "type": "u32", "choices": [3, 7]},
+      {"addr": "@n2", "offset": "0x8", "type": "u32", "choices": [0, "@n3", "@n4"]},
+      {"addr": "@n3", "offset": "0x0", "type": "u32", "choices": [0, "@v1", "@v2", "@v3", "@v4"]},
+      {"addr": "@n3", "offset": "0x4", "type": "u32", "choices": [3, 7]},
+      {"addr": "@n3", "offset": "0x8", "type": "u32", "choices": [0, "@n4"]},
+      {"addr": "@n4", "offset": "0x0", "type": "u32", "choices": [0, "@v1", "@v2", "@v3", "@v4"]},
+      {"addr": "@n4", "offset": "0x4", "type": "u32", "choices": [3, 7]},
+      {"addr": "@v1", "offset": "0x10", "type": "u32", "choices": [3, 7]},
+      {"addr": "@v2", "offset": "0x10", "type": "u32", "choices": [3, 7]},
+      {"addr": "@v3", "offset": "0x10", "type": "u32", "choices": [3, 7]},
+      {"addr": "@v4", "offset": "0x10", "type": "u32", "choices": [3, 7]}
+    ]
+  }
+}

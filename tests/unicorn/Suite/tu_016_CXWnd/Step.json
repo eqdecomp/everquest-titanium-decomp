@@ -1,0 +1,112 @@
+{
+  "function": "SuiteTransWnd_guess::Step_guess",
+  "original": "0x1004c880",
+  "sources": [
+    "src/Suite/tu_016_CXWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@wnd",
+  "args": [
+    {
+      "name": "elapsed",
+      "type": "u32"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "wnd": {
+      "size": "0x110",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"},
+        {"offset": "0x3c", "u32": 5},
+        {"offset": "0x40", "u32": 6},
+        {"offset": "0x44", "u32": 50},
+        {"offset": "0x48", "u32": 60},
+        {"offset": "0x4c", "u32": 0},
+        {"offset": "0x50", "u32": 0},
+        {"offset": "0x54", "u32": 200},
+        {"offset": "0x58", "u32": 300},
+        {"offset": "0x64", "u8": 0},
+        {"offset": "0x104", "u32": 100}
+      ]
+    },
+    "vtbl": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        {"offset": "0x28", "u32": "@fn_rect"},
+        {"offset": "0x94", "u32": "@fn_resize"}
+      ]
+    },
+    "fn_rect": {"size": "0x10", "fill": "zero"},
+    "fn_resize": {"size": "0x10", "fill": "zero"}
+  },
+  "memory": [],
+  "callees": {
+    "@fn_rect": {
+      "name": "Slot10_guess",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": 0,
+      "writes": [{"arg": 0, "offset": 0, "hex": "0a000000140000002800000046000000"}]
+    },
+    "@fn_resize": {
+      "name": "Slot37_guess",
+      "conv": "thiscall",
+      "args": ["int", "int"],
+      "ret": 0
+    },
+    "kernel32.dll!MulDiv": {
+      "name": "MulDiv",
+      "conv": "stdcall",
+      "args": ["int", "int", "int"],
+      "ret": [10, 1000]
+    }
+  },
+  "cases": [
+    {"name": "stop bit set", "args": [50], "memory": [{"addr": "@wnd", "offset": "0x64", "u8": 128}]},
+    {"name": "stop bit 0xff", "args": [500], "memory": [{"addr": "@wnd", "offset": "0x64", "u8": 255}]},
+    {"name": "style 0x7f grows", "args": [50], "memory": [{"addr": "@wnd", "offset": "0x64", "u8": 127}]},
+    {"name": "in progress, h no clamp, w clamp", "args": [50]},
+    {"name": "in progress, both small", "args": [50], "callees": {"kernel32.dll!MulDiv": {"name": "MulDiv", "conv": "stdcall", "args": ["int", "int", "int"], "ret": 10}}},
+    {"name": "in progress, both clamp", "args": [50], "callees": {"kernel32.dll!MulDiv": {"name": "MulDiv", "conv": "stdcall", "args": ["int", "int", "int"], "ret": 1000}}},
+    {"name": "h clamp, w no clamp", "args": [50], "callees": {"kernel32.dll!MulDiv": {"name": "MulDiv", "conv": "stdcall", "args": ["int", "int", "int"], "ret": [1000, 10]}}},
+    {"name": "bottom just below limit", "args": [50], "callees": {"kernel32.dll!MulDiv": {"name": "MulDiv", "conv": "stdcall", "args": ["int", "int", "int"], "ret": [249, 139]}}},
+    {"name": "bottom just above limit", "args": [50], "callees": {"kernel32.dll!MulDiv": {"name": "MulDiv", "conv": "stdcall", "args": ["int", "int", "int"], "ret": [251, 141]}}},
+    {"name": "elapsed == duration", "args": [100]},
+    {"name": "elapsed duration+1 snaps and resizes", "args": [101]},
+    {"name": "elapsed 0", "args": [0]},
+    {"name": "already full size", "args": [50], "memory": [
+      {"addr": "@wnd", "offset": "0x44", "u32": 205}, {"addr": "@wnd", "offset": "0x48", "u32": 306}]},
+    {"name": "already full size, done", "args": [500], "memory": [
+      {"addr": "@wnd", "offset": "0x44", "u32": 205}, {"addr": "@wnd", "offset": "0x48", "u32": 306}]},
+    {"name": "height one short", "args": [50], "memory": [
+      {"addr": "@wnd", "offset": "0x44", "u32": 204}, {"addr": "@wnd", "offset": "0x48", "u32": 305}]},
+    {"name": "height one short, done", "args": [500], "memory": [
+      {"addr": "@wnd", "offset": "0x44", "u32": 204}, {"addr": "@wnd", "offset": "0x48", "u32": 305}]},
+    {"name": "bigger than target", "args": [500], "memory": [
+      {"addr": "@wnd", "offset": "0x44", "u32": 900}, {"addr": "@wnd", "offset": "0x48", "u32": 900}]},
+    {"name": "elapsed high bit (unsigned compare)", "args": [2147483648]},
+    {"name": "duration high bit (unsigned compare)", "args": [50], "memory": [{"addr": "@wnd", "offset": "0x104", "u32": 2147483648}]}
+  ],
+  "fuzz": {
+    "seed": 313472,
+    "count": 150,
+    "args": [
+      {"choices": [0, 1, 49, 50, 99, 100, 101, 500, 2147483648, 4294967295]}
+    ],
+    "memory": [
+      {"addr": "@wnd", "offset": "0x3c", "type": "int", "range": [-50, 50]},
+      {"addr": "@wnd", "offset": "0x40", "type": "int", "range": [-50, 50]},
+      {"addr": "@wnd", "offset": "0x44", "type": "int", "range": [-100, 400]},
+      {"addr": "@wnd", "offset": "0x48", "type": "int", "range": [-100, 400]},
+      {"addr": "@wnd", "offset": "0x4c", "type": "int", "range": [-50, 50]},
+      {"addr": "@wnd", "offset": "0x50", "type": "int", "range": [-50, 50]},
+      {"addr": "@wnd", "offset": "0x54", "type": "int", "range": [-100, 400]},
+      {"addr": "@wnd", "offset": "0x58", "type": "int", "range": [-100, 400]},
+      {"addr": "@wnd", "offset": "0x64", "type": "u8", "choices": [0, 1, 127, 128, 255]},
+      {"addr": "@wnd", "offset": "0x104", "type": "u32", "choices": [0, 50, 100, 125, 2147483648]}
+    ]
+  }
+}

@@ -39,7 +39,7 @@ struct RebuildOwner451E54_guess {
 };
 
 #define g_list451E54_guess EQ_GLOBAL(List451E54_guess*, 0x00988DF0)
-#define g_rebuildOwner451E54_guess EQ_GLOBAL(RebuildOwner451E54_guess*, 0x00850C98)
+#define pinstCPetitionQWnd_guess EQ_GLOBAL(RebuildOwner451E54_guess*, 0x00850C98)
 
 extern "C" unsigned __cdecl strlen(const char* text_guess);
 
@@ -237,7 +237,7 @@ struct UpdateReceiver453A24_guess {
     void Finish_guess();
 };
 
-#define g_updateObject453A24Ready_guess EQ_GLOBAL(UpdateReceiver453A24_guess*, 0x00850BD0)
+#define pinstCAAWnd_guess EQ_GLOBAL(UpdateReceiver453A24_guess*, 0x00850BD0)
 
 struct NotifyArgument_guess {
     unsigned char padding_guess[8];
@@ -794,8 +794,8 @@ struct Handler453571B_guess {
     void HandleBazaarMsg(Argument453571_guess* argument_guess, int value_guess);
 };
 
-#define g_handler453571A_guess EQ_GLOBAL(Handler453571A_guess*, 0x00850C58)
-#define g_handler453571B_guess EQ_GLOBAL(Handler453571B_guess*, 0x00850C5C)
+#define pinstCBazaarWnd_guess EQ_GLOBAL(Handler453571A_guess*, 0x00850C58)
+#define pinstCBazaarSearchWnd_guess EQ_GLOBAL(Handler453571B_guess*, 0x00850C5C)
 
 struct CConfirmationDialogPoolView_guess {
     // EXTERNAL: TITANIUM 0x00548460 CConfirmationDialogPoolView_guess::Activate
@@ -903,7 +903,7 @@ struct Target454B65_guess {
     void Run_guess(int first_guess, int second_guess);
 };
 
-#define g_target454B65_guess EQ_GLOBAL(Target454B65_guess*, 0x009928E0)
+#define pinstCTipWndCONTEXT_guess EQ_GLOBAL(Target454B65_guess*, 0x009928E0)
 
 struct FloatBlock4519AC_guess {
     float value0_guess;
@@ -1267,8 +1267,8 @@ int __cdecl UpdatePetitionQueue_guess(Entry451E54_guess* source_guess) {
         }
     }
 
-    if (g_rebuildOwner451E54_guess != 0) {
-        g_rebuildOwner451E54_guess->UpdatePetitionList_guess();
+    if (pinstCPetitionQWnd_guess != 0) {
+        pinstCPetitionQWnd_guess->UpdatePetitionList_guess();
     }
     return 1;
 }
@@ -1364,7 +1364,7 @@ struct PropertyValues452227_guess {
     float third_guess;
 };
 
-#define g_propertyValues452227_guess EQ_GLOBAL(PropertyValues452227_guess, 0x00923BCC)
+#define g_safeX_guess EQ_GLOBAL(PropertyValues452227_guess, 0x00923BCC)
 #define g_propertyOwnerOther452227_guess EQ_GLOBAL(DispatchTarget_guess*, 0x00905CF8)
 
 // FUNCTION: TITANIUM 0x00452227
@@ -1374,16 +1374,16 @@ struct PropertyValues452227_guess {
 unsigned __cdecl MoveToSafePoint_guess() {
     if (g_propertyOwnerCurrent_guess->pActorInfo_01a8_guess->value158_guess != 0) {
         g_propertyOwnerCurrent_guess->value34_guess =
-            g_propertyValues452227_guess.second_guess;
+            g_safeX_guess.second_guess;
         ((unsigned*)&g_propertyOwnerCurrent_guess->value30_guess)[0] =
-            ((unsigned*)&g_propertyValues452227_guess.first_guess)[0];
+            ((unsigned*)&g_safeX_guess.first_guess)[0];
         g_propertyOwnerCurrent_guess->value38_guess =
-            g_propertyValues452227_guess.third_guess;
+            g_safeX_guess.third_guess;
 
         float height_guess = g_propertyOwnerCurrent_guess->GetFloorHeightAt_guess(
-            g_propertyValues452227_guess.first_guess,
-            g_propertyValues452227_guess.second_guess,
-            g_propertyValues452227_guess.third_guess + *EQ_ARRAY(float, 0x0063F4D0), 1);
+            g_safeX_guess.first_guess,
+            g_safeX_guess.second_guess,
+            g_safeX_guess.third_guess + *EQ_ARRAY(float, 0x0063F4D0), 1);
         if (height_guess != *EQ_ARRAY(float, 0x00640EA0)) {
             g_propertyOwnerCurrent_guess->pActorInfo_01a8_guess->value48_guess = height_guess;
             g_propertyOwnerCurrent_guess->value38_guess =
@@ -1396,16 +1396,16 @@ unsigned __cdecl MoveToSafePoint_guess() {
         g_propertyOwnerOther452227_guess != g_propertyOwnerCurrent_guess &&
         g_propertyOwnerOther452227_guess->pActorInfo_01a8_guess->value158_guess != 0) {
         g_propertyOwnerOther452227_guess->value34_guess =
-            g_propertyValues452227_guess.second_guess;
+            g_safeX_guess.second_guess;
         ((unsigned*)&g_propertyOwnerOther452227_guess->value30_guess)[0] =
-            ((unsigned*)&g_propertyValues452227_guess.first_guess)[0];
+            ((unsigned*)&g_safeX_guess.first_guess)[0];
         g_propertyOwnerOther452227_guess->value38_guess =
-            g_propertyValues452227_guess.third_guess;
+            g_safeX_guess.third_guess;
 
         float height_guess = g_propertyOwnerOther452227_guess->GetFloorHeightAt_guess(
-            g_propertyValues452227_guess.first_guess,
-            g_propertyValues452227_guess.second_guess,
-            g_propertyValues452227_guess.third_guess + *EQ_ARRAY(float, 0x0063F4D0), 1);
+            g_safeX_guess.first_guess,
+            g_safeX_guess.second_guess,
+            g_safeX_guess.third_guess + *EQ_ARRAY(float, 0x0063F4D0), 1);
         if (height_guess != *EQ_ARRAY(float, 0x00640EA0)) {
             g_propertyOwnerOther452227_guess->pActorInfo_01a8_guess->value48_guess = height_guess;
             g_propertyOwnerOther452227_guess->value38_guess =
@@ -1472,7 +1472,7 @@ struct Interface452387_guess {
     virtual void Slot84_guess() = 0;
 };
 
-#define g_interface452387_guess EQ_GLOBAL(Interface452387_guess*, 0x00850BB0)
+#define pinstCTrainWnd_guess EQ_GLOBAL(Interface452387_guess*, 0x00850BB0)
 #define g_dispatch452387_guess EQ_GLOBAL(DispatchTarget_guess*, 0x00905D1C)
 
 // FUNCTION: TITANIUM 0x00452387
@@ -1500,11 +1500,11 @@ void __cdecl Handle_OP_GMTraining_guess(int first_guess, int second_guess,
             g_target4521Result_guess = 0;
         } else {
             g_dispatch452387_guess = dispatch_guess;
-            if (g_interface452387_guess != 0) {
-                g_interface452387_guess->SetGMData_guess(target_guess->value8_guess,
+            if (pinstCTrainWnd_guess != 0) {
+                pinstCTrainWnd_guess->SetGMData_guess(target_guess->value8_guess,
                                                     target_guess->value19D_guess,
                                                     target_guess->value198_guess);
-                g_interface452387_guess->Slot84_guess();
+                pinstCTrainWnd_guess->Slot84_guess();
             }
         }
     }
@@ -1559,14 +1559,14 @@ struct Gate452C54_guess {
     virtual void Slot33_guess();
     virtual void Slot34_guess();  // vtable +0x88
 };
-#define g_gate452C54_guess EQ_GLOBAL(Gate452C54_guess*, 0x00850C30)
+#define pinstCSpellBookWnd_guess EQ_GLOBAL(Gate452C54_guess*, 0x00850C30)
 
 struct SpellCalc452C54_guess {
     // EXTERNAL: TITANIUM 0x00439CA3 SpellCalc452C54_guess::PlayerSimpleDistance_guess
     float PlayerSimpleDistance_guess(DispatchTarget_guess* target_guess,
                          DispatchTarget_guess* resolved_guess, float scale_guess);
 };
-#define g_spellCalc452C54_guess EQ_GLOBAL(SpellCalc452C54_guess*, 0x00905D24)
+#define pinstCDisplay EQ_GLOBAL(SpellCalc452C54_guess*, 0x00905D24)
 
 struct CostView452C54_guess {
     // EXTERNAL: TITANIUM 0x0041AB7E CostView452C54_guess::ModifyCurHP_guess
@@ -1606,8 +1606,8 @@ void __cdecl Handle_OP_Damage_guess(Argument452C54_guess* argument_guess) {
                   byte4_guess != -25)) {
                 int value_guess = argument_guess->value7_guess;
                 if (value_guess > 0) {
-                    if (g_gate452C54_guess->Check_guess() != 0) {
-                        g_gate452C54_guess->Slot34_guess();
+                    if (pinstCSpellBookWnd_guess->Check_guess() != 0) {
+                        pinstCSpellBookWnd_guess->Slot34_guess();
                     }
                     if (argument_guess->byte4_guess == -25) {
                         value_guess = 0;
@@ -1625,7 +1625,7 @@ void __cdecl Handle_OP_Damage_guess(Argument452C54_guess* argument_guess) {
     } else {
         DispatchTarget_guess* resolved_guess =
             ResolveDispatch_guess(argument_guess->word0_guess);
-        if (g_spellCalc452C54_guess->PlayerSimpleDistance_guess(target_guess, resolved_guess, 1.0f) >
+        if (pinstCDisplay->PlayerSimpleDistance_guess(target_guess, resolved_guess, 1.0f) >
             75.0f) {
             flag_guess = false;
         }
@@ -1786,8 +1786,8 @@ struct Tracker45242F_guess {
     void Add_guess(Spawn45242F_guess* spawn_guess);
 };
 
-#define g_player45242F_guess EQ_GLOBAL(Spawn45242F_guess*, 0x00905CE4)
-#define g_target45242F_guess EQ_GLOBAL(Spawn45242F_guess*, 0x00905D04)
+#define pinstLocalPlayer EQ_GLOBAL(Spawn45242F_guess*, 0x00905CE4)
+#define pinstTarget EQ_GLOBAL(Spawn45242F_guess*, 0x00905D04)
 #define g_charData45242F_guess EQ_GLOBAL(CharData45242F_guess*, 0x00905D00)
 #define g_group45242F_guess EQ_GLOBAL(Group45242F_guess, 0x00905D38)
 #define g_game45242F_guess EQ_GLOBAL(Game45242F_guess*, 0x00988DF0)
@@ -1797,7 +1797,7 @@ struct Tracker45242F_guess {
 #define g_notify45242F_guess EQ_GLOBAL(Notify45242F_guess*, 0x00850C5C)
 #define pinstCFindLocationWnd_guess EQ_GLOBAL(Tracker45242F_guess*, 0x009919C4)
 #define g_optionId45242F_guess EQ_GLOBAL(int, 0x00923D94)
-#define g_anonymous45242F_guess EQ_GLOBAL(int, 0x00924954)
+#define g_panelState_guess EQ_GLOBAL(int, 0x00924954)
 
 // OP_SpawnAppearance (0x7C32): {spawn id (0 = us), type, value}; each type sets one spawn property.
 // FUNCTION: TITANIUM 0x0045242F
@@ -1813,7 +1813,7 @@ void __cdecl Handle_OP_SpawnAppearance_guess(int first_guess, int second_guess, 
     char message_guess[256];
     memcpy(&packet_guess, data_guess, 8);
 
-    Spawn45242F_guess* player_guess = g_player45242F_guess;
+    Spawn45242F_guess* player_guess = pinstLocalPlayer;
     Spawn45242F_guess* spawn_guess;
     if (packet_guess.id_guess == 0) {
         spawn_guess = player_guess;
@@ -1971,11 +1971,11 @@ void __cdecl Handle_OP_SpawnAppearance_guess(int first_guess, int second_guess, 
         spawn_guess->ChangePosition_guess(packet_guess.value_guess);
         break;
     case 3:
-        if (spawn_guess == g_target45242F_guess && spawn_guess != player_guess &&
+        if (spawn_guess == pinstTarget && spawn_guess != player_guess &&
             packet_guess.value_guess != 0 && spawn_guess->hideMode_0250_guess == 0 &&
             g_charData45242F_guess != 0 &&
             g_charData45242F_guess->optionsC280_guess.TotalSpellAffects_guess(0xD, 1, 0, 1) < 1) {
-            g_target45242F_guess = 0;
+            pinstTarget = 0;
         }
         spawn_guess->SetHideMode_guess(packet_guess.value_guess);
         spawn_guess->UpdatePlayerVisibility_guess();
@@ -2002,7 +2002,7 @@ void __cdecl Handle_OP_SpawnAppearance_guess(int first_guess, int second_guess, 
         break;
     case 4:
         spawn_guess->pvpFlag_024f_guess = (char)packet_guess.value_guess;
-        if (spawn_guess == g_player45242F_guess) {
+        if (spawn_guess == pinstLocalPlayer) {
             g_charData45242F_guess->SetFlag_guess(packet_guess.value_guess != 0);
         }
         spawn_guess->SetNameSpriteTint();
@@ -2016,7 +2016,7 @@ void __cdecl Handle_OP_SpawnAppearance_guess(int first_guess, int second_guess, 
     case 0x12:
         spawn_guess->linkdead_01b2_guess = packet_guess.value_guess != 0;
         spawn_guess->Continue_guess();
-        if (spawn_guess == g_player45242F_guess && spawn_guess->linkdead_01b2_guess == 0 &&
+        if (spawn_guess == pinstLocalPlayer && spawn_guess->linkdead_01b2_guess == 0 &&
             g_charData45242F_guess != 0) {
             g_charData45242F_guess->optionsC280_guess.Apply_guess(1);
         }
@@ -2025,9 +2025,9 @@ void __cdecl Handle_OP_SpawnAppearance_guess(int first_guess, int second_guess, 
         spawn_guess->gm_0256_guess = (char)packet_guess.value_guess;
         spawn_guess->SetNameSpriteTint();
         spawn_guess->Continue_guess();
-        if (spawn_guess == g_player45242F_guess && g_charData45242F_guess != 0) {
+        if (spawn_guess == pinstLocalPlayer && g_charData45242F_guess != 0) {
             g_charData45242F_guess->valueE25_guess =
-                g_player45242F_guess->gm_0256_guess != 0;
+                pinstLocalPlayer->gm_0256_guess != 0;
             g_optionId45242F_guess = 0x16;
             g_game45242F_guess->SavePC_guess(0, 1, 2);
         }
@@ -2040,13 +2040,13 @@ void __cdecl Handle_OP_SpawnAppearance_guess(int first_guess, int second_guess, 
         spawn_guess->anon_0264_guess = (unsigned char)packet_guess.value_guess;
         spawn_guess->SetNameSpriteTint();
         spawn_guess->Continue_guess();
-        if (spawn_guess == g_player45242F_guess && g_charData45242F_guess != 0) {
+        if (spawn_guess == pinstLocalPlayer && g_charData45242F_guess != 0) {
             g_charData45242F_guess->valueE24_guess =
-                (unsigned char)g_player45242F_guess->anon_0264_guess;
+                (unsigned char)pinstLocalPlayer->anon_0264_guess;
             g_optionId45242F_guess = 5;
             g_game45242F_guess->SavePC_guess(0, 1, 3);
-            g_anonymous45242F_guess = g_player45242F_guess->anon_0264_guess;
-            g_game45242F_guess->WriteIni_guess(g_anonymous45242F_guess, "Options",
+            g_panelState_guess = pinstLocalPlayer->anon_0264_guess;
+            g_game45242F_guess->WriteIni_guess(g_panelState_guess, "Options",
                                                "Anonymous");
         }
         break;
@@ -2105,8 +2105,8 @@ void __cdecl Handle_OP_AAAction_guess(Argument452D41_guess* argument_guess) {
         }
     }
 
-    if (g_updateObject453A24Ready_guess != 0) {
-        g_updateObject453A24Ready_guess->Finish_guess();
+    if (pinstCAAWnd_guess != 0) {
+        pinstCAAWnd_guess->Finish_guess();
     }
 }
 
@@ -2449,8 +2449,8 @@ void __cdecl Handle_OP_ConsentResponse_guess(Argument4533B6_guess* argument_gues
             FormatNotice_guess(message_guess, 0x820, argument_guess->name40_guess,
                                argument_guess->text81_guess,
                                0, 0, 0, 0, 0, 0, 0);
-            if (g_target454B65_guess != 0) {
-                g_target454B65_guess->Run_guess(0x1c, 0);
+            if (pinstCTipWndCONTEXT_guess != 0) {
+                pinstCTipWndCONTEXT_guess->Run_guess(0x1c, 0);
             }
         } else {
             FormatNotice_guess(message_guess, 0x837, argument_guess->name40_guess,
@@ -2508,8 +2508,8 @@ void __cdecl Handle_OP_RespondAA_guess(int unused1_guess, int unused2_guess,
         g_target4521State_guess->valueC350_guess = 0;
         g_target4521State_guess->ReapplyAltAbilities_guess();
     }
-    if (g_updateObject453A24Ready_guess != 0) {
-        return g_updateObject453A24Ready_guess->Finish_guess();
+    if (pinstCAAWnd_guess != 0) {
+        return pinstCAAWnd_guess->Finish_guess();
     }
 }
 
@@ -2541,9 +2541,9 @@ void __cdecl Handle_OP_Trader_guess(int unused_guess, int operation_guess,
             pEverQuest->dsp_chat(
                 g_catalog452D85_guess->getString(0x1a6c, zero_guess), 10, 1);
         } else if (operation_guess == 0x524e) {
-            g_handler453571A_guess->Handle_guess(argument_guess);
+            pinstCBazaarWnd_guess->Handle_guess(argument_guess);
         } else if (operation_guess == 0x1ee9) {
-            g_handler453571B_guess->HandleBazaarMsg(argument_guess, value_guess);
+            pinstCBazaarSearchWnd_guess->HandleBazaarMsg(argument_guess, value_guess);
         }
     }
 }
@@ -2677,10 +2677,10 @@ void __cdecl Handle_OP_ClearObject_guess(StateRequest_guess* request_guess) {
 }
 
 #define g_flags45386DValue_guess EQ_GLOBAL(unsigned, 0x009247B8)
-#define g_flags45386D0_guess EQ_GLOBAL(int, 0x00924790)
+#define g_condition80_guess EQ_GLOBAL(int, 0x00924790)
 #define g_flags45386D1_guess EQ_GLOBAL(int, 0x00924794)
 #define g_flags45386D2_guess EQ_GLOBAL(int, 0x00924798)
-#define g_flags45386D3_guess EQ_GLOBAL(int, 0x0092479C)
+#define g_trainFlagB_guess EQ_GLOBAL(int, 0x0092479C)
 #define g_flags45386D4_guess EQ_GLOBAL(int, 0x009247A0)
 #define g_flags45386D5_guess EQ_GLOBAL(int, 0x009247A4)
 #define g_flags45386D6_guess EQ_GLOBAL(int, 0x009247A8)
@@ -2695,10 +2695,10 @@ void __cdecl Handle_OP_ClearObject_guess(StateRequest_guess* request_guess) {
 // 0x10 LoY, 0x20 LDoN, 0x40 GoD, 0x80 OoW, 0x100 DoN, 0x200 DoD. The `&= 0` on 0x0092485C is original.
 void __cdecl Handle_OP_ExpansionInfo(unsigned* value_guess) {
     g_flags45386DValue_guess = *value_guess;
-    g_flags45386D0_guess = ((int)(char)*value_guess) & 1;
+    g_condition80_guess = ((int)(char)*value_guess) & 1;
     g_flags45386D1_guess = (unsigned)(((int)(char)*value_guess) & 2) >> 1;
     g_flags45386D2_guess = (unsigned)(((int)(char)*value_guess) & 4) >> 2;
-    g_flags45386D3_guess = (unsigned)(((int)(char)*value_guess) & 8) >> 3;
+    g_trainFlagB_guess = (unsigned)(((int)(char)*value_guess) & 8) >> 3;
     g_flags45386D4_guess = (unsigned)(((int)(char)*value_guess) & 0x10) >> 4;
     g_flags45386D5_guess = (unsigned)(((int)(char)*value_guess) & 0x20) >> 5;
     g_flags45386D6_guess = (unsigned)(((int)(char)*value_guess) & 0x40) >> 6;
@@ -2791,12 +2791,12 @@ void __cdecl Handle_OP_ExpUpdate_guess(Argument4539D3_guess* argument_guess) {
     if (g_state4539D3_guess != 0) {
         g_state4539D3_guess->value1A10_guess = argument_guess->value0_guess;
         g_state4539D3_guess->value1A14_guess = 0;
-        if (g_updateObject453A24Ready_guess != 0) {
-            g_updateObject453A24Ready_guess->Finish_guess();
+        if (pinstCAAWnd_guess != 0) {
+            pinstCAAWnd_guess->Finish_guess();
         }
         if (argument_guess->value4_guess == 2 &&
-            g_target454B65_guess != 0 && argument_guess->value0_guess > 0) {
-            g_target454B65_guess->Run_guess(9, 0);
+            pinstCTipWndCONTEXT_guess != 0 && argument_guess->value0_guess > 0) {
+            pinstCTipWndCONTEXT_guess->Run_guess(9, 0);
         }
     }
 }
@@ -2814,8 +2814,8 @@ void __cdecl Handle_OP_AAExpUpdate_guess(Argument453A24_guess* argument_guess) {
         g_updateObject453A24_guess->valueE28_guess = argument_guess->value0_guess;
         g_updateObject453A24_guess->SetValue_guess(argument_guess->value4_guess);
         g_updateObject453A24_guess->valueE2D_guess = argument_guess->value8_guess;
-        if (g_updateObject453A24Ready_guess != 0) {
-            return g_updateObject453A24Ready_guess->Finish_guess();
+        if (pinstCAAWnd_guess != 0) {
+            return pinstCAAWnd_guess->Finish_guess();
         }
     }
 }
@@ -2832,7 +2832,7 @@ struct UpdateProcessor453A68_guess {
     void UpdateRows_guess();
 };
 
-#define g_updateProcessor453A68_guess EQ_GLOBAL(UpdateProcessor453A68_guess*, 0x00991C24)
+#define pinstCLeadershipWnd_guess EQ_GLOBAL(UpdateProcessor453A68_guess*, 0x00991C24)
 
 // OP_LeadershipExpUpdate (0x596E): stores group leadership exp and points and raid leadership exp and
 // points in pCharData (+0xE90, +0xEA0, +0xE98, +0xEA4), then redraws the leadership window
@@ -2844,8 +2844,8 @@ void __cdecl Handle_OP_LeadershipExpUpdate_guess(Argument453A68_guess* argument_
         g_target4521State_guess->valueEA0_guess = argument_guess->value8_guess;
         g_target4521State_guess->valueE98_guess = argument_guess->value10_guess;
         g_target4521State_guess->valueEA4_guess = argument_guess->value18_guess;
-        if (g_updateProcessor453A68_guess != 0) {
-            g_updateProcessor453A68_guess->UpdateRows_guess();
+        if (pinstCLeadershipWnd_guess != 0) {
+            pinstCLeadershipWnd_guess->UpdateRows_guess();
         }
     }
 }
@@ -3001,7 +3001,7 @@ struct Argument453D7B_guess {
     unsigned char enabled_guess;
 };
 
-#define g_target453D7BBusy_guess EQ_GLOBAL(int, 0x00850BAC)
+#define pinstCPetInfoWnd_guess EQ_GLOBAL(int, 0x00850BAC)
 
 // EXTERNAL: TITANIUM 0x005422B5 Continue453D7B_guess
 void __cdecl Continue453D7B_guess();
@@ -3025,7 +3025,7 @@ void __cdecl Handle_OP_Charm_guess(Argument453D7B_guess* argument_guess) {
         } else if (output_guess != 0) {
             output_guess->value16C_guess |= 0xFFFFFFFF;
         }
-        if (g_target453D7BBusy_guess != 0) {
+        if (pinstCPetInfoWnd_guess != 0) {
             Continue453D7B_guess();
         }
     }
@@ -3459,14 +3459,14 @@ struct RecordHandler454505_guess {
     void Process_guess(Record454505_guess* record_guess);
 };
 
-#define g_recordHandler454505_guess EQ_GLOBAL(RecordHandler454505_guess*, 0x00991A58)
+#define pinstCGroupSearchWnd_guess EQ_GLOBAL(RecordHandler454505_guess*, 0x00991A58)
 
 // FUNCTION: TITANIUM 0x00454505
 // After a 4-byte header, records of {name, guild, then five shorts} until the end of the packet.
 void __cdecl Handle_OP_LFGGetMatchesResponse_guess(const char* data_guess, int size_guess) {
-    if (g_recordHandler454505_guess != 0) {
+    if (pinstCGroupSearchWnd_guess != 0) {
         Record454505_guess record_guess;
-        g_recordHandler454505_guess->Prepare_guess();
+        pinstCGroupSearchWnd_guess->Prepare_guess();
 
         const char* end_guess = data_guess + size_guess;
         const char* current_guess = data_guess + 4;
@@ -3490,7 +3490,7 @@ void __cdecl Handle_OP_LFGGetMatchesResponse_guess(const char* data_guess, int s
 
             record_guess.first_guess[0x3f] = 0;
             record_guess.second_guess[0x3f] = 0;
-            g_recordHandler454505_guess->Process_guess(&record_guess);
+            pinstCGroupSearchWnd_guess->Process_guess(&record_guess);
         }
     }
 }
@@ -3780,8 +3780,8 @@ void __cdecl Handle_OP_ColoredText_guess(Text454AD6_guess* text_guess) {
 // FUNCTION: TITANIUM 0x00454B65
 // Strings 0x1D5-0x1D8 are the "faction standing got better/worse" lines; they fire window event 0x1E.
 void __cdecl NotifyFactionStringEvent_guess(int value_guess, int unused_guess) {
-    if (value_guess >= 0x1d5 && value_guess <= 0x1d8 && g_target454B65_guess != 0) {
-        g_target454B65_guess->Run_guess(0x1e, 0);
+    if (value_guess >= 0x1d5 && value_guess <= 0x1d8 && pinstCTipWndCONTEXT_guess != 0) {
+        pinstCTipWndCONTEXT_guess->Run_guess(0x1e, 0);
     }
 }
 
@@ -4450,7 +4450,7 @@ struct Character455134_guess : CharacterHead455134_guess, virtual CharacterName4
 };
 
 #define g_character455134_guess EQ_GLOBAL(Character455134_guess*, 0x00905D00)
-#define g_noticeOverride455134_guess EQ_GLOBAL(int, 0x00924960)
+#define g_panelTwo_guess EQ_GLOBAL(int, 0x00924960)
 
 struct ConfirmationPool455134_guess {
     // EXTERNAL: TITANIUM 0x005481CF ConfirmationPool455134_guess::Find_guess
@@ -4492,7 +4492,7 @@ void __cdecl Handle_OP_GuildInvite_guess(int unused1_guess, int unused2_guess,
     message_guess.id84_guess = request_guess->id80_guess;
 
     if (g_character455134_guess->value0E0C_guess == message_guess.id84_guess ||
-        g_noticeOverride455134_guess != 0) {
+        g_panelTwo_guess != 0) {
         switch (request_guess->kind84_guess) {
         case 0:
             FormatNotice_guess(notice_guess, 0x216, text_guess,
@@ -4912,7 +4912,7 @@ struct CharacterChatWriter455D86_guess {
     void UpdateAutoJoinChannels_guess(PropertyOwnerRoot_guess* owner_guess);
 };
 
-#define g_characterChatWriter455D86_guess EQ_GLOBAL(CharacterChatWriter455D86_guess*, 0x0079DBD4)
+#define g_chatLayout_guess EQ_GLOBAL(CharacterChatWriter455D86_guess*, 0x0079DBD4)
 
 struct UpdateGate455D86_guess {
     // EXTERNAL: TITANIUM 0x00554190 UpdateGate455D86_guess::Flush_guess
@@ -4963,8 +4963,8 @@ void __cdecl Handle_OP_LevelUpdate_guess(void* connection_guess, unsigned opcode
             g_errorDisplay_guess->dsp_chat(message_guess, 0xd, 1);
         }
 
-        if (g_updateProcessor453A68_guess != 0) {
-            g_updateProcessor453A68_guess->UpdateRows_guess();
+        if (pinstCLeadershipWnd_guess != 0) {
+            pinstCLeadershipWnd_guess->UpdateRows_guess();
         }
 
         owner_guess = (PropertyOwner_guess*)&g_propertyOwnerGlobal_guess->embedded_guess[
@@ -4988,7 +4988,7 @@ void __cdecl Handle_OP_LevelUpdate_guess(void* connection_guess, unsigned opcode
             owner_guess = (PropertyOwner_guess*)&g_propertyOwnerGlobal_guess->embedded_guess[
                 g_propertyOwnerGlobal_guess->vbtable_0008_guess->vbaseOffset_0004_guess];
             owner_guess->Set11a4_guess(*values_guess);
-            g_characterChatWriter455D86_guess->UpdateAutoJoinChannels_guess(g_propertyOwnerGlobal_guess);
+            g_chatLayout_guess->UpdateAutoJoinChannels_guess(g_propertyOwnerGlobal_guess);
             if (*values_guess > g_levelOwner455D86_guess->Get5861_guess()) {
                 g_levelOwner455D86_guess->Set5861_guess((unsigned char)*values_guess);
             }
@@ -6439,7 +6439,7 @@ struct PopupManager4581B7_guess {
 #define g_spawn923CD4_guess EQ_GLOBAL(DispatchTarget_guess*, 0x00923CD4)
 #define g_value923CC4_guess EQ_GLOBAL(int, 0x00923CC4)
 #define g_targetNames4581B7_guess EQ_ARRAY(PlayerName4581B7_guess, 0x0090424D)
-#define g_targetNamesEnd4581B7_guess EQ_ARRAY(PlayerName4581B7_guess, 0x0090438D)
+#define g_stateRecordsEnd_guess EQ_ARRAY(PlayerName4581B7_guess, 0x0090438D)
 #define g_targetRecords4581B7_guess EQ_ARRAY(DispatchTarget_guess*, 0x00904390)
 
 struct Root457F32_guess {
@@ -6573,7 +6573,7 @@ char __cdecl Handle_OP_DeleteSpawn_guess(int* operation_guess) {
             }
             ++name_guess;
             ++record_guess;
-        } while ((int)name_guess < (int)g_targetNamesEnd4581B7_guess);
+        } while ((int)name_guess < (int)g_stateRecordsEnd_guess);
     }
 
     if (player_guess == g_spawn905D10_guess) {
@@ -7421,8 +7421,8 @@ struct RankValue4591FD_guess {
     // EXTERNAL: TITANIUM 0x005ECCC0 RankValue4591FD_guess::GetItemClass_guess
     int GetItemClass_guess();
 
-    // EXTERNAL: TITANIUM 0x005EC760 RankValue4591FD_guess::IsStackable_guess
-    char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 RankValue4591FD_guess::IsStackable
+    char IsStackable();
 
     // EXTERNAL: TITANIUM 0x005E0F30 RankValue4591FD_guess::GetItemId_guess
     int GetItemId_guess();
@@ -7450,7 +7450,7 @@ struct RankStateManager4591FD_guess {
     void Apply_guess(int value_guess, int one_guess);
 };
 
-#define g_rankStateManager4591FD_guess EQ_GLOBAL(RankStateManager4591FD_guess*, 0x00850CBC)
+#define pinstCContainerMgr_guess EQ_GLOBAL(RankStateManager4591FD_guess*, 0x00850CBC)
 
 // EXTERNAL: TITANIUM 0x00464AFB GetMaterialSlotFromInvSlot_guess
 int __cdecl GetMaterialSlotFromInvSlot_guess(int value_guess);
@@ -7504,7 +7504,7 @@ int __cdecl Handle_OP_MoveItem_guess(int firstIndex_guess, int secondIndex_guess
 
     if (secondIndex_guess == -1) {
         if ((*firstSlot_guess)->GetItemClass_guess() == 1) {
-            g_rankStateManager4591FD_guess->Apply_guess((int)*firstSlot_guess, 1);
+            pinstCContainerMgr_guess->Apply_guess((int)*firstSlot_guess, 1);
         }
         RankDispatchState4591FD_guess* state_guess =
             ((RankCurrentOwner4591FD_guess*)g_propertyOwnerCurrent_guess)->value1a8_guess;
@@ -7566,7 +7566,7 @@ int __cdecl Handle_OP_MoveItem_guess(int firstIndex_guess, int secondIndex_guess
         secondValue_guess = temp_guess;
     } else {
         if (secondValue_guess != 0) {
-            if (firstValue_guess->IsStackable_guess() != 0 &&
+            if (firstValue_guess->IsStackable() != 0 &&
                 secondValue_guess->GetItemId_guess() == firstValue_guess->GetItemId_guess()) {
                 if (MoveItemQty_guess((int*)&firstValue_guess, (int*)&secondValue_guess,
                                        operation_guess, 0, 0) == 0) {
@@ -7577,7 +7577,7 @@ int __cdecl Handle_OP_MoveItem_guess(int firstIndex_guess, int secondIndex_guess
                 firstValue_guess = secondValue_guess;
                 secondValue_guess = temp_guess;
             }
-        } else if (firstValue_guess->IsStackable_guess() != 0) {
+        } else if (firstValue_guess->IsStackable() != 0) {
             if (MoveItemQty_guess((int*)&firstValue_guess, (int*)&secondValue_guess,
                                    operation_guess, 0, 0) == 0) {
                 return 0;
@@ -7925,7 +7925,7 @@ struct UpdateNotifier4597D8_guess {
 #define g_updateRoot4597D8_guess EQ_GLOBAL(UpdateRoot4597D8_guess*, 0x00905D00)
 #define pinstCSkillsWnd_guess EQ_GLOBAL(UpdateHandler4597D8_guess*, 0x00850BB4)
 #define g_updateProcessor4597D8_guess EQ_GLOBAL(UpdateProcessor4597D8_guess*, 0x00850BB0)
-#define g_updateNotifier4597D8_guess EQ_GLOBAL(UpdateNotifier4597D8_guess*, 0x00992940)
+#define pinstCTradeskillWnd_guess EQ_GLOBAL(UpdateNotifier4597D8_guess*, 0x00992940)
 
 // FUNCTION: TITANIUM 0x004597D8
 // @early-stop: budget, structural ndiff=120
@@ -7991,8 +7991,8 @@ void __cdecl Handle_OP_SkillUpdate_guess(Argument4597D8_guess* argument_guess) {
             g_updateProcessor4597D8_guess->Apply_guess(original_guess->index_guess,
                                                        (int)argument_guess);
         }
-        if ((int)g_updateNotifier4597D8_guess != zero_guess) {
-            g_updateNotifier4597D8_guess->Notify_guess(original_guess->index_guess,
+        if ((int)pinstCTradeskillWnd_guess != zero_guess) {
+            pinstCTradeskillWnd_guess->Notify_guess(original_guess->index_guess,
                                                        original_guess->value_guess);
         }
     }
@@ -8099,16 +8099,16 @@ extern "C" char* __cdecl strcat(char* destination_guess, const char* source_gues
 
 #define g_char459B94_guess EQ_GLOBAL(Char459B94_guess*, 0x00905D00)
 #define g_player459B94_guess EQ_GLOBAL(EQPlayer*, 0x00905CE4)
-#define g_ignore459B94_guess EQ_GLOBAL(Ignore459B94_guess*, 0x009917E4)
-#define g_ignoreEnabled459B94_guess EQ_GLOBAL(unsigned char, 0x009254F4)
+#define pinstCChatManager_guess EQ_GLOBAL(Ignore459B94_guess*, 0x009917E4)
+#define g_tellWindows_guess EQ_GLOBAL(unsigned char, 0x009254F4)
 #define g_relayName459B94_guess EQ_ARRAY(char, 0x00923898)
 #define g_gmQuiet459B94_guess EQ_GLOBAL(unsigned char, 0x0092419C)
 struct IgnoreName459B94_guess {
     char name_guess[0x40];
 };
 
-#define g_ignoreNames459B94_guess EQ_ARRAY(IgnoreName459B94_guess, 0x0095BAB4)
-#define g_afkText459B94_guess EQ_ARRAY(char, 0x00924688)
+#define gIgnoreList_guess EQ_ARRAY(IgnoreName459B94_guess, 0x0095BAB4)
+#define gAfkText_guess EQ_ARRAY(char, 0x00924688)
 
 // FUNCTION: TITANIUM 0x00459B94
 // @early-stop: budget, structural ndiff=239
@@ -8148,8 +8148,8 @@ void __cdecl Handle_OP_ChannelMessage_guess(ChatMessage459B94_guess* argument_gu
                 g_target4520E5Data_guess->GetText_guess(message_guess.text_guess),
                 0, 0, 0, 0, 0, 0, 0);
         } else {
-            if (g_ignoreEnabled459B94_guess != 0 &&
-                g_ignore459B94_guess->Check_guess(message_guess.target_guess) != 0) {
+            if (g_tellWindows_guess != 0 &&
+                pinstCChatManager_guess->Check_guess(message_guess.target_guess) != 0) {
                 ((Chat459B94_guess*)pEverQuest)
                     ->Show_guess(message_guess.text_guess, message_guess.sender_guess,
                                  message_guess.target_guess, "", 0x134, 1);
@@ -8205,11 +8205,11 @@ void __cdecl Handle_OP_ChannelMessage_guess(ChatMessage459B94_guess* argument_gu
         // list.
         for (int index_guess = 0; index_guess < 100; index_guess++) {
             if (FUN_00574950_guess(message_guess.sender_guess,
-                                   g_ignoreNames459B94_guess[index_guess].name_guess) == 0) {
+                                   gIgnoreList_guess[index_guess].name_guess) == 0) {
                 if (sender_guess == 0 || sender_guess->GM == 0) {
                     return;
                 }
-                g_ignoreNames459B94_guess[index_guess].name_guess[0] = 0;
+                gIgnoreList_guess[index_guess].name_guess[0] = 0;
                 forced_guess = 1;
                 break;
             }
@@ -8291,9 +8291,9 @@ void __cdecl Handle_OP_ChannelMessage_guess(ChatMessage459B94_guess* argument_gu
             memset(&reply_guess, 0, sizeof(reply_guess));
             strcpy(reply_guess.sender_guess, g_player459B94_guess->Name);
             strcpy(reply_guess.target_guess, message_guess.sender_guess);
-            if (g_afkText459B94_guess[0] != 0) {
+            if (gAfkText_guess[0] != 0) {
                 strcpy(reply_guess.text_guess, pStringTable->getString(0x58A, 0));
-                strcat(reply_guess.text_guess, g_afkText459B94_guess);
+                strcat(reply_guess.text_guess, gAfkText_guess);
             } else {
                 strcpy(reply_guess.text_guess, pStringTable->getString(0x58B, 0));
             }
@@ -8307,8 +8307,8 @@ void __cdecl Handle_OP_ChannelMessage_guess(ChatMessage459B94_guess* argument_gu
             EQSendMessage(g_messageBuffer_guess, OP_ChannelMessage, &reply_guess,
                           strlen(reply_guess.text_guess) + 0x99, 1);
         }
-        if (g_ignoreEnabled459B94_guess != 0 &&
-            g_ignore459B94_guess->Check_guess(message_guess.sender_guess) != 0) {
+        if (g_tellWindows_guess != 0 &&
+            pinstCChatManager_guess->Check_guess(message_guess.sender_guess) != 0) {
             ((Chat459B94_guess*)pEverQuest)
                 ->Show_guess(message_guess.text_guess, message_guess.sender_guess,
                              message_guess.sender_guess, prefix_guess, color_guess, 1);
@@ -8357,8 +8357,8 @@ struct Item45A817_guess {
     int GetItemType_guess();
     // EXTERNAL: TITANIUM 0x005E0F30 Item45A817_guess::GetItemId_guess
     int GetItemId_guess();
-    // EXTERNAL: TITANIUM 0x005EC760 Item45A817_guess::IsStackable_guess
-    bool IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 Item45A817_guess::IsStackable
+    bool IsStackable();
     // EXTERNAL: TITANIUM 0x005E39A0 Item45A817_guess::GetName_guess
     void GetName_guess(char* buffer_guess, int size_guess);
     // EXTERNAL: TITANIUM 0x005DFC40 Item45A817_guess::IsContainer_guess
@@ -8614,9 +8614,9 @@ struct DisplayState45A817_guess {
 
 #define g_root45A817_guess EQ_GLOBAL(Root45A817_guess*, 0x00905D00)
 #define g_display45A817_guess EQ_GLOBAL(Display45A817_guess*, 0x00988DF0)
-#define g_merchant45A817_guess EQ_GLOBAL(Merchant45A817_guess*, 0x00850C50)
-#define g_trade45A817_guess EQ_GLOBAL(Trade45A817_guess*, 0x00850C4C)
-#define g_loot45A817_guess EQ_GLOBAL(Loot45A817_guess*, 0x00850C40)
+#define pinstCTradeWnd_guess EQ_GLOBAL(Merchant45A817_guess*, 0x00850C50)
+#define pinstCMerchantWnd_guess EQ_GLOBAL(Trade45A817_guess*, 0x00850C4C)
+#define pinstCLootWnd_guess EQ_GLOBAL(Loot45A817_guess*, 0x00850C40)
 #define g_tribute45A817_guess EQ_GLOBAL(Tribute45A817_guess*, 0x00850CBC)
 #define g_spawn45A817_guess EQ_GLOBAL(EQPlayer*, 0x00905CE0)
 #define g_displayState45A817_guess EQ_GLOBAL(DisplayState45A817_guess*, 0x00905D24)
@@ -8829,8 +8829,8 @@ struct ResetRoot45A4A5_guess {
 
 #define g_resetRoot45A4A5_guess EQ_GLOBAL(ResetRoot45A4A5_guess*, 0x00905D00)
 #define pinstCQuantityWnd_guess EQ_GLOBAL(ResetProbe45A4A5_guess*, 0x00850C3C)
-#define g_resetProbeTwo45A4A5_guess EQ_GLOBAL(ResetProbe45A4A5_guess*, 0x00850BA8)
-#define g_resetProbeThree45A4A5_guess EQ_GLOBAL(ResetProbe45A4A5_guess*, 0x00850BA4)
+#define pinstCBookWnd_guess EQ_GLOBAL(ResetProbe45A4A5_guess*, 0x00850BA8)
+#define pinstCNoteWnd_guess EQ_GLOBAL(ResetProbe45A4A5_guess*, 0x00850BA4)
 #define g_resetCleanup45A4A5_guess EQ_GLOBAL(ResetCleanup45A4A5_guess*, 0x00850CBC)
 #define g_resetFinalizer45A4A5_guess EQ_GLOBAL(ResetFinalizer45A4A5_guess*, 0x00988DF0)
 #define g_resetSetting45A4A5_guess EQ_GLOBAL(ResetSetting45A4A5_guess*, 0x00905D24)
@@ -8912,11 +8912,11 @@ void __cdecl ClearOwnInventoryAndCoins_guess(char* name_guess) {
     if (pinstCQuantityWnd_guess->IsEnabled_guess() != 0) {
         pinstCQuantityWnd_guess->Slot88_guess();
     }
-    if (g_resetProbeTwo45A4A5_guess->IsEnabled_guess() != 0) {
-        g_resetProbeTwo45A4A5_guess->Slot88_guess();
+    if (pinstCBookWnd_guess->IsEnabled_guess() != 0) {
+        pinstCBookWnd_guess->Slot88_guess();
     }
-    if (g_resetProbeThree45A4A5_guess->IsEnabled_guess() != 0) {
-        g_resetProbeThree45A4A5_guess->Slot88_guess();
+    if (pinstCNoteWnd_guess->IsEnabled_guess() != 0) {
+        pinstCNoteWnd_guess->Slot88_guess();
     }
 
     g_resetCleanup45A4A5_guess->Reset_guess();
@@ -9037,8 +9037,8 @@ void __cdecl SetInventoryItemValue98_guess(unsigned argument_guess) {
 // OP_ItemPacket by EQEmu's ItemPacketType: 0x64 merchant, 0x65 trade offer ("%1 has offered you a %2"),
 // 0x66 loot, 0x67 trade / 0x69 character inventory (into its slot), 0x6A summoned (cursor queue),
 // 0x6B world container, 0x6C tribute (slots 400-404), 0x6D guild tribute (450-451), 0x6E replace in place.
-// The globals are named backwards: g_trade45A817_guess (0x00850C4C) is the merchant window,
-// g_merchant45A817_guess (0x00850C50) the trade window, g_tribute45A817_guess the world container.
+// The globals are named backwards: pinstCMerchantWnd_guess (0x00850C4C) is the merchant window,
+// pinstCTradeWnd_guess (0x00850C50) the trade window, g_tribute45A817_guess the world container.
 void __cdecl PlaceReceivedItem_guess(int mode_guess, int value_guess) {
     char unused_guess[0x5C];
     char name_guess[0x100];
@@ -9056,7 +9056,7 @@ void __cdecl PlaceReceivedItem_guess(int mode_guess, int value_guess) {
         delete item_guess;
         return;
     }
-    if (item_guess->IsStackable_guess() && item_guess->value48_guess <= 0) {
+    if (item_guess->IsStackable() && item_guess->value48_guess <= 0) {
         FormatNotice_guess(message_guess, 0x558,
                            _itoa(item_guess->GetItemId_guess(), EQ_ARRAY(char, 0x0099DB00), 10),
                            0, 0, 0, 0, 0, 0, 0, 0);
@@ -9072,10 +9072,10 @@ void __cdecl PlaceReceivedItem_guess(int mode_guess, int value_guess) {
     // 0x004212B3 counts, 0x6E an in-place replacement.
     switch (mode_guess) {
     case 100:
-        g_trade45A817_guess->Add_guess(item_guess);
+        pinstCMerchantWnd_guess->Add_guess(item_guess);
         break;
     case 0x65:
-        if (g_merchant45A817_guess->AddEqItemToHisTradeArray_guess(item_guess) != 0) {
+        if (pinstCTradeWnd_guess->AddEqItemToHisTradeArray_guess(item_guess) != 0) {
             item_guess->GetName_guess(name_guess, 0x100);
             FormatNotice_guess(message_guess, 0x2344, g_spawn45A817_guess->Name, name_guess,
                                0, 0, 0, 0, 0, 0, 0);
@@ -9083,7 +9083,7 @@ void __cdecl PlaceReceivedItem_guess(int mode_guess, int value_guess) {
         }
         break;
     case 0x66:
-        g_loot45A817_guess->Add_guess(item_guess);
+        pinstCLootWnd_guess->Add_guess(item_guess);
         break;
     case 0x67:
     case 0x69:

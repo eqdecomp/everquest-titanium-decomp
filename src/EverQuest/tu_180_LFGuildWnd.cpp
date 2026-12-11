@@ -108,10 +108,10 @@ struct PcProfile_guess : PcPrefix_guess, virtual Character_guess {
 #define g_pc_guess EQ_GLOBAL(PcProfile_guess*, 0x00905D00)
 
 struct StatusSource_guess {
-    // EXTERNAL: TITANIUM 0x0059C3A0 StatusSource_guess::GetCurChoice_guess
-    int GetCurChoice_guess();
-    // EXTERNAL: TITANIUM 0x0059C360 StatusSource_guess::Set_guess
-    void Set_guess(int value_guess);
+    // EXTERNAL: TITANIUM 0x0059C3A0 StatusSource_guess::GetCurChoice
+    int GetCurChoice();
+    // EXTERNAL: TITANIUM 0x0059C360 StatusSource_guess::SetChoice
+    void SetChoice(int value_guess);
 };
 
 struct StringProvider_guess {
@@ -209,7 +209,7 @@ void Adjusted_guess::At54_guess() {
 void RefreshTarget_guess::Refresh_guess() {
     result_03ac_guess = -1;
     if (status_0654_guess != 0) {
-        result_03ac_guess = status_0654_guess->GetCurChoice_guess() - 1;
+        result_03ac_guess = status_0654_guess->GetCurChoice() - 1;
     }
     text_01a0_guess[0] = 0;
     if (provider_0658_guess != 0) {
@@ -618,8 +618,8 @@ struct RecordOwner_guess {
 struct ResourceObject_guess {
     // EXTERNAL: TITANIUM 0x0059C8D0 ResourceObject_guess::Apply_guess
     void Apply_guess(StringValue_guess* value);
-    // EXTERNAL: TITANIUM 0x0059C360 ResourceObject_guess::Finish_guess
-    void Finish_guess(int flags);
+    // EXTERNAL: TITANIUM 0x0059C360 ResourceObject_guess::SetChoice
+    void SetChoice(int flags);
 };
 
 struct ResourceBatch_guess {
@@ -718,7 +718,7 @@ void ResourceBatch_guess::Load_guess(ResourceObject_guess* object) {
         }
         ++entry;
     } while ((int)entry <= (int)EQ_ARRAY(unsigned int, 0x00792F90));
-    object->Finish_guess(0);
+    object->SetChoice(0);
 }
 
 struct ChildControl_guess : ResourceObject_guess {
@@ -981,7 +981,7 @@ void LfguildPage_guess::Initialize_guess() {
             searchGuildClass_06e4_guess->Apply_guess(&value);
             ++stringId;
         } while ((int)stringId < (int)EQ_ARRAY(unsigned int, 0x00792F30));
-        searchGuildClass_06e4_guess->Finish_guess(1);
+        searchGuildClass_06e4_guess->SetChoice(1);
     }
     if (searchGuildTimeZone_06e8_guess != 0) {
         Load_guess(searchGuildTimeZone_06e8_guess);
@@ -1162,7 +1162,7 @@ LFGuildWnd_guess::LFGuildWnd_guess(CXWnd* parent)
 void UpdateOwner_guess::Update_guess() {
     value_05d0_guess = -1;
     if (status_06c0_guess != 0) {
-        value_05d0_guess = status_06c0_guess->GetCurChoice_guess() - 1;
+        value_05d0_guess = status_06c0_guess->GetCurChoice() - 1;
     }
     text_03c0_guess[0] = 0;
     if (provider_06c8_guess != 0) {
@@ -1259,7 +1259,7 @@ void* Vector58_guess::Delete_guess(unsigned char flags) {
 void TimerState_guess::Step2_guess() {
     if (status_06c0_update_guess != 0) {
         int value_guess = value_05d4_update_guess != 0 ? field_05d0_update_guess + 1 : 0;
-        status_06c0_update_guess->Set_guess(value_guess);
+        status_06c0_update_guess->SetChoice(value_guess);
     }
     if (target_06c8_update_guess != 0) {
         StringValue_guess text_guess(value_05d4_update_guess != 0
@@ -1456,7 +1456,7 @@ void TimerState_guess::Refresh_guess() {
     long timestamp_guess;
 
     if (status_0654_guess != 0) {
-        status_0654_guess->Set_guess(
+        status_0654_guess->SetChoice(
             value_03b0_guess != 0 ? result_03ac_guess + 1 : 0);
     }
 
@@ -1502,11 +1502,11 @@ void TimerState_guess::Refresh_guess() {
 void ResetOwnerA_guess::Step3_guess() {
     Reset_guess();
     if (target_06e4_guess != 0) {
-        target_06e4_guess->Finish_guess(
+        target_06e4_guess->SetChoice(
             reinterpret_cast<PcCharInfo_guess*>(g_pc_guess->Profile_guess())->field_119c_guess - 1);
     }
     if (target_06e8_guess != 0) {
-        target_06e8_guess->Finish_guess(0);
+        target_06e8_guess->SetChoice(0);
     }
     if (target_06ec_guess != 0) {
         StringValue_guess text_guess(__itoa(g_pc_guess->GetValue_guess(), EQ_ARRAY(char, 0x0099DB00), 10));
@@ -1535,7 +1535,7 @@ struct ResetOwnerC_guess {
 void ResetOwnerC_guess::Reset_guess() {
     reinterpret_cast<ResetOwnerB_guess*>(this)->Reset_guess();
     if (resource_0750_guess != 0) {
-        resource_0750_guess->Finish_guess(0);
+        resource_0750_guess->SetChoice(0);
     }
     if (target_0754_guess != 0) {
         StringValue_guess text_guess(EQ_ARRAY(char, 0x006410A8));
@@ -1848,11 +1848,11 @@ int TimerNotify_guess::WndNotification_guess(TimerTarget_guess* sender_guess,
             }
             message_data_guess.fourth_guess = 0;
             if (status_06e4_guess != 0) {
-                message_data_guess.fourth_guess = status_06e4_guess->GetCurChoice_guess() + 1;
+                message_data_guess.fourth_guess = status_06e4_guess->GetCurChoice() + 1;
             }
             message_data_guess.third_guess = -1;
             if (status_06e8_guess != 0) {
-                message_data_guess.third_guess = status_06e8_guess->GetCurChoice_guess() - 1;
+                message_data_guess.third_guess = status_06e8_guess->GetCurChoice() - 1;
             }
             EQSendMessage(&g_messageConnection_guess, OP_LFGuild,
                 reinterpret_cast<int*>(&message_data_guess), 0x18, 1);
@@ -1977,7 +1977,7 @@ int EntryNotify_guess::WndNotification_guess(TimerTarget_guess* sender_guess,
                 reinterpret_cast<FlagHandler_guess*>(this)->BuildMask_guess(elements_0700_guess);
             message_data_guess.value_14_guess = -1;
             if (status_0750_guess != 0) {
-                message_data_guess.value_14_guess = status_0750_guess->GetCurChoice_guess() - 1;
+                message_data_guess.value_14_guess = status_0750_guess->GetCurChoice() - 1;
             }
             EQSendMessage(&g_messageConnection_guess, OP_LFGuild,
                 reinterpret_cast<int*>(&message_data_guess), 0x1c, 1);

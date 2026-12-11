@@ -1,0 +1,167 @@
+{
+  "function": "LoginIni_guess::LoadMore_guess",
+  "original": "0x1000c4e0",
+  "sources": [
+    "src/eqmain/Login/tu_006.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loginini",
+  "args": [],
+  "ret": "void",
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "??4CXStr@@QAEAAU0@ABU0@@Z": "0x10043580",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0",
+    "??0StrIntPair_guess@@QAE@UCXStr@@H@Z": "0x10006bd0"
+  },
+  "coverage_ok": {
+    "1000C551-1000C56B": "default_guess is always null (it is never assigned), so its non-null copy cannot run",
+    "1000C5A7-1000C5C1": "section_guess is set by the CXStr(const char*) stub, which cannot write its this: the stub leaves it null",
+    "1000C6B2-1000C6BC": "default_guess is always null, so its release cannot run",
+    "1000C6D0-1000C6DA": "section_guess is set by the stubbed CXStr constructor (it cannot write this), so its release does not run here",
+    "1000C655-1000C65F": "the StrIntPair constructor is stubbed, so pair.Name stays null and its release does not run here"
+  },
+  "objects": {
+    "loginini": {
+      "size": "0x200",
+      "fill": "zero"
+    }
+  },
+  "memory": [
+    {"addr": "@loginini", "offset": "0x128", "u32": 5},
+    {"addr": "@loginini", "offset": "0x148", "u32": "0xffffffff"},
+    {"addr": "@loginini", "offset": "0x168", "u32": 3}
+  ],
+  "callees": {
+    "0x100433c0": {
+      "name": "CXStr::CXStr(const char*)",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": 0
+    },
+    "0x10044ed0": {
+      "name": "Format_guess",
+      "conv": "cdecl",
+      "args": ["ignore", "cstr"],
+      "varargs": "printf",
+      "ret": 0,
+      "writes": [{"arg": 0, "offset": 0, "hex": "60010060"}]
+    },
+    "0x1001b5d0": {
+      "name": "Settings::GetString",
+      "conv": "thiscall",
+      "args": ["ignore", "ignore", "ignore", "ignore", "bool"],
+      "ret": 0,
+      "writes": [
+        {"arg": 0, "offset": 0, "hex": "00000000"},
+        {"arg": 0, "offset": 0, "hex": "00010060", "call": 1},
+        {"arg": 0, "offset": 0, "hex": "20010060", "call": 2},
+        {"arg": 0, "offset": 0, "hex": "40010060", "call": 3}
+      ]
+    },
+    "0x100207b0": {
+      "name": "HashCXStr_guess",
+      "conv": "cdecl",
+      "args": ["ignore", "int"],
+      "ret": 4660
+    },
+    "0x10006bd0": {
+      "name": "StrIntPair_guess::StrIntPair_guess",
+      "conv": "thiscall",
+      "args": ["ignore", "int"],
+      "ret": 0
+    },
+    "0x10043580": {
+      "name": "CXStr::operator=(const CXStr&)",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "this"
+    },
+    "0x1000bd80": {
+      "name": "StrIntBuckets_guess::Add_guess",
+      "conv": "thiscall",
+      "args": ["ignore", "u32"],
+      "ret": 0
+    },
+    "?Add_guess@StrIntBuckets_guess@@QAEXABUStrIntPair_guess@@I@Z": {
+      "name": "StrIntBuckets_guess::Add_guess (rewrite copy)",
+      "conv": "thiscall",
+      "args": ["ignore", "u32"],
+      "ret": 0
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "schedule: null, empty, text, negative",
+      "args": []
+    },
+    {
+      "name": "every string null",
+      "args": [],
+      "callees": {
+        "0x1001b5d0": {
+          "name": "Settings::GetString",
+          "conv": "thiscall",
+          "args": ["ignore", "ignore", "ignore", "ignore", "bool"],
+          "ret": 0,
+          "writes": [{"arg": 0, "offset": 0, "hex": "00000000"}]
+        }
+      }
+    },
+    {
+      "name": "every string empty",
+      "args": [],
+      "callees": {
+        "0x1001b5d0": {
+          "name": "Settings::GetString",
+          "conv": "thiscall",
+          "args": ["ignore", "ignore", "ignore", "ignore", "bool"],
+          "ret": 0,
+          "writes": [{"arg": 0, "offset": 0, "hex": "00010060"}]
+        }
+      }
+    },
+    {
+      "name": "every string has text",
+      "args": [],
+      "callees": {
+        "0x1001b5d0": {
+          "name": "Settings::GetString",
+          "conv": "thiscall",
+          "args": ["ignore", "ignore", "ignore", "ignore", "bool"],
+          "ret": 0,
+          "writes": [{"arg": 0, "offset": 0, "hex": "20010060"}]
+        }
+      }
+    },
+    {
+      "name": "every string negative length",
+      "args": [],
+      "callees": {
+        "0x1001b5d0": {
+          "name": "Settings::GetString",
+          "conv": "thiscall",
+          "args": ["ignore", "ignore", "ignore", "ignore", "bool"],
+          "ret": 0,
+          "writes": [{"arg": 0, "offset": 0, "hex": "40010060"}]
+        }
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 50400,
+    "count": 60,
+    "args": [],
+    "memory": [
+      {"addr": "@loginini", "offset": "0x108", "type": "int", "range": [-3, 6]},
+      {"addr": "@loginini", "offset": "0x128", "type": "int", "range": [-3, 6]},
+      {"addr": "@loginini", "offset": "0x148", "type": "int", "range": [-3, 6]}
+    ]
+  }
+}

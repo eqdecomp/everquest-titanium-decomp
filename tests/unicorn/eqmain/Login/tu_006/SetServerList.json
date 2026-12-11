@@ -1,0 +1,303 @@
+{
+  "function": "LoginBig_guess::SetServerList_guess",
+  "original": "0x10010320",
+  "sources": [
+    "src/eqmain/Login/tu_006.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loginbig",
+  "args": [
+    {"name": "a_guess", "type": "int"},
+    {"name": "b_guess", "type": "int"},
+    {"name": "text_guess", "type": "u32"},
+    {"name": "list_guess", "type": "ptr"},
+    {"name": "c_guess", "type": "int"}
+  ],
+  "ret": "void",
+  "coverage_ok": {
+    "10010395-100103AC": "GetNext's else branch (null current, non-null ahead) cannot be reached: the walk only repeats while the next node is non-null, and GetNext leaves the current node at that next node",
+    "1001042D-10010449": "GetNext's else branch for the argument list, same reason"
+  },
+  "objects": {
+    "loginbig": {
+      "size": "0x338",
+      "fill": "zero"
+    },
+    "list": {
+      "size": "0x18",
+      "fill": "zero"
+    },
+    "node0": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@oldrec0"},
+        {"offset": "0x4", "u32": "@node1"},
+        {"offset": "0x8", "u32": 0}
+      ]
+    },
+    "node1": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@oldrec1"},
+        {"offset": "0x4", "u32": 0},
+        {"offset": "0x8", "u32": "@node0"}
+      ]
+    },
+    "argnode0": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@argrec0"},
+        {"offset": "0x4", "u32": "@argnode1"},
+        {"offset": "0x8", "u32": 0}
+      ]
+    },
+    "argnode1": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@argrec1"},
+        {"offset": "0x4", "u32": 0},
+        {"offset": "0x8", "u32": "@argnode0"}
+      ]
+    },
+    "oldrec0": {"size": "0x48", "fill": "zero"},
+    "oldrec1": {"size": "0x48", "fill": "zero"},
+    "argrec0": {"size": "0x48", "fill": "zero"},
+    "argrec1": {"size": "0x48", "fill": "zero"},
+    "new0": {"size": "0xc", "fill": "zero"},
+    "new1": {"size": "0xc", "fill": "zero"},
+    "new2": {"size": "0xc", "fill": "zero"},
+    "textrep": {"size": "0x10", "fill": "zero"},
+    "mgr": {"size": "0x10", "fill": "zero"},
+    "handler": {
+      "size": "0x8",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"}
+      ]
+    },
+    "vtbl": {
+      "size": "0x18",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x14", "u32": "@fn"}
+      ]
+    },
+    "fn": {
+      "size": "0x10",
+      "fill": "zero"
+    }
+  },
+  "memory": [
+    {"addr": "0x100f1090", "u32": "@mgr"},
+    {"addr": "@list", "offset": "0x0", "u32": 0},
+    {"addr": "@loginbig", "offset": "0xd0", "u32": 0},
+    {"addr": "@loginbig", "offset": "0xd4", "u32": 0},
+    {"addr": "@loginbig", "offset": "0xd8", "u32": 0},
+    {"addr": "@loginbig", "offset": "0xdc", "u32": 0},
+    {"addr": "@loginbig", "offset": "0xe0", "u32": 0},
+    {"addr": "@loginbig", "offset": "0xe4", "u32": 0},
+    {"addr": "@loginbig", "offset": "0xe8", "u32": 5},
+    {"addr": "@oldrec0", "offset": "0x0", "u32": 1},
+    {"addr": "@oldrec1", "offset": "0x0", "u32": 2},
+    {"addr": "@oldrec0", "offset": "0x40", "u32": 11},
+    {"addr": "@oldrec1", "offset": "0x40", "u32": 12},
+    {"addr": "@argrec0", "offset": "0x0", "u32": 5},
+    {"addr": "@argrec0", "offset": "0x40", "u32": 4370},
+    {"addr": "@argrec0", "offset": "0x44", "u32": 8738},
+    {"addr": "@argrec1", "offset": "0x0", "u32": 7},
+    {"addr": "@argrec1", "offset": "0x40", "u32": 13107},
+    {"addr": "@argrec1", "offset": "0x44", "u32": 17476}
+  ],
+  "callees": {
+    "0x10006e60": {
+      "name": "BigRec_dtor",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100989a1": {
+      "name": "operator_delete",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "0x1000c820": {
+      "name": "RecordList_RemoveAll",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0,
+      "writes": [
+        {"addr": "@loginbig", "offset": 208, "hex": "00000000"},
+        {"addr": "@loginbig", "offset": 212, "hex": "00000000"},
+        {"addr": "@loginbig", "offset": 228, "hex": "00000000"}
+      ]
+    },
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": ["@new0", "@new1", "@new2"]
+    },
+    "0x1000a520": {
+      "name": "BigRec_Assign",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "0x10010160": {
+      "name": "BuildServerList",
+      "conv": "thiscall",
+      "args": ["int", "int"],
+      "ret": 0
+    },
+    "0x10014b60": {
+      "name": "LoginMgr_GetHandler",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@handler"
+    },
+    "0x100432c0": {
+      "name": "CXStr_FreeRep",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "@fn": {
+      "name": "LoginHandler_Slot05",
+      "conv": "thiscall",
+      "args": ["int", "int", "u32", "ptr", "int"],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993",
+    "??3@YAXPAX@Z": "0x100989a1",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "cases": [
+    {
+      "name": "empty lists, no text, handler set",
+      "args": [1, 2, 0, "@list", 4]
+    },
+    {
+      "name": "empty lists, text set",
+      "args": [1, 2, "@textrep", "@list", 4]
+    },
+    {
+      "name": "one arg node, matching id",
+      "args": [11, 12, "@textrep", "@list", 13],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@argnode0"},
+        {"addr": "@list", "offset": "0x4", "u32": "@argnode0"},
+        {"addr": "@list", "offset": "0x14", "u32": 1},
+        {"addr": "@argnode0", "offset": "0x4", "u32": 0}
+      ]
+    },
+    {
+      "name": "one arg node, id miss",
+      "args": [21, 22, 0, "@list", 23],
+      "memory": [
+        {"addr": "@loginbig", "offset": "0xe8", "u32": 6},
+        {"addr": "@list", "offset": "0x0", "u32": "@argnode0"},
+        {"addr": "@list", "offset": "0x4", "u32": "@argnode0"},
+        {"addr": "@list", "offset": "0x14", "u32": 1},
+        {"addr": "@argnode0", "offset": "0x4", "u32": 0}
+      ]
+    },
+    {
+      "name": "two arg nodes, second matches",
+      "args": [31, 32, "@textrep", "@list", 33],
+      "memory": [
+        {"addr": "@loginbig", "offset": "0xe8", "u32": 7},
+        {"addr": "@list", "offset": "0x0", "u32": "@argnode0"},
+        {"addr": "@list", "offset": "0x4", "u32": "@argnode1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2}
+      ]
+    },
+    {
+      "name": "old list one node",
+      "args": [41, 42, 0, "@list", 43],
+      "memory": [
+        {"addr": "@loginbig", "offset": "0xd0", "u32": "@node0"},
+        {"addr": "@loginbig", "offset": "0xd4", "u32": "@node0"},
+        {"addr": "@loginbig", "offset": "0xe4", "u32": 1},
+        {"addr": "@node0", "offset": "0x4", "u32": 0}
+      ]
+    },
+    {
+      "name": "old list two nodes",
+      "args": [51, 52, "@textrep", "@list", 53],
+      "memory": [
+        {"addr": "@loginbig", "offset": "0xd0", "u32": "@node0"},
+        {"addr": "@loginbig", "offset": "0xd4", "u32": "@node1"},
+        {"addr": "@loginbig", "offset": "0xe4", "u32": 2}
+      ]
+    },
+    {
+      "name": "old node with null value",
+      "args": [61, 62, 0, "@list", 63],
+      "memory": [
+        {"addr": "@loginbig", "offset": "0xd0", "u32": "@node0"},
+        {"addr": "@loginbig", "offset": "0xd4", "u32": "@node0"},
+        {"addr": "@loginbig", "offset": "0xe4", "u32": 1},
+        {"addr": "@node0", "offset": "0x0", "u32": 0},
+        {"addr": "@node0", "offset": "0x4", "u32": 0}
+      ]
+    },
+    {
+      "name": "handler null",
+      "args": [71, 72, "@textrep", "@list", 73],
+      "callees": {
+        "0x10014b60": {"name": "LoginMgr_GetHandler", "conv": "thiscall", "args": [], "ret": 0}
+      }
+    },
+    {
+      "name": "everything",
+      "args": [81, 82, "@textrep", "@list", 83],
+      "memory": [
+        {"addr": "@loginbig", "offset": "0xd0", "u32": "@node0"},
+        {"addr": "@loginbig", "offset": "0xd4", "u32": "@node1"},
+        {"addr": "@loginbig", "offset": "0xe4", "u32": 2},
+        {"addr": "@loginbig", "offset": "0xe8", "u32": 7},
+        {"addr": "@list", "offset": "0x0", "u32": "@argnode0"},
+        {"addr": "@list", "offset": "0x4", "u32": "@argnode1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2}
+      ]
+    },
+    {
+      "name": "allocation fails on first append",
+      "args": [91, 92, 0, "@list", 93],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@argnode0"},
+        {"addr": "@list", "offset": "0x4", "u32": "@argnode0"},
+        {"addr": "@list", "offset": "0x14", "u32": 1},
+        {"addr": "@argnode0", "offset": "0x4", "u32": 0}
+      ],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 10010320,
+    "count": 120,
+    "args": [
+      {"range": [-8, 64]},
+      {"range": [-8, 64]},
+      {"choices": [0, "@textrep"]},
+      {"choices": ["@list"]},
+      {"range": [-8, 64]}
+    ],
+    "memory": [
+      {"addr": "@loginbig", "offset": "0xe8", "type": "u32", "choices": [5, 6, 7]},
+      {"addr": "@argrec0", "offset": "0x0", "type": "u32", "choices": [5, 6]},
+      {"addr": "@argrec1", "offset": "0x0", "type": "u32", "choices": [6, 7]},
+      {"addr": "@argrec0", "offset": "0x40", "type": "u32", "range": [0, 65535]},
+      {"addr": "@argrec1", "offset": "0x44", "type": "u32", "range": [0, 65535]}
+    ]
+  }
+}

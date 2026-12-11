@@ -1,0 +1,194 @@
+{
+  "function": "Obj608070_guess::Save_guess",
+  "original": "0x00608070",
+  "sources": [
+    "src/Suite/tu_g138_EQ_Main.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@obj608070",
+  "args": [
+    {
+      "name": "s_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "max_insns": 3000000,
+  "objects": {
+    "obj608070": {
+      "size": "0xB658",
+      "fill": "random"
+    },
+    "s": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {
+          "offset": "0x4",
+          "u32": "@buf"
+        }
+      ]
+    },
+    "buf": {
+      "size": "0x4000",
+      "fill": "zero"
+    }
+  },
+  "memory": [],
+  "coverage_ok": {
+    "0060809A-0060809B": "bounds check on the 22-dword table: int3, the loop index never reaches it",
+    "006080C9-006080CA": "bounds check on the 22-dword table: int3, the loop index never reaches it",
+    "0060813B-0060813C": "bounds check on the 480-dword table: int3, the loop index never reaches it",
+    "006081E6-006081E7": "bounds check on the 9-dword table: int3, the loop index never reaches it",
+    "0060824B-0060824C": "bounds check on the 2048-dword table: int3, the loop index never reaches it",
+    "006082BA-006082BB": "bounds check on the 100-dword table: int3, the loop index never reaches it",
+    "00608327-00608328": "bounds check on the 10-timer table: int3, the loop index never reaches it",
+    "0060839F-006083A0": "bounds check on the 20-dword table: int3, the loop index never reaches it",
+    "00608407-00608408": "bounds check on the 20-dword table: int3, the loop index never reaches it",
+    "0060846F-00608470": "bounds check on the 20-dword table: int3, the loop index never reaches it",
+    "006084D7-006084D8": "bounds check on the 30-dword table: int3, the loop index never reaches it",
+    "0060853A-0060853B": "bounds check on the 20-object table: int3, the loop index never reaches it",
+    "0060856E-0060856F": "bounds check on the 4-entry table: int3, the loop index never reaches it",
+    "0060862C-0060862D": "bounds check on the 5-pair table: int3, the loop index never reaches it"
+  },
+  "callees": {
+    "kernel32.dll!GetTickCount": {
+      "name": "GetTickCount",
+      "conv": "stdcall",
+      "args": [],
+      "ret": 1000000
+    },
+    "0x005fe7d0": {
+      "name": "FUN_005fe7d0",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ],
+      "ret": 0
+    },
+    "0x005f32d0": {
+      "name": "FUN_005f32d0",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ]
+    },
+    "0x005ec030": {
+      "name": "FUN_005ec030",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ]
+    },
+    "0x00607f80": {
+      "name": "FUN_00607f80",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ]
+    },
+    "0x005f2dc0": {
+      "name": "FUN_005f2dc0",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": [
+        "@s"
+      ]
+    },
+    {
+      "name": "negative len: no bytes stored, position still advances",
+      "args": [
+        "@s"
+      ],
+      "memory": [
+        {
+          "addr": "@s",
+          "offset": "0x0",
+          "u32": "0xffffffff"
+        }
+      ]
+    },
+    {
+      "name": "null buffer: Reserve called, nothing stored",
+      "args": [
+        "@s"
+      ],
+      "memory": [
+        {
+          "addr": "@s",
+          "offset": "0x4",
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "name": "timers all before now",
+      "args": [
+        "@s"
+      ],
+      "memory": [
+        {
+          "addr": "@obj608070",
+          "offset": "0x3c7c",
+          "size": 40,
+          "fill": "zero"
+        }
+      ]
+    },
+    {
+      "name": "timers all after now",
+      "args": [
+        "@s"
+      ],
+      "memory": [
+        {
+          "addr": "@obj608070",
+          "offset": "0x3c7c",
+          "size": 40,
+          "fill": "random"
+        }
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 6324336,
+    "count": 100,
+    "args": [
+      {
+        "choices": [
+          "@s"
+        ]
+      }
+    ],
+    "memory": [
+      {
+        "addr": "@s",
+        "offset": "0x0",
+        "type": "u32",
+        "choices": [
+          0,
+          3,
+          40,
+          "0xffffffff"
+        ]
+      },
+      {
+        "addr": "@obj608070",
+        "offset": "0x3c7c",
+        "type": "u32",
+        "count": 10,
+        "range": [
+          0,
+          2000000
+        ]
+      }
+    ]
+  }
+}

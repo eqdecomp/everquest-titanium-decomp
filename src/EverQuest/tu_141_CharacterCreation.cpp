@@ -630,8 +630,8 @@ struct LayoutTarget_guess {
     void FUN_005a0540_guess();
     // EXTERNAL: TITANIUM 0x005A0650 LayoutTarget_guess::FUN_005a0650_guess
     void FUN_005a0650_guess();
-    // EXTERNAL: TITANIUM 0x005A05F0 LayoutTarget_guess::FUN_005a05f0_guess
-    void FUN_005a05f0_guess();
+    // EXTERNAL: TITANIUM 0x005A05F0 LayoutTarget_guess::Right
+    void Right();
     // EXTERNAL: TITANIUM 0x005A06A0 LayoutTarget_guess::FUN_005a06a0_guess
     void FUN_005a06a0_guess();
     // EXTERNAL: TITANIUM 0x005A0850 LayoutTarget_guess::FUN_005a0850_guess
@@ -847,7 +847,7 @@ void CCharacterCreationView_guess::SetScreen_guess(int value)
             if (field_0254 != 0)
                 ((LayoutTarget_guess*)field_0254)->FUN_005a0650_guess();
             if (field_0258 != 0)
-                ((LayoutTarget_guess*)field_0258)->FUN_005a05f0_guess();
+                ((LayoutTarget_guess*)field_0258)->Right();
             if (field_025c != 0) {
                 ((LayoutTarget_guess*)field_025c)->FUN_005a0850_guess(x, y);
                 ((LayoutTarget_guess*)field_025c)->FUN_005a0590_guess();
@@ -858,7 +858,7 @@ void CCharacterCreationView_guess::SetScreen_guess(int value)
             if (field_0264 != 0)
                 ((LayoutTarget_guess*)field_0264)->FUN_005a0650_guess();
             if (field_0268 != 0)
-                ((LayoutTarget_guess*)field_0268)->FUN_005a05f0_guess();
+                ((LayoutTarget_guess*)field_0268)->Right();
             if (field_026c != 0) {
                 ((LayoutTarget_guess*)field_026c)->FUN_005a0850_guess(x, y);
                 ((LayoutTarget_guess*)field_026c)->FUN_005a0590_guess();

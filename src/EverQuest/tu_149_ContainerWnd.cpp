@@ -595,8 +595,8 @@ struct ContainerWnd_guess : CSidlScreenWndBase {
 struct ContainerItem_guess {
     char pad_guess[0x48];
     int count_guess;                        // 0x48
-    // EXTERNAL: TITANIUM 0x005EC760 ContainerItem_guess::IsStackable_guess
-    bool IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 ContainerItem_guess::IsStackable
+    bool IsStackable();
 };
 
 struct ContainerContents_guess {
@@ -697,7 +697,7 @@ void ContainerWnd_guess::Confirm_guess(int mode_guess) {
     int i;
     for (i = 0; i < 10; i++) {
         ContainerItem_guess* item_guess = field_15c->GetItem_guess(i);
-        if (item_guess != 0 && item_guess->IsStackable_guess() && item_guess->count_guess > 1) {
+        if (item_guess != 0 && item_guess->IsStackable() && item_guess->count_guess > 1) {
             pConfirmationDialogPool_guess->Activate(0, 0xb, pStringTable->getString(0x2138, 0), 1, 20000, 0, 0);
             return;
         }
@@ -861,7 +861,7 @@ void ContainerWnd_guess::HandleCombine() {
         for (int i = 0; i < 10; i++) {
             ContainerItem_guess* item_guess = field_15c->GetItem_guess(i);
             // A stack of more than one inside stops the combine with a 20 s notice (string 8504).
-            if (item_guess != 0 && item_guess->IsStackable_guess() && item_guess->count_guess > 1) {
+            if (item_guess != 0 && item_guess->IsStackable() && item_guess->count_guess > 1) {
                 pConfirmationDialogPool_guess->Activate(0, 0xb, pStringTable->getString(0x2138, 0), 1, 20000, 0, 0);
                 return;
             }

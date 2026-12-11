@@ -1,0 +1,79 @@
+{
+  "function": "ParseEntity_guess",
+  "original": "0x005de220",
+  "sources": [
+    "src/Suite/tu_g127_PackFsSharedPointerData.cpp"
+  ],
+  "conv": "cdecl",
+  "args": [
+    {"name": "text", "type": "cstr"},
+    {"name": "out", "type": "ptr"}
+  ],
+  "ret": "cstr",
+  "objects": {
+    "text": {"size": "0x20", "fill": "zero"},
+    "out": {"size": "0x10", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x0060f329": {"name": "_isalpha", "conv": "cdecl", "args": ["int"], "ret": 0},
+    "0x00611f39": {"name": "_tolower", "conv": "cdecl", "args": ["int"], "ret": 0},
+    "0x004c9c00": {"name": "EntityScratch_guess::Clear_guess", "conv": "thiscall", "args": [], "ret": 0}
+  },
+  "rewrite_aliases": {
+    "_isalpha": "0x0060f329",
+    "_tolower": "0x00611f39"
+  },
+  "_note": "The entity table at 0x0079977C (5 entries: &amp; &lt; &gt; &quot; &apos;) and the \"&#x\" literal come from the image. isalpha/tolower are scripted per case to the character they see.",
+  "cases": [
+    {"name": "hex1_digit", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&#x4;z"}]},
+    {"name": "hex1_alpha", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&#xC;z"}],
+     "callees": {"0x0060f329": {"name": "_isalpha", "conv": "cdecl", "args": ["int"], "ret": [1]},
+                 "0x00611f39": {"name": "_tolower", "conv": "cdecl", "args": ["int"], "ret": [99]}}},
+    {"name": "hex2_digit_digit", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&#x41;z"}]},
+    {"name": "hex2_alpha_alpha", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&#xAb;z"}],
+     "callees": {"0x0060f329": {"name": "_isalpha", "conv": "cdecl", "args": ["int"], "ret": [1, 2]},
+                 "0x00611f39": {"name": "_tolower", "conv": "cdecl", "args": ["int"], "ret": [97, 98]}}},
+    {"name": "hex2_digit_alpha", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&#x4e;"}],
+     "callees": {"0x0060f329": {"name": "_isalpha", "conv": "cdecl", "args": ["int"], "ret": [0, 1]},
+                 "0x00611f39": {"name": "_tolower", "conv": "cdecl", "args": ["int"], "ret": [101]}}},
+    {"name": "hex2_alpha_digit", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&#xf3;"}],
+     "callees": {"0x0060f329": {"name": "_isalpha", "conv": "cdecl", "args": ["int"], "ret": [4, 0]},
+                 "0x00611f39": {"name": "_tolower", "conv": "cdecl", "args": ["int"], "ret": [102]}}},
+    {"name": "hex2_high_digit", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&#x97;"}]},
+    {"name": "hex_no_digit", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&#x"}]},
+    {"name": "hex_one_char_end", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&#x4"}]},
+    {"name": "hex_semicolon_first", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&#x;;"}]},
+    {"name": "hex_no_semicolon", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&#x123;"}]},
+    {"name": "hex_nul_then_semicolon", "args": ["@text", "@out"],
+     "memory": [{"addr": "@text", "cstr": "&#x4"}, {"addr": "@text+5", "cstr": ";"}]},
+    {"name": "hex_semicolon_digit_semicolon", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&#x;1;"}]},
+    {"name": "hex_two_no_semi_end", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&#x12"}]},
+    {"name": "hex_prefix_mismatch", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&#X41;"}]},
+    {"name": "amp", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&amp;rest"}]},
+    {"name": "lt", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&lt;rest"}]},
+    {"name": "gt", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&gt;rest"}]},
+    {"name": "quot", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&quot;rest"}]},
+    {"name": "apos", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&apos;rest"}]},
+    {"name": "partial_entity", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "&am"}]},
+    {"name": "plain_char", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": "abc"}]},
+    {"name": "empty", "args": ["@text", "@out"], "memory": [{"addr": "@text", "cstr": ""}]}
+  ],
+  "fuzz": {
+    "seed": 6152736,
+    "count": 150,
+    "args": [
+      {"choices": ["@text"]},
+      {"choices": ["@out"]}
+    ],
+    "memory": [
+      {"addr": "@text", "offset": "0x0", "type": "u8", "choices": [38, 38, 38, 97, 0]},
+      {"addr": "@text", "offset": "0x1", "type": "u8", "choices": [35, 35, 97, 108, 103, 113, 0]},
+      {"addr": "@text", "offset": "0x2", "type": "u8", "choices": [120, 120, 109, 116, 117, 112, 0]},
+      {"addr": "@text", "offset": "0x3", "type": "u8", "choices": [48, 55, 57, 59, 112, 111, 0]},
+      {"addr": "@text", "offset": "0x4", "type": "u8", "choices": [49, 56, 59, 59, 116, 115, 0]},
+      {"addr": "@text", "offset": "0x5", "type": "u8", "choices": [59, 59, 51, 0]},
+      {"addr": "@text", "offset": "0x6", "type": "u8", "choices": [59, 120, 0]}
+    ]
+  }
+}

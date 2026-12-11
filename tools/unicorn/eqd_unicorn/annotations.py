@@ -87,9 +87,13 @@ def generated_name(spec: str) -> tuple[str, str | None]:
 
 
 def _generated(lines, i):
-    """The `// GENERATED:` text in the comment lines right below annotation line `i`, else None."""
+    """The `// GENERATED:` text in the comment lines right below annotation line `i`, else None. Annotation lines
+    of other images right below (a shared-tree source: one line per image) annotate the same function."""
     for ln in lines[i + 1:i + 40]:
-        if not _COMMENT.match(ln) or _ANN.match(ln):
+        m = _ANN.match(ln)
+        if m and m.group(1).upper() != _ANN.match(lines[i]).group(1).upper():
+            continue
+        if not _COMMENT.match(ln) or m:
             return None
         if g := _GEN.match(ln):
             return g.group(1)

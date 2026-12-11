@@ -1,0 +1,122 @@
+{
+  "function": "TextIoWords19_guess::Write_guess",
+  "original": "0x005f50d0",
+  "sources": [
+    "src/Suite/tu_g133_EQ_TextIO.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@words",
+  "args": [
+    {
+      "name": "out_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "words": {
+      "size": "0x4C",
+      "fill": "random"
+    },
+    "out": {
+      "size": "0x14",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 0},
+        {"offset": "0x4", "u32": "@buf"}
+      ]
+    },
+    "buf": {
+      "size": "0x200",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x005ec030": {
+      "name": "Grow_guess",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "pos 0, buffer present: all 76 bytes written",
+      "args": ["@out"]
+    },
+    {
+      "name": "pos 17",
+      "args": ["@out"],
+      "memory": [{"addr": "@out", "offset": "0x0", "u32": 17}]
+    },
+    {
+      "name": "pos -1: closed, only totals",
+      "args": ["@out"],
+      "memory": [{"addr": "@out", "offset": "0x0", "u32": "0xFFFFFFFF"}]
+    },
+    {
+      "name": "pos min int",
+      "args": ["@out"],
+      "memory": [{"addr": "@out", "offset": "0x0", "u32": "0x80000000"}]
+    },
+    {
+      "name": "null buffer: Grow called, nothing stored",
+      "args": ["@out"],
+      "memory": [{"addr": "@out", "offset": "0x4", "u32": 0}]
+    },
+    {
+      "name": "Grow closes the sink on call 5",
+      "args": ["@out"],
+      "callees": {
+        "0x005ec030": {
+          "name": "Grow_guess",
+          "conv": "thiscall",
+          "args": ["int"],
+          "writes": [{"addr": "@out", "offset": 0, "hex": "ffffffff", "call": 5}]
+        }
+      }
+    },
+    {
+      "name": "Grow drops the buffer on call 9",
+      "args": ["@out"],
+      "callees": {
+        "0x005ec030": {
+          "name": "Grow_guess",
+          "conv": "thiscall",
+          "args": ["int"],
+          "writes": [{"addr": "@out", "offset": 4, "hex": "00000000", "call": 9}]
+        }
+      }
+    },
+    {
+      "name": "Grow moves pos on call 2",
+      "args": ["@out"],
+      "callees": {
+        "0x005ec030": {
+          "name": "Grow_guess",
+          "conv": "thiscall",
+          "args": ["int"],
+          "writes": [{"addr": "@out", "offset": 0, "hex": "40000000", "call": 2}]
+        }
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 6246608,
+    "count": 120,
+    "args": [
+      {
+        "choices": [
+          "@out"
+        ]
+      }
+    ],
+    "memory": [
+      {"addr": "@out", "offset": "0x0", "type": "int", "choices": [-100, -2, -1, 0, 1, 2, 5, 63, 200]},
+      {"addr": "@out", "offset": "0x4", "type": "u32", "choices": [0, "@buf"]},
+      {"addr": "@out", "offset": "0x10", "type": "int", "choices": [0, -4, 2147483644, 12345]}
+    ]
+  }
+}

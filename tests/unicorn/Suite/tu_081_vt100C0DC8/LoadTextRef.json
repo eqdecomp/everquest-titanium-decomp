@@ -1,0 +1,250 @@
+{
+  "function": "Owner081_guess::LoadTextRef_guess",
+  "original": "0x100847f0",
+  "sources": [
+    "src/Suite/tu_081_vt100C0DC8.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@owner081",
+  "args": [
+    {
+      "name": "obj",
+      "type": "ptr"
+    }
+  ],
+  "ret": "bool",
+  "coverage_ok": {
+    "10084884-1008488E": "the temp that holds the first FrameTemplate string keeps Ptr 0 (the CXStr ctor stub cannot store through its stack ECX), so its release is skipped",
+    "100848C3-100848CD": "the TextReference key keeps Ptr 0 for the same reason: its release is skipped"
+  },
+  "objects": {
+    "owner081": {
+      "size": "0x120",
+      "fill": "random",
+      "init": [
+        {"offset": "0xE8", "u32": "@vtbl"}
+      ]
+    },
+    "obj": {
+      "size": "0x100",
+      "fill": "random"
+    },
+    "slot": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "slot2": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "draw2": {
+      "size": "0x50",
+      "fill": "random"
+    },
+    "draw": {
+      "size": "0x50",
+      "fill": "random"
+    },
+    "vtbl": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x10", "u32": "@fn"}
+      ]
+    },
+    "fn": {
+      "size": "0x10",
+      "fill": "zero"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x100841d0": {
+      "name": "AutoDrawRef_guess",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 1
+    },
+    "0x100433c0": {
+      "name": "CXStr_ctor_guess",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": 0
+    },
+    "0x1008e650": {
+      "name": "LoadAnim_guess",
+      "conv": "thiscall",
+      "args": ["ignore", "ignore", "ptr"],
+      "ret": 0
+    },
+    "0x100432c0": {
+      "name": "CXStr_release_guess",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "0x100494b0": {
+      "name": "ReadRef_guess",
+      "conv": "thiscall",
+      "args": ["ignore", "ptr"],
+      "ret": 0
+    },
+    "0x10048d10": {
+      "name": "Link_guess",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "0x10049270": {
+      "name": "First_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": [1]
+    },
+    "0x10048c30": {
+      "name": "Next_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": [0]
+    },
+    "0x10046df0": {
+      "name": "Find_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@slot"
+    },
+    "0x10046550": {
+      "name": "Alloc_guess",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": "@draw"
+    },
+    "0x100467b0": {
+      "name": "List28_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10043f70": {
+      "name": "NameCompare_guess",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": [0]
+    },
+    "@fn": {
+      "name": "Slot04_guess",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 1
+    }
+  },
+  "cases": [
+    {
+      "name": "empty list",
+      "args": ["@obj"],
+      "callees": {
+        "0x10049270": {"name": "First_guess", "conv": "thiscall", "args": [], "ret": [0]}
+      }
+    },
+    {
+      "name": "new item, no match",
+      "args": ["@obj"]
+    },
+    {
+      "name": "new item, name matches",
+      "args": ["@obj"],
+      "callees": {
+        "0x10043f70": {"name": "NameCompare_guess", "conv": "thiscall", "args": ["cstr"], "ret": [1]}
+      }
+    },
+    {
+      "name": "two items",
+      "args": ["@obj"],
+      "callees": {
+        "0x10048c30": {"name": "Next_guess", "conv": "thiscall", "args": [], "ret": [1, 0]}
+      }
+    },
+    {
+      "name": "existing item, flag set",
+      "args": ["@obj"],
+      "memory": [
+        {"addr": "@slot", "u32": "@draw"},
+        {"addr": "@draw", "offset": "0x0", "u32": 1}
+      ]
+    },
+    {
+      "name": "existing item, no match",
+      "args": ["@obj"],
+      "memory": [
+        {"addr": "@slot", "u32": "@draw"},
+        {"addr": "@draw", "offset": "0x0", "u32": 0}
+      ]
+    },
+    {
+      "name": "existing item, name matches",
+      "args": ["@obj"],
+      "memory": [
+        {"addr": "@slot", "u32": "@draw"},
+        {"addr": "@draw", "offset": "0x0", "u32": 0}
+      ],
+      "callees": {
+        "0x10043f70": {"name": "NameCompare_guess", "conv": "thiscall", "args": ["cstr"], "ret": [1]}
+      }
+    },
+    {
+      "name": "second slot empty",
+      "args": ["@obj"],
+      "memory": [
+        {"addr": "@slot", "u32": "@draw"},
+        {"addr": "@draw", "offset": "0x0", "u32": 0}
+      ],
+      "callees": {
+        "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot", "@slot2"]}
+      }
+    },
+    {
+      "name": "second slot holds another item",
+      "args": ["@obj"],
+      "memory": [
+        {"addr": "@slot", "u32": "@draw"},
+        {"addr": "@draw", "offset": "0x0", "u32": 0},
+        {"addr": "@slot2", "u32": "@draw2"},
+        {"addr": "@draw2", "offset": "0x0", "u32": 0}
+      ],
+      "callees": {
+        "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot", "@slot2"]}
+      }
+    },
+    {
+      "name": "second alloc fails",
+      "args": ["@obj"],
+      "memory": [
+        {"addr": "@slot", "u32": "@draw"},
+        {"addr": "@draw", "offset": "0x0", "u32": 0}
+      ],
+      "callees": {
+        "0x10046df0": {"name": "Find_guess", "conv": "thiscall", "args": [], "ret": ["@slot", "@slot2"]},
+        "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": [0]}
+      }
+    },
+    {
+      "name": "alloc fails",
+      "args": ["@obj"],
+      "callees": {
+        "0x10046550": {"name": "Alloc_guess", "conv": "cdecl", "args": ["u32"], "ret": [0]}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 542704,
+    "count": 100,
+    "args": [
+      {
+        "choices": ["@obj"]
+      }
+    ],
+    "memory": [
+      {"addr": "@slot", "type": "ptr", "choices": ["0x0", "@draw"]},
+      {"addr": "@draw", "offset": "0x0", "type": "int", "choices": [0, 1]}
+    ]
+  }
+}

@@ -220,8 +220,8 @@ struct FUN_0052c995_slots_guess {
 
 struct FUN_0052c995_vlist_guess : FUN_0052c995_slots_guess {
     virtual void Slot76_guess();
-    // EXTERNAL: TITANIUM 0x0059B800 FUN_0052c995_vlist_guess::Add_guess
-    void Add_guess(struct FUN_0052c995_item_guess* item);
+    // EXTERNAL: TITANIUM 0x0059B800 FUN_0052c995_vlist_guess::AddLine
+    void AddLine(struct FUN_0052c995_item_guess* item);
 };
 
 struct FUN_0052c995_src_guess : FUN_0052c995_slots_guess {
@@ -401,7 +401,7 @@ void CMailAddressBookWndView_guess::RefillAddressList_guess() {
                     if (hit != 0) {
                         sel = index;
                     }
-                    ((FUN_0052c995_vlist_guess*)list_164)->Add_guess(&item);
+                    ((FUN_0052c995_vlist_guess*)list_164)->AddLine(&item);
                     node = node->next_guess;
                     index++;
                 } while (node != manager->head_guess);

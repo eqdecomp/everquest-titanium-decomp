@@ -1,0 +1,86 @@
+{
+  "function": "SettingsTree_guess::Find_guess",
+  "original": "0x00577110",
+  "sources": [
+    "src/SoeLib/tu_g107_Util.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@tree",
+  "args": [
+    {
+      "name": "name_guess",
+      "type": "cstr"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "tree": {"size": "0x14", "fill": "random", "init": [{"offset": "0x10", "u32": "@n1"}]},
+    "n1": {"size": "0x14", "fill": "random", "init": [{"offset": 0, "u32": "@vtbl"}, {"offset": "0x08", "u32": "@n2"}]},
+    "n2": {"size": "0x14", "fill": "random", "init": [{"offset": 0, "u32": "@vtbl"}, {"offset": "0x08", "u32": 0}]},
+    "c1": {"size": "0x14", "fill": "random", "init": [{"offset": 0, "u32": "@vtbl"}, {"offset": "0x08", "u32": 0}]},
+    "vtbl": {"size": "0x40", "fill": "zero", "init": [{"offset": "0x04", "u32": "@fn_name"}, {"offset": "0x38", "u32": "@fn_open"}]},
+    "fn_name": {"size": "0x10", "fill": "zero"},
+    "fn_open": {"size": "0x10", "fill": "zero"},
+    "s_abc": {"size": "0x10", "fill": "zero"},
+    "s_xy": {"size": "0x10", "fill": "zero"},
+    "s_de": {"size": "0x10", "fill": "zero"},
+    "s_xyz": {"size": "0x10", "fill": "zero"},
+    "s_empty": {"size": "0x10", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "0x0099CA40", "hex": "11111111222222223333333344444444"},
+    {"addr": "0x0099CA50", "u32": "@c1"},
+    {"addr": "@s_abc", "cstr": "abc"},
+    {"addr": "@s_xy", "cstr": "xy"},
+    {"addr": "@s_de", "cstr": "de"},
+    {"addr": "@s_xyz", "cstr": "xyz"},
+    {"addr": "@s_empty", "cstr": ""}
+  ],
+  "callees": {
+    "0x00610380": {"name": "_strcspn", "conv": "cdecl", "args": ["cstr", "cstr"], "passthrough": true},
+    "0x0062202c": {"name": "__strnicmp", "conv": "cdecl", "args": ["cstr", "cstr", "u32"], "ret": [0]},
+    "@fn_name": {"name": "Name_guess", "conv": "thiscall", "args": [], "ret": ["@s_xy", "@s_abc", "@s_de"]},
+    "@fn_open": {"name": "Open_guess", "conv": "thiscall", "args": ["ignore"], "ret": [1],
+                 "writes": [{"arg": 0, "offset": 0, "hex": "40ca9900"}]}
+  },
+  "rewrite_aliases": {
+    "_strcspn": "0x00610380",
+    "__strnicmp": "0x0062202c"
+  },
+  "cases": [
+    {"name": "empty list", "args": ["abc"],
+     "memory": [{"addr": "@tree", "offset": "0x10", "u32": 0}], "expect": {"ret": 0}},
+    {"name": "length mismatch then match", "args": ["abc"],
+     "callees": {"@fn_name": {"name": "Name_guess", "conv": "thiscall", "args": [], "ret": ["@s_xy", "@s_abc"]}}},
+    {"name": "first node matches", "args": ["abc"],
+     "callees": {"@fn_name": {"name": "Name_guess", "conv": "thiscall", "args": [], "ret": ["@s_abc"]}}},
+    {"name": "same length, strnicmp differs, list ends", "args": ["abc"],
+     "callees": {"@fn_name": {"name": "Name_guess", "conv": "thiscall", "args": [], "ret": ["@s_xyz", "@s_xyz"]},
+                 "0x0062202c": {"name": "__strnicmp", "conv": "cdecl", "args": ["cstr", "cstr", "u32"], "ret": [1, -1]}},
+     "expect": {"ret": 0}},
+    {"name": "dotted, open fails", "args": ["abc.de"],
+     "callees": {"@fn_name": {"name": "Name_guess", "conv": "thiscall", "args": [], "ret": ["@s_abc"]},
+                 "@fn_open": {"name": "Open_guess", "conv": "thiscall", "args": ["ignore"], "ret": [0]}},
+     "expect": {"ret": 0}},
+    {"name": "dotted, found in child", "args": ["abc.de"],
+     "callees": {"@fn_name": {"name": "Name_guess", "conv": "thiscall", "args": [], "ret": ["@s_abc", "@s_de"]}}},
+    {"name": "dotted, second node then child", "args": ["abc.de"],
+     "callees": {"@fn_name": {"name": "Name_guess", "conv": "thiscall", "args": [], "ret": ["@s_xy", "@s_abc", "@s_de"]}}},
+    {"name": "dotted, child mismatch", "args": ["abc.dx"],
+     "callees": {"@fn_name": {"name": "Name_guess", "conv": "thiscall", "args": [], "ret": ["@s_abc", "@s_de"]},
+                 "0x0062202c": {"name": "__strnicmp", "conv": "cdecl", "args": ["cstr", "cstr", "u32"], "ret": [0, 5]}},
+     "expect": {"ret": 0}},
+    {"name": "trailing dot, empty segment", "args": ["abc."],
+     "callees": {"@fn_name": {"name": "Name_guess", "conv": "thiscall", "args": [], "ret": ["@s_abc", "@s_empty"]}}},
+    {"name": "three segments, child list reused", "args": ["abc.de.xy"],
+     "callees": {"@fn_name": {"name": "Name_guess", "conv": "thiscall", "args": [], "ret": ["@s_abc", "@s_de", "@s_xy"]}}}
+  ],
+  "fuzz": {
+    "seed": 5730576,
+    "count": 100,
+    "args": [
+      {"choices": ["abc", "xy", "de", "abc.de", "xy.de", "abc.de.xy", "abc.", ".abc", "", "xyz", "ab.c", "abc.xyz"]}
+    ],
+    "memory": []
+  }
+}

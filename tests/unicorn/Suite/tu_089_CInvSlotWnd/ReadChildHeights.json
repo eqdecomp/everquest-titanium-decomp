@@ -1,0 +1,103 @@
+{
+  "function": "SuiteLayoutList89_guess::ReadChildHeights_guess",
+  "original": "0x1008ad40",
+  "sources": [
+    "src/Suite/tu_089_CInvSlotWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@suitelayoutlist89",
+  "args": [
+    {"name": "section_guess", "type": "cstr"},
+    {"name": "prefix_guess", "type": "cstr"}
+  ],
+  "ret": "void",
+  "_survivors": "L265: i = 0 deleted; the emulator starts registers and the stack zeroed, so an unset i reads 0 and no input can tell the two apart (the original's XOR ESI,ESI is what a real run relies on)",
+  "objects": {
+    "suitelayoutlist89": {"size": "0x180", "fill": "zero",
+                          "init": [{"offset": "0x28", "u32": "@holder"}]},
+    "holder": {"size": "0x10", "fill": "zero"},
+    "arr0": {"size": "0x100", "fill": "zero"},
+    "arr1": {"size": "0x100", "fill": "zero"},
+    "arr2": {"size": "0x100", "fill": "zero"},
+    "arr3": {"size": "0x100", "fill": "zero"},
+    "arr4": {"size": "0x100", "fill": "zero"},
+    "arr5": {"size": "0x100", "fill": "zero"},
+    "arr6": {"size": "0x100", "fill": "zero"},
+    "arr7": {"size": "0x100", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "0x100B8C6C", "cstr": ""},
+    {"addr": "0x100B8570", "cstr": "%d"}
+  ],
+  "callees": {
+    "0x100467b0": {"name": "ChunkIntArray_ctor", "conv": "thiscall", "args": [], "passthrough": true},
+    "0x10089790": {"name": "ChunkIntArray_Grow", "conv": "thiscall", "args": ["int"], "passthrough": true},
+    "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"],
+                   "ret": ["@arr0", "@arr1", "@arr2", "@arr3", "@arr4", "@arr5", "@arr6", "@arr7"]},
+    "0x1009afe7": {"name": "malloc", "conv": "cdecl", "args": ["u32"],
+                   "ret": ["@arr0", "@arr1", "@arr2", "@arr3", "@arr4", "@arr5", "@arr6", "@arr7"]},
+    "kernel32.dll!HeapAlloc": {"conv": "stdcall", "args": ["u32", "u32", "u32"],
+                               "ret": ["@arr0", "@arr1", "@arr2", "@arr3", "@arr4", "@arr5", "@arr6", "@arr7"]},
+    "kernel32.dll!HeapFree": {"conv": "stdcall", "args": ["u32", "u32", "u32"], "ret": 1},
+    "0x100895c0": {"name": "holder_Get", "conv": "thiscall", "args": [], "ret": 1},
+    "0x100529e0": {"name": "ReadIniVersion", "conv": "cdecl", "args": ["cstr"], "ret": 0},
+    "0x10017e90": {"name": "ReadIniValue", "conv": "cdecl",
+                   "args": ["cstr", "cstr", "cstr", "ignore", "int", "int"],
+                   "writes": [
+                     {"arg": 3, "offset": 0, "hex": "313200", "call": 0},
+                     {"arg": 3, "offset": 0, "hex": "2d3100", "call": 1},
+                     {"arg": 3, "offset": 0, "hex": "3700", "call": 2}
+                   ]},
+    "0x100996e9": {"name": "sprintf", "conv": "cdecl", "args": ["ptr", "cstr"], "varargs": "printf", "ret": 0},
+    "0x1009a7b7": {"name": "sscanf", "conv": "cdecl", "args": ["ptr", "cstr", "ignore"], "ret": 1,
+                   "writes": [
+                     {"arg": 2, "offset": 0, "hex": "0c000000", "call": 0},
+                     {"arg": 2, "offset": 0, "hex": "ffffffff", "call": 1},
+                     {"arg": 2, "offset": 0, "hex": "07000000", "call": 2}
+                   ]},
+    "0x1008a080": {"name": "Layout", "conv": "thiscall", "args": ["mem:28"], "ret": 0},
+    "0x100989a1": {"name": "free", "conv": "cdecl", "args": ["u32"], "ret": 0}
+  },
+  "rewrite_aliases": {
+    "_sprintf": "0x100996e9",
+    "_sscanf": "0x1009a7b7",
+    "??3@YAXPAX@Z": "0x100989a1"
+  },
+  "cases": [
+    {"name": "typical: three children, holder owns",
+     "args": ["[Sec]", "abc"],
+     "memory": [{"addr": "@suitelayoutlist89", "offset": "0x160", "u32": 3}]},
+    {"name": "no holder: this is the owner",
+     "args": ["[Sec]", "abc"],
+     "memory": [{"addr": "@suitelayoutlist89", "offset": "0x28", "u32": 0},
+                {"addr": "@suitelayoutlist89", "offset": "0x160", "u32": 2}]},
+    {"name": "holder returns no owner",
+     "args": ["[Sec]", "abc"],
+     "memory": [{"addr": "@suitelayoutlist89", "offset": "0x160", "u32": 2}],
+     "callees": {"0x100895c0": {"name": "holder_Get", "conv": "thiscall", "args": [], "ret": 0}}},
+    {"name": "one child",
+     "args": ["[Sec]", "abc"],
+     "memory": [{"addr": "@suitelayoutlist89", "offset": "0x160", "u32": 1}]},
+    {"name": "empty list (count 0)",
+     "args": ["[Sec]", "abc"],
+     "memory": [{"addr": "@suitelayoutlist89", "offset": "0x160", "u32": 0}]},
+    {"name": "negative count",
+     "args": ["[Sec]", "abc"],
+     "memory": [{"addr": "@suitelayoutlist89", "offset": "0x160", "u32": -1}]},
+    {"name": "empty section and prefix",
+     "args": ["", ""],
+     "memory": [{"addr": "@suitelayoutlist89", "offset": "0x160", "u32": 2}]}
+  ],
+  "fuzz": {
+    "seed": 89940,
+    "count": 80,
+    "args": [
+      {"choices": ["[Sec]", ""]},
+      {"choices": ["abc", ""]}
+    ],
+    "memory": [
+      {"addr": "@suitelayoutlist89", "offset": "0x160", "type": "int", "range": [-1, 3]},
+      {"addr": "@suitelayoutlist89", "offset": "0x28", "type": "ptr", "choices": ["@holder", 0]}
+    ]
+  }
+}

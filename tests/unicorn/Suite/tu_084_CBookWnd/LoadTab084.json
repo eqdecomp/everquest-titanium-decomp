@@ -1,0 +1,174 @@
+{
+  "function": "BookWnd084_guess::LoadTab084_guess",
+  "original": "0x10087280",
+  "sources": [
+    "src/Suite/tu_084_CBookWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@wnd",
+  "args": [
+    {
+      "name": "arg",
+      "type": "ptr"
+    }
+  ],
+  "ret": "bool",
+  "objects": {
+    "wnd": {
+      "size": "0x180",
+      "fill": "random",
+      "init": [
+        {"offset": "0xec", "u32": "@vtA"},
+        {"offset": "0x11c", "u32": "@vtB"}
+      ]
+    },
+    "vtA": {"size": "0x20", "fill": "zero", "init": [{"offset": "0x10", "u32": "@fnA"}]},
+    "vtB": {"size": "0x20", "fill": "zero", "init": [{"offset": "0x10", "u32": "@fnB"}]},
+    "fnA": {"size": "0x10", "fill": "zero"},
+    "fnB": {"size": "0x10", "fill": "zero"},
+    "arg": {"size": "0x40", "fill": "random"},
+    "slotA": {"size": "0x4", "fill": "zero", "init": [{"offset": 0, "u32": "@drawA"}]},
+    "slotB": {"size": "0x4", "fill": "zero"},
+    "drawA": {"size": "0x50", "fill": "random", "init": [{"offset": 0, "u32": 0}]},
+    "mem": {"size": "0x50", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10084bb0": {"name": "LoadBase", "conv": "thiscall", "args": ["ptr"], "ret": 0},
+    "0x100433c0": {"name": "CXStr_ctor", "conv": "thiscall", "args": ["cstr"], "ret": "this"},
+    "0x100494b0": {"name": "ReadInt", "conv": "thiscall", "args": ["ptr", "ptr"], "ret": 0},
+    "0x100432c0": {"name": "CXStr_FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x10048d10": {"name": "Link", "conv": "thiscall", "args": ["ptr"], "ret": 0},
+    "0x10049270": {"name": "First", "conv": "thiscall", "args": [], "ret": 1},
+    "0x10046df0": {"name": "Current", "conv": "thiscall", "args": [], "ret": "@slotA"},
+    "0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": "@mem"},
+    "0x100467b0": {"name": "List_ctor", "conv": "thiscall", "args": [], "ret": "this"},
+    "0x10043f70": {"name": "Match", "conv": "thiscall", "args": ["cstr"], "ret": [0, 1]},
+    "0x10048c30": {"name": "Next", "conv": "thiscall", "args": [], "ret": [1, 0]},
+    "@fnA": {"name": "SubA_Slot04", "conv": "thiscall", "args": ["ptr"], "ret": 1},
+    "@fnB": {"name": "SubB_Slot04", "conv": "thiscall", "args": ["ptr"], "ret": 1},
+    "0x1008e650": {"name": "ReadTemplate", "conv": "thiscall", "args": ["ptr", "ptr", "ptr"], "ret": 0},
+    "0x1008e710": {"name": "ReadPieces", "conv": "thiscall", "args": ["ptr", "ptr", "ptr"], "ret": 0}
+  },
+  "cases": [
+    {
+      "name": "both lists empty",
+      "args": ["@arg"],
+      "callees": {"0x10049270": {"name": "First", "conv": "thiscall", "args": [], "ret": 0}},
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "first entry matches in both loops",
+      "args": ["@arg"],
+      "callees": {"0x10043f70": {"name": "Match", "conv": "thiscall", "args": ["cstr"], "ret": 1}},
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "no match, lists end",
+      "args": ["@arg"],
+      "callees": {
+        "0x10043f70": {"name": "Match", "conv": "thiscall", "args": ["cstr"], "ret": 0},
+        "0x10048c30": {"name": "Next", "conv": "thiscall", "args": [], "ret": [1, 0, 1, 1, 0]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "entry flagged nonzero is skipped",
+      "args": ["@arg"],
+      "memory": [{"addr": "@drawA", "u32": 7}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "match in first loop only",
+      "args": ["@arg"],
+      "callees": {
+        "0x10043f70": {"name": "Match", "conv": "thiscall", "args": ["cstr"], "ret": [1, 0]},
+        "0x10048c30": {"name": "Next", "conv": "thiscall", "args": [], "ret": 0}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "empty slots are created",
+      "args": ["@arg"],
+      "memory": [{"addr": "@slotA", "u32": 0}],
+      "callees": {
+        "0x10046df0": {"name": "Current", "conv": "thiscall", "args": [], "ret": ["@slotA", "@slotA", "@slotB", "@slotB"]},
+        "0x10043f70": {"name": "Match", "conv": "thiscall", "args": ["cstr"], "ret": 1}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "second lookup creates",
+      "args": ["@arg"],
+      "callees": {
+        "0x10046df0": {"name": "Current", "conv": "thiscall", "args": [], "ret": ["@slotA", "@slotB", "@slotA", "@slotB"]},
+        "0x10043f70": {"name": "Match", "conv": "thiscall", "args": ["cstr"], "ret": 1}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "second loop: both lookups create",
+      "args": ["@arg"],
+      "memory": [{"addr": "@mem", "u32": 0}],
+      "callees": {
+        "0x10049270": {"name": "First", "conv": "thiscall", "args": [], "ret": [0, 1]},
+        "0x10046df0": {"name": "Current", "conv": "thiscall", "args": [], "ret": ["@slotB", "@slotB"]},
+        "0x10043f70": {"name": "Match", "conv": "thiscall", "args": ["cstr"], "ret": 1}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "second loop: second lookup creates",
+      "args": ["@arg"],
+      "callees": {
+        "0x10049270": {"name": "First", "conv": "thiscall", "args": [], "ret": [0, 1]},
+        "0x10046df0": {"name": "Current", "conv": "thiscall", "args": [], "ret": ["@slotA", "@slotB"]},
+        "0x10043f70": {"name": "Match", "conv": "thiscall", "args": ["cstr"], "ret": 1}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "alloc fails in first lookup (faults on the null store)",
+      "args": ["@arg"],
+      "memory": [{"addr": "@slotA", "u32": 0}],
+      "callees": {"0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": 0}}
+    },
+    {
+      "name": "alloc fails in second lookup",
+      "args": ["@arg"],
+      "callees": {
+        "0x10046df0": {"name": "Current", "conv": "thiscall", "args": [], "ret": ["@slotA", "@slotB"]},
+        "0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": 0}
+      }
+    },
+    {
+      "name": "alloc fails in second loop, first lookup",
+      "args": ["@arg"],
+      "callees": {
+        "0x10049270": {"name": "First", "conv": "thiscall", "args": [], "ret": [0, 1]},
+        "0x10046df0": {"name": "Current", "conv": "thiscall", "args": [], "ret": "@slotB"},
+        "0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": 0}
+      }
+    },
+    {
+      "name": "alloc fails in second loop, second lookup",
+      "args": ["@arg"],
+      "callees": {
+        "0x10049270": {"name": "First", "conv": "thiscall", "args": [], "ret": [0, 1]},
+        "0x10046df0": {"name": "Current", "conv": "thiscall", "args": [], "ret": ["@slotA", "@slotB"]},
+        "0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": 0}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 553600,
+    "count": 100,
+    "args": [
+      {"choices": ["@arg"]}
+    ],
+    "memory": [
+      {"addr": "@drawA", "type": "u32", "choices": [0, 1, 2]},
+      {"addr": "@slotA", "type": "ptr", "choices": ["@drawA", 0], "p": 0.5}
+    ]
+  }
+}

@@ -705,8 +705,8 @@ struct ItemState_guess {
     int Timer_guess();
     // EXTERNAL: TITANIUM 0x005ECCC0 ItemState_guess::GetItemClass_guess
     int GetItemClass_guess();
-    // EXTERNAL: TITANIUM 0x005EC760 ItemState_guess::IsStackable_guess
-    char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 ItemState_guess::IsStackable
+    char IsStackable();
 };
 
 // EXTERNAL: TITANIUM 0x0044D0D0 IsValidSpellIndex_guess
@@ -824,7 +824,7 @@ void Gate_guess::Post_guess(int first_guess, int kind_guess, int third_guess,
                     info_guess = ((CharBase_guess*)g_pcView_guess2)->profile_guess
                         .GetCharInfo2();
                     state_guess = (ItemState_guess*)info_guess->sub_10_guess.field_78_guess;
-                    if (state_guess->IsStackable_guess() != 0) {
+                    if (state_guess->IsStackable() != 0) {
                         info_guess = ((CharBase_guess*)g_pcView_guess2)->profile_guess
                             .GetCharInfo2();
                         fifth_guess = ((ItemState_guess*)info_guess->sub_10_guess.field_78_guess)

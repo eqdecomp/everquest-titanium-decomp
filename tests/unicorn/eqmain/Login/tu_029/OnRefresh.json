@@ -1,0 +1,188 @@
+{
+  "function": "Login029Callback_guess::OnRefresh_guess",
+  "original": "0x10034fd0",
+  "sources": [
+    "src/eqmain/Login/tu_029.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@screen+0x15c",
+  "args": [
+    {
+      "name": "refresh_guess",
+      "type": "char"
+    },
+    {
+      "name": "arg_guess",
+      "type": "int"
+    },
+    {
+      "name": "s_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "a4_guess",
+      "type": "int"
+    },
+    {
+      "name": "a5_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "screen": {
+      "size": "0x1a8",
+      "fill": "random"
+    },
+    "rep": {
+      "size": "0x18",
+      "fill": "random"
+    },
+    "showmgr": {
+      "size": "0x100",
+      "fill": "random"
+    }
+  },
+  "memory": [
+    {
+      "addr": "0x100f1090",
+      "u32": "@showmgr"
+    }
+  ],
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "callees": {
+    "0x10034320": {
+      "name": "RefreshServers_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x100433c0": {
+      "name": "CXStr_ctor_cstr",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": "this"
+    },
+    "0x10014600": {
+      "name": "ShowMgr_Request",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "int",
+        "int",
+        "ignore",
+        "ignore",
+        "int"
+      ]
+    },
+    "0x100432c0": {
+      "name": "CXStr_FreeRep",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "refresh_nostr",
+      "args": [
+        1,
+        7,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "refresh_str",
+      "args": [
+        1,
+        7,
+        "@rep",
+        0,
+        0
+      ]
+    },
+    {
+      "name": "plain_nostr",
+      "args": [
+        0,
+        7,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "plain_str",
+      "args": [
+        0,
+        7,
+        "@rep",
+        0,
+        0
+      ]
+    },
+    {
+      "name": "char_high_bit_refresh",
+      "args": [
+        128,
+        -1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "null_derived_refresh",
+      "this": "0x15c",
+      "args": [
+        1,
+        7,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "null_derived_plain",
+      "this": "0x15c",
+      "args": [
+        0,
+        7,
+        "@rep",
+        0,
+        0
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 217040,
+    "count": 150,
+    "args": [
+      {
+        "choices": [
+          0,
+          1,
+          128,
+          255
+        ]
+      },
+      {},
+      {
+        "choices": [
+          "@rep",
+          0
+        ]
+      },
+      {},
+      {}
+    ],
+    "memory": []
+  }
+}

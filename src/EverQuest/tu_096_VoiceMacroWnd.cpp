@@ -149,8 +149,8 @@ struct Controller_guess {
 
     // EXTERNAL: TITANIUM 0x00597C60 Controller_guess::SetColors_guess
     void SetColors_guess(int a, unsigned int b, unsigned int c);
-    // EXTERNAL: TITANIUM 0x005982E0 Controller_guess::SetColumnJustification_guess
-    void SetColumnJustification_guess(int column, int justify);
+    // EXTERNAL: TITANIUM 0x005982E0 Controller_guess::SetColumnJustification
+    void SetColumnJustification(int column, int justify);
     // EXTERNAL: TITANIUM 0x0059B9D0 Controller_guess::Lookup_guess
     unsigned int Lookup_guess(CXStr_guess* text, int index, int id, int flags);
     // EXTERNAL: TITANIUM 0x0059B360 Controller_guess::SetItem_guess
@@ -299,8 +299,8 @@ CVoiceMacroWnd_guess::CVoiceMacroWnd_guess(CXWnd_guess* parent)
         closeButton_170 = GetChildItem_guess("CloseButton");
         if (macroList_guess != 0) {
             macroList_guess->SetColors_guess(-1, 0xffffff00, 0xff808080);
-            macroList_guess->SetColumnJustification_guess(0, 1);
-            macroList_guess->SetColumnJustification_guess(1, 0);
+            macroList_guess->SetColumnJustification(0, 1);
+            macroList_guess->SetColumnJustification(1, 0);
             macroList_guess->value_16c = 0xff8aa3ff;
             macroList_guess->value_15c = 1;
             macroList_guess->flags_066 |= 4;

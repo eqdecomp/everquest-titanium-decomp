@@ -1,0 +1,124 @@
+{
+  "function": "??0Vtbl_100C2008Ctor_guess@@QAE@PBUCfg060_guess@@@Z",
+  "original": "0x10076680",
+  "rewrite":"??0Vtbl_100C2008Ctor_guess@@QAE@PBUCfg060_guess@@@Z",
+  "sources": [
+    "src/Suite/tu_061_vt100C2008.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@self",
+  "args": [
+    {
+      "name": "cfg_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "self": {
+      "size": "0x74",
+      "fill": "random",
+      "init": [
+        {"offset": "0x4", "u32": 2},
+        {"offset": "0xc", "u32": 3},
+        {"offset": "0x10", "u32": 2},
+        {"offset": "0x14", "u32": "@blocks"},
+        {"offset": "0x1c", "u8": 1}
+      ]
+    },
+    "blocks": {
+      "size": "0x8",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@row0"},
+        {"offset": "0x4", "u32": "@row1"}
+      ]
+    },
+    "row0": {"size": "0x10", "fill": "random"},
+    "row1": {"size": "0x10", "fill": "random"},
+    "cfg": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        {"offset": "0xe8", "u32": "0x11223344"},
+        {"offset": "0xec", "u8": "0x55"},
+        {"offset": "0xed", "u8": "0x66"},
+        {"offset": "0xee", "u8": "0x77"}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10075ad0": {
+      "name": "FUN_10075ad0",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ]
+    },
+    "0x10089790": {
+      "name": "FUN_10089790",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": ["@cfg"]
+    },
+    {
+      "name": "count zero",
+      "args": ["@cfg"],
+      "memory": [{"addr": "@self", "offset": "0x4", "u32": 0}]
+    },
+    {
+      "name": "count five, second row",
+      "args": ["@cfg"],
+      "memory": [{"addr": "@self", "offset": "0x4", "u32": 5}]
+    },
+    {
+      "name": "count seven, last slot",
+      "args": ["@cfg"],
+      "memory": [{"addr": "@self", "offset": "0x4", "u32": 7}]
+    },
+    {
+      "name": "flag clear",
+      "args": ["@cfg"],
+      "memory": [{"addr": "@self", "offset": "0x1c", "u8": 0}]
+    },
+    {
+      "name": "count negative",
+      "args": ["@cfg"],
+      "memory": [{"addr": "@self", "offset": "0x4", "u32": "0xFFFFFFFF"}]
+    },
+    {
+      "name": "cfg null",
+      "args": [0]
+    },
+    {
+      "name": "cfg null, count negative",
+      "args": [0],
+      "memory": [{"addr": "@self", "offset": "0x4", "u32": "0xFFFFFFFF"}]
+    }
+  ],
+  "fuzz": {
+    "seed": 484992,
+    "count": 120,
+    "args": [
+      {
+        "choices": [0, "@cfg"]
+      }
+    ],
+    "memory": [
+      {"addr": "@self", "offset": "0x4", "type": "int", "range": [-2, 7]},
+      {"addr": "@self", "offset": "0x1c", "type": "u8", "choices": [0, 1, 2]},
+      {"addr": "@cfg", "offset": "0xe8", "type": "int", "range": [-5, 5]},
+      {"addr": "@cfg", "offset": "0xec", "type": "u8", "range": [0, 255]},
+      {"addr": "@cfg", "offset": "0xed", "type": "u8", "range": [0, 255]},
+      {"addr": "@cfg", "offset": "0xee", "type": "u8", "range": [0, 255]}
+    ]
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "function": "LoginMapHolder_guess::Advance_guess",
+  "original": "0x100168b0",
+  "sources": [
+    "src/eqmain/Login/tu_009.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loginmapholder",
+  "args": [],
+  "ret": "void",
+  "objects": {
+    "loginmapholder": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x14", "u32": "@p14"},
+        {"offset": "0x18", "u32": "@p18"},
+        {"offset": "0x1c", "u32": "@p1c"},
+        {"offset": "0x50", "u8": 0}
+      ]
+    },
+    "p14": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@vtbl_dispatch"}]
+    },
+    "p18": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@vtbl_dispatch"}]
+    },
+    "vtbl_dispatch": {
+      "size": "0x90",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x78", "u32": "@fn_78"},
+        {"offset": "0x7c", "u32": "@fn_7c"},
+        {"offset": "0x80", "u32": "@fn_80"},
+        {"offset": "0x84", "u32": "@fn_84"}
+      ]
+    },
+    "fn_78": {"size": "0x4", "fill": "zero"},
+    "fn_7c": {"size": "0x4", "fill": "zero"},
+    "fn_80": {"size": "0x4", "fill": "zero"},
+    "fn_84": {"size": "0x4", "fill": "zero"},
+    "p1c": {
+      "size": "0x48",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl_screen"},
+        {"offset": "0x2c", "u8": 0},
+        {"offset": "0x34", "u32": 0},
+        {"offset": "0x38", "u32": 0},
+        {"offset": "0x3c", "u32": "@rep3c"},
+        {"offset": "0x40", "u32": "@rep40"}
+      ]
+    },
+    "vtbl_screen": {
+      "size": "0x88",
+      "fill": "zero",
+      "init": [{"offset": "0x84", "u32": "@fn_84"}]
+    },
+    "rep3c": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x8", "u32": 4}
+      ]
+    },
+    "rep40": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x8", "u32": 4}
+      ]
+    },
+    "langmgr": {
+      "size": "0x4",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@vtbl_lang"}]
+    },
+    "vtbl_lang": {
+      "size": "0x98",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x8c", "u32": "@fn_lang8c"},
+        {"offset": "0x94", "u32": "@fn_lang94"}
+      ]
+    },
+    "fn_lang8c": {"size": "0x4", "fill": "zero"},
+    "fn_lang94": {"size": "0x4", "fill": "zero"},
+    "ctrl": {"size": "0x4", "fill": "zero"}
+  },
+  "rewrite_aliases": {
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "memory": [
+    {"addr": "0x100f1078", "u32": 256},
+    {"addr": "0x100f107c", "u32": 0},
+    {"addr": "0x102e31d4", "u32": "@langmgr"},
+    {"addr": "0x102e286c", "u32": "@ctrl"}
+  ],
+  "callees": {
+    "@fn_78": {"name": "Dispatch30_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "@fn_7c": {"name": "Dispatch31_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "@fn_80": {"name": "Dispatch32_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "@fn_84": {"name": "Dispatch33_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "@fn_lang8c": {"name": "Lang35_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "@fn_lang94": {"name": "Lang37_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10015f90": {"name": "Load_guess", "conv": "thiscall", "args": ["u32", "u32", "u32"], "ret": 0},
+    "0x10001010": {"name": "CXStr_copy", "conv": "thiscall", "args": ["ignore"], "ret": 0},
+    "0x100432c0": {"name": "CXStr_FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x100568e0": {"name": "CtrlResetA_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10055770": {"name": "CtrlResetB_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10055aa0": {"name": "CtrlResetC_guess", "conv": "thiscall", "args": [], "ret": 0}
+  },
+  "cases": [
+    {
+      "name": "no_current_no_pending",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x18", "u32": 0},
+        {"addr": "@loginmapholder", "offset": "0x1c", "u32": 0}
+      ]
+    },
+    {
+      "name": "no_current_pending_without_current14",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x14", "u32": 0},
+        {"addr": "@loginmapholder", "offset": "0x1c", "u32": 0}
+      ]
+    },
+    {
+      "name": "no_current_pending_with_current14",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x1c", "u32": 0}
+      ]
+    },
+    {
+      "name": "closed_screen_full_strings",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x18", "u32": 0},
+        {"addr": "@p1c", "offset": "0x2c", "u8": 1}
+      ]
+    },
+    {
+      "name": "expired_screen_full_strings",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x18", "u32": 0},
+        {"addr": "@p1c", "offset": "0x34", "u32": 0},
+        {"addr": "@p1c", "offset": "0x38", "u32": 0}
+      ]
+    },
+    {
+      "name": "not_expired_screen",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x18", "u32": 0},
+        {"addr": "@p1c", "offset": "0x34", "u32": 512},
+        {"addr": "@p1c", "offset": "0x38", "u32": 0}
+      ]
+    },
+    {
+      "name": "stamp_minus_one",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x18", "u32": 0},
+        {"addr": "@p1c", "offset": "0x34", "u32": "0xffffffff"},
+        {"addr": "@p1c", "offset": "0x38", "u32": "0xffffffff"}
+      ]
+    },
+    {
+      "name": "stamp_equal_now",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x18", "u32": 0},
+        {"addr": "@p1c", "offset": "0x34", "u32": 256},
+        {"addr": "@p1c", "offset": "0x38", "u32": 0}
+      ]
+    },
+    {
+      "name": "stamp_high_less",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x18", "u32": 0},
+        {"addr": "@p1c", "offset": "0x34", "u32": "0xffffffff"},
+        {"addr": "@p1c", "offset": "0x38", "u32": 0},
+        {"addr": "0x100f1078", "u32": 0},
+        {"addr": "0x100f107c", "u32": 1}
+      ]
+    },
+    {
+      "name": "stamp_high_greater",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x18", "u32": 0},
+        {"addr": "@p1c", "offset": "0x34", "u32": 0},
+        {"addr": "@p1c", "offset": "0x38", "u32": 2},
+        {"addr": "0x100f1078", "u32": 256},
+        {"addr": "0x100f107c", "u32": 1}
+      ]
+    },
+    {
+      "name": "stamp_high_equal_low_less",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x18", "u32": 0},
+        {"addr": "@p1c", "offset": "0x34", "u32": 255},
+        {"addr": "@p1c", "offset": "0x38", "u32": 1},
+        {"addr": "0x100f1078", "u32": 256},
+        {"addr": "0x100f107c", "u32": 1}
+      ]
+    },
+    {
+      "name": "stamp_high_equal_low_equal",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x18", "u32": 0},
+        {"addr": "@p1c", "offset": "0x34", "u32": 256},
+        {"addr": "@p1c", "offset": "0x38", "u32": 1},
+        {"addr": "0x100f1078", "u32": 256},
+        {"addr": "0x100f107c", "u32": 1}
+      ]
+    },
+    {
+      "name": "closed_first_string_empty",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x18", "u32": 0},
+        {"addr": "@p1c", "offset": "0x2c", "u8": 1},
+        {"addr": "@rep3c", "offset": "0x8", "u32": 0}
+      ]
+    },
+    {
+      "name": "closed_first_string_null",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x18", "u32": 0},
+        {"addr": "@p1c", "offset": "0x2c", "u8": 1},
+        {"addr": "@p1c", "offset": "0x3c", "u32": 0}
+      ]
+    },
+    {
+      "name": "closed_second_string_empty",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x18", "u32": 0},
+        {"addr": "@p1c", "offset": "0x2c", "u8": 1},
+        {"addr": "@rep40", "offset": "0x8", "u32": 0}
+      ]
+    },
+    {
+      "name": "closed_second_string_null",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x18", "u32": 0},
+        {"addr": "@p1c", "offset": "0x2c", "u8": 1},
+        {"addr": "@p1c", "offset": "0x40", "u32": 0}
+      ]
+    },
+    {
+      "name": "closed_with_pending_screen",
+      "args": [],
+      "memory": [
+        {"addr": "@p1c", "offset": "0x2c", "u8": 1}
+      ]
+    },
+    {
+      "name": "closed_with_pending_no_current14",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x14", "u32": 0},
+        {"addr": "@p1c", "offset": "0x2c", "u8": 1}
+      ]
+    },
+    {
+      "name": "shutdown_flag_no_screens",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x18", "u32": 0},
+        {"addr": "@loginmapholder", "offset": "0x1c", "u32": 0},
+        {"addr": "@loginmapholder", "offset": "0x50", "u8": 1}
+      ]
+    },
+    {
+      "name": "shutdown_flag_closed_screen",
+      "args": [],
+      "memory": [
+        {"addr": "@loginmapholder", "offset": "0x18", "u32": 0},
+        {"addr": "@loginmapholder", "offset": "0x50", "u8": 1},
+        {"addr": "@p1c", "offset": "0x2c", "u8": 1}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 91827,
+    "count": 150,
+    "args": [],
+    "memory": [
+      {"addr": "@loginmapholder", "offset": "0x14", "type": "ptr", "choices": [0, "@p14"]},
+      {"addr": "@loginmapholder", "offset": "0x18", "type": "ptr", "choices": [0, "@p18"]},
+      {"addr": "@loginmapholder", "offset": "0x1c", "type": "ptr", "choices": [0, "@p1c"]},
+      {"addr": "@loginmapholder", "offset": "0x50", "type": "u8", "choices": [0, 1]},
+      {"addr": "@p1c", "offset": "0x2c", "type": "u8", "choices": [0, 1]},
+      {"addr": "@p1c", "offset": "0x34", "type": "u32", "choices": [0, 1, 255, 256, 65535, "0xffffffff"]},
+      {"addr": "@p1c", "offset": "0x38", "type": "u32", "choices": [0, 1, 2, "0xffffffff"]},
+      {"addr": "@p1c", "offset": "0x3c", "type": "ptr", "choices": [0, "@rep3c"]},
+      {"addr": "@p1c", "offset": "0x40", "type": "ptr", "choices": [0, "@rep40"]},
+      {"addr": "@rep3c", "offset": "0x8", "type": "u32", "choices": [0, 1, 4, 64]},
+      {"addr": "@rep40", "offset": "0x8", "type": "u32", "choices": [0, 1, 4, 64]},
+      {"addr": "0x100f1078", "type": "u32", "choices": [0, 1, 255, 256, "0xffffffff"]},
+      {"addr": "0x100f107c", "type": "u32", "choices": [0, 1, 2, "0xffffffff"]}
+    ]
+  }
+}

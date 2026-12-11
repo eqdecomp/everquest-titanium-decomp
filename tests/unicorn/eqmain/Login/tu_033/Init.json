@@ -1,0 +1,290 @@
+{
+  "function": "Tu033OrderPage_guess::Init_guess",
+  "original": "0x10036630",
+  "sources": [
+    "src/eqmain/Login/tu_033.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@page",
+  "args": [],
+  "ret": "void",
+  "objects": {
+    "page": {
+      "size": "0x184",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x168",
+          "u32": 0
+        }
+      ]
+    },
+    "rep": {
+      "size": "0x18",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x00",
+          "u32": 1
+        }
+      ]
+    },
+    "login": {
+      "size": "0x314",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0xe8",
+          "u32": 7
+        },
+        {
+          "offset": "0x310",
+          "u8": 0
+        }
+      ]
+    },
+    "event": {
+      "size": "0x10",
+      "fill": "random"
+    },
+    "mgr": {
+      "size": "0x10",
+      "fill": "random"
+    }
+  },
+  "memory": [
+    {
+      "addr": "0x100f108c",
+      "u32": "@login"
+    },
+    {
+      "addr": "0x100f1084",
+      "u32": "@event"
+    },
+    {
+      "addr": "0x100f1090",
+      "u32": "@mgr"
+    },
+    {
+      "addr": "0x100bba1c",
+      "cstr": "skip"
+    }
+  ],
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0"
+  },
+  "callees": {
+    "0x10012450": {
+      "name": "PlayId",
+      "conv": "thiscall",
+      "args": [
+        "int",
+        "int",
+        "int"
+      ]
+    },
+    "0x100433c0": {
+      "name": "CXStr_ctor",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": 0
+    },
+    "0x10015f90": {
+      "name": "Show",
+      "conv": "thiscall",
+      "args": [
+        "ignore",
+        "ignore",
+        "ignore"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "no_flag",
+      "args": []
+    },
+    {
+      "name": "flag_plays",
+      "args": [],
+      "memory": [
+        {
+          "addr": "@login",
+          "offset": "0x310",
+          "u8": 1
+        },
+        {
+          "addr": "@login",
+          "offset": "0xe8",
+          "u32": 51
+        }
+      ]
+    },
+    {
+      "name": "flag_zero_id",
+      "args": [],
+      "memory": [
+        {
+          "addr": "@login",
+          "offset": "0x310",
+          "u8": 1
+        },
+        {
+          "addr": "@login",
+          "offset": "0xe8",
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "name": "flag_max_id",
+      "args": [],
+      "memory": [
+        {
+          "addr": "@login",
+          "offset": "0x310",
+          "u8": 1
+        },
+        {
+          "addr": "@login",
+          "offset": "0xe8",
+          "u32": 4294967295
+        }
+      ]
+    },
+    {
+      "name": "flag_255",
+      "args": [],
+      "memory": [
+        {
+          "addr": "@login",
+          "offset": "0x310",
+          "u8": 255
+        },
+        {
+          "addr": "@login",
+          "offset": "0xe8",
+          "u32": 12
+        }
+      ]
+    },
+    {
+      "name": "no_flag_with_rep",
+      "args": [],
+      "memory": [
+        {
+          "addr": "@page",
+          "offset": "0x168",
+          "u32": "@rep"
+        }
+      ]
+    },
+    {
+      "name": "flag_with_rep",
+      "args": [],
+      "memory": [
+        {
+          "addr": "@page",
+          "offset": "0x168",
+          "u32": "@rep"
+        },
+        {
+          "addr": "@login",
+          "offset": "0x310",
+          "u8": 1
+        },
+        {
+          "addr": "@login",
+          "offset": "0xe8",
+          "u32": 51
+        }
+      ]
+    },
+    {
+      "name": "flag_sound_null",
+      "args": [],
+      "memory": [
+        {
+          "addr": "0x100f1084",
+          "u32": 0
+        },
+        {
+          "addr": "@login",
+          "offset": "0x310",
+          "u8": 1
+        },
+        {
+          "addr": "@login",
+          "offset": "0xe8",
+          "u32": 5
+        }
+      ]
+    },
+    {
+      "name": "mgr_null",
+      "args": [],
+      "memory": [
+        {
+          "addr": "0x100f1090",
+          "u32": 0
+        }
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 330066,
+    "count": 120,
+    "args": [],
+    "memory": [
+      {
+        "addr": "@login",
+        "offset": "0x310",
+        "type": "u8",
+        "choices": [
+          0,
+          1,
+          2,
+          255
+        ]
+      },
+      {
+        "addr": "@login",
+        "offset": "0xe8",
+        "type": "u32",
+        "choices": [
+          0,
+          1,
+          51,
+          4294967295
+        ]
+      },
+      {
+        "addr": "@page",
+        "offset": "0x168",
+        "type": "ptr",
+        "choices": [
+          0,
+          "@rep"
+        ]
+      },
+      {
+        "addr": "0x100f1084",
+        "type": "ptr",
+        "choices": [
+          "@event",
+          0
+        ]
+      },
+      {
+        "addr": "0x100f1090",
+        "type": "ptr",
+        "choices": [
+          "@mgr",
+          0
+        ]
+      }
+    ]
+  }
+}

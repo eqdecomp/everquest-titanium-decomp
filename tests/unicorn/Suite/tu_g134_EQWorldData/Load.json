@@ -1,0 +1,92 @@
+{
+  "function": "Profile134_guess::Load_guess",
+  "original": "0x005fdc50",
+  "sources": [
+    "src/Suite/tu_g134_EQWorldData.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@profile134",
+  "args": [
+    {
+      "name": "r_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "bool",
+  "objects": {
+    "profile134": {
+      "size": "0x128c",
+      "fill": "random"
+    },
+    "buf": {
+      "size": "0xc00",
+      "fill": "random"
+    },
+    "r": {
+      "size": "0xc",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@buf"},
+        {"offset": "0x4", "u32": 3000},
+        {"offset": "0x8", "u32": 0}
+      ]
+    }
+  },
+  "memory": [],
+  "coverage_ok": {
+    "005FDC6C-005FDC6D": "dead int3 bounds check (index starts at 0)",
+    "005FDC93-005FDC94": "dead int3 bounds check (index starts at 0)",
+    "005FDCBF-005FDCC0": "dead int3 bounds check (index starts at 0)",
+    "005FDCEB-005FDCEC": "dead int3 bounds check (index starts at 0)",
+    "005FDD17-005FDD18": "dead int3 bounds check (index starts at 0)",
+    "005FDD41-005FDD42": "dead int3 bounds check (index starts at 0)",
+    "005FDD6A-005FDD6B": "dead int3 bounds check (index starts at 0)"
+  },
+  "callees": {
+    "kernel32.dll!GetTickCount": {
+      "name": "GetTickCount",
+      "conv": "stdcall",
+      "args": [],
+      "ret": 123456
+    },
+    "0x00608ef0": {
+      "name": "ProfileRec134_guess::Load_guess",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ]
+    }
+  },
+  "cases": [
+    {"name": "all fit", "args": ["@r"]},
+    {"name": "exact fit 2811", "args": ["@r"], "memory": [{"addr": "@r", "offset": "0x4", "u32": 2811}]},
+    {"name": "one short 2810", "args": ["@r"], "memory": [{"addr": "@r", "offset": "0x4", "u32": 2810}]},
+    {"name": "empty", "args": ["@r"], "memory": [{"addr": "@r", "offset": "0x4", "u32": 0}]},
+    {"name": "cut in 730 table", "args": ["@r"], "memory": [{"addr": "@r", "offset": "0x4", "u32": 1001}]},
+    {"name": "cut in f30 table", "args": ["@r"], "memory": [{"addr": "@r", "offset": "0x4", "u32": 2090}]},
+    {"name": "cut in f70 table", "args": ["@r"], "memory": [{"addr": "@r", "offset": "0x4", "u32": 2300}]},
+    {"name": "cut in 1100 table", "args": ["@r"], "memory": [{"addr": "@r", "offset": "0x4", "u32": 2550}]},
+    {"name": "cut in byte table", "args": ["@r"], "memory": [{"addr": "@r", "offset": "0x4", "u32": 2616}]},
+    {"name": "cut in 1170 table", "args": ["@r"], "memory": [{"addr": "@r", "offset": "0x4", "u32": 2640}]},
+    {"name": "f0c fails", "args": ["@r"], "memory": [{"addr": "@r", "offset": "0x4", "u32": 2659}]},
+    {"name": "1224 fails", "args": ["@r"], "memory": [{"addr": "@r", "offset": "0x4", "u32": 2663}]},
+    {"name": "1228 fails byte ok", "args": ["@r"], "memory": [{"addr": "@r", "offset": "0x4", "u32": 2668}]},
+    {"name": "pos offset", "args": ["@r"], "memory": [{"addr": "@r", "offset": "0x8", "u32": 5}, {"addr": "@r", "offset": "0x4", "u32": 2900}]},
+    {"name": "pos past end", "args": ["@r"], "memory": [{"addr": "@r", "offset": "0x8", "u32": 100}, {"addr": "@r", "offset": "0x4", "u32": 50}]}
+  ],
+  "fuzz": {
+    "seed": 6282320,
+    "count": 150,
+    "args": [
+      {
+        "choices": [
+          "@r"
+        ]
+      }
+    ],
+    "memory": [
+      {"addr": "@r", "offset": "0x4", "type": "u32", "range": [2650, 2815]},
+      {"addr": "@r", "offset": "0x8", "type": "u32", "range": [0, 3]}
+    ]
+  }
+}

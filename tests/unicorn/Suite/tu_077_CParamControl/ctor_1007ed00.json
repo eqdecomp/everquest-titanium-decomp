@@ -1,0 +1,87 @@
+{
+  "function": "CParamButton_guess::CParamButton_guess",
+  "original": "0x1007ed00",
+  "sources": [
+    "src/Suite/tu_077_CParamControl.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@vtbl_100c0df8",
+  "args": [],
+  "ret": "ptr",
+  "objects": {
+    "vtbl_100c0df8": {
+      "size": "0x1ac",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x1007eb70": {
+      "name": "CParamControl_guess::CParamControl_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@vtbl_100c0df8"
+    },
+    "0x10078ea0": {
+      "name": "CParamButtonDrawTemplate_guess::CParamButtonDrawTemplate_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100789d0": {
+      "name": "CParamPoint_guess::CParamPoint_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x10078bd0": {
+      "name": "CParamSize_guess::CParamSize_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100467b0": {
+      "name": "SegmentList108_guess::SegmentList108_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100435d0": {
+      "name": "CXStr::operator=",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "random_fill",
+      "args": []
+    },
+    {
+      "name": "preset_fields",
+      "args": [],
+      "memory": [
+        {"addr": "@vtbl_100c0df8", "offset": "0x8", "u32": 7},
+        {"addr": "@vtbl_100c0df8", "offset": "0xe8", "u32": 4294967295},
+        {"addr": "@vtbl_100c0df8", "offset": "0xec", "u32": 123},
+        {"addr": "@vtbl_100c0df8", "offset": "0xf0", "u32": 456},
+        {"addr": "@vtbl_100c0df8", "offset": "0x13c", "u32": 1},
+        {"addr": "@vtbl_100c0df8", "offset": "0x140", "u32": 2},
+        {"addr": "@vtbl_100c0df8", "offset": "0x144", "u32": 3}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 519424,
+    "count": 50,
+    "args": [],
+    "memory": [
+      {"addr": "@vtbl_100c0df8", "offset": "0x8", "type": "int", "choices": [0, 23, -1]},
+      {"addr": "@vtbl_100c0df8", "offset": "0xe8", "type": "int", "choices": [0, 1, -1, 305419896]},
+      {"addr": "@vtbl_100c0df8", "offset": "0xec", "type": "int", "choices": [0, 1, -1]}
+    ]
+  }
+}

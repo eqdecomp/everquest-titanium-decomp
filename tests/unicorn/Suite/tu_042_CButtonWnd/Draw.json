@@ -1,0 +1,227 @@
+{
+  "function": "CButtonWnd_guess::Draw_guess",
+  "original": "0x1006aae0",
+  "sources": [
+    "src/Suite/tu_042_CButtonWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@btn",
+  "args": [],
+  "ret": "int",
+  "objects": {
+    "btn": {
+      "size": "0x180",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"},
+        {"offset": "0x68", "u32": "@font"},
+        {"offset": "0x74", "u32": "@rep"},
+        {"offset": "0x158", "u32": "@bgNormal"},
+        {"offset": "0x15c", "u32": "@bgPressed"},
+        {"offset": "0x160", "u32": "@bgFlyby"},
+        {"offset": "0x164", "u32": "@bgDisabled"},
+        {"offset": "0x168", "u32": "@bgPressedFlyby"},
+        {"offset": "0x16c", "u32": "@dcNormal"},
+        {"offset": "0x170", "u32": "@dcPressed"},
+        {"offset": "0x174", "u32": "@dcFlyby"},
+        {"offset": "0x178", "u32": "@dcDisabled"},
+        {"offset": "0x17c", "u32": "@dcPressedFlyby"}
+      ]
+    },
+    "vtbl": {"size": "0x100", "fill": "zero", "init": [{"offset": "0xe4", "u32": "@fn_slot57"}]},
+    "fn_slot57": {"size": "0x10", "fill": "zero"},
+    "font": {"size": "0x10", "fill": "zero"},
+    "rep": {"size": "0x20", "fill": "zero"},
+    "bgNormal": {"size": "0x10", "fill": "zero"},
+    "bgPressed": {"size": "0x10", "fill": "zero"},
+    "bgFlyby": {"size": "0x10", "fill": "zero"},
+    "bgDisabled": {"size": "0x10", "fill": "zero"},
+    "bgPressedFlyby": {"size": "0x10", "fill": "zero"},
+    "dcNormal": {"size": "0x10", "fill": "zero"},
+    "dcPressed": {"size": "0x10", "fill": "zero"},
+    "dcFlyby": {"size": "0x10", "fill": "zero"},
+    "dcDisabled": {"size": "0x10", "fill": "zero"},
+    "dcPressedFlyby": {"size": "0x10", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "@btn", "offset": "0x5d", "u8": 1},
+    {"addr": "@btn", "offset": "0x62", "u8": 0},
+    {"addr": "@btn", "offset": "0x64", "u32": "0x00040001"},
+    {"addr": "@btn", "offset": "0x6c", "u32": 7},
+    {"addr": "@btn", "offset": "0x7c", "u32": "0xff112233"},
+    {"addr": "@btn", "offset": "0x80", "u32": "0xff445566"},
+    {"addr": "@btn", "offset": "0x120", "u8": 1},
+    {"addr": "@btn", "offset": "0x124", "u32": 1},
+    {"addr": "@btn", "offset": "0x128", "u8": 0},
+    {"addr": "@btn", "offset": "0x12c", "u32": 3},
+    {"addr": "@btn", "offset": "0x130", "u32": 4},
+    {"addr": "@btn", "offset": "0x134", "u32": 16},
+    {"addr": "@btn", "offset": "0x138", "u32": 12},
+    {"addr": "@btn", "offset": "0x13c", "u32": "0xff778899"},
+    {"addr": "@btn", "offset": "0x140", "u32": 1},
+    {"addr": "@btn", "offset": "0x144", "u32": 2},
+    {"addr": "@btn", "offset": "0x148", "u32": 5},
+    {"addr": "@btn", "offset": "0x14c", "u32": 9},
+    {"addr": "@btn", "offset": "0x150", "u16": "0x8123"},
+    {"addr": "@rep", "offset": "0x8", "u32": 5}
+  ],
+  "callees": {
+    "@fn_slot57": {
+      "name": "GetScreenRect_guess",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "0a000000140000006e0000003c000000"}]
+    },
+    "0x1004d050": {
+      "name": "GetClientClipRect_guess",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "01000000020000008002000000e00100"}]
+    },
+    "0x10074400": {
+      "name": "TexAnimDraw_guess",
+      "conv": "thiscall",
+      "args": ["mem:16", "mem:16", "u32", "u32"],
+      "ret": 0
+    },
+    "0x10074ca0": {
+      "name": "Trace_guess",
+      "conv": "cdecl",
+      "args": ["cstr", "cstr", "cstr", "int"],
+      "ret": 0
+    },
+    "0x10017c80": {
+      "name": "Border_guess",
+      "conv": "cdecl",
+      "args": ["mem:16", "mem:16"],
+      "ret": 0
+    },
+    "0x100514c0": {
+      "name": "DrawText_guess",
+      "conv": "thiscall",
+      "args": ["int", "mem:4", "mem:16", "mem:16", "u32", "int", "int"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {"name": "bitmap, enabled, idle", "args": []},
+    {"name": "bitmap, disabled", "args": [], "memory": [{"addr": "@btn", "offset": "0x5d", "u8": 0}]},
+    {"name": "bitmap, disabled, no disabled anims", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x5d", "u8": 0},
+      {"addr": "@btn", "offset": "0x164", "u32": 0},
+      {"addr": "@btn", "offset": "0x178", "u32": 0}]},
+    {"name": "bitmap, checked, over, pressed-flyby", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x128", "u8": 1},
+      {"addr": "@btn", "offset": "0x62", "u8": 1}]},
+    {"name": "bitmap, checked, over, no pressed-flyby", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x128", "u8": 1},
+      {"addr": "@btn", "offset": "0x62", "u8": 1},
+      {"addr": "@btn", "offset": "0x168", "u32": 0},
+      {"addr": "@btn", "offset": "0x17c", "u32": 0}]},
+    {"name": "bitmap, checked, not over", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x128", "u8": 1}]},
+    {"name": "bitmap, checked, no pressed anims", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x128", "u8": 1},
+      {"addr": "@btn", "offset": "0x15c", "u32": 0},
+      {"addr": "@btn", "offset": "0x170", "u32": 0}]},
+    {"name": "bitmap, checked, disabled", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x128", "u8": 1},
+      {"addr": "@btn", "offset": "0x5d", "u8": 0}]},
+    {"name": "bitmap, over", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x62", "u8": 1}]},
+    {"name": "bitmap, over, no flyby", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x62", "u8": 1},
+      {"addr": "@btn", "offset": "0x160", "u32": 0},
+      {"addr": "@btn", "offset": "0x174", "u32": 0}]},
+    {"name": "bitmap, no normals", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x158", "u32": 0},
+      {"addr": "@btn", "offset": "0x16c", "u32": 0}]},
+    {"name": "bitmap, bg draw fails", "args": [], "callees": {
+      "0x10074400": {"name": "TexAnimDraw_guess", "conv": "thiscall", "args": ["mem:16", "mem:16", "u32", "u32"], "ret": -1}}},
+    {"name": "bitmap, decal draw fails", "args": [], "callees": {
+      "0x10074400": {"name": "TexAnimDraw_guess", "conv": "thiscall", "args": ["mem:16", "mem:16", "u32", "u32"], "ret": [0, -1]}}},
+    {"name": "bitmap, no bg, decal fails", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x158", "u32": 0}], "callees": {
+      "0x10074400": {"name": "TexAnimDraw_guess", "conv": "thiscall", "args": ["mem:16", "mem:16", "u32", "u32"], "ret": -1}}},
+    {"name": "bitmap, draw returns positive", "args": [], "callees": {
+      "0x10074400": {"name": "TexAnimDraw_guess", "conv": "thiscall", "args": ["mem:16", "mem:16", "u32", "u32"], "ret": 1}}},
+    {"name": "plain, raised, idle", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x64", "u32": "0x00000001"}]},
+    {"name": "plain, raised, checked", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x64", "u32": "0x00000001"},
+      {"addr": "@btn", "offset": "0x128", "u8": 1}]},
+    {"name": "plain, flat, checked", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x64", "u32": "0xfffbffff"},
+      {"addr": "@btn", "offset": "0x124", "u32": 0},
+      {"addr": "@btn", "offset": "0x128", "u8": 1}]},
+    {"name": "plain, flat, disabled", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x64", "u32": 0},
+      {"addr": "@btn", "offset": "0x124", "u32": 0},
+      {"addr": "@btn", "offset": "0x5d", "u8": 0}]},
+    {"name": "plain, checked, disabled", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x64", "u32": 0},
+      {"addr": "@btn", "offset": "0x128", "u8": 1},
+      {"addr": "@btn", "offset": "0x5d", "u8": 0}]},
+    {"name": "plain, over", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x64", "u32": 0},
+      {"addr": "@btn", "offset": "0x62", "u8": 1}]},
+    {"name": "plain, no bg flag", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x64", "u32": 0},
+      {"addr": "@btn", "offset": "0x120", "u8": 0}]},
+    {"name": "plain, no bg anim", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x64", "u32": 0},
+      {"addr": "@btn", "offset": "0x158", "u32": 0}]},
+    {"name": "plain, no decal", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x64", "u32": 0},
+      {"addr": "@btn", "offset": "0x16c", "u32": 0}]},
+    {"name": "plain, bg fails", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x64", "u32": 0}], "callees": {
+      "0x10074400": {"name": "TexAnimDraw_guess", "conv": "thiscall", "args": ["mem:16", "mem:16", "u32", "u32"], "ret": -1}}},
+    {"name": "plain, decal fails", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x64", "u32": 0}], "callees": {
+      "0x10074400": {"name": "TexAnimDraw_guess", "conv": "thiscall", "args": ["mem:16", "mem:16", "u32", "u32"], "ret": [0, -1]}}},
+    {"name": "no text rep", "args": [], "memory": [
+      {"addr": "@btn", "offset": "0x74", "u32": 0}]},
+    {"name": "empty text", "args": [], "memory": [
+      {"addr": "@rep", "offset": "0x8", "u32": 0}]}
+  ],
+  "fuzz": {
+    "seed": 436960,
+    "count": 150,
+    "args": [],
+    "memory": [
+      {"addr": "@btn", "offset": "0x5d", "type": "u8", "choices": [0, 1, 2]},
+      {"addr": "@btn", "offset": "0x62", "type": "u8", "choices": [0, 1]},
+      {"addr": "@btn", "offset": "0x64", "type": "u32", "choices": [0, "0x40000", "0xfffbffff", "0x40010"]},
+      {"addr": "@btn", "offset": "0x120", "type": "u8", "choices": [0, 1]},
+      {"addr": "@btn", "offset": "0x124", "type": "u32", "choices": [0, 1, "0x80000000"]},
+      {"addr": "@btn", "offset": "0x128", "type": "u8", "choices": [0, 1]},
+      {"addr": "@btn", "offset": "0x12c", "type": "int", "range": [-20, 20]},
+      {"addr": "@btn", "offset": "0x130", "type": "int", "range": [-20, 20]},
+      {"addr": "@btn", "offset": "0x134", "type": "int", "range": [-20, 40]},
+      {"addr": "@btn", "offset": "0x138", "type": "int", "range": [-20, 40]},
+      {"addr": "@btn", "offset": "0x140", "type": "int", "range": [-10, 10]},
+      {"addr": "@btn", "offset": "0x144", "type": "int", "range": [-10, 10]},
+      {"addr": "@btn", "offset": "0x148", "type": "int", "range": [-10, 10]},
+      {"addr": "@btn", "offset": "0x14c", "type": "int", "range": [-10, 10]},
+      {"addr": "@btn", "offset": "0x150", "type": "u16"},
+      {"addr": "@btn", "offset": "0x7c", "type": "u32"},
+      {"addr": "@btn", "offset": "0x80", "type": "u32"},
+      {"addr": "@btn", "offset": "0x13c", "type": "u32"},
+      {"addr": "@btn", "offset": "0x158", "type": "ptr", "choices": ["@bgNormal", 0]},
+      {"addr": "@btn", "offset": "0x15c", "type": "ptr", "choices": ["@bgPressed", 0]},
+      {"addr": "@btn", "offset": "0x160", "type": "ptr", "choices": ["@bgFlyby", 0]},
+      {"addr": "@btn", "offset": "0x164", "type": "ptr", "choices": ["@bgDisabled", 0]},
+      {"addr": "@btn", "offset": "0x168", "type": "ptr", "choices": ["@bgPressedFlyby", 0]},
+      {"addr": "@btn", "offset": "0x16c", "type": "ptr", "choices": ["@dcNormal", 0]},
+      {"addr": "@btn", "offset": "0x170", "type": "ptr", "choices": ["@dcPressed", 0]},
+      {"addr": "@btn", "offset": "0x174", "type": "ptr", "choices": ["@dcFlyby", 0]},
+      {"addr": "@btn", "offset": "0x178", "type": "ptr", "choices": ["@dcDisabled", 0]},
+      {"addr": "@btn", "offset": "0x17c", "type": "ptr", "choices": ["@dcPressedFlyby", 0]},
+      {"addr": "@btn", "offset": "0x74", "type": "ptr", "choices": ["@rep", "@rep", 0]},
+      {"addr": "@rep", "offset": "0x8", "type": "int", "choices": [0, 1, 7]}
+    ]
+  }
+}

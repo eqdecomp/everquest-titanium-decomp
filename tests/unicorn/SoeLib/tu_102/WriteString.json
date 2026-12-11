@@ -1,0 +1,221 @@
+{
+  "function": "IniReader102_guess::WriteString_guess",
+  "original": "0x10097940",
+  "sources": [
+    "src/SoeLib/tu_102.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@inireader102",
+  "args": [
+    {"name": "section_guess", "type": "cstr"},
+    {"name": "key_guess", "type": "cstr"},
+    {"name": "value_guess", "type": "cstr"}
+  ],
+  "ret": "char",
+  "objects": {
+    "inireader102": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@sectionmap"},
+        {"offset": "0x8", "u32": 0}
+      ]
+    },
+    "sectionmap": {"size": "0x54", "fill": "zero"},
+    "sec": {"size": "0x54", "fill": "zero"},
+    "newsec": {"size": "0x58", "fill": "zero"},
+    "hashnode": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@pairold"}]
+    },
+    "hashnodezero": {"size": "0xc", "fill": "zero"},
+    "pairold": {"size": "0x8", "fill": "zero"},
+    "allocA": {"size": "0x58", "fill": "zero"},
+    "allocB": {"size": "0x58", "fill": "zero"},
+    "str": {"size": "0x40", "fill": "zero", "init": [{"offset": "0x0", "cstr": "abc"}]}
+  },
+  "memory": [],
+  "callees": {
+    "0x10096de0": {
+      "name": "IniReader102_guess::FindSection_guess",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": "@sec"
+    },
+    "0x10096d50": {
+      "name": "HashOwner102_guess::FindNode_guess",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": "@hashnode"
+    },
+    "0x10043910": {
+      "name": "CXStr::operator char*",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@str"
+    },
+    "0x100435d0": {
+      "name": "CXStr::operator=(const char*)",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": 0
+    },
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": ["@allocA", "@allocB"]
+    },
+    "0x10096b60": {
+      "name": "CXStrPair_guess::CXStrPair_guess",
+      "conv": "thiscall",
+      "args": ["cstr", "cstr"],
+      "ret": "this"
+    },
+    "0x10097520": {
+      "name": "HashOwner102_guess::Insert_guess",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 1
+    },
+    "0x10097880": {
+      "name": "NamedHashOwner102_guess::NamedHashOwner102_guess",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": "this"
+    },
+    "0x10097460": {
+      "name": "SectionMap102_guess::Insert_guess",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 1
+    },
+    "0x10095840": {
+      "name": "HashStringNoCase_guess",
+      "conv": "cdecl",
+      "args": ["cstr"],
+      "ret": 1234
+    },
+    "0x10097370": {
+      "name": "HashOwner102_guess::RemoveByKey_guess",
+      "conv": "thiscall",
+      "args": ["mem:4", "u32"],
+      "ret": 1
+    },
+    "0x10096bb0": {
+      "name": "CXStrPair2_guess::~CXStrPair2_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100989a1": {
+      "name": "operator delete",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "kernel32.dll!WritePrivateProfileStringA": {
+      "name": "WritePrivateProfileStringA",
+      "conv": "stdcall",
+      "args": ["cstr", "cstr", "cstr", "cstr"],
+      "ret": 1
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993",
+    "??3@YAXPAX@Z": "0x100989a1",
+    "??_V@YAXPAX@Z": "0x100989a1"
+  },
+  "cases": [
+    {"name": "existing key, value equal: early true, no write", "args": ["sec1", "key1", "abc"],
+     "expect": {"ret": 1}},
+    {"name": "existing key, value differs: assign, write succeeds", "args": ["sec1", "key1", "abd"],
+     "expect": {"ret": 1}},
+    {"name": "existing key, value differs, write fails", "args": ["sec1", "key1", "abd"],
+     "callees": {
+       "kernel32.dll!WritePrivateProfileStringA": {
+         "name": "WritePrivateProfileStringA", "conv": "stdcall",
+         "args": ["cstr", "cstr", "cstr", "cstr"], "ret": 0}},
+     "expect": {"ret": 0}},
+    {"name": "first byte differs", "args": ["sec1", "key1", "xbc"],
+     "expect": {"ret": 1}},
+    {"name": "second byte differs", "args": ["sec1", "key1", "axc"],
+     "expect": {"ret": 1}},
+    {"name": "value is a prefix of the stored string", "args": ["sec1", "key1", "ab"],
+     "expect": {"ret": 1}},
+    {"name": "value is longer than the stored string", "args": ["sec1", "key1", "abcd"],
+     "expect": {"ret": 1}},
+    {"name": "empty value differs from stored string", "args": ["sec1", "key1", ""],
+     "expect": {"ret": 1}},
+    {"name": "node missing: create pair", "args": ["sec1", "key1", "abd"],
+     "callees": {
+       "0x10096d50": {"name": "HashOwner102_guess::FindNode_guess", "conv": "thiscall",
+                      "args": ["cstr"], "ret": 0}},
+     "expect": {"ret": 1}},
+    {"name": "node without key: create pair", "args": ["sec1", "key1", "abd"],
+     "callees": {
+       "0x10096d50": {"name": "HashOwner102_guess::FindNode_guess", "conv": "thiscall",
+                      "args": ["cstr"], "ret": "@hashnodezero"}},
+     "expect": {"ret": 1}},
+    {"name": "section missing: create section and pair", "args": ["sec2", "key2", "abd"],
+     "callees": {
+       "0x10096de0": {"name": "IniReader102_guess::FindSection_guess", "conv": "thiscall",
+                      "args": ["cstr"], "ret": 0}},
+     "expect": {"ret": 1}},
+    {"name": "null value, missing section: only the write", "args": ["sec3", "key3", 0],
+     "callees": {
+       "0x10096de0": {"name": "IniReader102_guess::FindSection_guess", "conv": "thiscall",
+                      "args": ["cstr"], "ret": 0}},
+     "expect": {"ret": 1}},
+    {"name": "null value, missing node: only the write", "args": ["sec1", "key1", 0],
+     "callees": {
+       "0x10096d50": {"name": "HashOwner102_guess::FindNode_guess", "conv": "thiscall",
+                      "args": ["cstr"], "ret": 0}},
+     "expect": {"ret": 1}},
+    {"name": "null value, node without key: only the write", "args": ["sec1", "key1", 0],
+     "callees": {
+       "0x10096d50": {"name": "HashOwner102_guess::FindNode_guess", "conv": "thiscall",
+                      "args": ["cstr"], "ret": "@hashnodezero"}},
+     "expect": {"ret": 1}},
+    {"name": "null value: remove the pair and write", "args": ["sec1", "key1", 0],
+     "expect": {"ret": 1}},
+    {"name": "null value: remove, write fails", "args": ["sec1", "key1", 0],
+     "callees": {
+       "kernel32.dll!WritePrivateProfileStringA": {
+         "name": "WritePrivateProfileStringA", "conv": "stdcall",
+         "args": ["cstr", "cstr", "cstr", "cstr"], "ret": 0}},
+     "expect": {"ret": 0}},
+    {"name": "operator new for the pair returns null", "args": ["sec1", "key1", "abd"],
+     "callees": {
+       "0x10096d50": {"name": "HashOwner102_guess::FindNode_guess", "conv": "thiscall",
+                      "args": ["cstr"], "ret": 0},
+       "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}},
+     "expect": {"ret": 1}},
+    {"name": "operator new for the section returns null", "args": ["sec2", "key2", "abd"],
+     "callees": {
+       "0x10096de0": {"name": "IniReader102_guess::FindSection_guess", "conv": "thiscall",
+                      "args": ["cstr"], "ret": 0},
+       "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": [0, "@allocB"]}},
+     "expect": {"ret": 1}},
+    {"name": "operator new for the create-branch pair returns null", "args": ["sec2", "key2", "abd"],
+     "callees": {
+       "0x10096de0": {"name": "IniReader102_guess::FindSection_guess", "conv": "thiscall",
+                      "args": ["cstr"], "ret": 0},
+       "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@allocA", 0]}},
+     "expect": {"ret": 1}}
+  ],
+  "fuzz": {
+    "seed": 620864,
+    "count": 120,
+    "args": [
+      {"choices": ["sec1", "sec2", ""]},
+      {"choices": ["key1", "key2", ""]},
+      {"choices": ["abc", "abd", "ab", "abcd", "xbc", "axc", ""]}
+    ],
+    "memory": [
+      {"addr": "@hashnode", "offset": "0x0", "type": "ptr", "choices": ["@pairold", 0]},
+      {"addr": "@inireader102", "offset": "0x0", "type": "ptr", "choices": ["@sectionmap", 0], "p": 0.5}
+    ]
+  }
+}

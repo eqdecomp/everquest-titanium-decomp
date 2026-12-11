@@ -1,0 +1,146 @@
+{
+  "function": "LoginWndIfaceA_guess::FlushChatIds_guess",
+  "original": "0x10026870",
+  "sources": [
+    "src/eqmain/Login/tu_015.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loginwndifacea",
+  "args": [
+    {"name": "queue_guess", "type": "ptr"},
+    {"name": "unused_guess", "type": "int"}
+  ],
+  "ret": "void",
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0",
+    "?getString@StringTable@@QAEPADKPA_N@Z": "0x10022260"
+  },
+  "objects": {
+    "loginwndifacea": {
+      "size": "0xc8",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x5c", "u32": 100},
+        {"offset": "0x64", "u32": 101},
+        {"offset": "0x68", "u32": 102},
+        {"offset": "0x6c", "u32": 103}
+      ]
+    },
+    "loginmanager": {"size": "0x10", "fill": "zero"},
+    "queue": {
+      "size": "0x14",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x00", "u32": "@node1"}
+      ]
+    },
+    "node1": {
+      "size": "0x18",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x04", "u32": 5000},
+        {"offset": "0x0c", "u32": 0},
+        {"offset": "0x10", "u32": 0}
+      ]
+    },
+    "node2": {
+      "size": "0x18",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x04", "u32": 5001},
+        {"offset": "0x0c", "u32": 2},
+        {"offset": "0x10", "u32": 0},
+        {"offset": "0x14", "u32": "@node1"}
+      ]
+    },
+    "text": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x00", "cstr": "fixture text"}
+      ]
+    }
+  },
+  "memory": [
+    {"addr": "0x100f108c", "u32": "@loginmanager"}
+  ],
+  "callees": {
+    "0x10022260": {
+      "name": "StringTable::getString",
+      "conv": "thiscall",
+      "args": ["u32", "ptr"],
+      "ret": "@text",
+      "writes": [{"arg": 1, "offset": 0, "hex": "01"}]
+    },
+    "0x100433c0": {
+      "name": "CXStr::CXStr(const char*)",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": "keep"
+    },
+    "0x1000aec0": {
+      "name": "LoginManager_guess::LogChatStr_guess",
+      "conv": "thiscall",
+      "args": ["mem:4"],
+      "ret": 0
+    },
+    "0x10024db0": {
+      "name": "LoginChatWnd_guess::PrintChat_guess",
+      "conv": "thiscall",
+      "args": ["u32", "int"],
+      "ret": 0
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {"name": "empty queue", "args": ["@queue", 1],
+     "memory": [{"addr": "@queue", "offset": "0x00", "u32": 0}]},
+    {"name": "type 0 uses player colour", "args": ["@queue", 0]},
+    {"name": "type 1 uses tell colour", "args": ["@queue", 1],
+     "memory": [{"addr": "@node1", "offset": "0x0c", "u32": 1}]},
+    {"name": "type 2 uses command colour", "args": ["@queue", 2],
+     "memory": [{"addr": "@node1", "offset": "0x0c", "u32": 2}]},
+    {"name": "type 3 uses system colour", "args": ["@queue", 3],
+     "memory": [{"addr": "@node1", "offset": "0x0c", "u32": 3}]},
+    {"name": "type 4 uses system colour", "args": ["@queue", 4],
+     "memory": [{"addr": "@node1", "offset": "0x0c", "u32": 4}]},
+    {"name": "type 5 keeps player colour", "args": ["@queue", 5],
+     "memory": [{"addr": "@node1", "offset": "0x0c", "u32": 5}]},
+    {"name": "type -1 keeps player colour", "args": ["@queue", -1],
+     "memory": [{"addr": "@node1", "offset": "0x0c", "u32": 4294967295}]},
+    {"name": "odd string id", "args": ["@queue", 9],
+     "memory": [{"addr": "@node1", "offset": "0x04", "u32": 4294967295}]},
+    {"name": "two nodes", "args": ["@queue", 7],
+     "memory": [
+       {"addr": "@node1", "offset": "0x0c", "u32": 0},
+       {"addr": "@node1", "offset": "0x10", "u32": "@node2"},
+       {"addr": "@node2", "offset": "0x0c", "u32": 2},
+       {"addr": "@node2", "offset": "0x10", "u32": 0}
+     ]},
+    {"name": "null queue faults", "args": [0, 0]}
+  ],
+  "fuzz": {
+    "seed": 157808,
+    "count": 120,
+    "args": [
+      {"choices": ["@queue"]},
+      {"range": [-2, 8]}
+    ],
+    "memory": [
+      {"addr": "@node1", "offset": "0x04", "type": "u32", "range": [0, 8]},
+      {"addr": "@node1", "offset": "0x0c", "type": "int", "choices": [0, 1, 2, 3, 4, 5, -1, 100]},
+      {"addr": "@queue", "offset": "0x00", "type": "ptr", "choices": ["@node1", "@node2"]}
+    ]
+  },
+  "coverage_ok": {
+    "1002698C-100269A6": "Next()'s cur==0 branch is unreachable after First() resets the cursor; the loop exits when the last node's next is null",
+    "10026940-10026958": "CXStr ctor stub cannot write its this, so the temporary's Ptr stays 0 and the copy's AddRef path never runs",
+    "100269B6-100269C0": "same: with Ptr always 0 the temporary's FreeRep call never runs"
+  }
+}

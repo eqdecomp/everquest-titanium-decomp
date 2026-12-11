@@ -103,10 +103,10 @@ struct Object_guess
     int FUN_00597ed0_guess(int value);
     // EXTERNAL: TITANIUM 0x00597C60 Object_guess::FUN_00597c60_guess
     void FUN_00597c60_guess(int first, int second, int third);
-    // EXTERNAL: TITANIUM 0x0059B800 Object_guess::FUN_0059b800_guess
-    void FUN_0059b800_guess(struct LocalData_guess* value_guess);
-    // EXTERNAL: TITANIUM 0x0059DBF0 Object_guess::FUN_0059dbf0_guess
-    void FUN_0059dbf0_guess(int value);
+    // EXTERNAL: TITANIUM 0x0059B800 Object_guess::AddLine
+    void AddLine(struct LocalData_guess* value_guess);
+    // EXTERNAL: TITANIUM 0x0059DBF0 Object_guess::SetKeyTooltip
+    void SetKeyTooltip(int value);
     // EXTERNAL: TITANIUM 0x005BB140 Object_guess::FUN_005bb140_guess
     void FUN_005bb140_guess(int value_guess);
     // EXTERNAL: TITANIUM 0x00598580 Object_guess::FUN_00598580_guess
@@ -453,7 +453,7 @@ void CRespawnWndView_guess::AddRespawnOption_guess(bool flag_guess, int value_gu
         text_value_guess.SetText_guess(output_guess);
         data_guess.Prepare_guess(data_guess.field_000_guess, &state_guess.field_008_guess);
         data_guess.field_010_guess = value_guess;
-        field_160->FUN_0059b800_guess(&data_guess);
+        field_160->AddLine(&data_guess);
     }
 }
 
@@ -710,7 +710,7 @@ void CSelectorWnd_guess::UpdateKeyLabels_guess()
             ValueSource_guess* first = g_slotManager_guess->FUN_004b2459_guess(((int*)slot)[0x10]);
             int value = first->GetValue_guess();
             ValueSource_guess* second = manager->FUN_004b244f_guess(((int*)slot)[0x10], value);
-            (*slot)->FUN_0059dbf0_guess(second->GetValue_guess());
+            (*slot)->SetKeyTooltip(second->GetValue_guess());
         }
         ++slot;
         --count;

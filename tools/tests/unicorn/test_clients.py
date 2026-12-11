@@ -73,10 +73,11 @@ def test_titanium_image_and_folder_cflags(tmp_path):
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text("int f() { return 0; }\n")
     assert image_cflags(game) == ["/GS"]
-    assert image_cflags(suite) == ["/GS", "/O2", "/GS-"]
+    # src/Suite is a shared tree (clients.SHARED_TREES): the tree's options, not the image's, plus the image
+    assert image_cflags(suite, "titanium") == ["/O2", "/GS-", "/DEQD_IMAGE_TITANIUM"]
     assert "/O1" in cflags_for(game) and "/GS" in cflags_for(game)
     assert "/O2" in cflags_for(suite) and "/O1" not in cflags_for(suite)
-    assert cflags_for(suite)[-2:] == ["/O2", "/GS-"]
+    assert cflags_for(suite, client="titanium")[-3:] == ["/O2", "/GS-", "/DEQD_IMAGE_TITANIUM"]
     assert "/O2" in cflags_for(pfs) and "/GS" in cflags_for(pfs) and "/GS-" not in cflags_for(pfs)
 
 
@@ -187,5 +188,5 @@ def test_worktree_not_named_after_its_repo_takes_the_conftest_primary(tmp_path):
     (wt / "tests" / "unicorn" / "conftest.py").write_text('PRIMARY = "titanium"\n')
     suite = wt / "src" / "Suite" / "x.cpp"
     assert image_of_source(wt / "src" / "EverQuest" / "a.cpp")[0].id == "titanium"
-    assert image_cflags(suite) == ["/GS", "/O2", "/GS-"]
+    assert image_cflags(suite, "titanium") == ["/O2", "/GS-", "/DEQD_IMAGE_TITANIUM"]     # shared tree
     assert image_of_source(tmp_path / "other" / "src" / "a.cpp") == (None, ())

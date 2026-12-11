@@ -1,0 +1,101 @@
+{
+  "function": "CStmlWnd040_guess::FireCell_guess",
+  "original": "0x100649a0",
+  "sources": [
+    "src/Suite/tu_040_CStmlWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@wnd",
+  "args": [
+    {"name": "cell_00", "type": "u32"},
+    {"name": "cell_04", "type": "u32"},
+    {"name": "cell_text_rep", "type": "u32"},
+    {"name": "cell_0C", "type": "u32"}
+  ],
+  "ret": "char",
+  "objects": {
+    "wnd": {"size": "0x40", "fill": "random", "init": [{"offset": "0x28", "u32": "@notifier"}]},
+    "notifier": {"size": "0x10", "fill": "random", "init": [{"offset": "0", "u32": "@vtbl"}]},
+    "vtbl": {"size": "0x90", "fill": "random", "init": [{"offset": "0x80", "u32": "@fn_notify"}]},
+    "fn_notify": {"size": "0x10", "fill": "zero"},
+    "rep": {"size": "0x60", "fill": "zero"},
+    "tbl": {"size": "0x20", "fill": "zero"},
+    "blk": {"size": "0x100", "fill": "zero"},
+    "s1": {"size": "0x10", "fill": "zero"},
+    "s2": {"size": "0x10", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "@rep", "offset": "0", "u32": 1},
+    {"addr": "@rep", "offset": "8", "u32": 5},
+    {"addr": "@rep", "offset": "0xc", "u32": 0},
+    {"addr": "@rep", "offset": "0x14", "cstr": "12,34"},
+    {"addr": "@s1", "cstr": "12"},
+    {"addr": "@s2", "cstr": "34"}
+  ],
+  "callees": {
+    "0x100467b0": {"name": "StmlTextTable::ctor", "conv": "thiscall", "args": [], "passthrough": true},
+    "0x10045660": {"name": "StmlTextTable::Reallocate", "conv": "thiscall", "args": ["int"], "passthrough": true},
+    "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@tbl", "@blk"]},
+    "0x100989a1": {"name": "operator_delete", "conv": "cdecl", "args": ["u32"]},
+    "kernel32.dll!HeapAlloc": {"conv": "stdcall", "args": ["u32", "u32", "u32"], "ret": ["@tbl", "@blk"]},
+    "0x10042a30": {"name": "CXStr::GetChar", "conv": "thiscall", "args": ["int"], "ret": 44},
+    "0x1009a291": {"name": "_isspace", "conv": "cdecl", "args": ["int"], "ret": 0},
+    "0x10043670": {"name": "CXStr::AppendCharacter", "conv": "thiscall", "args": ["char"]},
+    "0x10043910": {"name": "CXStr::c_str", "conv": "thiscall", "args": [], "ret": ["@s1", "@s2"]},
+    "0x10099808": {"name": "_atol", "conv": "cdecl", "args": ["cstr"], "ret": [12, 34]},
+    "@fn_notify": {"name": "Notifier::Slot32", "conv": "thiscall", "args": ["u32", "int", "mem:9"], "ret": 0},
+    "0x100455f0": {"name": "StmlTextTable::dtor", "conv": "thiscall", "args": []},
+    "0x100432c0": {"name": "CXStr::FreeRep", "conv": "thiscall", "args": ["u32"]}
+  },
+  "rewrite_aliases": {
+    "_isspace": "0x1009a291",
+    "??2@YAPAXI@Z": "0x10098993",
+    "??3@YAXPAX@Z": "0x100989a1"
+  },
+  "cases": [
+    {"name": "two fields", "args": [1, 2, "@rep", 3]},
+    {"name": "null text", "args": [1, 2, 0, 3]},
+    {"name": "null notifier", "args": [1, 2, "@rep", 3],
+     "memory": [{"addr": "@wnd", "offset": "0x28", "u32": 0}]},
+    {"name": "wide text a,b", "args": [1, 2, "@rep", 3],
+     "memory": [{"addr": "@rep", "offset": "8", "u32": 3}, {"addr": "@rep", "offset": "0xc", "u32": 1}],
+     "callees": {"0x10042a30": {"name": "CXStr::GetChar", "conv": "thiscall", "args": ["int"],
+                                "ret": [97, 97, 97, 44, 98, 98, 98]}}},
+    {"name": "whitespace skipped", "args": [1, 2, "@rep", 3],
+     "memory": [{"addr": "@rep", "offset": "8", "u32": 4}, {"addr": "@rep", "offset": "0x14", "cstr": "1 ,2"}],
+     "callees": {"0x1009a291": {"name": "_isspace", "conv": "cdecl", "args": ["int"], "ret": [0, 1, 0]}}},
+    {"name": "three fields", "args": [1, 2, "@rep", 3],
+     "memory": [{"addr": "@rep", "offset": "8", "u32": 5}, {"addr": "@rep", "offset": "0x14", "cstr": "1,2,3"}]},
+    {"name": "one field", "args": [1, 2, "@rep", 3],
+     "memory": [{"addr": "@rep", "offset": "8", "u32": 2}, {"addr": "@rep", "offset": "0x14", "cstr": "17"}]},
+    {"name": "empty text", "args": [1, 2, "@rep", 3],
+     "memory": [{"addr": "@rep", "offset": "8", "u32": 0}]},
+    {"name": "notifier clears flag", "args": [1, 2, "@rep", 3],
+     "callees": {"@fn_notify": {"name": "Notifier::Slot32", "conv": "thiscall", "args": ["u32", "int", "mem:9"],
+                                "ret": 0, "writes": [{"arg": 2, "offset": 8, "hex": "00"}]}}},
+    {"name": "notifier sets flag 2", "args": [1, 2, "@rep", 3],
+     "callees": {"@fn_notify": {"name": "Notifier::Slot32", "conv": "thiscall", "args": ["u32", "int", "mem:9"],
+                                "ret": 0, "writes": [{"arg": 2, "offset": 8, "hex": "02"}]}}}
+  ],
+  "_survivors": "L1855: `continue` on chunks != 0 and falling out of the if both go straight to the loop increment (the else branch is not taken either way), so the test's sense cannot be observed",
+  "coverage_ok": {
+    "10064A88-10064A8C": "char read inside the loop with a null rep: the loop runs only while i < length, so the rep is set",
+    "10064A91-10064A95": "char read with i >= length inside the loop: unreachable, the loop condition is i < length",
+    "10064AC4-10064ACA": "append-char read with a null rep: unreachable inside the loop",
+    "10064ACF-10064AD4": "append-char read with i >= length: unreachable inside the loop"
+  },
+  "fuzz": {
+    "seed": 412064,
+    "count": 100,
+    "args": [{}, {}, {"choices": ["@rep"]}, {}],
+    "memory": [
+      {"addr": "@rep", "offset": "8", "type": "u32", "range": [0, 6]},
+      {"addr": "@rep", "offset": "0x14", "type": "u8", "choices": [44, 49, 50, 32]},
+      {"addr": "@rep", "offset": "0x15", "type": "u8", "choices": [44, 49, 50, 32]},
+      {"addr": "@rep", "offset": "0x16", "type": "u8", "choices": [44, 49, 50, 32]},
+      {"addr": "@rep", "offset": "0x17", "type": "u8", "choices": [44, 49, 50, 32]},
+      {"addr": "@rep", "offset": "0x18", "type": "u8", "choices": [44, 49, 50, 32]},
+      {"addr": "@rep", "offset": "0x19", "type": "u8", "choices": [44, 49, 50, 32]}
+    ]
+  }
+}

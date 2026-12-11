@@ -392,8 +392,8 @@ struct Child_guess {
     char reserved_000_guess[0x5d];
     char flag_05d_guess;
 
-    // EXTERNAL: TITANIUM 0x0059C360 Child_guess::Method_guess
-    void Method_guess(int value);
+    // EXTERNAL: TITANIUM 0x0059C360 Child_guess::SetChoice
+    void SetChoice(int value);
 };
 
 struct CRaid_guess {
@@ -440,7 +440,7 @@ void __stdcall FUN_004f898e_guess(Owner_guess* owner_guess, int value_guess);
 long __cdecl atol(const char* value);
 
 #define pinstCBazaarWnd_guess EQ_GLOBAL(Support_guess*, 0x00850C58)
-#define g_timer_905d24_guess EQ_GLOBAL(Timer_guess*, 0x00905D24)
+#define pinstCDisplay EQ_GLOBAL(Timer_guess*, 0x00905D24)
 
 // CQuantityWnd::CheckMaxEditWnd: clamps a typed amount to the maximum (+0x160).
 // FUNCTION: TITANIUM 0x0054D726
@@ -623,7 +623,7 @@ void Owner_guess::UpdateLootType_guess() {
             Temp_guess value_guess;
             Format_guess(&value_guess, "%d", g_panel_guess.GetLootType_guess());
             ((Interface_guess*)provider_168_guess)->Slot63_guess(&value_guess);
-            child_170_guess->Method_guess(g_panel_guess.GetLootType_guess() - 1);
+            child_170_guess->SetChoice(g_panel_guess.GetLootType_guess() - 1);
         }
     }
 }
@@ -774,7 +774,7 @@ int Owner_guess::OnProcessFrame_guess() {
     if (state_124_guess == 0) {
         return 0;
     }
-    int value_guess = g_timer_905d24_guess->value_148_guess;
+    int value_guess = pinstCDisplay->value_148_guess;
     if (value_guess - lastUpdate_1bc_guess > 0xfa) {
         UpdateLootType_guess();
         lastUpdate_1bc_guess = value_guess;

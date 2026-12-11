@@ -1,0 +1,155 @@
+{
+  "function": "Pacer_guess::Pump_guess",
+  "original": "0x10041870",
+  "sources": [
+    "src/Suite/tu_007_vt100BFC50.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@pacer",
+  "args": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "ret": "bool",
+  "objects": {
+    "pacer": {
+      "size": "0xF0",
+      "fill": "random",
+      "init": [
+        {"offset": "0x04", "u32": 4},
+        {"offset": "0x60", "u32": 2},
+        {"offset": "0x64", "u32": 0},
+        {"offset": "0x68", "u32": 1},
+        {"offset": "0x6C", "u32": 0},
+        {"offset": "0x70", "u32": 100},
+        {"offset": "0x74", "u32": 1000},
+        {"offset": "0x88", "u32": 50},
+        {"offset": "0x8C", "u32": 0},
+        {"offset": "0x90", "u32": "@slots"},
+        {"offset": "0x98", "u32": "@n1"},
+        {"offset": "0x9C", "u32": "@n3"},
+        {"offset": "0xA0", "u32": 8},
+        {"offset": "0xA4", "u32": 3}
+      ]
+    },
+    "slots": {
+      "size": "0x80",
+      "fill": "random"
+    },
+    "n1": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"},
+        {"offset": "0x8", "u32": 0},
+        {"offset": "0xC", "u32": "@n2"}
+      ]
+    },
+    "n2": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"},
+        {"offset": "0x8", "u32": "@n1"},
+        {"offset": "0xC", "u32": "@n3"}
+      ]
+    },
+    "n3": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"},
+        {"offset": "0x8", "u32": "@n2"},
+        {"offset": "0xC", "u32": 0}
+      ]
+    },
+    "vtbl": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@fn_reset"},
+        {"offset": "0x4", "u32": "@fn_release"},
+        {"offset": "0x14", "u32": "@fn_extra"},
+        {"offset": "0x1C", "u32": "@fn_size"}
+      ]
+    },
+    "fn_reset": {"size": "0x10", "fill": "zero"},
+    "fn_release": {"size": "0x10", "fill": "zero"},
+    "fn_extra": {"size": "0x10", "fill": "zero"},
+    "fn_size": {"size": "0x10", "fill": "zero"}
+  },
+  "memory": [],
+  "callees": {
+    "0x100416a0": {
+      "name": "Pacer_guess::Submit_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x1009b850": {
+      "name": "__allrem",
+      "conv": "stdcall",
+      "args": ["u32", "u32", "u32", "u32"],
+      "passthrough": true
+    },
+    "@fn_reset": {"name": "PacketNode_guess::Reset_guess", "conv": "thiscall", "args": []},
+    "@fn_release": {"name": "PacketNode_guess::Slot1_guess", "conv": "thiscall", "args": []},
+    "@fn_extra": {"name": "PacketNode_guess::Slot5_guess", "conv": "thiscall", "args": [], "ret": [7, 11, 13]},
+    "@fn_size": {"name": "PacketNode_guess::Size_guess", "conv": "thiscall", "args": [], "ret": [30, 120, 120, 40]}
+  },
+  "rewrite_aliases": {
+    "__allrem": "0x1009b850"
+  },
+  "cases": [
+    {"name": "three iterations: unlink, split with -4, split", "args": [1000], "expect": {"ret": 1}},
+    {"name": "n zero", "args": [0], "expect": {"ret": 0}},
+    {"name": "n negative", "args": [-5], "expect": {"ret": 0}},
+    {"name": "n runs out after one", "args": [30], "expect": {"ret": 1}},
+    {"name": "n runs out after two", "args": [31], "expect": {"ret": 1}},
+    {"name": "window full", "args": [100],
+     "memory": [{"addr": "@pacer", "offset": "0x60", "u32": 5}], "expect": {"ret": 0}},
+    {"name": "window one short", "args": [100],
+     "memory": [{"addr": "@pacer", "offset": "0x60", "u32": 4}], "expect": {"ret": 1}},
+    {"name": "empty list, submit adds nothing", "args": [100],
+     "memory": [{"addr": "@pacer", "offset": "0xA4", "u32": 0}], "expect": {"ret": 0}},
+    {"name": "empty list, submit adds one", "args": [100],
+     "memory": [{"addr": "@pacer", "offset": "0xA4", "u32": 0}],
+     "callees": {"0x100416a0": {"conv": "thiscall", "args": [], "writes": [{"addr": "@pacer+0xA4", "hex": "01000000", "call": 0}]}},
+     "expect": {"ret": 1}},
+    {"name": "pending part finishes exactly", "args": [1000],
+     "memory": [{"addr": "@pacer", "offset": "0x8C", "u32": 20}],
+     "callees": {"@fn_size": {"conv": "thiscall", "args": [], "ret": [50, 60, 200]}}},
+    {"name": "pending part larger than f88", "args": [1000],
+     "memory": [{"addr": "@pacer", "offset": "0x8C", "u32": 20}],
+     "callees": {"@fn_size": {"conv": "thiscall", "args": [], "ret": [100, 60, 200]}}},
+    {"name": "size equals f88, take==size", "args": [1000],
+     "callees": {"@fn_size": {"conv": "thiscall", "args": [], "ret": [50, 51, 49]}}},
+    {"name": "all three unlinked, then empty", "args": [1000],
+     "memory": [{"addr": "@pacer", "offset": "0x04", "u32": 4}, {"addr": "@pacer", "offset": "0x68", "u32": 2}],
+     "callees": {"@fn_size": {"conv": "thiscall", "args": [], "ret": [10, 20, 30, 40]}}},
+    {"name": "64-bit carry in limit", "args": [1000],
+     "memory": [{"addr": "@pacer", "offset": "0x60", "u32": "0xFFFFFFFF"}, {"addr": "@pacer", "offset": "0x64", "u32": 0},
+                {"addr": "@pacer", "offset": "0x68", "u32": "0xFFFFFFFE"}, {"addr": "@pacer", "offset": "0x6C", "u32": 0}],
+     "callees": {"@fn_size": {"conv": "thiscall", "args": [], "ret": [10]}}},
+    {"name": "head node with a prev link", "args": [1000],
+     "memory": [{"addr": "@n1", "offset": "0x8", "u32": "@n3"}]},
+    {"name": "head cleared by reset: null release", "args": [1000],
+     "callees": {"@fn_reset": {"conv": "thiscall", "args": [], "writes": [{"addr": "@pacer+0x98", "hex": "00000000", "call": 0}]}}}
+  ],
+  "fuzz": {
+    "seed": 268400,
+    "count": 150,
+    "args": [
+      {"range": [-3, 300]}
+    ],
+    "memory": [
+      {"addr": "@pacer", "offset": "0x04", "type": "int", "range": [1, 4]},
+      {"addr": "@pacer", "offset": "0x60", "type": "int", "range": [0, 9]},
+      {"addr": "@pacer", "offset": "0x68", "type": "int", "range": [0, 6]},
+      {"addr": "@pacer", "offset": "0x88", "type": "int", "choices": [1, 4, 5, 10, 29, 30, 31, 50, 119, 120, 200]},
+      {"addr": "@pacer", "offset": "0x8C", "type": "int", "choices": [0, 0, 1, 10, 26, 29, 30, 46, 100]},
+      {"addr": "@pacer", "offset": "0xA4", "type": "int", "range": [0, 3]}
+    ]
+  }
+}

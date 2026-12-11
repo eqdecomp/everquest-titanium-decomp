@@ -1,0 +1,69 @@
+{
+  "function": "SuiteStrBuf21_guess::SuiteStrBuf21_guess",
+  "original": "0x10053820",
+  "sources": [
+    "src/Suite/tu_021_CSidlScreenWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@suitestrbuf21",
+  "args": [
+    {
+      "name": "name_guess",
+      "type": "u32"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "suitestrbuf21": {
+      "size": "0x1C",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10043580": {
+      "name": "CXStr::operator=",
+      "conv": "thiscall",
+      "args": [
+        "mem:4"
+      ],
+      "ret": 0
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": [
+        "u32"
+      ],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "rep set",
+      "args": [
+        "0x12345678"
+      ]
+    },
+    {
+      "name": "null rep",
+      "args": [
+        0
+      ]
+    },
+    {
+      "name": "rep one",
+      "args": [
+        1
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 342048,
+    "count": 100,
+    "args": [
+      {"choices": [0, 1, "0x10203040", "0xFFFFFFFF", "0x80000000"]}
+    ],
+    "memory": []
+  }
+}

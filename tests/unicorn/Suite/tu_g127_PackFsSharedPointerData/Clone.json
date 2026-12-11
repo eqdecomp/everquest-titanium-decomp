@@ -1,0 +1,103 @@
+{
+  "function": "PackFsDtorA_guess::Clone_guess",
+  "original": "0x005ddcd0",
+  "sources": [
+    "src/Suite/tu_g127_PackFsSharedPointerData.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@src",
+  "args": [],
+  "ret": "ptr",
+  "objects": {
+    "src": {
+      "size": "0x34",
+      "fill": "random",
+      "init": [
+        {"offset": "0x1c", "u32": "@text"},
+        {"offset": "0x20", "u32": 6},
+        {"offset": "0x30", "u32": "0x12345678"}
+      ]
+    },
+    "text": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [{"offset": "0", "cstr": "hello"}]
+    },
+    "copy": {
+      "size": "0x34",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x0060d071": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": "@copy"
+    },
+    "0x005dc8e0": {
+      "name": "PackFsShared_guess::PackFsShared_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": "this"
+    },
+    "0x005df390": {
+      "name": "Buffer_guess::SetStr_guess",
+      "conv": "thiscall",
+      "args": ["u32"]
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x0060d071"
+  },
+  "rewrite_data_aliases": {
+    "??_7PackFsDtorA_guess@@6B@": "0x006670a4"
+  },
+  "cases": [
+    {
+      "name": "has_text",
+      "args": []
+    },
+    {
+      "name": "size_one",
+      "args": [],
+      "memory": [{"addr": "@src", "offset": "0x20", "u32": 1}]
+    },
+    {
+      "name": "size_high_bit",
+      "args": [],
+      "memory": [{"addr": "@src", "offset": "0x20", "u32": "0x80000000"}]
+    },
+    {
+      "name": "empty_uses_shared_empty_string",
+      "args": [],
+      "memory": [{"addr": "@src", "offset": "0x20", "u32": 0}]
+    },
+    {
+      "name": "alloc_fails",
+      "args": [],
+      "callees": {
+        "0x0060d071": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}
+      }
+    },
+    {
+      "name": "alloc_fails_empty",
+      "args": [],
+      "memory": [{"addr": "@src", "offset": "0x20", "u32": 0}],
+      "callees": {
+        "0x0060d071": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 6151376,
+    "count": 100,
+    "args": [],
+    "memory": [
+      {"addr": "@src", "offset": "0x20", "type": "u32", "choices": [0, 1, 2, "0xffffffff", "0x80000000"]},
+      {"addr": "@src", "offset": "0x30", "type": "int"},
+      {"addr": "@src", "offset": "0x1c", "type": "u32", "choices": ["@text", 0, "0x00001234"]}
+    ]
+  }
+}

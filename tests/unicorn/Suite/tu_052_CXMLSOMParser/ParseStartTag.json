@@ -1,0 +1,290 @@
+{
+  "function": "XmlSomOwner_guess::ParseStartTag",
+  "original": "0x10070840",
+  "sources": ["src/Suite/tu_052_CXMLSOMParser.cpp"],
+  "conv": "thiscall",
+  "this": "@owner",
+  "args": [{"name": "empty", "type": "ptr"}],
+  "ret": "bool",
+  "objects": {
+    "owner": {
+      "size": "0x34",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@source"},
+        {"offset": "0x30", "u32": "@reflist"}
+      ]
+    },
+    "source": {
+      "size": "0x1c",
+      "fill": "zero"
+    },
+    "reflist": {
+      "size": "0x8",
+      "fill": "zero"
+    },
+    "ref1": {
+      "size": "0x8",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@node2"}]
+    },
+    "ref2": {
+      "size": "0x8",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@node2"}]
+    },
+    "node1": {
+      "size": "0x50",
+      "fill": "zero"
+    },
+    "node2": {
+      "size": "0x50",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x14", "u32": 7},
+        {"offset": "0x18", "u32": 0},
+        {"offset": "0x1c", "u32": "@chunkptr"},
+        {"offset": "0x24", "u8": 1}
+      ]
+    },
+    "chunkptr": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@pairsarr"},
+        {"offset": "0x4", "u32": "@pairsarr"},
+        {"offset": "0x8", "u32": "@pairsarr"},
+        {"offset": "0xc", "u32": "@pairsarr"},
+        {"offset": "0x10", "u32": "@pairsarr"},
+        {"offset": "0x14", "u32": "@pairsarr"},
+        {"offset": "0x18", "u32": "@pairsarr"},
+        {"offset": "0x1c", "u32": "@pairsarr"}
+      ]
+    },
+    "pairsarr": {
+      "size": "0x40",
+      "fill": "zero"
+    },
+    "empty": {
+      "size": "0x4",
+      "fill": "zero"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x100702f0": {"name": "Accept", "conv": "thiscall", "args": ["int"], "ret": 0},
+    "0x10070330": {"name": "ReadName", "conv": "thiscall", "args": ["ptr"], "ret": 1},
+    "0x10046df0": {"name": "Last", "conv": "thiscall", "args": [], "ret": ["@ref1", "@ref2"]},
+    "0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": ["@node1"]},
+    "0x100480f0": {"name": "Init", "conv": "thiscall", "args": [], "ret": "this"},
+    "0x10043580": {"name": "CXStrAssign", "conv": "thiscall", "args": ["ptr"], "ret": "this"},
+    "0x1006f9e0": {
+      "name": "Peek",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0,
+      "writes": [{"addr": "@source", "offset": 0, "hex": "03000000"}]
+    },
+    "0x10070000": {"name": "Error", "conv": "cdecl", "args": ["ptr", "cstr"], "varargs": "printf"},
+    "0x100467b0": {"name": "InitList", "conv": "thiscall", "args": []},
+    "0x100468e0": {"name": "Reallocate", "conv": "thiscall", "args": ["int"]},
+    "0x10001f30": {"name": "PairDtor", "conv": "thiscall", "args": []},
+    "0x100432c0": {"name": "FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0}
+  },
+  "cases": [
+    {
+      "name": "gt_existing_node",
+      "args": ["@empty"],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "slash_gt_empty",
+      "args": ["@empty"],
+      "callees": {
+        "0x1006f9e0": {
+          "name": "Peek",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 0,
+          "writes": [{"addr": "@source", "offset": 0, "hex": "04000000"}]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "failed_at_start",
+      "args": ["@empty"],
+      "memory": [{"addr": "@owner", "offset": "0x4", "u8": 1}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "alloc_first_node",
+      "args": ["@empty"],
+      "memory": [{"addr": "@ref1", "offset": "0x0", "u32": 0}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "alloc_first_null_faults",
+      "args": ["@empty"],
+      "memory": [{"addr": "@ref1", "offset": "0x0", "u32": 0}],
+      "callees": {
+        "0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": [0]}
+      }
+    },
+    {
+      "name": "attr_existing_then_gt",
+      "args": ["@empty"],
+      "callees": {
+        "0x1006f9e0": {
+          "name": "Peek",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 0,
+          "writes": [
+            {"addr": "@source", "offset": 0, "hex": "09000000", "call": 0},
+            {"addr": "@source", "offset": 0, "hex": "03000000", "call": [1, 2, 3, 4]}
+          ]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "attr_alloc_build_then_gt",
+      "args": ["@empty"],
+      "memory": [{"addr": "@ref2", "offset": "0x0", "u32": 0}],
+      "callees": {
+        "0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": ["@node1"]},
+        "0x1006f9e0": {
+          "name": "Peek",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 0,
+          "writes": [
+            {"addr": "@source", "offset": 0, "hex": "09000000", "call": 0},
+            {"addr": "@source", "offset": 0, "hex": "03000000", "call": [1, 2, 3, 4]}
+          ]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "attr_alloc_null_faults",
+      "args": ["@empty"],
+      "memory": [{"addr": "@ref2", "offset": "0x0", "u32": 0}],
+      "callees": {
+        "0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": [0]},
+        "0x1006f9e0": {
+          "name": "Peek",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 0,
+          "writes": [
+            {"addr": "@source", "offset": 0, "hex": "09000000", "call": 0},
+            {"addr": "@source", "offset": 0, "hex": "03000000", "call": [1, 2, 3, 4]}
+          ]
+        }
+      }
+    },
+    {
+      "name": "attr_count_negative",
+      "args": ["@empty"],
+      "memory": [{"addr": "@node2", "offset": "0xc", "u32": 4294967295}],
+      "callees": {
+        "0x1006f9e0": {
+          "name": "Peek",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 0,
+          "writes": [
+            {"addr": "@source", "offset": 0, "hex": "09000000", "call": 0},
+            {"addr": "@source", "offset": 0, "hex": "03000000", "call": [1, 2, 3, 4]}
+          ]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "attr_enabled_zero",
+      "args": ["@empty"],
+      "memory": [{"addr": "@node2", "offset": "0x24", "u8": 0}],
+      "callees": {
+        "0x1006f9e0": {
+          "name": "Peek",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 0,
+          "writes": [
+            {"addr": "@source", "offset": 0, "hex": "09000000", "call": 0},
+            {"addr": "@source", "offset": 0, "hex": "03000000", "call": [1, 2, 3, 4]}
+          ]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "unknown_token_error",
+      "args": ["@empty"],
+      "callees": {
+        "0x1006f9e0": {
+          "name": "Peek",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 0,
+          "writes": [
+            {"addr": "@source", "offset": 0, "hex": "05000000", "call": 0},
+            {"addr": "@source", "offset": 0, "hex": "03000000", "call": [1, 2, 3, 4]}
+          ]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "attr_fails_in_value",
+      "args": ["@empty"],
+      "callees": {
+        "0x100702f0": {
+          "name": "Accept",
+          "conv": "thiscall",
+          "args": ["int"],
+          "ret": 0,
+          "writes": [{"addr": "@owner", "offset": 4, "hex": "01", "call": 2}]
+        },
+        "0x1006f9e0": {
+          "name": "Peek",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 0,
+          "writes": [
+            {"addr": "@source", "offset": 0, "hex": "09000000", "call": 0},
+            {"addr": "@source", "offset": 0, "hex": "03000000", "call": [1, 2, 3, 4]}
+          ]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "name_nonnull_freerep",
+      "args": ["@empty"],
+      "callees": {
+        "0x10070330": {
+          "name": "ReadName",
+          "conv": "thiscall",
+          "args": ["ptr"],
+          "ret": 1,
+          "writes": [{"arg": 0, "offset": 0, "hex": "01000000"}]
+        }
+      },
+      "expect": {"ret": 1}
+    }
+  ],
+  "fuzz": {
+    "seed": 460864,
+    "count": 100,
+    "args": [{"choices": ["@empty"]}],
+    "memory": [
+      {"addr": "@owner", "offset": "0x4", "type": "u8", "choices": [0, 0, 0, 1]},
+      {"addr": "@ref1", "offset": "0x0", "type": "ptr", "choices": ["@node2", 0]},
+      {"addr": "@node2", "offset": "0xc", "type": "int", "choices": [0, -1]}
+    ]
+  }
+}

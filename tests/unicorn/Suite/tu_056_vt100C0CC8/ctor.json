@@ -1,0 +1,70 @@
+{
+  "function": "Owner056_guess::Owner056_guess",
+  "original": "0x10073d20",
+  "sources": [
+    "src/Suite/tu_056_vt100C0CC8.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@owner056",
+  "args": [],
+  "ret": "ptr",
+  "objects": {
+    "owner056": {
+      "size": "0xB4",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10046120": {
+      "name": "Sub4_056_guess::Sub4_056_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x100467b0": {
+      "name": "Chunks28/Tab044 ctor (ArrayClass2)",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10073cc0": {
+      "name": "Table4000_056_guess::Table4000_056_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x1008d030": {
+      "name": "Sub74_056_guess::Sub74_056_guess",
+      "conv": "thiscall",
+      "args": []
+    }
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": []
+    },
+    {
+      "name": "b0 already zero, vptr zero",
+      "args": [],
+      "memory": [
+        {"addr": "@owner056", "offset": "0xB0", "u32": 0},
+        {"addr": "@owner056", "offset": "0x0", "u32": 0}
+      ]
+    },
+    {
+      "name": "b0 all ones",
+      "args": [],
+      "memory": [
+        {"addr": "@owner056", "offset": "0xB0", "u32": "0xFFFFFFFF"}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 474400,
+    "count": 60,
+    "args": [],
+    "memory": [
+      {"addr": "@owner056", "offset": "0xB0", "type": "int", "choices": [0, 1, -1, 305419896]},
+      {"addr": "@owner056", "offset": "0x0", "type": "int", "choices": [0, 1, -1, 305419896]}
+    ]
+  }
+}

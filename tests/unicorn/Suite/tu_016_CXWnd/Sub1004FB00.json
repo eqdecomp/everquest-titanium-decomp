@@ -1,0 +1,131 @@
+{
+  "function": "SuiteTileWnd016_guess::Sub1004FB00_guess",
+  "original": "0x1004fb00",
+  "sources": [
+    "src/Suite/tu_016_CXWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@wnd",
+  "args": [],
+  "ret": "void",
+  "objects": {
+    "wnd": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        {"offset": "0x28", "u32": "@parent"},
+        {"offset": "0x64", "u8": 128}
+      ]
+    },
+    "parent": {"size": "0x100", "fill": "random"},
+    "ui": {"size": "0x10", "fill": "random", "init": [{"offset": "0x0", "u32": "@mgr"}]},
+    "mgr": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        {"offset": "0xec", "u32": 800},
+        {"offset": "0xf0", "u32": 600}
+      ]
+    }
+  },
+  "memory": [
+    {"addr": "0x102E27EC", "u32": "@ui"}
+  ],
+  "callees": {
+    "0x1004d2f0": {
+      "name": "GetScreenRect_guess",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "0a000000140000004a01000004010000"}]
+    },
+    "0x1004d1f0": {
+      "name": "GetRelativeRect_guess",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "05000000070000006900000039000000"}]
+    },
+    "0x1004f350": {
+      "name": "SetRect_guess",
+      "conv": "thiscall",
+      "args": ["mem:16"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "relative with a parent: centred in the parent's screen rect",
+      "args": []
+    },
+    {
+      "name": "relative, no parent: centred on the screen",
+      "args": [],
+      "memory": [{"addr": "@wnd", "offset": "0x28", "u32": 0}]
+    },
+    {
+      "name": "not relative (bit 0x80 clear, other bits set): centred on the screen",
+      "args": [],
+      "memory": [{"addr": "@wnd", "offset": "0x64", "u8": 127}]
+    },
+    {
+      "name": "style byte 0xff with a parent: parent branch",
+      "args": [],
+      "memory": [{"addr": "@wnd", "offset": "0x64", "u8": 255}]
+    },
+    {
+      "name": "window larger than the parent: negative odd offsets round toward zero",
+      "args": [],
+      "callees": {
+        "0x1004d2f0": {
+          "name": "GetScreenRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+          "writes": [{"arg": 0, "offset": 0, "hex": "00000000000000006400000032000000"}]
+        },
+        "0x1004d1f0": {
+          "name": "GetRelativeRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+          "writes": [{"arg": 0, "offset": 0, "hex": "00000000000000002d010000fb000000"}]
+        }
+      }
+    },
+    {
+      "name": "negative relative origin, odd screen size, no parent",
+      "args": [],
+      "memory": [
+        {"addr": "@wnd", "offset": "0x64", "u8": 0},
+        {"addr": "@mgr", "offset": "0xec", "u32": 1023},
+        {"addr": "@mgr", "offset": "0xf0", "u32": 767}
+      ],
+      "callees": {
+        "0x1004d1f0": {
+          "name": "GetRelativeRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+          "writes": [{"arg": 0, "offset": 0, "hex": "fdfffffffbffffff2800000016000000"}]
+        }
+      }
+    },
+    {
+      "name": "parent rect with an offset origin and odd size, window wider than tall",
+      "args": [],
+      "callees": {
+        "0x1004d2f0": {
+          "name": "GetScreenRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+          "writes": [{"arg": 0, "offset": 0, "hex": "f4ffffff0700000021000000b5000000"}]
+        },
+        "0x1004d1f0": {
+          "name": "GetRelativeRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+          "writes": [{"arg": 0, "offset": 0, "hex": "0b000000030000005000000006000000"}]
+        }
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 326400,
+    "count": 100,
+    "args": [],
+    "memory": [
+      {"addr": "@wnd", "offset": "0x64", "type": "u8", "choices": [0, 1, 127, 128, 129, 255]},
+      {"addr": "@wnd", "offset": "0x28", "type": "ptr", "choices": ["@parent", 0]},
+      {"addr": "@mgr", "offset": "0xec", "type": "int", "range": [-301, 2001]},
+      {"addr": "@mgr", "offset": "0xf0", "type": "int", "range": [-301, 2001]}
+    ]
+  }
+}

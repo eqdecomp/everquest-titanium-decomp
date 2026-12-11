@@ -1,0 +1,107 @@
+{
+  "function": "PackFs110_guess::Unmount_guess",
+  "original": "0x00579490",
+  "sources": [
+    "src/SoeLib/tu_g110_FfResourceOwner.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@packfs110",
+  "args": [
+    {"name": "name_guess", "type": "ptr"},
+    {"name": "hash_guess", "type": "int"}
+  ],
+  "ret": "void",
+  "_note": "Find writes its result node into the hidden return slot; callee writes take hex only, so the found node sits at 0x0099CF00 and the map head at 0x0099CF40 (unused .data, restored per case).",
+  "objects": {
+    "packfs110": {"size": "0x4", "fill": "random"},
+    "fn_namedel": {"size": "0x4"},
+    "fn_filedel": {"size": "0x4"},
+    "vtn": {"size": "0x4", "fill": "zero", "init": [{"offset": "0x0", "u32": "@fn_namedel"}]},
+    "nameblk": {"size": "0x10", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@vtn"},
+      {"offset": "0x4", "u32": 2},
+      {"offset": "0x8", "u32": "@txt"},
+      {"offset": "0xc", "u32": 5}]},
+    "txt": {"size": "0x8", "fill": "random"},
+    "vtf": {"size": "0x4", "fill": "zero", "init": [{"offset": "0x0", "u32": "@fn_filedel"}]},
+    "fileblk": {"size": "0xc", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@vtf"},
+      {"offset": "0x4", "u32": 1},
+      {"offset": "0x8", "u32": "@pack"}]},
+    "pack": {"size": "0x14", "fill": "random", "init": [
+      {"offset": "0xc", "u32": "@nextblk"},
+      {"offset": "0x10", "u32": "@prevblk"}]},
+    "nextblk": {"size": "0xc", "fill": "random", "init": [
+      {"offset": "0x4", "u32": 3},
+      {"offset": "0x8", "u32": "@nextpack"}]},
+    "nextpack": {"size": "0x14", "fill": "random"},
+    "prevblk": {"size": "0xc", "fill": "random", "init": [
+      {"offset": "0x4", "u32": 7},
+      {"offset": "0x8", "u32": "@prevpack"}]},
+    "prevpack": {"size": "0x14", "fill": "random"}
+  },
+  "memory": [
+    {"addr": "0x0099CF00", "fill": "random", "size": 24},
+    {"addr": "0x0099CF10", "u32": "@fileblk"},
+    {"addr": "0x0099CF40", "fill": "random", "size": 24},
+    {"addr": "0x0099CE78", "u32": "0x0099CF40"},
+    {"addr": "0x0099CE80", "u32": "0x12345678"}
+  ],
+  "callees": {
+    "kernel32.dll!EnterCriticalSection": {"name": "EnterCriticalSection", "conv": "stdcall", "args": ["u32"], "ret": 0},
+    "kernel32.dll!LeaveCriticalSection": {"name": "LeaveCriticalSection", "conv": "stdcall", "args": ["u32"], "ret": 0},
+    "0x00579fa0": {"name": "Hash110_guess::Hash_guess", "conv": "thiscall", "args": ["u32", "int"], "ret": 4660},
+    "0x00578280": {"name": "TreeMap578_guess::Find_guess", "conv": "thiscall", "args": ["ignore", "mem:4"], "ret": "arg0",
+                   "writes": [{"arg": 0, "offset": 0, "hex": "00cf9900"}]},
+    "0x005779b0": {"name": "SharedRef110_guess::Assign_guess", "conv": "thiscall", "args": ["u32"], "ret": "this"},
+    "0x00578f80": {"name": "TreeMap578_guess::EraseIter578_guess", "conv": "thiscall", "args": ["ignore", "u32"], "ret": "arg0"},
+    "@fn_filedel": {"name": "SharedBlock110_guess deleting dtor", "conv": "thiscall", "args": ["int"], "ret": 0},
+    "@fn_namedel": {"name": "SharedText110_guess deleting dtor", "conv": "thiscall", "args": ["int"], "ret": 0}
+  },
+  "cases": [
+    {"name": "found, both links, hash given", "args": ["@nameblk", 77]},
+    {"name": "found, hash computed from name", "args": ["@nameblk", 0]},
+    {"name": "hash zero, no name", "args": [0, 0]},
+    {"name": "hash given, no name", "args": [0, 9]},
+    {"name": "hash 0x80000000 (unsigned key)", "args": [0, -2147483648]},
+    {"name": "not found", "args": ["@nameblk", 77],
+     "callees": {"0x00578280": {"name": "TreeMap578_guess::Find_guess", "conv": "thiscall", "args": ["ignore", "mem:4"], "ret": "arg0",
+                                "writes": [{"arg": 0, "offset": 0, "hex": "40cf9900"}]}}},
+    {"name": "not found, hash computed", "args": ["@nameblk", 0],
+     "callees": {"0x00578280": {"name": "TreeMap578_guess::Find_guess", "conv": "thiscall", "args": ["ignore", "mem:4"], "ret": "arg0",
+                                "writes": [{"arg": 0, "offset": 0, "hex": "40cf9900"}]}}},
+    {"name": "no prev: list head moves", "args": ["@nameblk", 77],
+     "memory": [{"addr": "@pack", "offset": "0x10", "u32": 0}]},
+    {"name": "no next", "args": ["@nameblk", 77],
+     "memory": [{"addr": "@pack", "offset": "0xc", "u32": 0}]},
+    {"name": "no links", "args": ["@nameblk", 77],
+     "memory": [{"addr": "@pack", "offset": "0xc", "u32": 0}, {"addr": "@pack", "offset": "0x10", "u32": 0}]},
+    {"name": "file block last ref: deleted", "args": ["@nameblk", 77],
+     "memory": [{"addr": "@fileblk", "offset": "0x4", "u32": 0}]},
+    {"name": "name last ref: deleted", "args": ["@nameblk", 77],
+     "memory": [{"addr": "@nameblk", "offset": "0x4", "u32": 1}]},
+    {"name": "name last ref, not found", "args": ["@nameblk", 0],
+     "memory": [{"addr": "@nameblk", "offset": "0x4", "u32": 1}],
+     "callees": {"0x00578280": {"name": "TreeMap578_guess::Find_guess", "conv": "thiscall", "args": ["ignore", "mem:4"], "ret": "arg0",
+                                "writes": [{"arg": 0, "offset": 0, "hex": "40cf9900"}]}}},
+    {"name": "zero refs on the other packs' blocks", "args": ["@nameblk", 5],
+     "memory": [{"addr": "@nextblk", "offset": "0x4", "u32": 0}, {"addr": "@prevblk", "offset": "0x4", "u32": 0}]}
+  ],
+  "fuzz": {
+    "seed": 5739664,
+    "count": 120,
+    "args": [
+      {"choices": [0, "@nameblk"]},
+      {"choices": [0, 1, 77, -1, -2147483648]}
+    ],
+    "memory": [
+      {"addr": "@pack", "offset": "0xc", "type": "ptr", "choices": [0, "@nextblk"]},
+      {"addr": "@pack", "offset": "0x10", "type": "ptr", "choices": [0, "@prevblk"]},
+      {"addr": "@fileblk", "offset": "0x4", "type": "int", "choices": [0, 1, 2, -1]},
+      {"addr": "@nameblk", "offset": "0x4", "type": "int", "choices": [0, 1, 2, -1]},
+      {"addr": "@nameblk", "offset": "0xc", "type": "int", "choices": [0, 3, 100]},
+      {"addr": "@nextblk", "offset": "0x4", "type": "int", "choices": [0, 1, 5]},
+      {"addr": "@prevblk", "offset": "0x4", "type": "int", "choices": [0, 1, 5]}
+    ]
+  }
+}

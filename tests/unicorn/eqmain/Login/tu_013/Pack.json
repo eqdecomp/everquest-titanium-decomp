@@ -1,0 +1,241 @@
+{
+  "function": "TwoStringsListMessage_guess::Pack_guess",
+  "original": "0x1001f1a0",
+  "sources": [
+    "src/eqmain/Login/tu_013.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@twostringslistmessage",
+  "args": [
+    {
+      "name": "dest_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "size_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "twostringslistmessage": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "dest": {
+      "size": "0x100",
+      "fill": "random"
+    },
+    "n1": {
+      "size": "0x14",
+      "fill": "random",
+      "init": [
+        {"offset": "0xc", "u32": "@n2"},
+        {"offset": "0x10", "u32": 0}
+      ]
+    },
+    "n2": {
+      "size": "0x14",
+      "fill": "random",
+      "init": [
+        {"offset": "0xc", "u32": "@n3"},
+        {"offset": "0x10", "u32": "@n1"}
+      ]
+    },
+    "n3": {
+      "size": "0x14",
+      "fill": "random",
+      "init": [
+        {"offset": "0xc", "u32": "@n4"},
+        {"offset": "0x10", "u32": "@n2"}
+      ]
+    },
+    "n4": {
+      "size": "0x14",
+      "fill": "random",
+      "init": [
+        {"offset": "0xc", "u32": 0},
+        {"offset": "0x10", "u32": "@n3"}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x100181c0": {
+      "name": "PutInt_guess",
+      "conv": "thiscall",
+      "args": ["ptr", "int"],
+      "passthrough": true
+    },
+    "0x10018580": {
+      "name": "PutTwoStringsValue_guess",
+      "conv": "thiscall",
+      "args": ["ptr", "ptr"],
+      "ret": [12, 8, 16, 4]
+    }
+  },
+  "cases": [
+    {
+      "name": "empty",
+      "args": ["@dest", 0],
+      "memory": [
+        {"addr": "@twostringslistmessage", "offset": "0x24", "u32": 0},
+        {"addr": "@twostringslistmessage", "offset": "0x38", "u32": 0}
+      ]
+    },
+    {
+      "name": "one node",
+      "args": ["@dest", 1],
+      "memory": [
+        {"addr": "@twostringslistmessage", "offset": "0x24", "u32": "@n1"},
+        {"addr": "@twostringslistmessage", "offset": "0x38", "u32": 1},
+        {"addr": "@n1", "offset": "0xc", "u32": 0}
+      ]
+    },
+    {
+      "name": "two nodes",
+      "args": ["@dest", 2],
+      "memory": [
+        {"addr": "@twostringslistmessage", "offset": "0x24", "u32": "@n1"},
+        {"addr": "@twostringslistmessage", "offset": "0x38", "u32": 2},
+        {"addr": "@n2", "offset": "0xc", "u32": 0}
+      ]
+    },
+    {
+      "name": "three nodes",
+      "args": ["@dest", 3],
+      "memory": [
+        {"addr": "@twostringslistmessage", "offset": "0x24", "u32": "@n1"},
+        {"addr": "@twostringslistmessage", "offset": "0x38", "u32": 3},
+        {"addr": "@n3", "offset": "0xc", "u32": 0}
+      ]
+    },
+    {
+      "name": "four nodes",
+      "args": ["@dest", 4],
+      "memory": [
+        {"addr": "@twostringslistmessage", "offset": "0x24", "u32": "@n1"},
+        {"addr": "@twostringslistmessage", "offset": "0x38", "u32": 4}
+      ]
+    },
+    {
+      "name": "count disagrees with the nodes",
+      "args": ["@dest", 7],
+      "memory": [
+        {"addr": "@twostringslistmessage", "offset": "0x24", "u32": "@n1"},
+        {"addr": "@twostringslistmessage", "offset": "0x38", "u32": 7},
+        {"addr": "@n2", "offset": "0xc", "u32": 0}
+      ]
+    },
+    {
+      "name": "head in the middle",
+      "args": ["@dest", 3],
+      "memory": [
+        {"addr": "@twostringslistmessage", "offset": "0x24", "u32": "@n2"},
+        {"addr": "@twostringslistmessage", "offset": "0x38", "u32": 3}
+      ]
+    },
+    {
+      "name": "cursor cleared by the first callee call",
+      "args": ["@dest", 4],
+      "memory": [
+        {"addr": "@twostringslistmessage", "offset": "0x24", "u32": "@n1"},
+        {"addr": "@twostringslistmessage", "offset": "0x38", "u32": 4}
+      ],
+      "callees": {
+        "0x10018580": {
+          "name": "PutTwoStringsValue_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [12, 8, 16, 4],
+          "writes": [{"addr": "@twostringslistmessage+0x2c", "hex": "00000000", "call": 0}]
+        }
+      }
+    },
+    {
+      "name": "cursor cleared by the second callee call",
+      "args": ["@dest", 4],
+      "memory": [
+        {"addr": "@twostringslistmessage", "offset": "0x24", "u32": "@n1"},
+        {"addr": "@twostringslistmessage", "offset": "0x38", "u32": 4}
+      ],
+      "callees": {
+        "0x10018580": {
+          "name": "PutTwoStringsValue_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [12, 8, 16, 4],
+          "writes": [{"addr": "@twostringslistmessage+0x2c", "hex": "00000000", "call": 1}]
+        }
+      }
+    },
+    {
+      "name": "cursor cleared on the last node",
+      "args": ["@dest", 2],
+      "memory": [
+        {"addr": "@twostringslistmessage", "offset": "0x24", "u32": "@n1"},
+        {"addr": "@twostringslistmessage", "offset": "0x38", "u32": 2},
+        {"addr": "@n2", "offset": "0xc", "u32": 0}
+      ],
+      "callees": {
+        "0x10018580": {
+          "name": "PutTwoStringsValue_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [12, 8, 16, 4],
+          "writes": [{"addr": "@twostringslistmessage+0x2c", "hex": "00000000", "call": 1}]
+        }
+      }
+    },
+    {
+      "name": "callee writes nothing (returns 0)",
+      "args": ["@dest", 3],
+      "memory": [
+        {"addr": "@twostringslistmessage", "offset": "0x24", "u32": "@n1"},
+        {"addr": "@twostringslistmessage", "offset": "0x38", "u32": 3}
+      ],
+      "callees": {
+        "0x10018580": {
+          "name": "PutTwoStringsValue_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": 0
+        }
+      }
+    },
+    {
+      "name": "callee returns large sizes",
+      "args": ["@dest", 2],
+      "memory": [
+        {"addr": "@twostringslistmessage", "offset": "0x24", "u32": "@n1"},
+        {"addr": "@twostringslistmessage", "offset": "0x38", "u32": 2},
+        {"addr": "@n2", "offset": "0xc", "u32": 0}
+      ],
+      "callees": {
+        "0x10018580": {
+          "name": "PutTwoStringsValue_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [100, 200]
+        }
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 127392,
+    "count": 100,
+    "args": [
+      {
+        "choices": ["@dest"]
+      },
+      {}
+    ],
+    "memory": [
+      {"addr": "@twostringslistmessage", "offset": "0x24", "type": "ptr", "choices": ["@n1", "@n2", "@n3", "@n4", 0]},
+      {"addr": "@twostringslistmessage", "offset": "0x38", "type": "int", "range": [-1, 6]},
+      {"addr": "@n1", "offset": "0xc", "type": "ptr", "choices": ["@n2", "@n3", "@n4", 0]},
+      {"addr": "@n2", "offset": "0xc", "type": "ptr", "choices": ["@n3", "@n4", 0]},
+      {"addr": "@n3", "offset": "0xc", "type": "ptr", "choices": ["@n4", 0]}
+    ]
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "function": "EntryWalk_guess::Find_guess",
+  "original": "0x10016c60",
+  "sources": [
+    "src/eqmain/Login/tu_010.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@entrywalk",
+  "args": [
+    {
+      "name": "key",
+      "type": "u32"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "entrywalk": {"size": "0x14", "fill": "zero"},
+    "n0": {"size": "0xc", "fill": "zero"},
+    "n1": {"size": "0xc", "fill": "zero"},
+    "n2": {"size": "0xc", "fill": "zero"},
+    "t0": {"size": "0xc", "fill": "zero"},
+    "t1": {"size": "0xc", "fill": "zero"},
+    "t2": {"size": "0xc", "fill": "zero"},
+    "b0": {"size": "0x40", "fill": "zero"},
+    "b1": {"size": "0x40", "fill": "zero"},
+    "b2": {"size": "0x40", "fill": "zero"},
+    "en0": {"size": "0xc", "fill": "zero"},
+    "en1": {"size": "0xc", "fill": "zero"},
+    "en2": {"size": "0xc", "fill": "zero"},
+    "en3": {"size": "0xc", "fill": "zero"}
+  },
+  "memory": [],
+  "callees": {},
+  "coverage_ok": {
+    "10016CD7-10016CF1": "the walk's else branch needs cur_08 == 0 with next_0C non-zero; First_guess/Next_guess never leave that state because next_0C is cur_08->next_04"
+  },
+  "cases": [
+    {
+      "name": "empty walk",
+      "args": [0]
+    },
+    {
+      "name": "single node, empty bucket",
+      "args": [5],
+      "memory": [
+        {"addr": "@entrywalk", "offset": 0, "u32": "@n0"},
+        {"addr": "@n0", "offset": 0, "u32": "@t0"},
+        {"addr": "@t0", "offset": 4, "u32": "@b0"},
+        {"addr": "@t0", "offset": 8, "u32": 4}
+      ]
+    },
+    {
+      "name": "found first in bucket",
+      "args": [5],
+      "memory": [
+        {"addr": "@entrywalk", "offset": 0, "u32": "@n0"},
+        {"addr": "@n0", "offset": 0, "u32": "@t0"},
+        {"addr": "@t0", "offset": 4, "u32": "@b0"},
+        {"addr": "@t0", "offset": 8, "u32": 4},
+        {"addr": "@b0", "offset": 4, "u32": "@en0"},
+        {"addr": "@en0", "offset": 4, "u32": 5}
+      ]
+    },
+    {
+      "name": "found second in chain",
+      "args": [5],
+      "memory": [
+        {"addr": "@entrywalk", "offset": 0, "u32": "@n0"},
+        {"addr": "@n0", "offset": 0, "u32": "@t0"},
+        {"addr": "@t0", "offset": 4, "u32": "@b0"},
+        {"addr": "@t0", "offset": 8, "u32": 4},
+        {"addr": "@b0", "offset": 4, "u32": "@en0"},
+        {"addr": "@en0", "offset": 4, "u32": 9},
+        {"addr": "@en0", "offset": 8, "u32": "@en1"},
+        {"addr": "@en1", "offset": 4, "u32": 5}
+      ]
+    },
+    {
+      "name": "bucket chain miss",
+      "args": [5],
+      "memory": [
+        {"addr": "@entrywalk", "offset": 0, "u32": "@n0"},
+        {"addr": "@n0", "offset": 0, "u32": "@t0"},
+        {"addr": "@t0", "offset": 4, "u32": "@b0"},
+        {"addr": "@t0", "offset": 8, "u32": 4},
+        {"addr": "@b0", "offset": 4, "u32": "@en0"},
+        {"addr": "@en0", "offset": 4, "u32": 9},
+        {"addr": "@en0", "offset": 8, "u32": "@en1"},
+        {"addr": "@en1", "offset": 4, "u32": 13}
+      ]
+    },
+    {
+      "name": "two nodes, found second",
+      "args": [5],
+      "memory": [
+        {"addr": "@entrywalk", "offset": 0, "u32": "@n0"},
+        {"addr": "@n0", "offset": 0, "u32": "@t0"},
+        {"addr": "@n0", "offset": 4, "u32": "@n1"},
+        {"addr": "@n0", "offset": 8, "u32": "@n2"},
+        {"addr": "@n1", "offset": 0, "u32": "@t1"},
+        {"addr": "@t0", "offset": 4, "u32": "@b0"},
+        {"addr": "@t0", "offset": 8, "u32": 4},
+        {"addr": "@t1", "offset": 4, "u32": "@b1"},
+        {"addr": "@t1", "offset": 8, "u32": 4},
+        {"addr": "@b1", "offset": 4, "u32": "@en2"},
+        {"addr": "@en2", "offset": 4, "u32": 5}
+      ]
+    },
+    {
+      "name": "two nodes, no hit",
+      "args": [5],
+      "memory": [
+        {"addr": "@entrywalk", "offset": 0, "u32": "@n0"},
+        {"addr": "@n0", "offset": 0, "u32": "@t0"},
+        {"addr": "@n0", "offset": 4, "u32": "@n1"},
+        {"addr": "@n1", "offset": 0, "u32": "@t1"},
+        {"addr": "@t0", "offset": 4, "u32": "@b0"},
+        {"addr": "@t0", "offset": 8, "u32": 4},
+        {"addr": "@t1", "offset": 4, "u32": "@b1"},
+        {"addr": "@t1", "offset": 8, "u32": 4},
+        {"addr": "@b0", "offset": 4, "u32": "@en0"},
+        {"addr": "@en0", "offset": 4, "u32": 9},
+        {"addr": "@b1", "offset": 4, "u32": "@en1"},
+        {"addr": "@en1", "offset": 4, "u32": 8},
+        {"addr": "@en1", "offset": 8, "u32": "@en3"},
+        {"addr": "@en3", "offset": 4, "u32": 12}
+      ]
+    },
+    {
+      "name": "three nodes, found third",
+      "args": [7],
+      "memory": [
+        {"addr": "@entrywalk", "offset": 0, "u32": "@n0"},
+        {"addr": "@n0", "offset": 0, "u32": "@t0"},
+        {"addr": "@n0", "offset": 4, "u32": "@n1"},
+        {"addr": "@n1", "offset": 0, "u32": "@t1"},
+        {"addr": "@n1", "offset": 4, "u32": "@n2"},
+        {"addr": "@n2", "offset": 0, "u32": "@t2"},
+        {"addr": "@t0", "offset": 4, "u32": "@b0"},
+        {"addr": "@t0", "offset": 8, "u32": 4},
+        {"addr": "@t1", "offset": 4, "u32": "@b1"},
+        {"addr": "@t1", "offset": 8, "u32": 4},
+        {"addr": "@t2", "offset": 4, "u32": "@b2"},
+        {"addr": "@t2", "offset": 8, "u32": 4},
+        {"addr": "@b2", "offset": 12, "u32": "@en2"},
+        {"addr": "@en2", "offset": 4, "u32": 7}
+      ]
+    },
+    {
+      "name": "key zero in bucket zero",
+      "args": [0],
+      "memory": [
+        {"addr": "@entrywalk", "offset": 0, "u32": "@n0"},
+        {"addr": "@n0", "offset": 0, "u32": "@t0"},
+        {"addr": "@n0", "offset": 4, "u32": 0},
+        {"addr": "@t0", "offset": 4, "u32": "@b0"},
+        {"addr": "@t0", "offset": 8, "u32": 1},
+        {"addr": "@b0", "offset": 0, "u32": "@en0"},
+        {"addr": "@en0", "offset": 4, "u32": 0}
+      ]
+    },
+    {
+      "name": "bucket count seven",
+      "args": [20],
+      "memory": [
+        {"addr": "@entrywalk", "offset": 0, "u32": "@n0"},
+        {"addr": "@n0", "offset": 0, "u32": "@t0"},
+        {"addr": "@t0", "offset": 4, "u32": "@b0"},
+        {"addr": "@t0", "offset": 8, "u32": 7},
+        {"addr": "@b0", "offset": 24, "u32": "@en0"},
+        {"addr": "@en0", "offset": 4, "u32": 20}
+      ]
+    },
+    {
+      "name": "bucket count one miss",
+      "args": [3],
+      "memory": [
+        {"addr": "@entrywalk", "offset": 0, "u32": "@n0"},
+        {"addr": "@n0", "offset": 0, "u32": "@t0"},
+        {"addr": "@n0", "offset": 4, "u32": 0},
+        {"addr": "@t0", "offset": 4, "u32": "@b0"},
+        {"addr": "@t0", "offset": 8, "u32": 1},
+        {"addr": "@b0", "offset": 0, "u32": "@en0"},
+        {"addr": "@en0", "offset": 4, "u32": 4},
+        {"addr": "@en0", "offset": 8, "u32": "@en1"},
+        {"addr": "@en1", "offset": 4, "u32": 5}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 93280,
+    "count": 100,
+    "args": [
+      {"range": [0, 32]}
+    ],
+    "memory": [
+      {"addr": "@entrywalk", "offset": 0, "type": "u32", "choices": [0, "@n0", "@n1"]},
+      {"addr": "@n0", "offset": 4, "type": "u32", "choices": [0, "@n1", "@n2"]},
+      {"addr": "@n1", "offset": 4, "type": "u32", "choices": [0, "@n2"]},
+      {"addr": "@t0", "offset": 8, "type": "u32", "range": [1, 8]},
+      {"addr": "@t1", "offset": 8, "type": "u32", "range": [1, 8]},
+      {"addr": "@b0", "offset": 0, "type": "u32", "count": 8, "choices": [0, "@en0", "@en1"]},
+      {"addr": "@b1", "offset": 0, "type": "u32", "count": 8, "choices": [0, "@en2", "@en3"]},
+      {"addr": "@en0", "offset": 4, "type": "u32", "range": [0, 32]},
+      {"addr": "@en1", "offset": 4, "type": "u32", "range": [0, 32]},
+      {"addr": "@en2", "offset": 4, "type": "u32", "range": [0, 32]},
+      {"addr": "@en3", "offset": 4, "type": "u32", "range": [0, 32]},
+      {"addr": "@en0", "offset": 8, "type": "u32", "choices": [0, "@en1"]},
+      {"addr": "@en1", "offset": 8, "type": "u32", "choices": [0, "@en3"]}
+    ]
+  }
+}

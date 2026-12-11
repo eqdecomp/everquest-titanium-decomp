@@ -1,0 +1,224 @@
+{
+  "function": "LoginItem_guess::KeyDown_guess",
+  "original": "0x10010d10",
+  "sources": [
+    "src/eqmain/Login/tu_007.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loginitem",
+  "args": [
+    {
+      "name": "key_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "loginitem": {
+      "size": "0x28",
+      "fill": "random",
+      "init": [
+        {"offset": "0x04", "u32": "@reader"},
+        {"offset": "0x08", "u32": 0},
+        {"offset": "0x15", "u8": 0},
+        {"offset": "0x17", "u8": 0},
+        {"offset": "0x18", "u8": 0},
+        {"offset": "0x19", "u8": 0},
+        {"offset": "0x1c", "u32": 23130}
+      ]
+    },
+    "reader": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": 0, "u32": "@vtbl"}
+      ]
+    },
+    "vtbl": {
+      "size": "0x28",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x20", "u32": "@fn_slot8"}
+      ]
+    },
+    "fn_slot8": {
+      "size": "4",
+      "fill": "zero"
+    },
+    "bdev": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "srv": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "mgr": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "display": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x04", "u8": 0}
+      ]
+    }
+  },
+  "memory": [
+    {"addr": "0x100f108c", "u32": "@srv"},
+    {"addr": "0x100f1090", "u32": "@mgr"},
+    {"addr": "0x102e2fb0", "u32": "@display"}
+  ],
+  "callees": {
+    "0x10014fc0": {
+      "name": "SetFullscreen_guess",
+      "conv": "stdcall",
+      "args": ["char"]
+    },
+    "0x10007610": {
+      "name": "Set330_guess",
+      "conv": "thiscall",
+      "args": ["int"]
+    },
+    "0x10099a2e": {
+      "name": "_exit",
+      "conv": "cdecl",
+      "args": ["int"],
+      "noreturn": true
+    },
+    "0x10014410": {
+      "name": "Probe410_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": 0
+    },
+    "@fn_slot8": {
+      "name": "Slot8_guess",
+      "conv": "stdcall",
+      "args": ["ptr"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {"name": "ctrl_left_latches_j", "args": [29]},
+    {"name": "ctrl_right_latches_j", "args": [157]},
+    {"name": "shift_left_latches_h", "args": [42]},
+    {"name": "shift_right_latches_h", "args": [54]},
+    {"name": "alt_left_latches_i", "args": [56],
+      "memory": [{"addr": "@loginitem", "offset": "0x17", "u8": 1}]},
+    {"name": "alt_right_latches_i", "args": [184],
+      "memory": [{"addr": "@loginitem", "offset": "0x17", "u8": 1}]},
+    {"name": "key_below_table", "args": [28]},
+    {"name": "key_above_table", "args": [185]},
+    {"name": "key_negative", "args": [-1]},
+    {"name": "key_zero", "args": [0]},
+    {"name": "key_gap_0x37", "args": [55]},
+    {"name": "key_gap_0x39", "args": [57]},
+    {"name": "key_gap_0x9c", "args": [156]},
+    {"name": "key_gap_0x9e", "args": [158]},
+    {"name": "key_gap_0xb7", "args": [183]},
+
+    {"name": "alt_shift_enter_b_null", "args": [19],
+      "memory": [
+        {"addr": "@loginitem", "offset": "0x17", "u8": 1},
+        {"addr": "@loginitem", "offset": "0x18", "u8": 1}
+      ]},
+    {"name": "alt_shift_enter_b_nonnull", "args": [19],
+      "memory": [
+        {"addr": "@loginitem", "offset": "0x08", "u32": "@bdev"},
+        {"addr": "@loginitem", "offset": "0x17", "u8": 1},
+        {"addr": "@loginitem", "offset": "0x18", "u8": 1}
+      ]},
+    {"name": "alt_shift_enter_srv_null", "args": [19],
+      "memory": [
+        {"addr": "0x100f108c", "u32": 0},
+        {"addr": "@loginitem", "offset": "0x17", "u8": 1},
+        {"addr": "@loginitem", "offset": "0x18", "u8": 1}
+      ]},
+    {"name": "alt_shift_enter_i_zero", "args": [19],
+      "memory": [
+        {"addr": "@loginitem", "offset": "0x17", "u8": 1},
+        {"addr": "@loginitem", "offset": "0x18", "u8": 0}
+      ]},
+    {"name": "alt_shift_enter_h_zero", "args": [19],
+      "memory": [
+        {"addr": "@loginitem", "offset": "0x17", "u8": 0},
+        {"addr": "@loginitem", "offset": "0x18", "u8": 1}
+      ]},
+    {"name": "alt_shift_enter_key_not_enter", "args": [18],
+      "memory": [
+        {"addr": "@loginitem", "offset": "0x17", "u8": 1},
+        {"addr": "@loginitem", "offset": "0x18", "u8": 1}
+      ]},
+
+    {"name": "alt_enter_mgr_null", "args": [28],
+      "memory": [
+        {"addr": "0x100f1090", "u32": 0},
+        {"addr": "@loginitem", "offset": "0x18", "u8": 1}
+      ]},
+    {"name": "alt_enter_display_null", "args": [28],
+      "memory": [
+        {"addr": "0x102e2fb0", "u32": 0},
+        {"addr": "@loginitem", "offset": "0x18", "u8": 1}
+      ]},
+    {"name": "alt_enter_windowed", "args": [28],
+      "memory": [
+        {"addr": "@loginitem", "offset": "0x18", "u8": 1},
+        {"addr": "@display", "offset": "0x04", "u8": 0}
+      ]},
+    {"name": "alt_enter_fullscreen", "args": [28],
+      "memory": [
+        {"addr": "@loginitem", "offset": "0x18", "u8": 1},
+        {"addr": "@display", "offset": "0x04", "u8": 1}
+      ]},
+    {"name": "alt_enter_fullscreen_two", "args": [28],
+      "memory": [
+        {"addr": "@loginitem", "offset": "0x18", "u8": 1},
+        {"addr": "@display", "offset": "0x04", "u8": 2}
+      ]},
+    {"name": "alt_enter_fullscreen_ff", "args": [28],
+      "memory": [
+        {"addr": "@loginitem", "offset": "0x18", "u8": 1},
+        {"addr": "@display", "offset": "0x04", "u8": 255}
+      ]},
+    {"name": "alt_f4_srv", "args": [62],
+      "memory": [
+        {"addr": "@loginitem", "offset": "0x18", "u8": 1}
+      ]},
+    {"name": "alt_f4_exit", "args": [62],
+      "memory": [
+        {"addr": "0x100f108c", "u32": 0},
+        {"addr": "@loginitem", "offset": "0x18", "u8": 1}
+      ]},
+    {"name": "alt_other_key", "args": [32],
+      "memory": [
+        {"addr": "@loginitem", "offset": "0x18", "u8": 1}
+      ]},
+
+    {"name": "handled_keeps_lastkey", "args": [42],
+      "memory": [{"addr": "@loginitem", "offset": "0x1c", "u32": 23130}]},
+    {"name": "unhandled_sets_lastkey", "args": [64],
+      "memory": [{"addr": "@loginitem", "offset": "0x1c", "u32": 23130}]},
+    {"name": "unhandled_lastkey_same", "args": [23130],
+      "memory": [{"addr": "@loginitem", "offset": "0x1c", "u32": 23130}]}
+  ],
+  "fuzz": {
+    "seed": 10010,
+    "count": 160,
+    "args": [
+      {"choices": [29, 157, 42, 54, 56, 184, 19, 28, 62, 0, 1, 18, 32, 64, 156, 158, 183, 185, 255, -1]}
+    ],
+    "memory": [
+      {"addr": "@loginitem", "offset": "0x17", "type": "u8", "choices": [0, 1]},
+      {"addr": "@loginitem", "offset": "0x18", "type": "u8", "choices": [0, 1]},
+      {"addr": "@loginitem", "offset": "0x19", "type": "u8", "choices": [0, 1]},
+      {"addr": "@loginitem", "offset": "0x08", "type": "u32", "choices": [0, "@bdev"]},
+      {"addr": "@loginitem", "offset": "0x1c", "type": "int", "choices": [0, 7, 29, 42, 56, 62, 23130]},
+      {"addr": "0x100f108c", "type": "u32", "choices": [0, "@srv"]},
+      {"addr": "0x100f1090", "type": "u32", "choices": [0, "@mgr"]},
+      {"addr": "0x102e2fb0", "type": "u32", "choices": [0, "@display"]},
+      {"addr": "@display", "offset": "0x04", "type": "u8", "choices": [0, 1, 2, 255]}
+    ]
+  }
+}

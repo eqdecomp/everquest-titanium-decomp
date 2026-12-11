@@ -1,0 +1,217 @@
+{
+  "function": "CListWnd037_guess::DrawHeader",
+  "original": "0x1005e110",
+  "sources": [
+    "src/Suite/tu_037_CListWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@clistwnd037",
+  "args": [],
+  "ret": "int",
+  "objects": {
+    "clistwnd037": {
+      "size": "0x180",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"},
+        {"offset": "0x68", "u32": "@font"},
+        {"offset": "0x114", "u32": 0},
+        {"offset": "0x12c", "u32": 0},
+        {"offset": "0x154", "u32": 0},
+        {"offset": "0x16c", "u32": 0}
+      ]
+    },
+    "vtbl": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [{"offset": "0xe4", "u32": "@fn_slot57"}]
+    },
+    "fn_slot57": {"size": "0x4"},
+    "font":{"size": "0x40", "fill": "random"},
+    "suiui": {"size": "0x10", "fill": "zero", "init": [{"offset": "0x0", "u32": "@mgr"}]},
+    "mgr": {
+      "size": "0x180",
+      "fill": "random",
+      "init": [{"offset": "0x74", "u32": 0}, {"offset": "0x78", "u32": 0}]
+    },
+    "icon": {"size": "0x30", "fill": "random", "init": [{"offset": "0x24", "u32": 12}]},
+    "icon2": {"size": "0x30", "fill": "random", "init": [{"offset": "0x24", "u32": 6}]},
+    "icon3": {"size": "0x30", "fill": "random", "init": [{"offset": "0x24", "u32": 20}]}
+  },
+  "memory": [
+    {"addr": "0x102e27ec", "u32": "@suiui"},
+    {"addr": "0x102e2900", "size": 32, "fill": "zero"},
+    {"addr": "0x102e2908", "u32": 12}
+  ],
+  "callees": {
+    "@fn_slot57": {
+      "name": "CListWndHitView::Slot57",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "0a00000014000000900100002c010000"}]
+    },
+    "0x1004d050": {
+      "name": "CListWndBg::GetClientClipRect",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "0000000000000000f401000090010000"}]
+    },
+    "0x1005d5a0": {
+      "name": "CListWndHeader::GetHeaderRect",
+      "conv": "thiscall",
+      "args": ["ignore", "int"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "6400000014000000c800000028000000"}]
+    },
+    "0x1002a450": {
+      "name": "CListWndColumns::GetText",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "00292e10"}]
+    },
+    "0x10017c80": {
+      "name": "ClipHeaderRect",
+      "conv": "cdecl",
+      "args": ["mem:16", "mem:16"],
+      "ret": 0
+    },
+    "0x1004c390": {
+      "name": "RectOps::Intersect",
+      "conv": "thiscall",
+      "args": ["ignore", "mem:16"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "6400000014000000c800000028000000"}]
+    },
+    "0x1005dcb0": {
+      "name": "CListWndColumns::GetColumnJustification",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": [0]
+    },
+    "0x1005db90": {
+      "name": "CListWndColumns::GetColumnWidth",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": [40]
+    },
+    "0x1005dd70": {
+      "name": "CListWndColumns::GetColumnLabel",
+      "conv": "thiscall",
+      "args": ["ignore", "int"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "00292e10"}]
+    },
+    "0x1005de20": {
+      "name": "CListWndColumns::GetColumnField18",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": "@icon"
+    },
+    "0x1005de70": {
+      "name": "CListWndColumns::GetColumnField1c",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": 0
+    },
+    "0x1005dec0": {
+      "name": "CListWndColumns::GetColumnField20",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": 0
+    },
+    "0x100744a0": {
+      "name": "HeaderIcon::DrawAt",
+      "conv": "thiscall",
+      "args": ["mem:8", "mem:16", "int", "u32"],
+      "ret": 0
+    },
+    "0x100513c0": {
+      "name": "CTextureFont::DrawHeaderText",
+      "conv": "thiscall",
+      "args": ["mem:4", "mem:16", "mem:16", "int", "int", "int"],
+      "ret": 0
+    },
+    "0x100432c0": {
+      "name": "CXStr::release",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {"name": "no_columns", "args": []},
+    {"name": "no_columns_empty_text", "args": [],
+     "callees": {"0x1002a450": {"name": "CListWndColumns::GetText", "conv": "thiscall", "args": ["ignore"],
+                                "ret": "arg0", "writes": [{"arg": 0, "offset": 0, "hex": "00000000"}]}}},
+    {"name": "no_columns_scrolled", "args": [],
+     "memory": [{"addr": "@clistwnd037", "offset": "0x114", "u32": 30}]},
+    {"name": "negative_count_runs_once", "args": [],
+     "memory": [{"addr": "@clistwnd037", "offset": "0x12c", "u32": "0xffffffff"}]},
+    {"name": "one_column", "args": [],
+     "memory": [{"addr": "@clistwnd037", "offset": "0x12c", "u32": 1}]},
+    {"name": "one_column_sort_icons", "args": [],
+     "memory": [{"addr": "@clistwnd037", "offset": "0x12c", "u32": 1}],
+     "callees": {"0x1005de70": {"name": "CListWndColumns::GetColumnField1c", "conv": "thiscall", "args": ["int"],
+                                "ret": "@icon2"}}},
+    {"name": "justify_center", "args": [],
+     "memory": [{"addr": "@clistwnd037", "offset": "0x12c", "u32": 1}],
+     "callees": {"0x1005dcb0": {"name": "CListWndColumns::GetColumnJustification", "conv": "thiscall",
+                                "args": ["int"], "ret": [1]}}},
+    {"name": "justify_right", "args": [],
+     "memory": [{"addr": "@clistwnd037", "offset": "0x12c", "u32": 1}],
+     "callees": {"0x1005dcb0": {"name": "CListWndColumns::GetColumnJustification", "conv": "thiscall",
+                                "args": ["int"], "ret": [0, 2]}}},
+    {"name": "label_empty_ptr", "args": [],
+     "memory": [{"addr": "@clistwnd037", "offset": "0x12c", "u32": 1}],
+     "callees": {"0x1005dd70": {"name": "CListWndColumns::GetColumnLabel", "conv": "thiscall",
+                                "args": ["ignore", "int"], "ret": "arg0",
+                                "writes": [{"arg": 0, "offset": 0, "hex": "00000000"}]}}},
+    {"name": "label_zero_length", "args": [],
+     "memory": [{"addr": "@clistwnd037", "offset": "0x12c", "u32": 1},
+                {"addr": "0x102e2908", "u32": 0}]},
+    {"name": "no_icon", "args": [],
+     "memory": [{"addr": "@clistwnd037", "offset": "0x12c", "u32": 1}],
+     "callees": {"0x1005de20": {"name": "CListWndColumns::GetColumnField18", "conv": "thiscall",
+                                "args": ["int"], "ret": 0}}},
+    {"name": "hover_column_with_icon", "args": [],
+     "memory": [{"addr": "@clistwnd037", "offset": "0x12c", "u32": 2},
+                {"addr": "@clistwnd037", "offset": "0x154", "u32": 1},
+                {"addr": "@mgr", "offset": "0x74", "u32": 120},
+                {"addr": "@mgr", "offset": "0x78", "u32": 30}],
+     "callees": {"0x1005dec0": {"name": "CListWndColumns::GetColumnField20", "conv": "thiscall",
+                                "args": ["int"], "ret": "@icon3"}}},
+    {"name": "hover_right_edge_is_outside", "args": [],
+     "memory": [{"addr": "@clistwnd037", "offset": "0x12c", "u32": 2},
+                {"addr": "@clistwnd037", "offset": "0x154", "u32": 1},
+                {"addr": "@mgr", "offset": "0x74", "u32": 140},
+                {"addr": "@mgr", "offset": "0x78", "u32": 30}],
+     "callees": {"0x1005dec0": {"name": "CListWndColumns::GetColumnField20", "conv": "thiscall",
+                                "args": ["int"], "ret": "@icon3"}}},
+    {"name": "hover_no_hover_icon", "args": [],
+     "memory": [{"addr": "@clistwnd037", "offset": "0x12c", "u32": 2},
+                {"addr": "@clistwnd037", "offset": "0x154", "u32": 1},
+                {"addr": "@mgr", "offset": "0x74", "u32": 120},
+                {"addr": "@mgr", "offset": "0x78", "u32": 30}]},
+    {"name": "three_columns_sort_middle", "args": [],
+     "memory": [{"addr": "@clistwnd037", "offset": "0x12c", "u32": 3},
+                {"addr": "@clistwnd037", "offset": "0x154", "u32": 1}],
+     "callees": {"0x1005de70": {"name": "CListWndColumns::GetColumnField1c", "conv": "thiscall", "args": ["int"],
+                                "ret": "@icon2"}}}
+  ],
+  "_survivors": "L869: `cell.left_guess = 0` is a dead store (every path assigns cell.left before any read); L885: `headerRect.left_guess = headerRect.right_guess` after the no-column DrawHeaderText is a dead store (headerRect is not read again before return); L892: `flags = 0x10` -> `0x11` is equivalent because the call passes `flags | 1`",
+  "fuzz": {
+    "seed": 385296,
+    "count": 100,
+    "args": [],
+    "memory": [
+      {"addr": "@clistwnd037", "offset": "0x114", "type": "int", "range": [-100, 100]},
+      {"addr": "@clistwnd037", "offset": "0x12c", "type": "int", "choices": [0, 1, 2, 3]},
+      {"addr": "@clistwnd037", "offset": "0x154", "type": "int", "choices": [0, 1, 2, 3]},
+      {"addr": "@mgr", "offset": "0x74", "type": "int", "range": [0, 400]},
+      {"addr": "@mgr", "offset": "0x78", "type": "int", "range": [0, 80]}
+    ]
+  }
+}

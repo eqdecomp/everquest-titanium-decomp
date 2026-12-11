@@ -290,8 +290,8 @@ struct ItemInstance_guess {
     virtual char Slot04_guess(int value_guess);
     char unknown04_guess[0x44];
     int field48_guess;
-    // EXTERNAL: TITANIUM 0x005EC760 ItemInstance_guess::IsStackable_guess
-    char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 ItemInstance_guess::IsStackable
+    char IsStackable();
     // EXTERNAL: TITANIUM 0x005DFC50 ItemInstance_guess::CheckA_guess
     char CheckA_guess();
     // EXTERNAL: TITANIUM 0x005E00A0 ItemInstance_guess::CheckB_guess
@@ -374,8 +374,8 @@ struct view {
     int field48_guess;
     // EXTERNAL: TITANIUM 0x005E0F30 view::GetItemId_guess
     int GetItemId_guess();
-    // EXTERNAL: TITANIUM 0x005EC760 view::IsStackable_guess
-    char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 view::IsStackable
+    char IsStackable();
     // EXTERNAL: TITANIUM 0x005ECD50 view::Get700_guess
     int Get700_guess();
     // EXTERNAL: TITANIUM 0x005ECD80 view::SetStackCount_guess
@@ -1217,7 +1217,7 @@ bool __cdecl PlaceMovedItem_guess(SlotHolder_guess* holder_guess,
 
     int first_guess = ((Condition_guess*)&record_guess->key_guess)->GetFirstAutoSlot_guess();
     int end_guess = record_guess->key_guess.GetSlotCount_guess();
-    if (record_guess->target_guess->IsStackable_guess() && first_guess < end_guess) {
+    if (record_guess->target_guess->IsStackable() && first_guess < end_guess) {
         int current_guess = first_guess;
         do {
             SlotKey_guess key_guess;
@@ -1431,7 +1431,7 @@ int __cdecl CollectItemCount_guess(ItemInstance_guess* entry_guess, int amount_g
     int remaining_guess = entry_guess->field48_guess;
     int index_guess = FindLocationIndex_guess(*(Triple_guess*)probe_guess, table_guess, 0, table_guess->count_guess);
     if (index_guess != -1) {
-        if (!entry_guess->IsStackable_guess()) {
+        if (!entry_guess->IsStackable()) {
             return amount_guess;
         }
         do {
@@ -1445,7 +1445,7 @@ int __cdecl CollectItemCount_guess(ItemInstance_guess* entry_guess, int amount_g
         } while (index_guess != -1);
     }
     int stored_guess = remaining_guess;
-    if (!entry_guess->IsStackable_guess()) {
+    if (!entry_guess->IsStackable()) {
         amount_guess--;
     } else if (amount_guess <= remaining_guess) {
         stored_guess = amount_guess;
@@ -1482,7 +1482,7 @@ int __cdecl TakeItemsFromSlots_guess(SlotHolder_guess* holder_guess, Lookup_gues
                 return 3;
             }
             if (row_guess.r0_guess.e_guess == ((view*)*slot_guess)->field48_guess ||
-                ((view*)*slot_guess)->IsStackable_guess() == 0) {
+                ((view*)*slot_guess)->IsStackable() == 0) {
                 row_guess.e24_guess = *slot_guess;
                 table_guess->SetWide_guess(table_guess->count_guess, (const int*)&row_guess);
                 *slot_guess = 0;
@@ -1510,7 +1510,7 @@ int __cdecl TakeItemsFromSlots_guess(SlotHolder_guess* holder_guess, Lookup_gues
 char __cdecl FindStackSlot_guess(SlotHolder_guess* holder_guess, SlotKey_guess key_guess,
     int lookup_value_guess, int index_guess) {
     Lookup_guess* table_guess = (Lookup_guess*)lookup_value_guess;
-    if (RecordAt_guess(table_guess, index_guess)->target_guess->IsStackable_guess() == 0) {
+    if (RecordAt_guess(table_guess, index_guess)->target_guess->IsStackable() == 0) {
         return 0;
     }
     if (key_guess.IsValid_guess() == 0) {
@@ -1682,7 +1682,7 @@ char __cdecl CanPlaceAllItems_guess(SlotHolder_guess* holder_guess, Lookup_guess
                         return 0;
                     }
                     if (!((SlotRecord_guess*)lookup_guess->table_guess[index_guess >> lookup_guess->shift_guess] +
-                            (lookup_guess->mask_guess & index_guess))->target_guess->IsStackable_guess()) {
+                            (lookup_guess->mask_guess & index_guess))->target_guess->IsStackable()) {
                         return 0;
                     }
                 }
@@ -1762,7 +1762,7 @@ int __cdecl CommitMovedItems_guess(int ctx_guess, Table_guess* local_guess) {
             if (*slot_guess == 0) {
                 *slot_guess = (int)RecordAt_guess(local_guess, index_guess)->target_guess;
             } else {
-                if (!((view*)*slot_guess)->IsStackable_guess()) {
+                if (!((view*)*slot_guess)->IsStackable()) {
                     result_guess = 2;
                     break;
                 }

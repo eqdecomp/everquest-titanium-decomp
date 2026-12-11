@@ -1,0 +1,84 @@
+{
+  "function": "PoolConcat_guess",
+  "original": "0x100391f0",
+  "sources": [
+    "src/Suite/tu_000_vt100BFB10.cpp"
+  ],
+  "conv": "cdecl",
+  "args": [
+    {"name": "first", "type": "ptr"},
+    {"name": "firstLen", "type": "u32"},
+    {"name": "second", "type": "ptr"},
+    {"name": "secondLen", "type": "u32"}
+  ],
+  "ret": "ptr",
+  "rewrite_inline": [
+    "??0PoolBuf128_guess@@QAE@H@Z",
+    "??0PoolBuf256_guess@@QAE@H@Z",
+    "??0PoolBuf512_guess@@QAE@H@Z",
+    "??0PoolBuf1024_guess@@QAE@H@Z"
+  ],
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993"
+  },
+  "rewrite_data_aliases": {
+    "??_7PoolBuf128_guess@@6B@": "0x100BFA70",
+    "??_7PoolBuf256_guess@@6B@": "0x100BFA98",
+    "??_7PoolBuf512_guess@@6B@": "0x100BFAC0",
+    "??_7PoolBuf1024_guess@@6B@": "0x100BFAE8"
+  },
+  "objects": {
+    "first": {"size": "0x1000", "fill": "random"},
+    "second": {"size": "0x1000", "fill": "random"},
+    "mem": {"size": "0x418", "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@vtbl"}]},
+    "vtbl": {"size": "0x20", "fill": "zero",
+      "init": [{"offset": "0x18", "u32": "@fn"}]},
+    "fn": {"size": "0x10", "fill": "zero"},
+    "data": {"size": "0x1000", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": "@mem"},
+    "0x10040940": {"name": "PoolBase_guess::PoolBase_guess", "conv": "thiscall", "args": [],
+      "ret": "this",
+      "writes": [{"addr": "@mem", "offset": 12, "hex": "00000000"},
+                 {"addr": "@mem", "offset": 16, "hex": "00000000"}]},
+    "0x10040970": {"name": "PoolBufHeap_guess::PoolBufHeap_guess", "conv": "thiscall",
+      "args": ["ptr", "u32"], "ret": "this"},
+    "0x10039160": {"name": "PoolData_guess", "conv": "thiscall", "args": [], "passthrough": true},
+    "@fn": {"name": "HeapData_guess", "conv": "thiscall", "args": [], "ret": "@data"}
+  },
+  "cases": [
+    {"name": "total 1: case 0", "args": ["@first", 1, "@second", 0]},
+    {"name": "total 128: case 0 max", "args": ["@first", 128, "@second", 0]},
+    {"name": "total 129: case 1 min", "args": ["@first", 129, "@second", 0]},
+    {"name": "total 256: case 1 max", "args": ["@first", 0, "@second", 256]},
+    {"name": "total 257: case 2 min", "args": ["@first", 257, "@second", 0]},
+    {"name": "total 512: case 3 max", "args": ["@first", 256, "@second", 256]},
+    {"name": "total 513: case 4 min", "args": ["@first", 513, "@second", 0]},
+    {"name": "total 768: case 6", "args": ["@first", 0, "@second", 768]},
+    {"name": "total 1024: case 7 max", "args": ["@first", 512, "@second", 512]},
+    {"name": "total 1025: default", "args": ["@first", 1025, "@second", 0]},
+    {"name": "total 0: case 0", "args": ["@first", 0, "@second", 0]},
+    {"name": "first null", "args": [0, 5, "@second", 7]},
+    {"name": "second null", "args": ["@first", 5, 0, 7]},
+    {"name": "both null", "args": [0, 3, 0, 4]},
+    {"name": "total -1 wraps to case 0", "args": [0, "0xffffffff", 0, 0]},
+    {"name": "total -127 wraps to default", "args": [0, "0xffffff81", 0, 0]},
+    {"name": "allocation fails", "args": ["@first", 1, "@second", 1],
+      "callees": {"0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}}},
+    {"name": "allocation fails, default", "args": ["@first", 1025, "@second", 0],
+      "callees": {"0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}}}
+  ],
+  "fuzz": {
+    "seed": 233968,
+    "count": 140,
+    "args": [
+      {"choices": ["@first", 0]},
+      {"range": [0, 1100]},
+      {"choices": ["@second", 0]},
+      {"range": [0, 1100]}
+    ]
+  }
+}

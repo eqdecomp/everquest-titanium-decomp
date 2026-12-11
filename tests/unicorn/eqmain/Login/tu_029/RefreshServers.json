@@ -1,0 +1,217 @@
+{
+  "function": "LoginServerSelectWnd_guess::RefreshServers_guess",
+  "original": "0x10034320",
+  "sources": [
+    "src/eqmain/Login/tu_029.cpp"
+  ],
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0",
+    "?getString@StringTable@@QAEPADKPA_N@Z": "0x10022260",
+    "?AddString@CListWnd@@QAEHABUCXStr@@KIPBUCTextureAnimation@@@Z": "0x100612d0"
+  },
+  "conv": "thiscall",
+  "this": "@login029select",
+  "args": [],
+  "ret": "void",
+  "coverage_ok": {
+    "100344F0-100344FA": "CXStr ctor stub cannot write its this (writes only address stack args), so each local's Ptr stays 0 and the FreeRep call after it never runs",
+    "1003450A-10034514": "same as above: the CXStr_2 dtor's FreeRep call needs a non-null Ptr the stub cannot set",
+    "1003452A-10034534": "same as above: the CXStr_1 dtor's FreeRep call needs a non-null Ptr the stub cannot set"
+  },
+  "objects": {
+    "servers": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@node1"},
+        {"offset": "0x14", "u32": 3}
+      ]
+    },
+    "node1": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@row1"},
+        {"offset": "0x4", "u32": "@node2"}
+      ]
+    },
+    "node2": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@row2"},
+        {"offset": "0x4", "u32": "@node3"},
+        {"offset": "0x8", "u32": "@node1"}
+      ]
+    },
+    "node3": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@row3"},
+        {"offset": "0x8", "u32": "@node2"}
+      ]
+    },
+    "row1": {
+      "size": "0x48",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x30", "u32": 16}
+      ]
+    },
+    "row2": {
+      "size": "0x48",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x30", "u32": 8}
+      ]
+    },
+    "row3": {
+      "size": "0x48",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x30", "u32": 0}
+      ]
+    },
+    "hdr_none": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "cstr": "NONE"}
+      ]
+    },
+    "hdr_mid": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "cstr": "MID"}
+      ]
+    },
+    "hdr_top": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "cstr": "TOP"}
+      ]
+    },
+    "login029select": {
+      "size": "0x200",
+      "fill": "random",
+      "init": [
+        {"offset": "0x198", "u32": "@list"}
+      ]
+    },
+    "list": {
+      "size": "0x200",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"}
+      ]
+    },
+    "vtbl": {
+      "size": "0x140",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x130", "u32": "@fn_clear"}
+      ]
+    },
+    "fn_clear": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "mgr": {
+      "size": "0x100",
+      "fill": "random"
+    }
+  },
+  "memory": [
+    {"addr": "0x100f108c", "u32": "@mgr"}
+  ],
+  "callees": {
+    "0x10022260": {
+      "name": "StringTable_getString",
+      "conv": "thiscall",
+      "args": ["u32", "ptr"],
+      "ret": ["@hdr_top", "@hdr_mid", "@hdr_none"]
+    },
+    "0x100433c0": {
+      "name": "CXStr_ctor",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": "this"
+    },
+    "0x10007840": {
+      "name": "Login029Mgr_GetServerList",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@servers"
+    },
+    "0x100612d0": {
+      "name": "CListWnd_AddString",
+      "conv": "thiscall",
+      "args": ["ptr", "u32", "u32", "u32"],
+      "ret": 0
+    },
+    "0x10032ee0": {
+      "name": "AddServerRow",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "writes": [
+        {"addr": "@servers", "offset": 8, "hex": "00000000", "call": [0, 1]}
+      ]
+    },
+    "0x10033220": {
+      "name": "SelectMatch",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100432c0": {
+      "name": "CXStr_FreeRep",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "@fn_clear": {
+      "name": "CListWnd_Clear_slot76",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {"name": "typical_top_mid_none", "args": []},
+    {"name": "same_group_twice", "args": [],
+     "memory": [{"addr": "@row2", "offset": "0x30", "u32": 16}]},
+    {"name": "flags_both_bits", "args": [],
+     "memory": [{"addr": "@row1", "offset": "0x30", "u32": 24}]},
+    {"name": "mid_twice_apart", "args": [],
+     "memory": [{"addr": "@row1", "offset": "0x30", "u32": 8}, {"addr": "@row3", "offset": "0x30", "u32": 8}]},
+    {"name": "all_none", "args": [],
+     "memory": [{"addr": "@row1", "offset": "0x30", "u32": 0}, {"addr": "@row2", "offset": "0x30", "u32": 0}]},
+    {"name": "list_null", "args": [],
+     "memory": [{"addr": "@login029select", "offset": "0x198", "u32": 0}]},
+    {"name": "count_zero", "args": [],
+     "memory": [{"addr": "@servers", "offset": "0x14", "u32": 0}]},
+    {"name": "head_null", "args": [],
+     "memory": [{"addr": "@servers", "offset": "0x0", "u32": 0}]},
+    {"name": "single_row", "args": [],
+     "memory": [{"addr": "@servers", "offset": "0x14", "u32": 1}, {"addr": "@node1", "offset": "0x4", "u32": 0}]},
+    {"name": "two_rows", "args": [],
+     "memory": [{"addr": "@servers", "offset": "0x14", "u32": 2}, {"addr": "@node2", "offset": "0x4", "u32": 0}]}
+  ],
+  "fuzz": {
+    "seed": 213792,
+    "count": 150,
+    "args": [],
+    "memory": [
+      {"addr": "@row1", "offset": "0x30", "type": "u32", "choices": [0, 8, 16, 24, 40]},
+      {"addr": "@row2", "offset": "0x30", "type": "u32", "choices": [0, 8, 16, 24]},
+      {"addr": "@row3", "offset": "0x30", "type": "u32", "choices": [0, 8, 16]},
+      {"addr": "@login029select", "offset": "0x198", "type": "ptr", "choices": [0, "@list"]},
+      {"addr": "@servers", "offset": "0x0", "type": "ptr", "choices": [0, "@node1"]},
+      {"addr": "@servers", "offset": "0x14", "type": "int", "choices": [0, 1, 2, 3]}
+    ]
+  }
+}

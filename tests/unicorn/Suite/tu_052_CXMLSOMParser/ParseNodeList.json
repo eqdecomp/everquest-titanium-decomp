@@ -1,0 +1,235 @@
+{
+  "function": "CXMLSOMParser_guess::ParseNodeList",
+  "original": "0x10070560",
+  "sources": [
+    "src/Suite/tu_052_CXMLSOMParser.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@parser",
+  "args": [],
+  "ret": "bool",
+  "objects": {
+    "parser": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x00", "u32": "@source"},
+        {"offset": "0x30", "u32": "@list"}
+      ]
+    },
+    "source": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x14", "u32": 3}
+      ]
+    },
+    "list": {
+      "size": "0x20",
+      "fill": "zero"
+    },
+    "slot": {
+      "size": "0x8",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x00", "u32": "@node"}
+      ]
+    },
+    "node": {
+      "size": "0x50",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x48", "u32": "0xffffffff"}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x1006f9e0": {
+      "name": "Peek",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0,
+      "writes": [
+        {"addr": "@source", "hex": "01000000", "call": 0},
+        {"addr": "@source", "hex": "02000000", "call": 1}
+      ]
+    },
+    "0x10070000": {
+      "name": "Error",
+      "conv": "cdecl",
+      "args": ["ptr", "cstr"],
+      "writes": [
+        {"addr": "@parser+0x4", "hex": "01"}
+      ]
+    },
+    "0x10048f30": {
+      "name": "Begin",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10049110": {
+      "name": "Next",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10046df0": {
+      "name": "Last",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@slot"
+    },
+    "0x10048300": {
+      "name": "EnsureNode",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10043580": {
+      "name": "CXStr::operator=",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": "keep"
+    },
+    "0x10070a60": {
+      "name": "ParseNode",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 1
+    },
+    "0x10048c00": {
+      "name": "Finish",
+      "conv": "thiscall",
+      "args": []
+    }
+  },
+  "cases": [
+    {
+      "name": "empty list: end tag first",
+      "args": [],
+      "callees": {
+        "0x1006f9e0": {
+          "name": "Peek",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 0,
+          "writes": [
+            {"addr": "@source", "hex": "02000000", "call": 0}
+          ]
+        }
+      }
+    },
+    {
+      "name": "one node then end",
+      "args": []
+    },
+    {
+      "name": "two nodes then end",
+      "args": [],
+      "callees": {
+        "0x1006f9e0": {
+          "name": "Peek",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 0,
+          "writes": [
+            {"addr": "@source", "hex": "01000000", "call": 0},
+            {"addr": "@source", "hex": "01000000", "call": 1},
+            {"addr": "@source", "hex": "02000000", "call": 2}
+          ]
+        }
+      }
+    },
+    {
+      "name": "whitespace token then end",
+      "args": [],
+      "callees": {
+        "0x1006f9e0": {
+          "name": "Peek",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 0,
+          "writes": [
+            {"addr": "@source", "hex": "05000000", "call": 0},
+            {"addr": "@source", "hex": "02000000", "call": 1}
+          ]
+        }
+      }
+    },
+    {
+      "name": "syntax error stops the list",
+      "args": [],
+      "callees": {
+        "0x1006f9e0": {
+          "name": "Peek",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 0,
+          "writes": [
+            {"addr": "@source", "hex": "07000000", "call": 0}
+          ]
+        }
+      }
+    },
+    {
+      "name": "failure inside a node",
+      "args": [],
+      "callees": {
+        "0x10070a60": {
+          "name": "ParseNode",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 1,
+          "writes": [
+            {"addr": "@parser+0x4", "hex": "01", "call": 0}
+          ]
+        }
+      }
+    },
+    {
+      "name": "failed at entry",
+      "args": [],
+      "memory": [
+        {"addr": "@parser", "offset": "0x4", "u8": 1}
+      ]
+    },
+    {
+      "name": "second node at a new depth",
+      "args": [],
+      "callees": {
+        "0x1006f9e0": {
+          "name": "Peek",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 0,
+          "writes": [
+            {"addr": "@source", "hex": "01000000", "call": 0},
+            {"addr": "@source", "hex": "01000000", "call": 1},
+            {"addr": "@source", "hex": "02000000", "call": 2}
+          ]
+        },
+        "0x10049110": {
+          "name": "Next",
+          "conv": "thiscall",
+          "args": [],
+          "writes": [
+            {"addr": "@source+0x14", "hex": "07000000", "call": 0}
+          ]
+        }
+      }
+    }
+  ],
+  "_survivors": "L267: the source-null arm of the first depth (0 -> 1) is the coverage_ok arm: the parser's source is cleared only by Begin/Next, which never touch the parser, so no input reaches it",
+  "coverage_ok": {
+    "100705BF-100705C1": "depth's source-null arm: source is cleared only by Begin/Next, which are list ops that never touch the parser; no caller can reach it",
+    "100705FF-10070601": "depth's source-null arm after Next: same reason as the Begin arm (Next never clears the parser's source)"
+  },
+  "fuzz": {
+    "seed": 460128,
+    "count": 100,
+    "args": [],
+    "memory": [
+      {"addr": "@source", "offset": "0x14", "type": "u32", "range": [0, 40]},
+      {"addr": "@parser", "offset": "0x4", "type": "u8", "choices": [1], "p": 0.1}
+    ]
+  }
+}

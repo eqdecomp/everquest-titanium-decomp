@@ -1,0 +1,123 @@
+{
+  "function": "LoginChatWnd_guess::PrintChat_guess",
+  "original": "0x10024db0",
+  "sources": ["src/eqmain/Login/tu_015.cpp"],
+  "conv": "thiscall",
+  "this": "@loginwnd",
+  "args": [
+    {"name": "text_guess", "type": "u32"},
+    {"name": "color_guess", "type": "int"}
+  ],
+  "ret": "void",
+  "objects": {
+    "loginwnd": {
+      "size": "0x264",
+      "fill": "zero",
+      "init": [{"offset": "0x194", "u32": "@output"}]
+    },
+    "output": {
+      "size": "0x120",
+      "fill": "zero",
+      "init": [{"offset": "0", "u32": "@vtbl"}]
+    },
+    "vtbl": {
+      "size": "0x104",
+      "fill": "zero",
+      "init": [{"offset": "0x100", "u32": "@fn64"}]
+    },
+    "fn64": {"size": "0x1", "fill": "zero"},
+    "rep": {"size": "0x18", "fill": "zero"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10061c40": {"name": "ColorTag", "conv": "cdecl", "args": ["ptr", "u32"], "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "01000000"}]},
+    "0x10024600": {"name": "Concat1", "conv": "cdecl", "args": ["ptr", "cstr", "ptr"], "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "01000000"}]},
+    "0x100246a0": {"name": "Concat2", "conv": "cdecl", "args": ["ptr", "ptr", "cstr"], "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "8010f110"}]},
+    "0x10043580": {"name": "CXStr_assign", "conv": "thiscall", "args": ["ptr"], "ret": "keep"},
+    "0x10044320": {"name": "CXStr_append_cxstr", "conv": "thiscall", "args": ["ptr"], "ret": "keep"},
+    "0x10044510": {"name": "CXStr_append_cstr", "conv": "thiscall", "args": ["cstr"], "ret": "keep"},
+    "0x10069a80": {"name": "AppendSTML", "conv": "thiscall", "args": ["ignore", "u32"], "ret": "keep"},
+    "0x100432c0": {"name": "FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "@fn64": {"name": "scroll_to_end", "conv": "thiscall", "args": ["u32"], "ret": 0}
+  },
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "??0CXStr@@QAE@ABU0@@Z": "0x10001010",
+    "??1CXStr@@QAE@XZ": "0x10019380",
+    "??4CXStr@@QAEAAU0@ABU0@@Z": "0x10043580",
+    "??YCXStr@@QAEXPBD@Z": "0x10044510",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "cases": [
+    {
+      "name": "output null",
+      "args": [0, 0],
+      "memory": [{"addr": "@loginwnd", "offset": "0x194", "u32": 0}]
+    },
+    {
+      "name": "at end empty",
+      "args": [0, 0]
+    },
+    {
+      "name": "not at end empty",
+      "args": [0, 0],
+      "memory": [{"addr": "@output", "offset": "0x10c", "u32": 1}]
+    },
+    {
+      "name": "at end text set",
+      "args": ["@rep", 0]
+    },
+    {
+      "name": "not at end text set",
+      "args": ["@rep", 0],
+      "memory": [{"addr": "@output", "offset": "0x10c", "u32": 1}]
+    },
+    {
+      "name": "at end color rep",
+      "args": [0, "@rep"]
+    },
+    {
+      "name": "not at end color rep",
+      "args": [0, "@rep"],
+      "memory": [{"addr": "@output", "offset": "0x10c", "u32": 1}]
+    },
+    {
+      "name": "both rep",
+      "args": ["@rep", "@rep"]
+    },
+    {
+      "name": "assign copies rep into line",
+      "args": [0, 0],
+      "callees": {
+        "0x10043580": {"name": "CXStr_assign", "conv": "thiscall", "args": ["ptr"], "ret": "keep",
+          "writes": [{"arg": 0, "offset": -36, "hex": "8010f110"}]}
+      }
+    },
+    {
+      "name": "f108 large",
+      "args": [0, 0],
+      "memory": [{"addr": "@output", "offset": "0x108", "u32": "0xffffffff"}]
+    },
+    {
+      "name": "f10c large",
+      "args": [0, 0],
+      "memory": [{"addr": "@output", "offset": "0x10c", "u32": "0xffffffff"}]
+    }
+  ],
+  "fuzz": {
+    "seed": 10024,
+    "count": 100,
+    "args": [
+      {"choices": [0, "@rep"]},
+      {"choices": [0, "@rep"]}
+    ],
+    "memory": [
+      {"addr": "@loginwnd", "offset": "0x194", "type": "ptr", "choices": [0, "@output"]},
+      {"addr": "@output", "offset": "0x108", "type": "u32", "choices": [0, 1, "0xffffffff"]},
+      {"addr": "@output", "offset": "0x10c", "type": "u32", "choices": [0, 1, "0xffffffff"]}
+    ]
+  }
+}

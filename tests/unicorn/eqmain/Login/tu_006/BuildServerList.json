@@ -1,0 +1,134 @@
+{
+  "function": "LoginBig_guess::BuildServerList_guess",
+  "original": "0x10010160",
+  "sources": [
+    "src/eqmain/Login/tu_006.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loginbig",
+  "args": [
+    {"name": "a_guess", "type": "int"},
+    {"name": "b_guess", "type": "int"}
+  ],
+  "ret": "void",
+  "coverage_ok": {
+    "10010238-1001024F": "GetNext's else branch: the loop only calls GetNext while the current node is non-null, so a null current with a non-null next node cannot occur"
+  },
+  "objects": {
+    "loginbig": {
+      "size": "0x338",
+      "fill": "zero"
+    },
+    "node0": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@value0"},
+        {"offset": "0x4", "u32": "@node1"},
+        {"offset": "0x8", "u32": 0}
+      ]
+    },
+    "node1": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@value1"},
+        {"offset": "0x4", "u32": 0},
+        {"offset": "0x8", "u32": "@node0"}
+      ]
+    },
+    "node2": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@value2"},
+        {"offset": "0x4", "u32": 0},
+        {"offset": "0x8", "u32": "@node1"}
+      ]
+    },
+    "value0": {"size": "0x10", "fill": "zero"},
+    "value1": {"size": "0x10", "fill": "zero"},
+    "value2": {"size": "0x10", "fill": "zero"},
+    "new0": {"size": "0xc", "fill": "zero"},
+    "new1": {"size": "0xc", "fill": "zero"},
+    "new2": {"size": "0xc", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "@loginbig", "offset": "0xd0", "u32": "@node0"},
+    {"addr": "@loginbig", "offset": "0xd4", "u32": 0},
+    {"addr": "@loginbig", "offset": "0xd8", "u32": 0},
+    {"addr": "@loginbig", "offset": "0xdc", "u32": 0},
+    {"addr": "@loginbig", "offset": "0xe0", "u32": 0},
+    {"addr": "@loginbig", "offset": "0xe4", "u32": 0}
+  ],
+  "callees": {
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": ["@new0", "@new1", "@new2"]
+    },
+    "0x1000c820": {
+      "name": "RecordList_clear",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x1000f370": {
+      "name": "AddRecordPass",
+      "conv": "thiscall",
+      "args": ["mem:0x18", "u32", "u32", "u32"],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993"
+  },
+  "cases": [
+    {
+      "name": "empty list",
+      "args": [1, 1],
+      "memory": [{"addr": "@loginbig", "offset": "0xd0", "u32": 0}]
+    },
+    {
+      "name": "one node",
+      "args": [1, 1],
+      "memory": [{"addr": "@node0", "offset": "0x4", "u32": 0}]
+    },
+    {
+      "name": "two nodes",
+      "args": [1, 1]
+    },
+    {
+      "name": "three nodes",
+      "args": [1, 1],
+      "memory": [{"addr": "@node1", "offset": "0x4", "u32": "@node2"}]
+    },
+    {
+      "name": "null value",
+      "args": [0, 0],
+      "memory": [{"addr": "@node0", "offset": "0x0", "u32": 0}]
+    },
+    {
+      "name": "other args",
+      "args": [7, -9]
+    },
+    {
+      "name": "allocation fails",
+      "args": [3, 4],
+      "memory": [{"addr": "@node0", "offset": "0x4", "u32": 0}],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 5017550,
+    "count": 80,
+    "args": [
+      {"range": [-8, 64]},
+      {"range": [-8, 64]}
+    ],
+    "memory": []
+  }
+}

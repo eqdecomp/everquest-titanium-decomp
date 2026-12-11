@@ -156,12 +156,18 @@ def source_toolchain(ctx, src: Path, like=None) -> Path:
     return source_toolchain_dir(src, ctx.ws.toolchain(P.CLIENT), like)
 
 
+def sdk_includes(ctx) -> list:
+    """The client's SDK Include/ folders (Workspace.sdk_includes); none for a context without a client."""
+    get = getattr(ctx.ws, "sdk_includes", None)
+    return get(ctx.client) if get and getattr(ctx, "client", None) else []
+
+
 def compile_cmd(ctx, src: Path, like=None) -> str:
     """The `compare.py --match` command line for `src` (cpp_permuter template: {src}, {obj})."""
     cl = source_toolchain(ctx, src, like) / "Bin" / "CL.EXE"
     flags = cflags_for(src, like=like)
     parts = [f'"{cl}"'] + flags + ["/DEQD_MATCH", f'"/FI{ctx.header}"', f'"/I{ctx.repo / "include"}"',
-                                   '/Fo{obj}', '{src}']
+                                   *(f'"/I{d}"' for d in sdk_includes(ctx)), '/Fo{obj}', '{src}']
     return " ".join(parts)
 
 

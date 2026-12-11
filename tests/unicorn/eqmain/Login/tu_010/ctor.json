@@ -1,0 +1,194 @@
+{
+  "function": "Table40_guess::Table40_guess",
+  "original": "0x10017830",
+  "sources": [
+    "src/eqmain/Login/tu_010.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@table40",
+  "args": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "triple",
+      "type": "ptr"
+    },
+    {
+      "name": "w",
+      "type": "ptr"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "table40": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "triple": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": "0x04", "u32": 0},
+        {"offset": "0x08", "u32": 0},
+        {"offset": "0x0c", "u32": 0}
+      ]
+    },
+    "w": {
+      "size": "0x14",
+      "fill": "random",
+      "init": [
+        {"offset": "0x00", "u32": "@node0"}
+      ]
+    },
+    "node0": {
+      "size": "0x44",
+      "fill": "random",
+      "init": [
+        {"offset": "0x3c", "u32": "@node1"},
+        {"offset": "0x40", "u32": 0}
+      ]
+    },
+    "node1": {
+      "size": "0x44",
+      "fill": "random",
+      "init": [
+        {"offset": "0x3c", "u32": "@node2"},
+        {"offset": "0x40", "u32": "@node0"}
+      ]
+    },
+    "node2": {
+      "size": "0x44",
+      "fill": "random",
+      "init": [
+        {"offset": "0x3c", "u32": "@node3"},
+        {"offset": "0x40", "u32": "@node1"}
+      ]
+    },
+    "node3": {
+      "size": "0x44",
+      "fill": "random",
+      "init": [
+        {"offset": "0x3c", "u32": 0},
+        {"offset": "0x40", "u32": "@node2"}
+      ]
+    },
+    "rec0": {"size": "0x3c", "fill": "random"},
+    "rec1": {"size": "0x3c", "fill": "random"},
+    "rec2": {"size": "0x3c", "fill": "random"},
+    "rec3": {"size": "0x3c", "fill": "random"},
+    "ln0": {"size": "0x0c", "fill": "random"},
+    "ln1": {"size": "0x0c", "fill": "random"},
+    "ln2": {"size": "0x0c", "fill": "random"},
+    "ln3": {"size": "0x0c", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10004a50": {
+      "name": "HashBuckets_guess::Rehash_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": 0
+    },
+    "0x10043580": {
+      "name": "CXStr::operator=",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": "this"
+    },
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": ["@rec0", "@ln0", "@rec1", "@ln1", "@rec2", "@ln2", "@rec3", "@ln3"]
+    },
+    "0x10016df0": {
+      "name": "RecordLocal_guess::Init_guess",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "0x10017450": {
+      "name": "Table40_guess::Finish_guess",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993",
+    "??4CXStr@@QAEAAU0@ABU0@@Z": "0x10043580"
+  },
+  "cases": [
+    {
+      "name": "empty walk",
+      "args": [1, "@triple", "@w"],
+      "memory": [{"addr": "@w", "offset": "0x00", "u32": 0}]
+    },
+    {
+      "name": "one node",
+      "args": [1, "@triple", "@w"],
+      "memory": [{"addr": "@node0", "offset": "0x3c", "u32": 0}]
+    },
+    {
+      "name": "two nodes",
+      "args": [2, "@triple", "@w"],
+      "memory": [{"addr": "@node1", "offset": "0x3c", "u32": 0}]
+    },
+    {
+      "name": "three nodes",
+      "args": [3, "@triple", "@w"],
+      "memory": [{"addr": "@node2", "offset": "0x3c", "u32": 0}]
+    },
+    {
+      "name": "four nodes",
+      "args": [-1, "@triple", "@w"]
+    },
+    {
+      "name": "record allocation fails",
+      "args": [5, "@triple", "@w"],
+      "memory": [{"addr": "@node0", "offset": "0x3c", "u32": 0}],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": [0, "@ln0"]}
+      }
+    },
+    {
+      "name": "list node allocation fails",
+      "args": [6, "@triple", "@w"],
+      "memory": [{"addr": "@node0", "offset": "0x3c", "u32": 0}],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@rec0", 0]}
+      }
+    },
+    {
+      "name": "zero id and triple value",
+      "args": [0, "@triple", "@w"],
+      "memory": [
+        {"addr": "@node0", "offset": "0x3c", "u32": 0},
+        {"addr": "@triple", "offset": "0x00", "u32": 0}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 96304,
+    "count": 150,
+    "args": [
+      {"range": [-8, 64]},
+      {"choices": ["@triple"]},
+      {"choices": ["@w"]}
+    ],
+    "memory": [
+      {"addr": "@w", "offset": "0x00", "type": "ptr", "choices": [0, "@node0"]},
+      {"addr": "@node0", "offset": "0x3c", "type": "ptr", "choices": [0, "@node1"]},
+      {"addr": "@node1", "offset": "0x3c", "type": "ptr", "choices": [0, "@node2"]},
+      {"addr": "@node2", "offset": "0x3c", "type": "ptr", "choices": [0, "@node3"]},
+      {"addr": "@node3", "offset": "0x3c", "type": "ptr", "choices": [0]},
+      {"addr": "@triple", "offset": "0x00", "type": "int", "range": [-100, 100]}
+    ]
+  },
+  "coverage_ok": {
+    "100179AC-100179C4": "the else branch of the walk advance is unreachable: the loop only continues when the next node is non-null, so cur is never 0 with a pending key"
+  },
+  "_survivors": "L545: the key written here is always overwritten with 0 by the last loop iteration (line 546), and its only reader is the unreachable else at line 547; L549: the else branch of the walk advance is unreachable because the loop continues only when the next node is non-null, so cur is never 0 with a pending key; L550: same unreachable else; L552: same unreachable else"
+}

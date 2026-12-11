@@ -1,0 +1,280 @@
+{
+  "function": "PacketQueue005_guess::Wait_guess",
+  "original": "0x005eb5b0",
+  "sources": [
+    "src/Suite/tu_005_vt100BFBB4.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@packetqueue",
+  "args": [
+    {
+      "name": "milliseconds",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "packetqueue": {
+      "size": "0x3ac",
+      "fill": "zero",
+      "init": [
+        {"offset": 0, "u32": "@queue_vtbl"},
+        {"offset": "0x10", "u32": "@sink10"},
+        {"offset": "0x210", "u32": "@driver"}
+      ]
+    },
+    "queue_vtbl": {
+      "size": "8",
+      "fill": "zero",
+      "init": [
+        {"offset": 0, "u32": "@fn_addref"},
+        {"offset": 4, "u32": "@fn_release"}
+      ]
+    },
+    "fn_addref": {"size": "0x10", "fill": "zero"},
+    "fn_release": {"size": "0x10", "fill": "zero"},
+    "driver": {
+      "size": "8",
+      "fill": "zero",
+      "init": [
+        {"offset": 0, "u32": "@driver_vtbl"}
+      ]
+    },
+    "driver_vtbl": {
+      "size": "0x30",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x2c", "u32": "@fn_clock"}
+      ]
+    },
+    "fn_clock": {"size": "0x10", "fill": "zero"},
+    "sink10": {
+      "size": "8",
+      "fill": "zero",
+      "init": [
+        {"offset": 0, "u32": "@sink10_vtbl"}
+      ]
+    },
+    "sink10_vtbl": {
+      "size": "8",
+      "fill": "zero",
+      "init": [
+        {"offset": 0, "u32": "@fn_slot10"}
+      ]
+    },
+    "fn_slot10": {"size": "0x10", "fill": "zero"},
+    "node1": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": 0, "u32": 1},
+        {"offset": 4, "u32": "@mgr"},
+        {"offset": 8, "u32": "@body"},
+        {"offset": "0xc", "u32": "0x1234"}
+      ]
+    },
+    "node2": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": 0, "u32": 3},
+        {"offset": 4, "u32": "@mgr"},
+        {"offset": 8, "u32": 0},
+        {"offset": "0xc", "u32": 0}
+      ]
+    },
+    "mgr": {
+      "size": "0x228",
+      "fill": "zero",
+      "init": [
+        {"offset": 0, "u32": "@mgr_vtbl"},
+        {"offset": "0x1fc", "u32": "@sink"}
+      ]
+    },
+    "mgr_vtbl": {
+      "size": "8",
+      "fill": "zero",
+      "init": [
+        {"offset": 0, "u32": "@fn_addref"},
+        {"offset": 4, "u32": "@fn_release"}
+      ]
+    },
+    "sink": {
+      "size": "0x18",
+      "fill": "zero",
+      "init": [
+        {"offset": 0, "u32": "@sink_vtbl"}
+      ]
+    },
+    "sink_vtbl": {
+      "size": "0x18",
+      "fill": "zero",
+      "init": [
+        {"offset": 0, "u32": "@fn_slot0"},
+        {"offset": 4, "u32": "@fn_slot1"},
+        {"offset": 8, "u32": "@fn_slot2"},
+        {"offset": "0xc", "u32": "@fn_slot3"},
+        {"offset": "0x10", "u32": "@fn_slot4"}
+      ]
+    },
+    "fn_slot0": {"size": "0x10", "fill": "zero"},
+    "fn_slot1": {"size": "0x10", "fill": "zero"},
+    "fn_slot2": {"size": "0x10", "fill": "zero"},
+    "fn_slot3": {"size": "0x10", "fill": "zero"},
+    "fn_slot4": {"size": "0x10", "fill": "zero"},
+    "body": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {"offset": 0, "u32": "@body_vtbl"}
+      ]
+    },
+    "body_vtbl": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {"offset": 4, "u32": "@fn_body_release"},
+        {"offset": "0x14", "u32": "@fn_getdata"},
+        {"offset": "0x1c", "u32": "@fn_size"}
+      ]
+    },
+    "fn_body_release": {"size": "0x10", "fill": "zero"},
+    "fn_getdata": {"size": "0x10", "fill": "zero"},
+    "fn_size": {"size": "0x10", "fill": "zero"},
+    "bodydata": {"size": "8", "fill": "zero"}
+  },
+  "memory": [],
+  "rewrite_aliases": {
+    "?Enter_guess@CriticalSection_guess@@QAEXXZ": "0x005e49a0",
+    "?Leave_guess@CriticalSection_guess@@QAEXXZ": "0x005e49b0",
+    "?WriteData_guess@Mgr005_guess@@QAEXHH@Z": "0x005e68f0"
+  },
+  "callees": {
+    "0x005eab10": {"name": "Pop_guess", "conv": "thiscall", "args": [], "ret": ["@node1", 0]},
+    "0x005e49a0": {"name": "Enter_guess", "conv": "thiscall", "args": []},
+    "0x005e49b0": {"name": "Leave_guess", "conv": "thiscall", "args": []},
+    "0x005e68f0": {"name": "WriteData_guess", "conv": "thiscall", "args": ["u32", "u32"]},
+    "0x005eb4f0": {"name": "Push_guess", "conv": "thiscall", "args": ["ptr"]},
+    "@fn_addref": {"name": "AddRef_guess", "conv": "thiscall", "args": []},
+    "@fn_release": {"name": "Release_guess", "conv": "thiscall", "args": []},
+    "@fn_clock": {"name": "Clock_guess", "conv": "thiscall", "args": [], "ret": [4096, 4696], "ret_edx": 0},
+    "@fn_slot10": {"name": "Slot0_10_guess", "conv": "thiscall", "args": ["ptr"]},
+    "@fn_slot0": {"name": "Slot0_guess", "conv": "thiscall", "args": ["ptr", "ptr", "int"]},
+    "@fn_slot1": {"name": "Slot1_guess", "conv": "thiscall", "args": ["ptr"]},
+    "@fn_slot2": {"name": "Slot2_guess", "conv": "thiscall", "args": ["ptr"]},
+    "@fn_slot3": {"name": "Slot3_guess", "conv": "thiscall", "args": ["ptr", "ptr", "int"]},
+    "@fn_slot4": {"name": "Slot4_guess", "conv": "thiscall", "args": ["ptr", "ptr", "int", "int"]},
+    "@fn_body_release": {"name": "BodyRelease_guess", "conv": "thiscall", "args": []},
+    "@fn_getdata": {"name": "GetData_guess", "conv": "thiscall", "args": [], "ret": "@bodydata"},
+    "@fn_size": {"name": "Size_guess", "conv": "thiscall", "args": [], "ret": 8}
+  },
+  "cases": [
+    {"name": "empty queue", "args": [500],
+     "callees": {"0x005eab10": {"name": "Pop_guess", "conv": "thiscall", "args": [], "ret": [0]}}},
+    {"name": "type1 timeout", "args": [500]},
+    {"name": "type1 null sink", "args": [500],
+     "memory": [{"addr": "@mgr", "offset": "0x1fc", "u32": 0}]},
+    {"name": "type2", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 2},
+                {"addr": "@node1", "offset": 8, "u32": 0}]},
+    {"name": "type2 null sink", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 2},
+                {"addr": "@node1", "offset": 8, "u32": 0},
+                {"addr": "@mgr", "offset": "0x1fc", "u32": 0}]},
+    {"name": "type3", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 3},
+                {"addr": "@node1", "offset": 8, "u32": 0}]},
+    {"name": "type3 null sink", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 3},
+                {"addr": "@node1", "offset": 8, "u32": 0},
+                {"addr": "@mgr", "offset": "0x1fc", "u32": 0}]},
+    {"name": "type4", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 4}]},
+    {"name": "type4 null sink", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 4},
+                {"addr": "@mgr", "offset": "0x1fc", "u32": 0}]},
+    {"name": "type5", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 5},
+                {"addr": "@node1", "offset": "0xc", "u32": "0x99"}]},
+    {"name": "type5 null sink", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 5},
+                {"addr": "@node1", "offset": "0xc", "u32": "0xffffffff"},
+                {"addr": "@mgr", "offset": "0x1fc", "u32": 0}]},
+    {"name": "type6", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 6},
+                {"addr": "@node1", "offset": 8, "u32": 0}]},
+    {"name": "type6 null sink", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 6},
+                {"addr": "@node1", "offset": 8, "u32": 0},
+                {"addr": "@mgr", "offset": "0x1fc", "u32": 0}]},
+    {"name": "default type 0", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 0},
+                {"addr": "@node1", "offset": 4, "u32": 0},
+                {"addr": "@node1", "offset": 8, "u32": 0}]},
+    {"name": "default type 7", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 7},
+                {"addr": "@node1", "offset": 4, "u32": 0},
+                {"addr": "@node1", "offset": 8, "u32": 0}]},
+    {"name": "default type minus one", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": "0xffffffff"},
+                {"addr": "@node1", "offset": 4, "u32": 0},
+                {"addr": "@node1", "offset": 8, "u32": 0}]},
+    {"name": "two nodes then empty", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 2},
+                {"addr": "@node1", "offset": 8, "u32": 0}],
+     "callees": {
+       "0x005eab10": {"name": "Pop_guess", "conv": "thiscall", "args": [], "ret": ["@node1", "@node2", 0]},
+       "@fn_clock": {"name": "Clock_guess", "conv": "thiscall", "args": [], "ret": [4096, 4196, 4296], "ret_edx": 0}
+     }},
+    {"name": "elapsed equals limit", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 2},
+                {"addr": "@node1", "offset": 8, "u32": 0}],
+     "callees": {"@fn_clock": {"name": "Clock_guess", "conv": "thiscall", "args": [], "ret": [4096, 4596], "ret_edx": 0}}},
+    {"name": "elapsed one below", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 2},
+                {"addr": "@node1", "offset": 8, "u32": 0}],
+     "callees": {"@fn_clock": {"name": "Clock_guess", "conv": "thiscall", "args": [], "ret": [4096, 4595], "ret_edx": 0}}},
+    {"name": "elapsed negative", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 2},
+                {"addr": "@node1", "offset": 8, "u32": 0}],
+     "callees": {"@fn_clock": {"name": "Clock_guess", "conv": "thiscall", "args": [], "ret": [4096, 0], "ret_edx": 0}}},
+    {"name": "elapsed clamped", "args": ["0x7fffffff"],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 2},
+                {"addr": "@node1", "offset": 8, "u32": 0}],
+     "callees": {"@fn_clock": {"name": "Clock_guess", "conv": "thiscall", "args": [], "ret": [0, "0x80000000"], "ret_edx": 0}}},
+    {"name": "limit zero", "args": [0],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 2},
+                {"addr": "@node1", "offset": 8, "u32": 0}],
+     "callees": {"@fn_clock": {"name": "Clock_guess", "conv": "thiscall", "args": [], "ret": [4096, 4096], "ret_edx": 0}}},
+    {"name": "limit negative", "args": [-1],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 2},
+                {"addr": "@node1", "offset": 8, "u32": 0}]},
+    {"name": "limit large", "args": ["0x7fffffff"],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 2},
+                {"addr": "@node1", "offset": 8, "u32": 0}]},
+    {"name": "counter low carry", "args": [500],
+     "memory": [{"addr": "@packetqueue", "offset": "0x2f0", "u32": "0xffffffff"},
+                {"addr": "@packetqueue", "offset": "0x2f4", "u32": 0}]},
+    {"name": "counter high set", "args": [500],
+     "memory": [{"addr": "@packetqueue", "offset": "0x2f0", "u32": "0x12345678"},
+                {"addr": "@packetqueue", "offset": "0x2f4", "u32": "0x9abcdef0"}]},
+    {"name": "type5 negative value", "args": [500],
+     "memory": [{"addr": "@node1", "offset": 0, "u32": 5},
+                {"addr": "@node1", "offset": "0xc", "u32": "0x80000000"}]}
+  ],
+  "fuzz": {
+    "seed": 6206896,
+    "count": 120,
+    "args": [
+      {"range": [-100, 800]}
+    ],
+    "memory": [
+      {"addr": "@node1", "offset": 0, "type": "u32", "choices": [0, 1, 2, 3, 4, 5, 6, 7, "0xffffffff"]},
+      {"addr": "@node1", "offset": "0xc", "type": "int", "range": [-8, 1000]},
+      {"addr": "@mgr", "offset": "0x1fc", "type": "ptr", "choices": ["@sink", 0], "p": 0.8},
+      {"addr": "@packetqueue", "offset": "0x2f0", "type": "u32", "choices": [0, "0xffffffff", "0x7fffffff"]},
+      {"addr": "@packetqueue", "offset": "0x2f4", "type": "u32", "choices": [0, 1, "0xffffffff"]}
+    ]
+  },
+  "_survivors": "L1163: when elapsed == 0x7fffffff the clamp stores that same value, so > and >= produce the identical result for every input"
+}

@@ -1,0 +1,387 @@
+{
+  "function": "Panel_guess::WndNotification_guess",
+  "original": "0x100242f0",
+  "sources": [
+    "src/eqmain/Login/tu_014.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@panel",
+  "args": [
+    {
+      "name": "sender_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "message_guess",
+      "type": "u32"
+    },
+    {
+      "name": "data_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "panel": {
+      "size": "0x500",
+      "fill": "random",
+      "init": [
+        { "offset": "0x15c", "u32": "@selfvtbl" },
+        { "offset": "0x348", "u32": "@itemvtbl" }
+      ]
+    },
+    "sender": {
+      "size": "0x10",
+      "fill": "random"
+    },
+    "data": {
+      "size": "0x10",
+      "fill": "random"
+    },
+    "selfvtbl": {
+      "size": "0x90",
+      "fill": "zero",
+      "init": [
+        { "offset": "0x84", "u32": "@fn_self84" }
+      ]
+    },
+    "itemvtbl": {
+      "size": "0x90",
+      "fill": "zero",
+      "init": [
+        { "offset": "0x84", "u32": "@fn_item84" },
+        { "offset": "0x8c", "u32": "@fn_item8c" }
+      ]
+    },
+    "fn_self84": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "fn_item84": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "fn_item8c": {
+      "size": "0x10",
+      "fill": "zero"
+    }
+  },
+  "memory": [
+    { "addr": "@panel", "offset": "0x184", "size": "0x44", "fill": "zero" },
+    { "addr": "@panel", "offset": "0x3e4", "u32": 0 }
+  ],
+  "rewrite_aliases": {
+    "?WndNotification@CSidlScreenWnd@@QAEHPAUCXWnd@@IPAX@Z": "0x10052b90"
+  },
+  "rewrite_inline": [
+    "?UpdateColor_guess@Panel_guess@@QAEXXZ"
+  ],
+  "callees": {
+    "0x100239c0": {
+      "name": "SetFlag_guess",
+      "conv": "thiscall",
+      "args": ["u8"]
+    },
+    "0x1002a3b0": {
+      "name": "Setup_guess",
+      "conv": "thiscall",
+      "args": ["ptr", "int"]
+    },
+    "0x10052b90": {
+      "name": "WndNotification_Base",
+      "conv": "thiscall",
+      "args": ["ptr", "u32", "ptr"],
+      "ret": [305419896]
+    },
+    "0x10023ad0": {
+      "name": "Palette_Load_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10023b10": {
+      "name": "Slots_Save_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10023b50": {
+      "name": "Owner_Close_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10024160": {
+      "name": "Refresh_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "@fn_self84": {
+      "name": "page_slot84_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "@fn_item84": {
+      "name": "item_slot84_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "@fn_item8c": {
+      "name": "item_slot8c_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "color-admin-name",
+      "args": ["@sender", 1, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x184", "u32": "@sender" }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "color-admin-chat",
+      "args": ["@sender", 1, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x188", "u32": "@sender" }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "color-guide-name",
+      "args": ["@sender", 1, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x18c", "u32": "@sender" }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "color-guide-chat",
+      "args": ["@sender", 1, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x190", "u32": "@sender" }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "color-player-name",
+      "args": ["@sender", 1, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x194", "u32": "@sender" }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "color-player-chat",
+      "args": ["@sender", 1, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x198", "u32": "@sender" }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "color-tell",
+      "args": ["@sender", 1, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x19c", "u32": "@sender" }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "color-system",
+      "args": ["@sender", 1, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x1a0", "u32": "@sender" }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "color-command",
+      "args": ["@sender", 1, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x1a4", "u32": "@sender" }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "restore-defaults",
+      "args": ["@sender", 1, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x1a8", "u32": "@sender" }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "font-right",
+      "args": ["@sender", 1, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x1b8", "u32": "@sender" }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "font-right-from-8",
+      "args": ["@sender", 1, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x1b8", "u32": "@sender" },
+        { "addr": "@panel", "offset": "0x1c4", "u32": 8 }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "font-left",
+      "args": ["@sender", 1, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x1b4", "u32": "@sender" },
+        { "addr": "@panel", "offset": "0x1c4", "u32": 3 }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "font-left-from-0",
+      "args": ["@sender", 1, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x1b4", "u32": "@sender" },
+        { "addr": "@panel", "offset": "0x1c4", "u32": 0 }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "ok-button",
+      "args": ["@sender", 1, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x1ac", "u32": "@sender" }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "cancel-button",
+      "args": ["@sender", 1, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x1b0", "u32": "@sender" }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "unknown-sender-message1",
+      "args": ["@sender", 1, "@data"],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "item-notification-true",
+      "args": ["@sender", 1, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x184", "u32": "@sender" }
+      ],
+      "callees": {
+        "@fn_item8c": {
+          "name": "item_slot8c_guess",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 1
+        }
+      },
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "message2",
+      "args": ["@sender", 2, "@data"],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "message0",
+      "args": ["@sender", 0, "@data"],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "item-click-message20",
+      "args": ["@panel+0x1ec", 32, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x3e4", "u32": 4 }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "item-click-message20-index0",
+      "args": ["@panel+0x1ec", 32, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x3e4", "u32": 0 }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "item-click-message20-index8",
+      "args": ["@panel+0x1ec", 32, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x3e4", "u32": 8 }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "item-click-message20-indexm1",
+      "args": ["@panel+0x1ec", 32, "@data"],
+      "memory": [
+        { "addr": "@panel", "offset": "0x3e4", "u32": 4294967295 }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "item-click-message1f",
+      "args": ["@panel+0x1ec", 31, "@data"],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "item-click-message20-null-data",
+      "args": ["@panel+0x1ec", 32, 0],
+      "memory": [
+        { "addr": "@panel", "offset": "0x3e4", "u32": 2 }
+      ],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "null-sender-message1",
+      "args": [0, 1, "@data"],
+      "expect": { "ret": 305419896 }
+    },
+    {
+      "name": "message20-other-sender",
+      "args": ["@sender", 32, "@data"],
+      "expect": { "ret": 305419896 }
+    }
+  ],
+  "fuzz": {
+    "seed": 148208,
+    "count": 160,
+    "args": [
+      {
+        "choices": ["@sender", "@panel+0x1ec", 0]
+      },
+      {
+        "choices": [0, 1, 2, 31, 32, 33]
+      },
+      {
+        "choices": ["@data", 0]
+      }
+    ],
+    "memory": [
+      { "addr": "@panel", "offset": "0x184", "type": "ptr", "choices": [0, "@sender"], "p": 0.5 },
+      { "addr": "@panel", "offset": "0x188", "type": "ptr", "choices": [0, "@sender"], "p": 0.5 },
+      { "addr": "@panel", "offset": "0x18c", "type": "ptr", "choices": [0, "@sender"], "p": 0.5 },
+      { "addr": "@panel", "offset": "0x190", "type": "ptr", "choices": [0, "@sender"], "p": 0.5 },
+      { "addr": "@panel", "offset": "0x194", "type": "ptr", "choices": [0, "@sender"], "p": 0.5 },
+      { "addr": "@panel", "offset": "0x198", "type": "ptr", "choices": [0, "@sender"], "p": 0.5 },
+      { "addr": "@panel", "offset": "0x19c", "type": "ptr", "choices": [0, "@sender"], "p": 0.5 },
+      { "addr": "@panel", "offset": "0x1a0", "type": "ptr", "choices": [0, "@sender"], "p": 0.5 },
+      { "addr": "@panel", "offset": "0x1a4", "type": "ptr", "choices": [0, "@sender"], "p": 0.5 },
+      { "addr": "@panel", "offset": "0x1a8", "type": "ptr", "choices": [0, "@sender"], "p": 0.5 },
+      { "addr": "@panel", "offset": "0x1ac", "type": "ptr", "choices": [0, "@sender"], "p": 0.5 },
+      { "addr": "@panel", "offset": "0x1b0", "type": "ptr", "choices": [0, "@sender"], "p": 0.5 },
+      { "addr": "@panel", "offset": "0x1b4", "type": "ptr", "choices": [0, "@sender"], "p": 0.5 },
+      { "addr": "@panel", "offset": "0x1b8", "type": "ptr", "choices": [0, "@sender"], "p": 0.5 },
+      { "addr": "@panel", "offset": "0x3e4", "type": "int", "choices": [-1, 0, 1, 4, 5, 8, 9] },
+      { "addr": "@panel", "offset": "0x1c4", "type": "int", "choices": [-1, 0, 3, 5, 6, 8, 9] }
+    ]
+  }
+}

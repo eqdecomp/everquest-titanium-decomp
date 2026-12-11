@@ -1,0 +1,159 @@
+{
+  "function": "PendingList_guess::Find_guess",
+  "original": "0x10022690",
+  "sources": [
+    "src/eqmain/Login/tu_013.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@pendinglist",
+  "args": [
+    {"name": "key_guess", "type": "ptr"}
+  ],
+  "ret": "ptr",
+  "objects": {
+    "pendinglist": {
+      "size": "0x28",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@buckets"},
+        {"offset": "0x4", "u32": 4}
+      ]
+    },
+    "buckets": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 0},
+        {"offset": "0x4", "u32": "@chain1"},
+        {"offset": "0x8", "u32": 0},
+        {"offset": "0xc", "u32": 0}
+      ]
+    },
+    "chain1": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@entry1"},
+        {"offset": "0x4", "u32": 5},
+        {"offset": "0x8", "u32": "@chain2"}
+      ]
+    },
+    "chain2": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@entry2"},
+        {"offset": "0x4", "u32": 6},
+        {"offset": "0x8", "u32": 0}
+      ]
+    },
+    "entry1": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 5},
+        {"offset": "0x4", "u32": "@req1"},
+        {"offset": "0x8", "u32": "@node1"}
+      ]
+    },
+    "entry2": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 6},
+        {"offset": "0x4", "u32": "@req2"},
+        {"offset": "0x8", "u32": "@node2"}
+      ]
+    },
+    "req1": {"size": "0x10", "fill": "zero"},
+    "req2": {"size": "0x10", "fill": "zero"},
+    "node1": {"size": "0x18", "fill": "zero"},
+    "node2": {"size": "0x18", "fill": "zero"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10014c10": {
+      "name": "BucketTable_Erase",
+      "conv": "thiscall",
+      "args": ["mem:4", "u32"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {"name": "hit", "args": ["0x5"]},
+    {"name": "bucket_empty", "args": ["0x5"], "memory": [
+      {"addr": "@buckets", "offset": "0x4", "u32": 0}
+    ], "expect": {"ret": 0}},
+    {"name": "key_mismatch_then_null", "args": ["0x5"], "memory": [
+      {"addr": "@chain1", "offset": "0x4", "u32": 7},
+      {"addr": "@chain1", "offset": "0x8", "u32": 0}
+    ], "expect": {"ret": 0}},
+    {"name": "key_mismatch_then_match", "args": ["0x5"], "memory": [
+      {"addr": "@chain1", "offset": "0x4", "u32": 7},
+      {"addr": "@chain2", "offset": "0x4", "u32": 5},
+      {"addr": "@entry2", "offset": "0x0", "u32": 5}
+    ]},
+    {"name": "entry_id_mismatch_same_key", "args": ["0x5"], "memory": [
+      {"addr": "@entry1", "offset": "0x0", "u32": 8},
+      {"addr": "@chain2", "offset": "0x4", "u32": 5},
+      {"addr": "@entry2", "offset": "0x0", "u32": 5}
+    ], "expect": {"ret": 0}},
+    {"name": "entry_id_mismatch_scan_end", "args": ["0x5"], "memory": [
+      {"addr": "@entry1", "offset": "0x0", "u32": 8},
+      {"addr": "@chain2", "offset": "0x4", "u32": 9}
+    ], "expect": {"ret": 0}},
+    {"name": "inner_scan_walks_into_unmapped", "args": ["0x5"], "memory": [
+      {"addr": "@entry1", "offset": "0x0", "u32": 8},
+      {"addr": "@chain2", "offset": "0x4", "u32": 9},
+      {"addr": "@chain2", "offset": "0x8", "u32": 8}
+    ]},
+    {"name": "entry_id_mismatch_no_next", "args": ["0x5"], "memory": [
+      {"addr": "@entry1", "offset": "0x0", "u32": 8},
+      {"addr": "@chain1", "offset": "0x8", "u32": 0}
+    ], "expect": {"ret": 0}},
+    {"name": "count_one", "args": ["0x5"], "memory": [
+      {"addr": "@pendinglist", "offset": "0x4", "u32": 1},
+      {"addr": "@buckets", "offset": "0x0", "u32": "@chain1"}
+    ]},
+    {"name": "bucket_wrap", "args": ["0x4"], "memory": [
+      {"addr": "@buckets", "offset": "0x0", "u32": 0}
+    ], "expect": {"ret": 0}},
+    {"name": "second_entry_matches_but_not_erased", "args": ["0x5"], "memory": [
+      {"addr": "@entry1", "offset": "0x0", "u32": 8},
+      {"addr": "@chain2", "offset": "0x4", "u32": 5},
+      {"addr": "@entry2", "offset": "0x0", "u32": 5}
+    ], "expect": {"ret": 0}},
+    {"name": "zero_id", "args": ["0x0"], "expect": {"ret": 0}},
+    {"name": "count_seven", "args": ["0xd"], "memory": [
+      {"addr": "@pendinglist", "offset": "0x4", "u32": 7},
+      {"addr": "@buckets", "offset": "0x18", "u32": "@chain1"},
+      {"addr": "@chain1", "offset": "0x4", "u32": 13},
+      {"addr": "@entry1", "offset": "0x0", "u32": 13}
+    ]}
+  ],
+  "fuzz": {
+    "seed": 140944,
+    "count": 150,
+    "args": [
+      {"choices": ["0x0", "0x1", "0x2", "0x4", "0x5", "0x6", "0x7", "0x8", "0x9", "0x7fffffff", "0xffffffff"]}
+    ],
+    "memory": [
+      {"addr": "@pendinglist", "offset": "0x4", "type": "u32", "choices": [1, 2, 4, 8]},
+      {"addr": "@buckets", "offset": "0x0", "type": "ptr", "choices": [0, "@chain1", "@chain2"]},
+      {"addr": "@buckets", "offset": "0x4", "type": "ptr", "choices": [0, "@chain1", "@chain2"]},
+      {"addr": "@buckets", "offset": "0x8", "type": "ptr", "choices": [0, "@chain1", "@chain2"]},
+      {"addr": "@buckets", "offset": "0xc", "type": "ptr", "choices": [0, "@chain1", "@chain2"]},
+      {"addr": "@buckets", "offset": "0x10", "type": "ptr", "choices": [0, "@chain1", "@chain2"]},
+      {"addr": "@buckets", "offset": "0x14", "type": "ptr", "choices": [0, "@chain1", "@chain2"]},
+      {"addr": "@buckets", "offset": "0x18", "type": "ptr", "choices": [0, "@chain1", "@chain2"]},
+      {"addr": "@chain1", "offset": "0x0", "type": "ptr", "choices": ["@entry1", "@entry2"]},
+      {"addr": "@chain1", "offset": "0x4", "type": "u32", "choices": [0, 1, 4, 5, 6, 7, 13]},
+      {"addr": "@chain1", "offset": "0x8", "type": "ptr", "choices": [0, "@chain2"]},
+      {"addr": "@chain2", "offset": "0x0", "type": "ptr", "choices": ["@entry1", "@entry2"]},
+      {"addr": "@chain2", "offset": "0x4", "type": "u32", "choices": [0, 1, 4, 5, 6, 7, 9]},
+      {"addr": "@chain2", "offset": "0x8", "type": "ptr", "choices": [0]},
+      {"addr": "@entry1", "offset": "0x0", "type": "u32", "choices": [0, 1, 4, 5, 6, 7, 8]},
+      {"addr": "@entry2", "offset": "0x0", "type": "u32", "choices": [0, 1, 4, 5, 6, 7, 8]}
+    ]
+  }
+}

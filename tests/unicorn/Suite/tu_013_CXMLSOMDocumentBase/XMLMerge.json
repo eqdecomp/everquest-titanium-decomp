@@ -1,0 +1,244 @@
+{
+  "function": "XMLSOMDocumentBase_guess::XMLMerge_guess",
+  "original": "0x1004a5d0",
+  "sources": [
+    "src/Suite/tu_013_CXMLSOMDocumentBase.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@xmlsomdocumentbase",
+  "args": [
+    {
+      "name": "other_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "bool",
+  "objects": {
+    "xmlsomdocumentbase": {
+      "size": "0x100",
+      "fill": "random"
+    },
+    "ref": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "node": {
+      "size": "0x50",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x100433c0": {
+      "name": "CXStr::CXStr(const char*)",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": "keep"
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": "keep"
+    },
+    "0x100493c0": {
+      "name": "SomDoc::FindName",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": [1, 1, 1, 1]
+    },
+    "0x100435d0": {
+      "name": "CXStr::operator=(const char*)",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": "keep"
+    },
+    "0x10049270": {
+      "name": "SomDoc::SetErrorMsgAtCursor",
+      "conv": "thiscall",
+      "args": [],
+      "ret": [1]
+    },
+    "0x10048c30": {
+      "name": "SomRefList::Next",
+      "conv": "thiscall",
+      "args": [],
+      "ret": [0]
+    },
+    "0x10048f30": {
+      "name": "XMLSOMDocumentBase::Prep013",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "keep"
+    },
+    "0x10049110": {
+      "name": "SomRefList::Push",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "keep"
+    },
+    "0x10046df0": {
+      "name": "SomRefList::Last",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@ref"
+    },
+    "0x10046550": {
+      "name": "Alloc013",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": "@node"
+    },
+    "0x100467b0": {
+      "name": "SomNodeList::Ctor",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "keep"
+    },
+    "0x100480f0": {
+      "name": "SomNode::Init",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "this"
+    },
+    "0x10048a80": {
+      "name": "SomRefList::PutNode",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": "keep"
+    },
+    "0x10048c00": {
+      "name": "XMLSOMDocumentBase::Step",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "keep"
+    }
+  },
+  "cases": [
+    {
+      "name": "original has no Schema",
+      "args": [0],
+      "callees": {
+        "0x100493c0": {"name": "SomDoc::FindName", "conv": "thiscall", "args": ["ignore"], "ret": [0]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "other has no Schema",
+      "args": [0],
+      "callees": {
+        "0x100493c0": {"name": "SomDoc::FindName", "conv": "thiscall", "args": ["ignore"], "ret": [1, 0]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "empty merge, original fails after the walk",
+      "args": [0],
+      "callees": {
+        "0x100493c0": {"name": "SomDoc::FindName", "conv": "thiscall", "args": ["ignore"], "ret": [1, 1, 0]},
+        "0x10049270": {"name": "SomDoc::SetErrorMsgAtCursor", "conv": "thiscall", "args": [], "ret": [0]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "empty merge, other fails after the walk",
+      "args": [0],
+      "callees": {
+        "0x100493c0": {"name": "SomDoc::FindName", "conv": "thiscall", "args": ["ignore"], "ret": [1, 1, 1, 0]},
+        "0x10049270": {"name": "SomDoc::SetErrorMsgAtCursor", "conv": "thiscall", "args": [], "ret": [0]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "empty merge succeeds",
+      "args": [0],
+      "callees": {
+        "0x10049270": {"name": "SomDoc::SetErrorMsgAtCursor", "conv": "thiscall", "args": [], "ret": [0]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "one node present, no second step",
+      "args": [0],
+      "memory": [{"addr": "@ref", "u32": "@node"}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "one node made in the first step",
+      "args": [0],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "walk two nodes, the first one made",
+      "args": [0],
+      "callees": {
+        "0x10048c30": {"name": "SomRefList::Next", "conv": "thiscall", "args": [], "ret": [1, 0, 0]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "walk after the loop, node made in the walk",
+      "args": [0],
+      "callees": {
+        "0x10049270": {"name": "SomDoc::SetErrorMsgAtCursor", "conv": "thiscall", "args": [], "ret": [0]},
+        "0x10048c30": {"name": "SomRefList::Next", "conv": "thiscall", "args": [], "ret": [1, 0]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "walk three nodes after the loop",
+      "args": [0],
+      "callees": {
+        "0x10049270": {"name": "SomDoc::SetErrorMsgAtCursor", "conv": "thiscall", "args": [], "ret": [0]},
+        "0x10048c30": {"name": "SomRefList::Next", "conv": "thiscall", "args": [], "ret": [1, 1, 0]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "original fails after the loop, step back on exit",
+      "args": [0],
+      "memory": [{"addr": "@ref", "u32": "@node"}],
+      "callees": {
+        "0x100493c0": {"name": "SomDoc::FindName", "conv": "thiscall", "args": ["ignore"], "ret": [1, 1, 0]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "other fails after the loop, step back on exit",
+      "args": [0],
+      "memory": [{"addr": "@ref", "u32": "@node"}],
+      "callees": {
+        "0x100493c0": {"name": "SomDoc::FindName", "conv": "thiscall", "args": ["ignore"], "ret": [1, 1, 1, 0]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "allocation fails in the first step (faults at 0x4C in both)",
+      "args": [0],
+      "callees": {
+        "0x10046550": {"name": "Alloc013", "conv": "cdecl", "args": ["u32"], "ret": [0]}
+      }
+    },
+    {
+      "name": "allocation fails in the walk after the loop (faults at 0x4C in both)",
+      "args": [0],
+      "callees": {
+        "0x10049270": {"name": "SomDoc::SetErrorMsgAtCursor", "conv": "thiscall", "args": [], "ret": [0]},
+        "0x10048c30": {"name": "SomRefList::Next", "conv": "thiscall", "args": [], "ret": [1]},
+        "0x10046550": {"name": "Alloc013", "conv": "cdecl", "args": ["u32"], "ret": [0]}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 304592,
+    "count": 60,
+    "args": [
+      {
+        "choices": [0]
+      }
+    ],
+    "memory": [
+      {"addr": "@ref", "type": "u32", "choices": [0, "@node"]}
+    ]
+  }
+}

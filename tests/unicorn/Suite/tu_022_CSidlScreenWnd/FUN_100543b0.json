@@ -1,0 +1,81 @@
+{
+  "function": "SuiteImeOwner_guess::DispatchImeMessage_guess",
+  "original": "0x100543b0",
+  "sources": [
+    "src/Suite/tu_022_CSidlScreenWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@suiteimeowner",
+  "args": [
+    {
+      "name": "value_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "suiteimeowner": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [{"offset": "0xc", "u32": "@target"}, {"offset": "0x18", "u32": 0}]
+    },
+    "target": {
+      "size": "0x20",
+      "fill": "random"
+    },
+    "other": {
+      "size": "0x20",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10054300": {
+      "name": "IsImeDisabled_guess",
+      "conv": "thiscall",
+      "args": [],
+      "passthrough": true
+    },
+    "0x10040800": {
+      "name": "Field18",
+      "conv": "thiscall",
+      "args": [],
+      "passthrough": true
+    },
+    "0x10077a70": {
+      "name": "FUN_10077a70",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": 1234
+    }
+  },
+  "cases": [
+    {"name": "state0_forwards", "args": [7]},
+    {"name": "state1_forwards_zero", "args": [0],
+     "memory": [{"addr": "@suiteimeowner", "offset": "0x18", "u32": 1}],
+     "callees": {"0x10077a70": {"name": "FUN_10077a70", "conv": "thiscall", "args": ["int"], "ret": 0}}},
+    {"name": "state3_forwards_neg", "args": [-5],
+     "memory": [{"addr": "@suiteimeowner", "offset": "0x18", "u32": 3}],
+     "callees": {"0x10077a70": {"name": "FUN_10077a70", "conv": "thiscall", "args": ["int"], "ret": -1}}},
+    {"name": "state_0x102_forwards", "args": [3],
+     "memory": [{"addr": "@suiteimeowner", "offset": "0x18", "u32": "0x102"}]},
+    {"name": "state2_returns_one", "args": [9],
+     "memory": [{"addr": "@suiteimeowner", "offset": "0x18", "u32": 2}]},
+    {"name": "state2_target_returns_one_anyway", "args": [0],
+     "memory": [{"addr": "@suiteimeowner", "offset": "0x18", "u32": 2}],
+     "callees": {"0x10077a70": {"name": "FUN_10077a70", "conv": "thiscall", "args": ["int"], "ret": 1}}},
+    {"name": "other_target", "args": [42],
+     "memory": [{"addr": "@suiteimeowner", "offset": "0xc", "u32": "@other"}]}
+  ],
+  "fuzz": {
+    "seed": 345008,
+    "count": 100,
+    "args": [
+      {}
+    ],
+    "memory": [
+      {"addr": "@suiteimeowner", "offset": "0xc", "type": "ptr", "choices": ["@target", "@other"]},
+      {"addr": "@suiteimeowner", "offset": "0x18", "type": "int", "choices": [0, 1, 2, 3, -2, 258]}
+    ]
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "function": "new_dll_main",
+  "original": "0x100067b0",
+  "sources": [
+    "src/eqmain/Login/tu_006.cpp"
+  ],
+  "conv": "cdecl",
+  "args": [
+    {"name": "a_guess", "type": "int"},
+    {"name": "b_guess", "type": "ptr"},
+    {"name": "c_guess", "type": "int"}
+  ],
+  "ret": "int",
+  "objects": {
+    "app": {
+      "size": "0x9c0",
+      "fill": "random",
+      "init": [
+        {"offset": "0x404", "u32": "0x1234"},
+        {"offset": "0x9b0", "u32": 11},
+        {"offset": "0x9b4", "u32": 22},
+        {"offset": "0x9b8", "u32": 33}
+      ]
+    },
+    "login": {
+      "size": "0x338",
+      "fill": "random",
+      "init": [
+        {"offset": "0x2dd", "u8": 0},
+        {"offset": "0x2de", "u8": 0}
+      ]
+    },
+    "mgr": {"size": "0x70", "fill": "random"},
+    "input": {"size": "0x28", "fill": "random"},
+    "cxname": {"size": "0x8", "fill": "zero"},
+    "cxac": {"size": "0x8", "fill": "zero"},
+    "cxa8": {"size": "0x8", "fill": "zero"},
+    "rec": {"size": "0x10", "fill": "zero"},
+    "nameText": {"size": "0x40", "fill": "zero"},
+    "acText": {"size": "0x40", "fill": "zero"},
+    "a8Text": {"size": "0x40", "fill": "zero"},
+    "serverText": {"size": "0x40", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "@nameText", "cstr": "NameAlpha"},
+    {"addr": "@acText", "cstr": "AcctBeta"},
+    {"addr": "@a8Text", "cstr": "AddrGamma"},
+    {"addr": "@serverText", "cstr": "SrvDelta"}
+  ],
+  "callees": {
+    "user32.dll!GetWindowLongA": {
+      "name": "GetWindowLongA",
+      "conv": "stdcall",
+      "args": ["ptr", "int"],
+      "ret": 4386
+    },
+    "user32.dll!SetWindowLongA": {
+      "name": "SetWindowLongA",
+      "conv": "stdcall",
+      "args": ["ptr", "int", "ignore"],
+      "ret": 0
+    },
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": ["@login", "@mgr", "@input"]
+    },
+    "0x1000da50": {
+      "name": "LoginBig_ctor",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": "keep"
+    },
+    "0x10015930": {
+      "name": "LoginMgr_ctor",
+      "conv": "thiscall",
+      "args": ["int", "int", "int"],
+      "ret": "keep"
+    },
+    "0x100106f0": {
+      "name": "Input_ctor",
+      "conv": "thiscall",
+      "args": ["int", "ptr"],
+      "ret": "keep"
+    },
+    "0x1000e790": {
+      "name": "LoginBig_Init",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 1
+    },
+    "0x10015de0": {
+      "name": "LoginMgr_Init",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 1
+    },
+    "0x100112f0": {
+      "name": "Input_Init",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 1
+    },
+    "0x1000ae20": {
+      "name": "LoginBig_Shutdown",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x1000dea0": {
+      "name": "LoginBig_dtor",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100989a1": {
+      "name": "operator_delete",
+      "conv": "cdecl",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "0x10015af0": {
+      "name": "LoginMgr_Shutdown",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x10015a70": {
+      "name": "LoginMgr_dtor",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x10010930": {
+      "name": "Input_Shutdown",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x10051fd0": {
+      "name": "Input_dtor",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x1000f820": {
+      "name": "LoginBig_Run",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 7
+    },
+    "0x10007720": {
+      "name": "LoginState_GetId",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 42
+    },
+    "0x100996e9": {
+      "name": "_sprintf",
+      "conv": "cdecl",
+      "args": ["ptr", "cstr"],
+      "varargs": "printf",
+      "ret": 0
+    },
+    "0x10007710": {
+      "name": "LoginState_GetName",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@cxname"
+    },
+    "0x10043910": {
+      "name": "CXStr_charptr",
+      "conv": "thiscall",
+      "args": [],
+      "ret": ["@nameText", "@acText", "@a8Text", "@serverText"]
+    },
+    "0x10007640": {
+      "name": "SrvSelect_GetAc",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@cxac"
+    },
+    "0x10007630": {
+      "name": "SrvSelect_GetA8",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@cxa8"
+    },
+    "0x10007830": {
+      "name": "Pair7_GetC4",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@rec"
+    },
+    "0x10007810": {
+      "name": "Sub_GetC8",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 23130
+    },
+    "0x10096aa0": {
+      "name": "FrontEndDone",
+      "conv": "cdecl",
+      "args": [],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993",
+    "??3@YAXPAX@Z": "0x100989a1",
+    "_sprintf": "0x100996e9",
+    "??BCXStr@@QBEPADXZ": "0x10043910"
+  },
+  "cases": [
+    {
+      "name": "success, flags clear, record present",
+      "args": [123, "@app", 0],
+      "expect": {"ret": 7}
+    },
+    {
+      "name": "success, first flag set",
+      "args": [123, "@app", 0],
+      "memory": [{"addr": "@login", "offset": "0x2dd", "u8": 1}],
+      "expect": {"ret": 7}
+    },
+    {
+      "name": "success, second flag set",
+      "args": [123, "@app", 0],
+      "memory": [
+        {"addr": "@login", "offset": "0x2dd", "u8": 0},
+        {"addr": "@login", "offset": "0x2de", "u8": 1}
+      ],
+      "expect": {"ret": 7}
+    },
+    {
+      "name": "success, no record",
+      "args": [123, "@app", 0],
+      "callees": {
+        "0x10007830": {"name": "Pair7_GetC4", "conv": "thiscall", "args": [], "ret": 0}
+      },
+      "expect": {"ret": 7}
+    },
+    {
+      "name": "login init fails",
+      "args": [123, "@app", 0],
+      "callees": {
+        "0x1000e790": {"name": "LoginBig_Init", "conv": "thiscall", "args": [], "ret": 0}
+      },
+      "expect": {"ret": -1}
+    },
+    {
+      "name": "manager init fails",
+      "args": [123, "@app", 0],
+      "callees": {
+        "0x10015de0": {"name": "LoginMgr_Init", "conv": "thiscall", "args": [], "ret": 0}
+      },
+      "expect": {"ret": -1}
+    },
+    {
+      "name": "input init fails",
+      "args": [123, "@app", 0],
+      "callees": {
+        "0x100112f0": {"name": "Input_Init", "conv": "thiscall", "args": [], "ret": 0}
+      },
+      "expect": {"ret": -1}
+    },
+    {
+      "name": "null login allocation faults on the instance store",
+      "args": [123, "@app", 0],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}
+      }
+    },
+    {
+      "name": "manager allocation fails",
+      "args": [123, "@app", 0],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@login", 0, "@input"]}
+      },
+      "expect": {"ret": 7}
+    },
+    {
+      "name": "input allocation fails",
+      "args": [123, "@app", 0],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@login", "@mgr", 0]}
+      },
+      "expect": {"ret": 7}
+    }
+  ],
+  "fuzz": {
+    "seed": 26544,
+    "count": 100,
+    "args": [
+      {"range": [-8, 64]},
+      {"choices": ["@app"]},
+      {"range": [-8, 64]}
+    ],
+    "memory": [
+      {"addr": "@login", "offset": "0x2dd", "type": "u8", "choices": [0, 1]},
+      {"addr": "@login", "offset": "0x2de", "type": "u8", "choices": [0, 1]},
+      {"addr": "@app", "offset": "0x9b0", "type": "int", "range": [-100, 100]},
+      {"addr": "@app", "offset": "0x9b4", "type": "int", "range": [-100, 100]},
+      {"addr": "@app", "offset": "0x9b8", "type": "int", "range": [-100, 100]}
+    ]
+  }
+}

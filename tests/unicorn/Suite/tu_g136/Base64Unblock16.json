@@ -1,0 +1,103 @@
+{
+  "function": "Base64Unblock16_guess",
+  "original": "0x00602c60",
+  "sources": [
+    "src/Suite/tu_g136.cpp"
+  ],
+  "conv": "cdecl",
+  "args": [
+    {
+      "name": "in",
+      "type": "ptr"
+    },
+    {
+      "name": "out",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "inb": {
+      "size": "0x10",
+      "fill": "random"
+    },
+    "out": {
+      "size": "0x10",
+      "fill": "random"
+    },
+    "tbl": {
+      "size": "0x400",
+      "fill": "random"
+    },
+    "tbl2": {
+      "size": "0x400",
+      "fill": "random"
+    }
+  },
+  "memory": [
+    {"addr": "0x0099DFE0", "u32": 0},
+    {"addr": "@inb", "hex": "51554a44524556475230684a536b744d"}
+  ],
+  "callees": {
+    "0x0060d071": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": [
+        "u32"
+      ],
+      "ret": "@tbl"
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x0060d071"
+  },
+  "cases": [
+    {
+      "name": "build table, decode QUJDREVGR0hJSktM",
+      "args": ["@inb", "@out"]
+    },
+    {
+      "name": "build table, all edge alphabet chars",
+      "memory": [
+        {"addr": "@inb", "hex": "2f2b39307a61415a2f2f2b2b41417a7a"}
+      ],
+      "args": ["@inb", "@out"]
+    },
+    {
+      "name": "build table, characters outside the alphabet (-1 entries)",
+      "memory": [
+        {"addr": "@inb", "hex": "00213d7f402e7e2000213d7f402e7e20"}
+      ],
+      "args": ["@inb", "@out"]
+    },
+    {
+      "name": "table already built, random entries",
+      "memory": [
+        {"addr": "0x0099DFE0", "u32": "@tbl2"},
+        {"addr": "@inb", "hex": "000102030405060708090a0b0c0d0e0f"}
+      ],
+      "args": ["@inb", "@out"]
+    },
+    {
+      "name": "table already built, high indices",
+      "memory": [
+        {"addr": "0x0099DFE0", "u32": "@tbl2"},
+        {"addr": "@inb", "hex": "7f7e7d7c7b7a79787776757473727170"}
+      ],
+      "args": ["@inb", "@out"]
+    }
+  ],
+  "fuzz": {
+    "seed": 6302816,
+    "count": 150,
+    "args": [
+      {"choices": ["@inb"]},
+      {"choices": ["@out"]}
+    ],
+    "memory": [
+      {"addr": "0x0099DFE0", "type": "ptr", "choices": [0, "@tbl2"]},
+      {"addr": "@inb", "type": "u8", "range": [0, 127], "count": 16},
+      {"addr": "@tbl2", "size": 1024}
+    ]
+  }
+}

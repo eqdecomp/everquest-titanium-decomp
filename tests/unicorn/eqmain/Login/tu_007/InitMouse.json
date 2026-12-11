@@ -1,0 +1,430 @@
+{
+  "function": "LoginItem_guess::InitMouse_guess",
+  "original": "0x10010f00",
+  "sources": [
+    "src/eqmain/Login/tu_007.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loginitem",
+  "args": [],
+  "ret": "int",
+  "objects": {
+    "loginitem": {
+      "size": "0x28",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@directinput"},
+        {"offset": "0x8", "u32": "@bdevice"},
+        {"offset": "0xc", "u32": 74565},
+        {"offset": "0x16", "u8": 0},
+        {"offset": "0x20", "u32": 286331153},
+        {"offset": "0x24", "u32": 572662306}
+      ]
+    },
+    "directinput": {
+      "size": "0x4",
+      "fill": "zero",
+      "init": [{"offset": 0, "u32": "@vtbl_dinput"}]
+    },
+    "vtbl_dinput": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [{"offset": "0xc", "u32": "@fn_create"}]
+    },
+    "fn_create": {"size": "0x4", "fill": "zero"},
+    "bdevice": {
+      "size": "0x4",
+      "fill": "zero",
+      "init": [{"offset": 0, "u32": "@vtbl_device"}]
+    },
+    "vtbl_device": {
+      "size": "0x38",
+      "fill": "zero",
+      "init": [
+        {"offset": "0xc", "u32": "@fn_caps"},
+        {"offset": "0x18", "u32": "@fn_setprop"},
+        {"offset": "0x1c", "u32": "@fn_acquire"},
+        {"offset": "0x2c", "u32": "@fn_setformat"},
+        {"offset": "0x34", "u32": "@fn_setcoop"}
+      ]
+    },
+    "fn_caps": {"size": "0x4", "fill": "zero"},
+    "fn_setprop": {"size": "0x4", "fill": "zero"},
+    "fn_acquire": {"size": "0x4", "fill": "zero"},
+    "fn_setformat": {"size": "0x4", "fill": "zero"},
+    "fn_setcoop": {"size": "0x4", "fill": "zero"},
+    "srv": {"size": "0x10", "fill": "zero"},
+    "display": {
+      "size": "0x840",
+      "fill": "zero",
+      "init": [{"offset": "0x4", "u8": 1}]
+    },
+    "ctrl": {
+      "size": "0x80",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x74", "u32": 858993459},
+        {"offset": "0x78", "u32": 1145324612}
+      ]
+    },
+    "logname": {"size": "0x20", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "0x100f1080", "u32": "@logname"},
+    {"addr": "0x100f108c", "u32": "@srv"},
+    {"addr": "0x102e2fb0", "u32": "@display"},
+    {"addr": "0x102e286c", "u32": "@ctrl"},
+    {"addr": "@logname", "cstr": "eqmain.log"}
+  ],
+  "callees": {
+    "0x1001d2f0": {
+      "name": "WriteErrorLog_guess",
+      "conv": "cdecl",
+      "args": ["ptr", "cstr", "cstr"],
+      "varargs": "printf",
+      "ret": 0
+    },
+    "0x10009ef0": {
+      "name": "GetOsCode_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x10010ea0": {
+      "name": "SetCursorVisible_guess",
+      "conv": "thiscall",
+      "args": ["bool"]
+    },
+    "@fn_create": {
+      "name": "CreateDevice_guess",
+      "conv": "stdcall",
+      "args": ["ptr", "ptr", "ptr", "u32"],
+      "ret": 0
+    },
+    "@fn_caps": {
+      "name": "GetCapabilities_guess",
+      "conv": "stdcall",
+      "args": ["ptr", "mem:44"],
+      "ret": 0,
+      "writes": [
+        {"arg": 1, "offset": 4, "hex": "01000000"},
+        {"arg": 1, "offset": 12, "hex": "03000000"}
+      ]
+    },
+    "@fn_setformat": {
+      "name": "SetDataFormat_guess",
+      "conv": "stdcall",
+      "args": ["ptr", "ptr"],
+      "ret": 0
+    },
+    "@fn_setcoop": {
+      "name": "SetCooperativeLevel_guess",
+      "conv": "stdcall",
+      "args": ["ptr", "u32", "u32"],
+      "ret": 0
+    },
+    "@fn_setprop": {
+      "name": "SetProperty_guess",
+      "conv": "stdcall",
+      "args": ["ptr", "ptr", "mem:20"],
+      "ret": 0
+    },
+    "@fn_acquire": {
+      "name": "Slot7_guess",
+      "conv": "stdcall",
+      "args": ["ptr"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "a_null",
+      "memory": [{"addr": "@loginitem", "offset": "0x0", "u32": 0}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "create_fail",
+      "callees": {
+        "@fn_create": {
+          "name": "CreateDevice_guess",
+          "conv": "stdcall",
+          "args": ["ptr", "ptr", "ptr", "u32"],
+          "ret": -1
+        }
+      },
+      "expect": {"ret": 2}
+    },
+    {
+      "name": "base_ok",
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "caps_flags_clear",
+      "callees": {
+        "@fn_caps": {
+          "name": "GetCapabilities_guess",
+          "conv": "stdcall",
+          "args": ["ptr", "mem:44"],
+          "ret": 0,
+          "writes": [
+            {"arg": 1, "offset": 4, "hex": "00000000"},
+            {"arg": 1, "offset": 12, "hex": "03000000"}
+          ]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "caps_flags_bit1_only",
+      "callees": {
+        "@fn_caps": {
+          "name": "GetCapabilities_guess",
+          "conv": "stdcall",
+          "args": ["ptr", "mem:44"],
+          "ret": 0,
+          "writes": [
+            {"arg": 1, "offset": 4, "hex": "02000000"},
+            {"arg": 1, "offset": 12, "hex": "03000000"}
+          ]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "caps_flags_ff",
+      "callees": {
+        "@fn_caps": {
+          "name": "GetCapabilities_guess",
+          "conv": "stdcall",
+          "args": ["ptr", "mem:44"],
+          "ret": 0,
+          "writes": [
+            {"arg": 1, "offset": 4, "hex": "ff000000"},
+            {"arg": 1, "offset": 12, "hex": "03000000"}
+          ]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "caps_axes_two",
+      "callees": {
+        "@fn_caps": {
+          "name": "GetCapabilities_guess",
+          "conv": "stdcall",
+          "args": ["ptr", "mem:44"],
+          "ret": 0,
+          "writes": [
+            {"arg": 1, "offset": 4, "hex": "01000000"},
+            {"arg": 1, "offset": 12, "hex": "02000000"}
+          ]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "caps_axes_one",
+      "callees": {
+        "@fn_caps": {
+          "name": "GetCapabilities_guess",
+          "conv": "stdcall",
+          "args": ["ptr", "mem:44"],
+          "ret": 0,
+          "writes": [
+            {"arg": 1, "offset": 4, "hex": "01000000"},
+            {"arg": 1, "offset": 12, "hex": "01000000"}
+          ]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "g_guess_left_true",
+      "memory": [{"addr": "@loginitem", "offset": "0x16", "u8": 1}],
+      "callees": {
+        "@fn_caps": {
+          "name": "GetCapabilities_guess",
+          "conv": "stdcall",
+          "args": ["ptr", "mem:44"],
+          "ret": 0,
+          "writes": [
+            {"arg": 1, "offset": 4, "hex": "00000000"},
+            {"arg": 1, "offset": 12, "hex": "03000000"}
+          ]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "setformat_fail",
+      "callees": {
+        "@fn_setformat": {
+          "name": "SetDataFormat_guess",
+          "conv": "stdcall",
+          "args": ["ptr", "ptr"],
+          "ret": -1
+        }
+      },
+      "expect": {"ret": 4}
+    },
+    {
+      "name": "setformat_positive",
+      "callees": {
+        "@fn_setformat": {
+          "name": "SetDataFormat_guess",
+          "conv": "stdcall",
+          "args": ["ptr", "ptr"],
+          "ret": 1
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "os_nonzero",
+      "callees": {
+        "0x10009ef0": {
+          "name": "GetOsCode_guess",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 1
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "display_null",
+      "memory": [{"addr": "0x102e2fb0", "u32": 0}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "windowed",
+      "memory": [{"addr": "@display", "offset": "0x4", "u8": 0}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "fullscreen_two",
+      "memory": [{"addr": "@display", "offset": "0x4", "u8": 2}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "setcoop_fail",
+      "callees": {
+        "@fn_setcoop": {
+          "name": "SetCooperativeLevel_guess",
+          "conv": "stdcall",
+          "args": ["ptr", "u32", "u32"],
+          "ret": -1
+        }
+      },
+      "expect": {"ret": 5}
+    },
+    {
+      "name": "setcoop_positive",
+      "callees": {
+        "@fn_setcoop": {
+          "name": "SetCooperativeLevel_guess",
+          "conv": "stdcall",
+          "args": ["ptr", "u32", "u32"],
+          "ret": 1
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "setprop_fail",
+      "callees": {
+        "@fn_setprop": {
+          "name": "SetProperty_guess",
+          "conv": "stdcall",
+          "args": ["ptr", "ptr", "mem:20"],
+          "ret": -1
+        }
+      },
+      "expect": {"ret": 6}
+    },
+    {
+      "name": "setprop_positive",
+      "callees": {
+        "@fn_setprop": {
+          "name": "SetProperty_guess",
+          "conv": "stdcall",
+          "args": ["ptr", "ptr", "mem:20"],
+          "ret": 1
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "b_null_after_setprop",
+      "callees": {
+        "@fn_setprop": {
+          "name": "SetProperty_guess",
+          "conv": "stdcall",
+          "args": ["ptr", "ptr", "mem:20"],
+          "ret": 0,
+          "writes": [{"addr": "@loginitem", "offset": 8, "hex": "00000000"}]
+        }
+      },
+      "expect": {"ret": 7}
+    },
+    {
+      "name": "acquire_fail",
+      "callees": {
+        "@fn_acquire": {
+          "name": "Slot7_guess",
+          "conv": "stdcall",
+          "args": ["ptr"],
+          "ret": -1
+        }
+      },
+      "expect": {"ret": 7}
+    },
+    {
+      "name": "acquire_zero",
+      "callees": {
+        "@fn_acquire": {
+          "name": "Slot7_guess",
+          "conv": "stdcall",
+          "args": ["ptr"],
+          "ret": 0
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "acquire_positive",
+      "callees": {
+        "@fn_acquire": {
+          "name": "Slot7_guess",
+          "conv": "stdcall",
+          "args": ["ptr"],
+          "ret": 1
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "ctrl_extremes",
+      "memory": [
+        {"addr": "@ctrl", "offset": "0x74", "u32": 4294967295},
+        {"addr": "@ctrl", "offset": "0x78", "u32": 2147483648}
+      ],
+      "expect": {"ret": 0}
+    }
+  ],
+  "fuzz": {
+    "seed": 10010,
+    "count": 150,
+    "args": [],
+    "memory": [
+      {"addr": "@loginitem", "offset": "0x0", "type": "ptr", "choices": [0, "@directinput"]},
+      {"addr": "@loginitem", "offset": "0x16", "type": "u8", "choices": [0, 1]},
+      {"addr": "@loginitem", "offset": "0x20", "type": "u32", "choices": [0, 1, 286331153]},
+      {"addr": "@loginitem", "offset": "0x24", "type": "u32", "choices": [0, 1, 572662306]},
+      {"addr": "0x102e2fb0", "type": "ptr", "choices": [0, "@display"]},
+      {"addr": "@display", "offset": "0x4", "type": "u8", "choices": [0, 1, 2, 255]},
+      {"addr": "@ctrl", "offset": "0x74", "type": "int", "choices": [-1, 0, 1, 2147483647, -2147483648]},
+      {"addr": "@ctrl", "offset": "0x78", "type": "int", "choices": [-1, 0, 1, 2147483647, -2147483648]}
+    ]
+  }
+}

@@ -112,6 +112,30 @@ def test_float_constant_compared_by_bytes():
     assert res.verdict == "differs"
 
 
+def test_float_constant_that_looks_like_text_compared_by_bytes():
+    """0.9f is 66 66 66 3F ("fff?"): read through a memory operand it is a constant, not a C string, even when
+    the original's next item follows it with no terminator (eqgame's 0x6431DC, then "mylight01")."""
+    o_code = b"\xd9\x05" + struct.pack("<I", O_BASE + 0x3000) + b"\xc3"     # fld dword ptr [const]; ret
+    r_code = b"\xd9\x05" + struct.pack("<I", R_BASE + 0x3000) + b"\xc3"
+    f09 = struct.pack("<f", 0.9)
+    assert f09 == b"fff?"
+    o, r = sides(o_code, r_code, r_relocs={R_FN + 2}, o_data=f09 + b"mylight01\0", r_data=f09 + b"\0")
+    res = run(o, r)
+    assert res.verdict == "identical_normalised", res.diff
+    assert res.data == 1
+    o, r = sides(o_code, r_code, r_relocs={R_FN + 2}, o_data=f09 + b"mylight01\0", r_data=b"ffg?\0")
+    assert run(o, r).verdict == "differs"
+
+
+def test_address_of_text_still_compared_as_string():
+    """push offset: the address is the value, so the whole C string must agree, not just its first 4 bytes."""
+    o_code = b"\x68" + struct.pack("<I", O_BASE + 0x3000) + b"\x59\xc3"     # push str; pop ecx; ret
+    r_code = b"\x68" + struct.pack("<I", R_BASE + 0x3000) + b"\x59\xc3"
+    o, r = sides(o_code, r_code, r_relocs={R_FN + 1}, o_data=b"fff?mylight01\0", r_data=b"fff?\0")
+    res = run(o, r)
+    assert res.verdict == "differs" and "mylight01" in res.first_diff
+
+
 def test_identical_as_is():
     code = b"\x8b\x44\x24\x04\x40\xc3"
     res = run(*sides(code, code))

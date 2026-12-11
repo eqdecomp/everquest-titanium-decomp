@@ -1,0 +1,123 @@
+{
+  "function": "UdpPacketSender_guess::Receive_guess",
+  "original": "0x1003cbd0",
+  "sources": ["src/Suite/tu_003_vt100BFB98.cpp"],
+  "conv": "thiscall",
+  "this": "@sender",
+  "args": [{"name": "slot_guess", "type": "ptr"}],
+  "ret": "void",
+  "rewrite_data_aliases": {"___security_cookie": "0x100d7ce0"},
+  "coverage_ok": {"1003CEB7-1003CEBC": "the decode index is only ever 1 or 0, so the sign fix of index % 2 never runs"},
+  "_survivors": "L601: length == 0 returns at L580 before this check, so < 0 and < 1 are the same; L654: the decode output buffer is a stack address the harness never compares (only its bytes, and a consistent shift or rescale writes and reads the same bytes), so % 2 -> * and 0x4000 -> 0x3FFF are not observable here",
+  "objects": {
+    "sender": {"size": "0x400", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@vtbl"},
+      {"offset": "0x8c", "u32": "@host"},
+      {"offset": "0x84", "u32": 1},
+      {"offset": "0x1f8", "u8": 0},
+      {"offset": "0x178", "u32": 0},
+      {"offset": "0x174", "u32": 305419896},
+      {"offset": "0x17c", "u32": 0},
+      {"offset": "0x180", "u32": 1},
+      {"offset": "0x28", "u32": "@fn_dec0"},
+      {"offset": "0x2c", "u32": 0},
+      {"offset": "0x38", "u32": "@fn_dec1"},
+      {"offset": "0x3c", "u32": 0}
+    ]},
+    "slot": {"size": "0x10", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@buf"},
+      {"offset": "0xc", "u32": 12}
+    ]},
+    "buf": {"size": "0x100", "fill": "random", "init": [
+      {"offset": "0x0", "u8": 1},
+      {"offset": "0x1", "u8": 29}
+    ]},
+    "host": {"size": "0x220", "fill": "random", "init": [
+      {"offset": "0x210", "u32": "@clock"}
+    ]},
+    "clock": {"size": "0x10", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@clockvtbl"}
+    ]},
+    "clockvtbl": {"size": "0x30", "fill": "random", "init": [
+      {"offset": "0x2c", "u32": "@fn_clock"}
+    ]},
+    "vtbl": {"size": "0x10", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@fn_begin"},
+      {"offset": "0x4", "u32": "@fn_end"}
+    ]},
+    "fn_begin": {"size": "0x4"},
+    "fn_end": {"size": "0x4"},
+    "fn_clock": {"size": "0x4"},
+    "fn_dec0": {"size": "0x4"},
+    "fn_dec1": {"size": "0x4"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10099bb0": {"name": "__chkstk", "probe": true},
+    "0x10039980": {"name": "Enter_guess", "conv": "thiscall", "args": []},
+    "0x10039990": {"name": "Leave_guess", "conv": "thiscall", "args": []},
+    "0x1003b980": {"name": "PaceFlush_guess", "conv": "thiscall", "args": []},
+    "0x1003a1b0": {"name": "Advance2_guess", "conv": "thiscall", "args": [], "ret": 5},
+    "0x1003ad60": {"name": "Poke_guess", "conv": "thiscall", "args": ["ptr", "int", "int"]},
+    "0x1003b8a0": {"name": "Queue_guess", "conv": "thiscall", "args": ["ptr", "int", "int"]},
+    "0x10039e90": {"name": "IsValidPacket_guess", "conv": "thiscall", "args": ["ptr"], "ret": 0},
+    "0x10038f50": {"name": "MemChecker4_guess", "conv": "cdecl", "args": ["ptr", "int", "int"], "ret": 0},
+    "0x1001c550": {"name": "ReadBigEndianUInt32_guess", "conv": "cdecl", "args": ["ptr"], "ret": 287454020},
+    "0x10039d70": {"name": "AddPacket288_guess", "conv": "thiscall", "args": []},
+    "0x1003f6c0": {"name": "QueueSend4_guess", "conv": "thiscall", "args": ["ptr", "ptr", "int"]},
+    "0x1003bbd0": {"name": "Flush_guess", "conv": "thiscall", "args": ["mem:4", "int"]},
+    "0x10099772": {"name": "__security_check_cookie", "conv": "fastcall", "args": ["u32"]},
+    "@fn_begin": {"name": "AddRef_guess", "conv": "thiscall", "args": []},
+    "@fn_end": {"name": "Release_guess", "conv": "thiscall", "args": []},
+    "@fn_clock": {"name": "Clock_guess", "conv": "thiscall", "args": [], "ret": 4096, "ret_edx": 0},
+    "@fn_dec0": {"name": "decode0_guess", "conv": "thiscall", "args": ["ignore", "ignore", "int"], "ret": 2},
+    "@fn_dec1": {"name": "decode1_guess", "conv": "thiscall", "args": ["ignore", "ignore", "int"], "ret": 3}
+  },
+  "fuzz": {
+    "seed": 1003,
+    "count": 150,
+    "args": [{"choices": ["@slot"]}],
+    "memory": [
+      {"addr": "@sender", "offset": "0x178", "type": "int", "range": [-1, 5]},
+      {"addr": "@sender", "offset": "0x84", "type": "int", "choices": [0, 1, 1, 1]},
+      {"addr": "@sender", "offset": "0x1f8", "type": "u8", "choices": [0, 1]},
+      {"addr": "@sender", "offset": "0x17c", "type": "int", "count": 2, "stride": 4, "choices": [0, 1]},
+      {"addr": "@sender", "offset": "0x174", "type": "int", "range": [-3, 3]},
+      {"addr": "@sender", "offset": "0x8c", "type": "ptr", "choices": ["@host", "@host", "@host", 0]},
+      {"addr": "@slot", "offset": "0xc", "type": "int", "range": [-2, 20]},
+      {"addr": "@buf", "offset": "0x0", "type": "u8", "count": 2, "choices": [0, 1, 6, 29]},
+      {"addr": "@buf", "offset": "0x2", "type": "u8", "count": 30, "range": [0, 255]}
+    ]
+  },
+  "cases": [
+    {"args": ["@slot"], "callees": {"0x10039e90": {"name": "IsValidPacket_guess", "conv": "thiscall", "args": ["ptr"], "ret": 1}}},
+    {"args": ["@slot"], "memory": [{"addr": "@sender", "offset": "0x8c", "u32": 0}]},
+    {"args": ["@slot"], "memory": [{"addr": "@slot", "offset": "0xc", "u32": 0}]},
+    {"args": ["@slot"], "memory": [{"addr": "@slot", "offset": "0xc", "u32": 4294967295}]},
+    {"args": ["@slot"], "memory": [{"addr": "@slot", "offset": "0xc", "u32": 1}], "callees": {"0x10039e90": {"name": "IsValidPacket_guess", "conv": "thiscall", "args": ["ptr"], "ret": 1}}},
+    {"args": ["@slot"], "memory": [{"addr": "@buf", "offset": "0x0", "u8": 0}, {"addr": "@buf", "offset": "0x1", "u8": 6}]},
+    {"args": ["@slot"], "memory": [{"addr": "@buf", "offset": "0x0", "u8": 0}]},
+    {"args": ["@slot"], "memory": [{"addr": "@sender", "offset": "0x1f8", "u8": 1}]},
+    {"args": ["@slot"], "memory": [{"addr": "@sender", "offset": "0x84", "u32": 0}]},
+    {"args": ["@slot"], "memory": [{"addr": "@sender", "offset": "0x180", "u32": 0}, {"addr": "@sender", "offset": "0x17c", "u32": 1}]},
+    {"args": ["@slot"], "memory": [{"addr": "@sender", "offset": "0x17c", "u32": 1}]},
+    {"args": ["@slot"], "memory": [{"addr": "@sender", "offset": "0x180", "u32": 0}]},
+    {"args": ["@slot"], "memory": [{"addr": "@slot", "offset": "0xc", "u32": 1}, {"addr": "@buf", "offset": "0x0", "u8": 0}]},
+    {"args": ["@slot"], "memory": [{"addr": "@slot", "offset": "0xc", "u32": 2}, {"addr": "@buf", "offset": "0x0", "u8": 0}]},
+    {"args": ["@slot"], "callees": {"@fn_dec1": {"name": "decode1_guess", "conv": "thiscall", "args": ["ignore", "ignore", "int"], "ret": -1}}},
+    {"args": ["@slot"], "memory": [{"addr": "@buf", "offset": "0x0", "u8": 0}], "callees": {"0x1003ad60": {"name": "Poke_guess", "conv": "thiscall", "args": ["ptr", "int", "int"], "writes": [{"arg": 0, "offset": 140, "hex": "00000000"}]}}},
+    {"args": ["@slot"], "memory": [{"addr": "@sender", "offset": "0x178", "u32": 2}, {"addr": "@slot", "offset": "0xc", "u32": 1}]},
+    {"args": ["@slot"], "memory": [{"addr": "@sender", "offset": "0x178", "u32": 1}, {"addr": "@buf", "offset": "0xb", "u8": 90}], "callees": {"0x10038f50": {"name": "MemChecker4_guess", "conv": "cdecl", "args": ["ptr", "int", "int"], "ret": 90}}},
+    {"args": ["@slot"], "memory": [{"addr": "@sender", "offset": "0x178", "u32": 1}, {"addr": "@buf", "offset": "0xb", "u8": 91}], "callees": {"0x10038f50": {"name": "MemChecker4_guess", "conv": "cdecl", "args": ["ptr", "int", "int"], "ret": 90}}},
+    {"args": ["@slot"], "memory": [{"addr": "@sender", "offset": "0x178", "u32": 2}, {"addr": "@buf", "offset": "0xa", "u8": 18}, {"addr": "@buf", "offset": "0xb", "u8": 52}], "callees": {"0x10038f50": {"name": "MemChecker4_guess", "conv": "cdecl", "args": ["ptr", "int", "int"], "ret": 4660}}},
+    {"args": ["@slot"], "memory": [{"addr": "@sender", "offset": "0x178", "u32": 3}, {"addr": "@buf", "offset": "0x9", "u8": 18}, {"addr": "@buf", "offset": "0xa", "u8": 52}, {"addr": "@buf", "offset": "0xb", "u8": 86}], "callees": {"0x10038f50": {"name": "MemChecker4_guess", "conv": "cdecl", "args": ["ptr", "int", "int"], "ret": 1193046}}},
+    {"args": ["@slot"], "memory": [{"addr": "@sender", "offset": "0x178", "u32": 4}], "callees": {"0x10038f50": {"name": "MemChecker4_guess", "conv": "cdecl", "args": ["ptr", "int", "int"], "ret": 287454020}}},
+    {"args": ["@slot"], "memory": [{"addr": "@sender", "offset": "0x178", "u32": 4}], "callees": {"0x10038f50": {"name": "MemChecker4_guess", "conv": "cdecl", "args": ["ptr", "int", "int"], "ret": 287454020}, "0x1001c550": {"name": "ReadBigEndianUInt32_guess", "conv": "cdecl", "args": ["ptr"], "ret": 287454021}}},
+    {"args": ["@slot"], "memory": [{"addr": "@sender", "offset": "0x178", "u32": 5}]},
+    {"args": ["@slot"], "memory": [{"addr": "@sender", "offset": "0x178", "u32": 4}, {"addr": "@slot", "offset": "0xc", "u32": 4}, {"addr": "@sender", "offset": "0x180", "u32": 0}], "callees": {"0x10038f50": {"name": "MemChecker4_guess", "conv": "cdecl", "args": ["ptr", "int", "int"], "ret": 287454020}}},
+    {"args": ["@slot"], "memory": [{"addr": "@sender", "offset": "0x178", "u32": 3}, {"addr": "@buf", "offset": "0x9", "u8": 18}, {"addr": "@buf", "offset": "0xa", "u8": 52}, {"addr": "@buf", "offset": "0xb", "u8": 86}], "callees": {"0x10038f50": {"name": "MemChecker4_guess", "conv": "cdecl", "args": ["ptr", "int", "int"], "ret": -15584170}}},
+    {"args": ["@slot"], "callees": {"0x1003a1b0": {"name": "Advance2_guess", "conv": "thiscall", "args": [], "ret": 40}}},
+    {"args": ["@slot"], "callees": {"0x1003a1b0": {"name": "Advance2_guess", "conv": "thiscall", "args": [], "ret": -3}}},
+    {"args": ["@slot"], "memory": [{"addr": "@sender", "offset": "0x1f8", "u8": 1}], "callees": {"0x10039e90": {"name": "IsValidPacket_guess", "conv": "thiscall", "args": ["ptr"], "ret": 1}}}
+  ]
+}

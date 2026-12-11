@@ -1,0 +1,441 @@
+{
+  "function": "Vt100BCC40_guess::WndNotification_guess",
+  "original": "0x1002f410",
+  "sources": [
+    "src/eqmain/Login/tu_023.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@vt100bcc40",
+  "args": [
+    {
+      "name": "sender_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "message_guess",
+      "type": "u32"
+    },
+    {
+      "name": "data_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "vt100bcc40": {
+      "size": "0x1e0",
+      "fill": "random",
+      "init": [
+        { "offset": "0x1b8", "u32": "@okButton" },
+        { "offset": "0x1bc", "u32": "@cancelButton" },
+        { "offset": "0x1c0", "u32": "@addButton" },
+        { "offset": "0x1c4", "u32": "@macroList" },
+        { "offset": "0x1c8", "u32": "@idEdit" },
+        { "offset": "0x1cc", "u32": "@nameEdit" },
+        { "offset": "0x1d0", "u32": "@macroEdit" },
+        { "offset": "0x1d4", "u32": 0 },
+        { "offset": "0x1d8", "u32": "@useButton" }
+      ]
+    },
+    "okButton": {
+      "size": 4,
+      "fill": "random"
+    },
+    "cancelButton": {
+      "size": 4,
+      "fill": "random"
+    },
+    "addButton": {
+      "size": 4,
+      "fill": "random"
+    },
+    "useButton": {
+      "size": 4,
+      "fill": "random"
+    },
+    "other": {
+      "size": 4,
+      "fill": "random"
+    },
+    "macroList": {
+      "size": "0x160",
+      "fill": "random",
+      "init": [
+        { "offset": 0, "u32": "@listVtbl" }
+      ]
+    },
+    "listVtbl": {
+      "size": "0x13c",
+      "fill": "zero",
+      "init": [
+        { "offset": "0x138", "u32": "@fnFinish" }
+      ]
+    },
+    "idEdit": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        { "offset": 0, "u32": "@textVtbl" }
+      ]
+    },
+    "nameEdit": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        { "offset": 0, "u32": "@textVtbl" }
+      ]
+    },
+    "macroEdit": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        { "offset": 0, "u32": "@textVtbl" }
+      ]
+    },
+    "textVtbl": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [
+        { "offset": "0xfc", "u32": "@fnSetText" }
+      ]
+    },
+    "entry": {
+      "size": "0x18",
+      "fill": "random",
+      "init": [
+        { "offset": 0, "u32": "0x56" },
+        { "offset": 4, "u32": 0 },
+        { "offset": 8, "u32": 0 },
+        { "offset": "0xc", "u8": 0 }
+      ]
+    },
+    "data": {
+      "size": "0x10",
+      "fill": "random"
+    },
+    "loginMgr": {
+      "size": 4,
+      "fill": "random"
+    },
+    "fnFinish": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "fnSetText": {
+      "size": "0x10",
+      "fill": "zero"
+    }
+  },
+  "rewrite_aliases": {
+    "?GetCurSel@CListWnd@@QBEHXZ": "0x1005d4b0",
+    "?WndNotification@CSidlScreenWnd@@QAEHPAUCXWnd@@IPAX@Z": "0x10052b90"
+  },
+  "memory": [
+    { "addr": "0x100f1090", "u32": "@loginMgr" },
+    { "addr": "@macroList", "offset": "0x154", "u32": 0 },
+    { "addr": "@macroList", "offset": "0x158", "u8": 0 }
+  ],
+  "callees": {
+    "0x1002efb0": {
+      "name": "Clear",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x1002ea90": {
+      "name": "Drain",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10014a10": {
+      "name": "Detach",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x1002f050": {
+      "name": "AddFromFields",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x1002f240": {
+      "name": "Use",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x1005d4b0": {
+      "name": "GetCurSel",
+      "conv": "thiscall",
+      "args": [],
+      "ret": [3]
+    },
+    "0x1002e8e0": {
+      "name": "FindAt",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": [0]
+    },
+    "0x10043ad0": {
+      "name": "CXStrIntCtor",
+      "conv": "thiscall",
+      "args": ["u32", "u32", "u32"],
+      "ret": [0]
+    },
+    "0x10019380": {
+      "name": "CXStrDtor",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10052b90": {
+      "name": "WndNotificationBase",
+      "conv": "thiscall",
+      "args": ["ptr", "u32", "ptr"],
+      "ret": [7]
+    },
+    "@fnSetText": {
+      "name": "SetText",
+      "conv": "thiscall",
+      "args": ["ptr"]
+    },
+    "@fnFinish": {
+      "name": "Finish",
+      "conv": "thiscall",
+      "args": []
+    }
+  },
+  "cases": [
+    {
+      "name": "message1_ok",
+      "args": ["@okButton", 1, "@data"],
+      "expect": { "ret": 0 }
+    },
+    {
+      "name": "message1_cancel",
+      "args": ["@cancelButton", 1, "@data"],
+      "expect": { "ret": 0 }
+    },
+    {
+      "name": "message1_add",
+      "args": ["@addButton", 1, "@data"],
+      "expect": { "ret": 0 }
+    },
+    {
+      "name": "message1_use",
+      "args": ["@useButton", 1, "@data"],
+      "expect": { "ret": 0 }
+    },
+    {
+      "name": "message1_list_entry",
+      "args": ["@macroList", 1, "@data"],
+      "callees": {
+        "0x1002e8e0": {
+          "name": "FindAt",
+          "conv": "thiscall",
+          "args": ["u32"],
+          "ret": "@entry"
+        }
+      },
+      "expect": { "ret": 0 }
+    },
+    {
+      "name": "message1_list_none",
+      "args": ["@macroList", 1, "@data"],
+      "expect": { "ret": 0 }
+    },
+    {
+      "name": "message1_list_cur_sel_neg1",
+      "args": ["@macroList", 1, "@data"],
+      "callees": {
+        "0x1005d4b0": {
+          "name": "GetCurSel",
+          "conv": "thiscall",
+          "args": [],
+          "ret": [-1]
+        },
+        "0x1002e8e0": {
+          "name": "FindAt",
+          "conv": "thiscall",
+          "args": ["u32"],
+          "ret": "@entry"
+        }
+      },
+      "expect": { "ret": 0 }
+    },
+    {
+      "name": "message1_list_no_id_edit",
+      "args": ["@macroList", 1, "@data"],
+      "memory": [
+        { "addr": "@vt100bcc40", "offset": "0x1c8", "u32": 0 }
+      ],
+      "callees": {
+        "0x1002e8e0": {
+          "name": "FindAt",
+          "conv": "thiscall",
+          "args": ["u32"],
+          "ret": "@entry"
+        }
+      },
+      "expect": { "ret": 0 }
+    },
+    {
+      "name": "message1_list_no_name_edit",
+      "args": ["@macroList", 1, "@data"],
+      "memory": [
+        { "addr": "@vt100bcc40", "offset": "0x1cc", "u32": 0 }
+      ],
+      "callees": {
+        "0x1002e8e0": {
+          "name": "FindAt",
+          "conv": "thiscall",
+          "args": ["u32"],
+          "ret": "@entry"
+        }
+      },
+      "expect": { "ret": 0 }
+    },
+    {
+      "name": "message1_list_no_macro_edit",
+      "args": ["@macroList", 1, "@data"],
+      "memory": [
+        { "addr": "@vt100bcc40", "offset": "0x1d0", "u32": 0 }
+      ],
+      "callees": {
+        "0x1002e8e0": {
+          "name": "FindAt",
+          "conv": "thiscall",
+          "args": ["u32"],
+          "ret": "@entry"
+        }
+      },
+      "expect": { "ret": 0 }
+    },
+    {
+      "name": "message1_list_no_edits",
+      "args": ["@macroList", 1, "@data"],
+      "memory": [
+        { "addr": "@vt100bcc40", "offset": "0x1c8", "u32": 0 },
+        { "addr": "@vt100bcc40", "offset": "0x1cc", "u32": 0 },
+        { "addr": "@vt100bcc40", "offset": "0x1d0", "u32": 0 }
+      ],
+      "callees": {
+        "0x1002e8e0": {
+          "name": "FindAt",
+          "conv": "thiscall",
+          "args": ["u32"],
+          "ret": "@entry"
+        }
+      },
+      "expect": { "ret": 0 }
+    },
+    {
+      "name": "message1_other_sender",
+      "args": ["@other", 1, "@data"],
+      "expect": { "ret": 7 }
+    },
+    {
+      "name": "message1_null_sender",
+      "args": [0, 1, "@data"],
+      "expect": { "ret": 7 }
+    },
+    {
+      "name": "message0_other_sender",
+      "args": ["@other", 0, "@data"],
+      "expect": { "ret": 7 }
+    },
+    {
+      "name": "message0f_toggle_from_off",
+      "args": ["@macroList", 15, "@data"],
+      "memory": [
+        { "addr": "@macroList", "offset": "0x154", "u32": "@data" },
+        { "addr": "@macroList", "offset": "0x158", "u8": 0 }
+      ],
+      "expect": { "ret": 7 }
+    },
+    {
+      "name": "message0f_toggle_from_on",
+      "args": ["@macroList", 15, "@data"],
+      "memory": [
+        { "addr": "@macroList", "offset": "0x154", "u32": "@data" },
+        { "addr": "@macroList", "offset": "0x158", "u8": 1 }
+      ],
+      "expect": { "ret": 7 }
+    },
+    {
+      "name": "message0f_new_column",
+      "args": ["@macroList", 15, "@data"],
+      "memory": [
+        { "addr": "@macroList", "offset": "0x154", "u32": "0x1234" },
+        { "addr": "@macroList", "offset": "0x158", "u8": 1 }
+      ],
+      "expect": { "ret": 7 }
+    },
+    {
+      "name": "message0f_other_sender",
+      "args": ["@other", 15, "@data"],
+      "expect": { "ret": 7 }
+    },
+    {
+      "name": "message0f_null_sender",
+      "args": [0, 15, "@data"],
+      "expect": { "ret": 7 }
+    },
+    {
+      "name": "message0f_null_data",
+      "args": ["@macroList", 15, 0],
+      "memory": [
+        { "addr": "@macroList", "offset": "0x154", "u32": 0 }
+      ],
+      "expect": { "ret": 7 }
+    },
+    {
+      "name": "message2_other_sender",
+      "args": ["@other", 2, "@data"],
+      "expect": { "ret": 7 }
+    }
+  ],
+  "fuzz": {
+    "seed": 771020,
+    "count": 160,
+    "args": [
+      {
+        "choices": ["@okButton", "@cancelButton", "@addButton", "@useButton", "@macroList", "@other", 0]
+      },
+      {
+        "choices": [0, 1, 15, 2, 16, 4294967295]
+      },
+      {
+        "choices": ["@data", 0]
+      }
+    ],
+    "memory": [
+      {
+        "addr": "@vt100bcc40",
+        "offset": "0x1c8",
+        "type": "ptr",
+        "choices": [0, "@idEdit"]
+      },
+      {
+        "addr": "@vt100bcc40",
+        "offset": "0x1cc",
+        "type": "ptr",
+        "choices": [0, "@nameEdit"]
+      },
+      {
+        "addr": "@vt100bcc40",
+        "offset": "0x1d0",
+        "type": "ptr",
+        "choices": [0, "@macroEdit"]
+      },
+      {
+        "addr": "@macroList",
+        "offset": "0x154",
+        "type": "u32",
+        "choices": [0, 1, 2, 4294967295]
+      },
+      {
+        "addr": "@macroList",
+        "offset": "0x158",
+        "type": "u8",
+        "choices": [0, 1]
+      }
+    ]
+  }
+}

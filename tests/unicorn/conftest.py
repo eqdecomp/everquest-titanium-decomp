@@ -38,7 +38,15 @@ def clients():
 
 
 def client_of(path) -> str:
-    return PRIMARY
+    """tests/unicorn/eqmain/... -> titanium_eqmain (eqmain.dll); a shared tree's fixture (tests/unicorn/Suite/...)
+    -> the image its "original" VA lies in; everything else -> the primary eqgame.exe."""
+    if hasattr(_clients, "client_of_fixture"):
+        return _clients.client_of_fixture(path, REPO, _clients.of_repo("eq-titanium"), default=PRIMARY)
+    try:
+        rel = Path(path).resolve().relative_to(REPO).as_posix()
+    except ValueError:
+        return PRIMARY
+    return _clients.client_of_path(rel, _clients.of_repo("eq-titanium"), default=PRIMARY)
 
 
 @pytest.hookimpl(trylast=True)
@@ -75,7 +83,8 @@ def fixture_paths():
 
 def crt_defaults(client=PRIMARY):
     """The fixture defaults (the harness applies `rewrite_data_aliases` too: patched absolute references)."""
-    d = json.loads(CRT_DEFAULTS.read_text(encoding="utf-8")) if CRT_DEFAULTS.is_file() else {}
+    path = CRT_DEFAULTS if client == PRIMARY else REPO / _clients.get(client).crt_defaults
+    d = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     return d
 
 

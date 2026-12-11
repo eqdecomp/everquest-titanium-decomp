@@ -405,8 +405,8 @@ struct ResourceList_guess {
     void* GetItemData(int index_guess);
     // EXTERNAL: TITANIUM 0x00598580 ResourceList_guess::ClearAllSel
     void ClearAllSel();
-    // EXTERNAL: TITANIUM 0x0059C3A0 ResourceList_guess::GetCurChoice_guess
-    int GetCurChoice_guess();
+    // EXTERNAL: TITANIUM 0x0059C3A0 ResourceList_guess::GetCurChoice
+    int GetCurChoice();
     // EXTERNAL: TITANIUM 0x0059BB50 ResourceList_guess::Collect_guess
     void Collect_guess(void* entries_guess);
     // EXTERNAL: TITANIUM 0x0059C130 ResourceList_guess::Commit_guess
@@ -415,8 +415,8 @@ struct ResourceList_guess {
     void Reset_guess();
     // EXTERNAL: TITANIUM 0x0059C8D0 ResourceList_guess::AddPath_guess
     void AddPath_guess(Tiny_guess* path_guess);
-    // EXTERNAL: TITANIUM 0x0059C360 ResourceList_guess::Select_guess
-    void Select_guess(int index_guess);
+    // EXTERNAL: TITANIUM 0x0059C360 ResourceList_guess::SetChoice
+    void SetChoice(int index_guess);
     // EXTERNAL: TITANIUM 0x0059B9D0 ResourceList_guess::AddString
     int AddString(Entry_guess* entry_guess, unsigned long color_guess, int first_guess, int second_guess);
     // EXTERNAL: TITANIUM 0x00598620 ResourceList_guess::SetItemData
@@ -637,7 +637,7 @@ struct FeedbackCharData_guess : FeedbackCharPrefix_guess, virtual FeedbackCharBa
 };
 
 #define g_feedbackCharData_guess EQ_GLOBAL(FeedbackCharData_guess*, 0x00905D00)
-#define g_feedbackPlayer_guess EQ_GLOBAL(EQPlayer*, 0x00905CE4)
+#define pinstLocalPlayer EQ_GLOBAL(EQPlayer*, 0x00905CE4)
 #define g_feedbackConnection_guess EQ_GLOBAL(int, 0x00905CA0)
 #define g_feedbackEmpty_guess EQ_ARRAY(char, 0x0063F53F)
 
@@ -748,10 +748,10 @@ int FeedbackWnd_guess::WndNotification_guess(CXWnd* sender_guess, unsigned int m
             FeedbackPacket_guess packet_guess;
             strcpy(packet_guess.name_000_guess, g_feedbackCharData_guess->Name);
             strcpy(packet_guess.field_040_guess, g_feedbackEmpty_guess);
-            packet_guess.y_060_guess = g_feedbackPlayer_guess->Y;
-            packet_guess.x_064_guess = g_feedbackPlayer_guess->X;
-            packet_guess.z_068_guess = g_feedbackPlayer_guess->Z;
-            packet_guess.heading_06c_guess = (int)g_feedbackPlayer_guess->Heading;
+            packet_guess.y_060_guess = pinstLocalPlayer->Y;
+            packet_guess.x_064_guess = pinstLocalPlayer->X;
+            packet_guess.z_068_guess = pinstLocalPlayer->Z;
+            packet_guess.heading_06c_guess = (int)pinstLocalPlayer->Heading;
             strcpy(packet_guess.text_078_guess, ((FeedbackInputVt_guess*)input_160_guess)->Slot76_guess());
             // 0x47C bytes: name 0x40, an empty 0x20 field, y/x/z, heading, 8 unused, text 0x404.
             EQSendMessage(&g_feedbackConnection_guess, OP_Feedback, &packet_guess, 0x47c, 1);
@@ -1070,7 +1070,7 @@ void RequestState_guess::Populate_guess() {
             tree_guess->AddPath_guess(&values_guess[i]);
         }
         tree_guess->AddPath_guess(&current_guess);
-        tree_guess->Select_guess(count_guess);
+        tree_guess->SetChoice(count_guess);
     }
     if (list_guess == 0) {
         return;
@@ -1358,7 +1358,7 @@ int RequestState_guess::WndNotification_guess(CXWnd* item_guess, int event_guess
             return 0;
         }
         else if (item_guess == reinterpret_cast<CXWnd*>(tree_guess)) {
-            int next_count_guess = tree_guess->GetCurChoice_guess();
+            int next_count_guess = tree_guess->GetCurChoice();
             if (next_count_guess != count_guess) {
                 IMalloc* allocator_guess;
                 SHGetMalloc(&allocator_guess);

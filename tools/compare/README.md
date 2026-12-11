@@ -328,6 +328,13 @@ then `target` in the JSON says
 The summary line counts pass/fail over the byte-identical functions, the set where the delinked object and the
 match build must agree.
 
+A DLL client (eqmain.dll) is delinked without Ghidra: `compare\delink_pe.py <client> --scope <scope.tsv>` takes
+every DIR32 relocation from the PE `.reloc` table (no guesses) and the rel32 calls/jumps leaving the function from
+compare's own extent, and audits both directions (each `.reloc` entry in a footprint is a relocation, each DIR32
+relocation has an entry). Before any source exists, `compare.py --client <c> --target-selfcheck --target-obj
+<folder>` checks the objects against the original alone: bytes, the extent compared with itself, and the `.reloc`
+table both ways; exit 1 on a failure.
+
 ## How to look at a near miss
 
 1. Find it: `..\build\match\nearmiss.txt` (VA, differing instructions, first difference), or the queue's

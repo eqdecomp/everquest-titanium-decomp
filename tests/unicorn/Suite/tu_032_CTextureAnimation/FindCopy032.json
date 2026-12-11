@@ -1,0 +1,245 @@
+{
+  "function": "SidlManager032_guess::FindCopy032_guess",
+  "original": "0x1005aae0",
+  "sources": [
+    "src/Suite/tu_032_CTextureAnimation.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@sidlmanager032",
+  "args": [
+    {
+      "name": "out_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "node_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "sidlmanager032": {
+      "size": "0x10",
+      "fill": "random"
+    },
+    "out": {
+      "size": "0x48",
+      "fill": "random"
+    },
+    "node": {
+      "size": "0x80",
+      "fill": "random"
+    },
+    "name_rep": {
+      "size": "0x18",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x100433c0": {
+      "name": "CXStr::CXStr(const char*)",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": "this"
+    },
+    "0x10070fb0": {
+      "name": "ExtCopy032_guess::ExtCopy032_guess(CXStr)",
+      "conv": "thiscall",
+      "args": [
+        "ignore"
+      ],
+      "ret": "this"
+    },
+    "0x10057bd0": {
+      "name": "ExtCopy032_guess::ExtCopy032_guess(const ExtCopy032_guess&)",
+      "conv": "thiscall",
+      "args": [
+        "mem:0x48"
+      ],
+      "ret": "this"
+    },
+    "0x1005a050": {
+      "name": "SidlManager032_guess::FindTemplateByXmlId2_guess",
+      "conv": "thiscall",
+      "args": [
+        "u32"
+      ],
+      "ret": [
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268
+      ]
+    },
+    "0x10071050": {
+      "name": "ExtCopy032_guess::CopyIn_guess",
+      "conv": "thiscall",
+      "args": [
+        "mem:0x34"
+      ],
+      "ret": 0
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": [
+        "u32"
+      ],
+      "ret": 0
+    }
+  },
+  "coverage_ok": {
+    "1005AB56-1005AB62": "the record ctor is stubbed and cannot write the temporary's CXStr through ECX, so the temporary name stays null and its FreeRep is never called",
+    "1005ACB7-1005ACC1": "the record ctor is stubbed and cannot write the record's CXStr through ECX, so the record name stays null and its FreeRep is never called"
+  },
+  "cases": [
+    {
+      "name": "null node: the empty record",
+      "args": [
+        "@out",
+        0
+      ]
+    },
+    {
+      "name": "node with a null name and distinct ids",
+      "args": [
+        "@out",
+        "@node"
+      ],
+      "memory": [
+        {"addr": "@node", "offset": "0x18", "u32": 0},
+        {"addr": "@node", "offset": "0x20", "u32": 17},
+        {"addr": "@node", "offset": "0x24", "u32": 18},
+        {"addr": "@node", "offset": "0x28", "u32": 19},
+        {"addr": "@node", "offset": "0x2c", "u32": 20},
+        {"addr": "@node", "offset": "0x30", "u32": 21},
+        {"addr": "@node", "offset": "0x34", "u32": 22},
+        {"addr": "@node", "offset": "0x38", "u32": 23},
+        {"addr": "@node", "offset": "0x3c", "u32": 24},
+        {"addr": "@node", "offset": "0x40", "u32": 25},
+        {"addr": "@node", "offset": "0x44", "u32": 26},
+        {"addr": "@node", "offset": "0x48", "u32": 27},
+        {"addr": "@node", "offset": "0x4c", "u32": 28},
+        {"addr": "@node", "offset": "0x50", "u32": 29},
+        {"addr": "@node", "offset": "0x54", "u32": 113},
+        {"addr": "@node", "offset": "0x58", "u32": 114},
+        {"addr": "@node", "offset": "0x5c", "u32": 115},
+        {"addr": "@node", "offset": "0x60", "u32": 116}
+      ],
+      "callees": {
+        "0x10070fb0": {
+          "name": "ExtCopy032_guess::ExtCopy032_guess(CXStr)",
+          "conv": "thiscall",
+          "args": [
+            "u32"
+          ],
+          "ret": "this"
+        }
+      }
+    },
+    {
+      "name": "node with a name handle",
+      "args": [
+        "@out",
+        "@node"
+      ],
+      "memory": [
+        {"addr": "@node", "offset": "0x18", "u32": "@name_rep"},
+        {"addr": "@node", "offset": "0x20", "u32": 1},
+        {"addr": "@node", "offset": "0x24", "u32": 2},
+        {"addr": "@node", "offset": "0x28", "u32": 3},
+        {"addr": "@node", "offset": "0x2c", "u32": 4},
+        {"addr": "@node", "offset": "0x30", "u32": 5},
+        {"addr": "@node", "offset": "0x34", "u32": 6},
+        {"addr": "@node", "offset": "0x38", "u32": 7},
+        {"addr": "@node", "offset": "0x3c", "u32": 8},
+        {"addr": "@node", "offset": "0x40", "u32": 9},
+        {"addr": "@node", "offset": "0x44", "u32": 10},
+        {"addr": "@node", "offset": "0x48", "u32": 11},
+        {"addr": "@node", "offset": "0x4c", "u32": 12},
+        {"addr": "@node", "offset": "0x50", "u32": 13},
+        {"addr": "@node", "offset": "0x54", "u32": 1001},
+        {"addr": "@node", "offset": "0x58", "u32": 1002},
+        {"addr": "@node", "offset": "0x5c", "u32": 1003},
+        {"addr": "@node", "offset": "0x60", "u32": 1004}
+      ],
+      "callees": {
+        "0x10070fb0": {
+          "name": "ExtCopy032_guess::ExtCopy032_guess(CXStr)",
+          "conv": "thiscall",
+          "args": [
+            "u32"
+          ],
+          "ret": "this"
+        }
+      }
+    },
+    {
+      "name": "node with zero ids and negative raw values",
+      "args": [
+        "@out",
+        "@node"
+      ],
+      "memory": [
+        {"addr": "@node", "offset": "0x18", "u32": 0},
+        {"addr": "@node", "offset": "0x54", "u32": "0xffffffff"},
+        {"addr": "@node", "offset": "0x58", "u32": 0},
+        {"addr": "@node", "offset": "0x5c", "u32": "0x7fffffff"},
+        {"addr": "@node", "offset": "0x60", "u32": "0x80000000"}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 371424,
+    "count": 120,
+    "args": [
+      {
+        "choices": [
+          "@out"
+        ]
+      },
+      {
+        "choices": [
+          0,
+          "@node"
+        ]
+      }
+    ],
+    "memory": [
+      {
+        "addr": "@node",
+        "offset": "0x18",
+        "type": "u32",
+        "choices": [
+          0,
+          "@name_rep"
+        ],
+        "p": 0.7
+      },
+      {
+        "addr": "@node",
+        "offset": "0x20",
+        "type": "u32",
+        "count": 13
+      },
+      {
+        "addr": "@node",
+        "offset": "0x54",
+        "type": "int",
+        "count": 4
+      }
+    ]
+  }
+}

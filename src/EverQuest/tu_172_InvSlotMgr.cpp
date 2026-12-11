@@ -75,8 +75,8 @@ struct ItemData_guess {
     unsigned int GetValue_guess();
     // EXTERNAL: TITANIUM 0x005ECCC0 ItemData_guess::GetItemClass_guess
     int GetItemClass_guess();
-    // EXTERNAL: TITANIUM 0x005EC760 ItemData_guess::IsStackable_guess
-    char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 ItemData_guess::IsStackable
+    char IsStackable();
     // EXTERNAL: TITANIUM 0x005E0EC0 ItemData_guess::GetText_guess
     const char* GetText_guess();
 };
@@ -247,8 +247,8 @@ struct Element_guess {
     char FirstCheck_guess();
     // EXTERNAL: TITANIUM 0x005DFCC0 Element_guess::SecondCheck_guess
     char SecondCheck_guess();
-    // EXTERNAL: TITANIUM 0x005EC760 Element_guess::IsStackable_guess
-    char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 Element_guess::IsStackable
+    char IsStackable();
     // EXTERNAL: TITANIUM 0x005ECC00 Element_guess::GetItemType_guess
     int GetItemType_guess();
     // EXTERNAL: TITANIUM 0x005E0EC0 Element_guess::Text_guess
@@ -457,7 +457,7 @@ void DragController_guess::Update_guess(InputReference_guess* value) {
             referenced_004->value_130 = 0;
             if (item->GetItemClass_guess() == 0) {
                 int icon = 0;
-                if (item->IsStackable_guess() != 0) {
+                if (item->IsStackable() != 0) {
                     icon = item->value_048;
                 }
                 referenced_004->value_130 = icon;
@@ -785,7 +785,7 @@ void ActionQueue_guess::ProcessEvent_guess(int) {
             int key = data->key_120;
             if (key != -1 && key < 0x1f && g_actionClient_guess->IsOkToActivate_guess(8)) {
                 int limit = -1;
-                if (element != 0 && element->IsStackable_guess()) {
+                if (element != 0 && element->IsStackable()) {
                     limit = element->chargesOrStackCount_0048_guess;
                 }
                 g_actionClient_guess->Post_guess(value, 8, key, 0, limit);
@@ -1263,7 +1263,7 @@ int ItemMover_guess::MoveItem(int from, int to, int arg, int tryMerge) {
         }
         return 1;
     }
-    if (*slotA != 0 && *slotB != 0 && (*slotA)->IsStackable_guess() &&
+    if (*slotA != 0 && *slotB != 0 && (*slotA)->IsStackable() &&
         (*slotA)->GetItemId_guess() == (*slotB)->GetItemId_guess()) {
         return 0;
     }
@@ -1531,7 +1531,7 @@ void ActionQueue_guess::HandleLButtonUp_guess(int, bool hotkey) {
     bool done = false;
     if (g_charData_guess->Lookup_guess()->sub_010.field_078 == 0) {
         if (element != 0 && (key < 3000 || key >= 4000)) {
-            if (element->IsStackable_guess() && (key < 5000 || key >= 0x13a7) && (key < 4000 || key >= 0xfbf)) {
+            if (element->IsStackable() && (key < 5000 || key >= 0x13a7) && (key < 4000 || key >= 0xfbf)) {
                 int count = element->chargesOrStackCount_0048_guess;
                 if (count > element->GetLimit_guess()) {
                     count = element->GetLimit_guess();

@@ -1,0 +1,232 @@
+{
+  "function": "UdpPacketSender_guess::UdpPacketSender_guess",
+  "original": "0x1003d1e0",
+  "rewrite": "??0UdpPacketSender_guess@@QAE@PAVUdpDispatchHost_guess@@PAUUdpConnectInfo_guess@@@Z",
+  "sources": [
+    "src/Suite/tu_003_vt100BFB98.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@udppacketsender",
+  "args": [
+    {
+      "name": "hostArg_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "info_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "udppacketsender": {
+      "size": "0x300",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x8c",
+          "u32": "@hostarg"
+        }
+      ]
+    },
+    "hostarg": {
+      "size": "0x300",
+      "fill": "random"
+    },
+    "info": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x0",
+          "u32": "@header"
+        }
+      ]
+    },
+    "header": {
+      "size": "0x10",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10039a00": {
+      "name": "UdpGuardedRefCount_guess::UdpGuardedRefCount_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10040bf0": {
+      "name": "IpAddress_guess::IpAddress_guess",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ],
+      "ret": 0
+    },
+    "0x10039940": {
+      "name": "CriticalSection_guess::CriticalSection_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10040c00": {
+      "name": "UdpGuardedRefCount_guess::AddRef_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10039980": {
+      "name": "CriticalSection_guess::Enter_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x1003aa40": {
+      "name": "UdpPacketSender_guess::InitState_guess",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "int",
+        "int"
+      ]
+    },
+    "0x10038f20": {
+      "name": "UdpRandom_guess",
+      "conv": "cdecl",
+      "args": [
+        "ptr"
+      ],
+      "ret": 2468
+    },
+    "0x1003a560": {
+      "name": "UdpPacketSender_guess::InitQueues_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x1003dfb0": {
+      "name": "UdpDispatchHost_guess::Add_guess",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ]
+    },
+    "0x1003cbd0": {
+      "name": "UdpPacketSender_guess::Connect_guess",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ],
+      "ret": 0
+    },
+    "0x1003cff0": {
+      "name": "UdpPacketSender_guess::ShutdownLink_guess",
+      "conv": "thiscall",
+      "args": [
+        "bool"
+      ]
+    },
+    "0x10039990": {
+      "name": "CriticalSection_guess::Leave_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10040c20": {
+      "name": "UdpGuardedRefCount_guess::Release_guess",
+      "conv": "thiscall",
+      "args": []
+    }
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": [
+        "@hostarg",
+        "@info"
+      ]
+    },
+    {
+      "name": "zero host fields",
+      "args": [
+        "@hostarg",
+        "@info"
+      ],
+      "memory": [
+        {
+          "addr": "@hostarg",
+          "offset": "0x50",
+          "u32": 0
+        },
+        {
+          "addr": "@hostarg",
+          "offset": "0x174",
+          "u32": 0
+        },
+        {
+          "addr": "@hostarg",
+          "offset": "0x178",
+          "u32": 0
+        },
+        {
+          "addr": "@hostarg",
+          "offset": "0x17c",
+          "u32": 0
+        },
+        {
+          "addr": "@hostarg",
+          "offset": "0x1a8",
+          "u32": 0
+        }
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 250336,
+    "count": 100,
+    "args": [
+      {
+        "choices": [
+          "@hostarg"
+        ]
+      },
+      {
+        "choices": [
+          "@info"
+        ]
+      }
+    ],
+    "memory": [
+      {
+        "addr": "@hostarg",
+        "offset": "0x50",
+        "type": "int"
+      },
+      {
+        "addr": "@hostarg",
+        "offset": "0x174",
+        "type": "int"
+      },
+      {
+        "addr": "@hostarg",
+        "offset": "0x178",
+        "type": "int"
+      },
+      {
+        "addr": "@hostarg",
+        "offset": "0x17c",
+        "type": "int"
+      },
+      {
+        "addr": "@hostarg",
+        "offset": "0x1a8",
+        "type": "int"
+      },
+      {
+        "addr": "@info",
+        "offset": "0x4",
+        "type": "int"
+      },
+      {
+        "addr": "@info",
+        "offset": "0x8",
+        "type": "int"
+      }
+    ]
+  }
+}

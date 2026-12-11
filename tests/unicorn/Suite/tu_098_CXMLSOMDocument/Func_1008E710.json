@@ -1,0 +1,254 @@
+{
+  "function": "CXMLSOMDocument_guess::Func_1008E710_guess",
+  "original": "0x1008e710",
+  "sources": [
+    "src/Suite/tu_098_CXMLSOMDocument.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@cxmlsomdocument",
+  "args": [
+    {"name": "key_guess", "type": "ptr"},
+    {"name": "second_guess", "type": "ptr"},
+    {"name": "out_guess", "type": "ptr"}
+  ],
+  "ret": "bool",
+  "objects": {
+    "cxmlsomdocument": {
+      "size": "0x98",
+      "fill": "random",
+      "init": [
+        {"offset": "0x7c", "u32": "@text"},
+        {"offset": "0x90", "u32": 0},
+        {"offset": "0x94", "u32": 0}
+      ]
+    },
+    "text": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": 1}]
+    },
+    "key": {"size": "0x10", "fill": "zero"},
+    "second": {"size": "0x10", "fill": "zero"},
+    "out": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 0},
+        {"offset": "0x4", "u32": 4},
+        {"offset": "0x8", "u32": 3},
+        {"offset": "0xc", "u32": 2},
+        {"offset": "0x10", "u32": "0x100d8100"},
+        {"offset": "0x14", "u32": 2},
+        {"offset": "0x18", "u8": 1}
+      ]
+    }
+  },
+  "memory": [
+    {"addr": "0x100d8100", "size": 16, "fill": "zero"},
+    {"addr": "0x100d8100", "u32": "0x100d8200"},
+    {"addr": "0x100d8104", "u32": "0x100d8300"},
+    {"addr": "0x100d8200", "size": 64, "fill": "zero"},
+    {"addr": "0x100d8300", "size": 64, "fill": "zero"},
+    {"addr": "0x100d8500", "size": 16, "fill": "zero"},
+    {"addr": "0x100d8500", "u32": "0x100d8600"},
+    {"addr": "0x100d8504", "u32": "0x100d8610"},
+    {"addr": "0x100d8600", "size": 64, "fill": "zero"}
+  ],
+  "callees": {
+    "0x100467b0": {"name": "XmlSeg098::ctor", "conv": "thiscall", "args": [], "ret": "keep"},
+    "0x100496b0": {
+      "name": "CXMLSOMDocument::FindValues_guess",
+      "conv": "thiscall",
+      "args": ["ptr", "ptr"],
+      "ret": 1,
+      "writes": [
+        {"arg": 1, "offset": 0, "hex": "03000000"},
+        {"arg": 1, "offset": 8, "hex": "03000000"},
+        {"arg": 1, "offset": 12, "hex": "02000000"},
+        {"arg": 1, "offset": 16, "hex": "00850d10"}
+      ]
+    },
+    "0x10089790": {"name": "XmlSeg098::Assure_guess", "conv": "thiscall", "args": ["int"], "ret": "keep"},
+    "0x1008e350": {
+      "name": "CXMLSOMDocument::FieldParseItemOfClass_guess",
+      "conv": "thiscall",
+      "args": ["ptr", "ptr", "ptr"],
+      "ret": [1, 1, 1, 0, 1],
+      "writes": [{"arg": 2, "offset": 0, "hex": "34120000"}]
+    },
+    "0x100455f0": {"name": "XmlSeg098::FreeItems_guess", "conv": "thiscall", "args": [], "ret": "keep"},
+    "0x10043a80": {"name": "XmlStr098::AppendEol_guess", "conv": "thiscall", "args": [], "ret": "keep"},
+    "0x10044320": {"name": "XmlStr098::AppendRef_guess", "conv": "thiscall", "args": ["ptr"], "ret": "keep"},
+    "0x10043580": {"name": "CXStr::operator=", "conv": "thiscall", "args": ["ignore"], "ret": "keep"},
+    "0x100432c0": {"name": "CXStr::FreeRep", "conv": "thiscall", "args": ["u32"], "ret": "keep"}
+  },
+  "cases": [
+    {
+      "name": "three items all succeed, stored",
+      "args": ["@key", "@second", "@out"],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "find fails",
+      "args": ["@key", "@second", "@out"],
+      "callees": {
+        "0x100496b0": {"name": "CXMLSOMDocument::FindValues_guess", "conv": "thiscall", "args": ["ptr", "ptr"], "ret": 0}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "found empty, loop skipped",
+      "args": ["@key", "@second", "@out"],
+      "callees": {
+        "0x100496b0": {
+          "name": "CXMLSOMDocument::FindValues_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": 1,
+          "writes": [{"arg": 1, "offset": 0, "hex": "00000000"}]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "list chunks null, count not cleared",
+      "args": ["@key", "@second", "@out"],
+      "memory": [{"addr": "@out", "offset": "0x10", "u32": 0}, {"addr": "@out", "offset": "0x0", "u32": 7}, {"addr": "@out", "offset": "0x18", "u8": 0}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "list chunks null, count negative, no store",
+      "args": ["@key", "@second", "@out"],
+      "memory": [{"addr": "@out", "offset": "0x10", "u32": 0}, {"addr": "@out", "offset": "0x0", "u32": "0xffffffff"}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "list disabled, no store",
+      "args": ["@key", "@second", "@out"],
+      "memory": [{"addr": "@out", "offset": "0x18", "u8": 0}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "first item fails, text copied, later item fails",
+      "args": ["@key", "@second", "@out"],
+      "callees": {
+        "0x1008e350": {
+          "name": "CXMLSOMDocument::FieldParseItemOfClass_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr", "ptr"],
+          "ret": [0, 1, 0],
+          "writes": [{"arg": 2, "offset": 0, "hex": "34120000"}]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "first item fails, text null",
+      "args": ["@key", "@second", "@out"],
+      "memory": [{"addr": "@cxmlsomdocument", "offset": "0x7c", "u32": 0}],
+      "callees": {
+        "0x1008e350": {
+          "name": "CXMLSOMDocument::FieldParseItemOfClass_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr", "ptr"],
+          "ret": [0, 0],
+          "writes": [{"arg": 2, "offset": 0, "hex": "34120000"}]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "one item, it fails",
+      "args": ["@key", "@second", "@out"],
+      "callees": {
+        "0x100496b0": {
+          "name": "CXMLSOMDocument::FindValues_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": 1,
+          "writes": [
+            {"arg": 1, "offset": 0, "hex": "01000000"},
+            {"arg": 1, "offset": 8, "hex": "03000000"},
+            {"arg": 1, "offset": 12, "hex": "02000000"},
+            {"arg": 1, "offset": 16, "hex": "00850d10"}
+          ]
+        },
+        "0x1008e350": {
+          "name": "CXMLSOMDocument::FieldParseItemOfClass_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr", "ptr"],
+          "ret": 0,
+          "writes": [{"arg": 2, "offset": 0, "hex": "34120000"}]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "two items, first stored, second fails",
+      "args": ["@key", "@second", "@out"],
+      "callees": {
+        "0x100496b0": {
+          "name": "CXMLSOMDocument::FindValues_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": 1,
+          "writes": [
+            {"arg": 1, "offset": 0, "hex": "02000000"},
+            {"arg": 1, "offset": 8, "hex": "03000000"},
+            {"arg": 1, "offset": 12, "hex": "02000000"},
+            {"arg": 1, "offset": 16, "hex": "00850d10"}
+          ]
+        },
+        "0x1008e350": {
+          "name": "CXMLSOMDocument::FieldParseItemOfClass_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr", "ptr"],
+          "ret": [1, 0],
+          "writes": [{"arg": 2, "offset": 0, "hex": "34120000"}]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "five items, second chunk used",
+      "args": ["@key", "@second", "@out"],
+      "callees": {
+        "0x100496b0": {
+          "name": "CXMLSOMDocument::FindValues_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": 1,
+          "writes": [
+            {"arg": 1, "offset": 0, "hex": "05000000"},
+            {"arg": 1, "offset": 8, "hex": "03000000"},
+            {"arg": 1, "offset": 12, "hex": "02000000"},
+            {"arg": 1, "offset": 16, "hex": "00850d10"}
+          ]
+        },
+        "0x1008e350": {
+          "name": "CXMLSOMDocument::FieldParseItemOfClass_guess",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr", "ptr"],
+          "ret": 1,
+          "writes": [{"arg": 2, "offset": 0, "hex": "34120000"}]
+        }
+      },
+      "expect": {"ret": 1}
+    }
+  ],
+  "fuzz": {
+    "seed": 1008710,
+    "count": 100,
+    "args": [
+      {"choices": ["@key"]},
+      {"choices": ["@second"]},
+      {"choices": ["@out"]}
+    ],
+    "memory": [
+      {"addr": "@out", "offset": "0x0", "type": "int", "choices": [-1, 0, 1, 2, 3, 4, 5]},
+      {"addr": "@out", "offset": "0x10", "type": "ptr", "choices": [0, "0x100d8100"]},
+      {"addr": "@out", "offset": "0x18", "type": "u8", "choices": [0, 1]},
+      {"addr": "@cxmlsomdocument", "offset": "0x7c", "type": "ptr", "choices": [0, "@text"]}
+    ]
+  }
+}

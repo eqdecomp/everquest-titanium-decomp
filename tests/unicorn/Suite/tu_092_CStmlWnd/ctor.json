@@ -1,0 +1,85 @@
+{
+  "function": "LinkTable092_guess::LinkTable092_guess",
+  "original": "0x1008c310",
+  "sources": [
+    "src/Suite/tu_092_CStmlWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@linktable092",
+  "args": [
+    {
+      "name": "text_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "linktable092": {
+      "size": "0x3c",
+      "fill": "random"
+    },
+    "rep": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [{"offset": 0, "u32": 1}]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x100467b0": {
+      "name": "LinkBlocks092_guess::LinkBlocks092_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10046120": {
+      "name": "LinkNameMap092_guess::LinkNameMap092_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x1008c110": {
+      "name": "CXStrHolder092_guess::SetText_guess",
+      "conv": "thiscall",
+      "args": [
+        "u32"
+      ]
+    },
+    "0x100432c0": {
+      "name": "CXStr::~CXStr (param release)",
+      "conv": "thiscall",
+      "this": "ignore",
+      "args": [
+        "u32"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "with_text",
+      "args": ["@rep"]
+    },
+    {
+      "name": "refcount_zero_after",
+      "args": ["@rep"],
+      "memory": [{"addr": "@rep", "offset": 0, "u32": "0xffffffff"}]
+    },
+    {
+      "name": "refcount_big",
+      "args": ["@rep"],
+      "memory": [{"addr": "@rep", "offset": 0, "u32": 7}]
+    },
+    {
+      "name": "null_text",
+      "args": [0]
+    }
+  ],
+  "fuzz": {
+    "seed": 574224,
+    "count": 100,
+    "args": [
+      {"choices": ["@rep", 0]}
+    ],
+    "memory": [
+      {"addr": "@rep", "offset": 0, "type": "u32", "choices": [0, 1, 2, 5, "0xffffffff"]}
+    ]
+  }
+}

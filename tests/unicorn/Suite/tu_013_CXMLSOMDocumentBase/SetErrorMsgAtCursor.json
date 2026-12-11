@@ -1,0 +1,157 @@
+{
+  "function": "SomDoc013_guess::SetErrorMsgAtCursor_guess",
+  "original": "0x10049270",
+  "sources": [
+    "src/Suite/tu_013_CXMLSOMDocumentBase.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@doc",
+  "args": [],
+  "ret": "bool",
+  "objects": {
+    "doc": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [
+        {"offset": "0x8", "u32": 3}
+      ]
+    },
+    "ref": {
+      "size": "0x8",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@node"}
+      ]
+    },
+    "node": {
+      "size": "0x50",
+      "fill": "random",
+      "init": [
+        {"offset": "0x28", "u32": 2},
+        {"offset": "0x34", "u32": 3},
+        {"offset": "0x38", "u32": "@chunktab"}
+      ]
+    },
+    "newnode": {
+      "size": "0x50",
+      "fill": "random",
+      "init": [
+        {"offset": "0x28", "u32": 1},
+        {"offset": "0x34", "u32": 0},
+        {"offset": "0x38", "u32": "@chunktab2"}
+      ]
+    },
+    "chunktab": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@chunk"}
+      ]
+    },
+    "chunktab2": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@chunk2"}
+      ]
+    },
+    "chunk": {
+      "size": "0x10",
+      "fill": "random"
+    },
+    "chunk2": {
+      "size": "0x10",
+      "fill": "random"
+    }
+  },
+  "memory": [
+    {"addr": "0x60300000", "size": 80, "fill": "random"},
+    {"addr": "0x6030004c", "u32": 2}
+  ],
+  "callees": {
+    "0x10046df0": {
+      "name": "SomRefList_guess::Last_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@ref"
+    },
+    "0x10046550": {
+      "name": "Alloc013_guess",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": "@newnode"
+    },
+    "0x100480f0": {
+      "name": "SomNode013_guess::Init_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "this"
+    },
+    "0x10048a20": {
+      "name": "SomRef8_guess::Assign_guess",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": "this"
+    },
+    "0x10048ca0": {
+      "name": "SomChunkList_guess::SetAt_guess",
+      "conv": "thiscall",
+      "args": ["int", "mem:8"]
+    },
+    "0x10002a20": {
+      "name": "SomNode013_guess::~SomNode013_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10046650": {
+      "name": "SomNode013_guess::operator delete",
+      "conv": "cdecl",
+      "args": ["u32"]
+    }
+  },
+  "_survivors": "L862: the stack starts zeroed, so the local's field04 is already 0 when SetAt reads it; L864: second make-on-first-use is dead (the node was made by the first one), the size never reaches Alloc; L865: same dead block; L866: same dead block; L869: 0 >> s and 0 << s are both 0",
+  "coverage_ok": {
+    "100492F2-10049313": "second make-on-first-use: the node was made by the first one, so it is never null here"
+  },
+  "cases": [
+    {"name": "node set, 2 children, local stays empty"},
+    {"name": "node set, no children",
+     "memory": [{"addr": "@node", "offset": "0x28", "u32": 0}]},
+    {"name": "node set, -1 children (nonzero)",
+     "memory": [{"addr": "@node", "offset": "0x28", "u32": "0xffffffff"}]},
+    {"name": "node set, doc count 0",
+     "memory": [{"addr": "@doc", "offset": "0x8", "u32": 0}]},
+    {"name": "node null, made, 1 child",
+     "memory": [{"addr": "@ref", "offset": "0x0", "u32": 0}]},
+    {"name": "node null, made, no children",
+     "memory": [{"addr": "@ref", "offset": "0x0", "u32": 0},
+                {"addr": "@newnode", "offset": "0x28", "u32": 0}]},
+    {"name": "node null, alloc fails: both fault storing refs",
+     "memory": [{"addr": "@ref", "offset": "0x0", "u32": 0}],
+     "callees": {"0x10046550": {"name": "Alloc013_guess", "conv": "cdecl", "args": ["u32"], "ret": 0}}},
+    {"name": "local holds a node with refs 2: kept at 1",
+     "callees": {"0x10048ca0": {"name": "SomChunkList_guess::SetAt_guess", "conv": "thiscall", "args": ["int", "mem:8"],
+                                "writes": [{"arg": 1, "offset": 0, "hex": "00003060"}]}}},
+    {"name": "local holds a node with refs 1: deleted",
+     "memory": [{"addr": "0x6030004c", "u32": 1}],
+     "callees": {"0x10048ca0": {"name": "SomChunkList_guess::SetAt_guess", "conv": "thiscall", "args": ["int", "mem:8"],
+                                "writes": [{"arg": 1, "offset": 0, "hex": "00003060"}]}}},
+    {"name": "local holds a node with refs 0: deleted",
+     "memory": [{"addr": "0x6030004c", "u32": 0}],
+     "callees": {"0x10048ca0": {"name": "SomChunkList_guess::SetAt_guess", "conv": "thiscall", "args": ["int", "mem:8"],
+                                "writes": [{"arg": 1, "offset": 0, "hex": "00003060"}]}}}
+  ],
+  "fuzz": {
+    "seed": 299632,
+    "count": 120,
+    "args": [],
+    "memory": [
+      {"addr": "@ref", "offset": "0x0", "type": "u32", "choices": ["@node", 0]},
+      {"addr": "@node", "offset": "0x28", "type": "int", "range": [-2, 3]},
+      {"addr": "@node", "offset": "0x34", "type": "u32", "range": [0, 31]},
+      {"addr": "@newnode", "offset": "0x28", "type": "int", "range": [-2, 3]},
+      {"addr": "@doc", "offset": "0x8", "type": "int", "range": [-2, 40]},
+      {"addr": "0x6030004c", "type": "int", "range": [-3, 4]}
+    ]
+  }
+}

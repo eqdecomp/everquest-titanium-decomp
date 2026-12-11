@@ -275,8 +275,8 @@ struct ReportEntry_guess {
     char pad_0000[0x48];
     int slotCount;
 
-    // EXTERNAL: TITANIUM 0x005EC760 ReportEntry_guess::IsStackable_guess
-    char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 ReportEntry_guess::IsStackable
+    char IsStackable();
     // EXTERNAL: TITANIUM 0x005ECCC0 ReportEntry_guess::GetItemClass_guess
     int GetItemClass_guess();
     // EXTERNAL: TITANIUM 0x005ECC30 ReportEntry_guess::GetSelectedSlots_guess
@@ -650,7 +650,7 @@ void ReportOwner_guess::WriteEntry_guess(FILE* file, ReportEntry_guess* entry, c
     char slotName[512];
     if (entry != 0) {
         int mode = 1;
-        if (entry->IsStackable_guess() != 0) {
+        if (entry->IsStackable() != 0) {
             mode = entry->slotCount;
         }
         int count;

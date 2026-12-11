@@ -1,0 +1,265 @@
+{
+  "function": "LoginBig_guess::HandleText_guess",
+  "original": "0x1000e490",
+  "sources": [
+    "src/eqmain/Login/tu_006.cpp"
+  ],
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "??4CXStr@@QAEAAU0@ABU0@@Z": "0x10043580",
+    "??BCXStr@@QBEPADXZ": "0x10043910",
+    "?getString@StringTable@@QAEPADKPA_N@Z": "0x10022260"
+  },
+  "conv": "thiscall",
+  "this": "@loginbig",
+  "args": [
+    {"name": "text_guess", "type": "ptr"},
+    {"name": "flag_guess", "type": "bool"}
+  ],
+  "ret": "void",
+  "_survivors": "L3974: the recursive HandleText call gets 'again', a CXStr the fixture's ctor stub leaves empty (Ptr 0), so the recursion returns at once and deleting the call is unobservable here (a real non-empty string would show it)",
+  "objects": {
+    "loginbig": {
+      "size": "0x340",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"},
+        {"offset": "0x154", "u32": 1},
+        {"offset": "0x188", "u32": "@node"},
+        {"offset": "0x19c", "u32": 3},
+        {"offset": "0x1a0", "u8": 1},
+        {"offset": "0x1a1", "u8": 0},
+        {"offset": "0x1e8", "u32": 0},
+        {"offset": "0x1ec", "u32": 0}
+      ]
+    },
+    "vtbl": {
+      "size": "0x60",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x54", "u32": "@fn_slot21"}
+      ]
+    },
+    "text": {
+      "size": "0x4",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@rep"}
+      ]
+    },
+    "rep": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x8", "u32": 5}
+      ]
+    },
+    "node": {
+      "size": "0x10",
+      "fill": "zero"
+    },
+    "login": {
+      "size": "0x400",
+      "fill": "zero"
+    },
+    "sound": {
+      "size": "0x300",
+      "fill": "zero"
+    },
+    "str": {
+      "size": "0x40",
+      "fill": "zero"
+    },
+    "fn_slot21": {
+      "size": "0x4",
+      "fill": "zero"
+    }
+  },
+  "memory": [
+    {"addr": "0x100f1088", "u32": "@login"},
+    {"addr": "0x100f1084", "u32": "@sound"},
+    {"addr": "0x100f1078", "u32": 100},
+    {"addr": "0x100f107c", "u32": 0},
+    {"addr": "@rep", "offset": "0x14", "cstr": "hello"},
+    {"addr": "@str", "cstr": "menu"}
+  ],
+  "callees": {
+    "0x1000bd10": {"name": "TextList_Append", "conv": "thiscall", "args": ["ptr"]},
+    "0x1000c6f0": {"name": "TextList_Remove", "conv": "thiscall", "args": ["ptr"]},
+    "0x10043580": {"name": "CXStr_assign", "conv": "thiscall", "args": ["ptr"], "passthrough": true},
+    "0x10043910": {"name": "CXStr_charptr", "conv": "thiscall", "args": [], "passthrough": true},
+    "0x10001010": {"name": "CXStr_copy", "conv": "thiscall", "args": ["ptr"], "passthrough": true},
+    "0x100433c0": {"name": "CXStr_ctor", "conv": "thiscall", "args": ["cstr"], "ret": "keep"},
+    "0x10019380": {"name": "CXStr_dtor", "conv": "thiscall", "args": []},
+    "0x10022260": {"name": "StringTable_getString", "conv": "thiscall", "args": ["u32", "ignore"], "ret": "@str"},
+    "0x100193a0": {"name": "BigTable_StripPrefix", "conv": "thiscall", "args": ["ptr"], "ret": 0},
+    "0x10001fa0": {"name": "BigTable_Probe", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x10002120": {"name": "BigTable_Contains", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x100454c0": {"name": "CXStr_CompareN (count from a CXStr the ctor stub cannot set: ignore)", "conv": "thiscall", "args": ["ptr", "ignore", "bool"], "ret": 0},
+    "0x10044630": {"name": "CXStr_Merge", "conv": "thiscall", "args": ["int", "ignore"]},
+    "0x10022b10": {"name": "LoginState_SendString", "conv": "thiscall", "args": ["cstr"]},
+    "0x100121b0": {"name": "Sound_PlayTextAt", "conv": "thiscall", "args": ["u32", "int", "int"]},
+    "0x10009a00": {"name": "CaseChecker_Check", "conv": "thiscall", "args": ["ptr"]},
+    "0x10001f30": {"name": "StrPair_dtor", "conv": "thiscall", "args": []},
+    "0x10002530": {"name": "StrList_Append", "conv": "thiscall", "args": ["mem:4"]},
+    "0x10002890": {"name": "StrList_Clear", "conv": "thiscall", "args": []},
+    "@fn_slot21": {"name": "LoginBig_Slot21", "conv": "thiscall", "args": ["ignore", "bool"]}
+  },
+  "cases": [
+    {
+      "name": "empty text",
+      "args": ["@text", 1],
+      "memory": [{"addr": "@text", "u32": 0}]
+    },
+    {
+      "name": "zero length",
+      "args": ["@text", 1],
+      "memory": [{"addr": "@rep", "offset": "0x8", "u32": 0}]
+    },
+    {
+      "name": "no login, flag 0",
+      "args": ["@text", 0],
+      "memory": [{"addr": "0x100f1088", "u32": 0}]
+    },
+    {
+      "name": "clock ticks",
+      "args": ["@text", 0]
+    },
+    {
+      "name": "clock equal",
+      "args": ["@text", 0],
+      "memory": [
+        {"addr": "@loginbig", "offset": "0x1e8", "u32": 100},
+        {"addr": "@loginbig", "offset": "0x1ec", "u32": 0}
+      ]
+    },
+    {
+      "name": "clock older",
+      "args": ["@text", 0],
+      "memory": [
+        {"addr": "@loginbig", "offset": "0x1e8", "u32": 200},
+        {"addr": "@loginbig", "offset": "0x1ec", "u32": 0}
+      ]
+    },
+    {
+      "name": "clock high word",
+      "args": ["@text", 0],
+      "memory": [
+        {"addr": "0x100f107c", "u32": 1},
+        {"addr": "0x100f1078", "u32": 0},
+        {"addr": "@loginbig", "offset": "0x1e8", "u32": 4294967295},
+        {"addr": "@loginbig", "offset": "0x1ec", "u32": 0}
+      ]
+    },
+    {
+      "name": "flag 1 short list",
+      "args": ["@text", 1]
+    },
+    {
+      "name": "flag 1 long list",
+      "args": ["@text", 1],
+      "memory": [{"addr": "@loginbig", "offset": "0x19c", "u32": 11}]
+    },
+    {
+      "name": "flag 1 long list, empty head",
+      "args": ["@text", 1],
+      "memory": [
+        {"addr": "@loginbig", "offset": "0x188", "u32": 0},
+        {"addr": "@loginbig", "offset": "0x19c", "u32": 11}
+      ]
+    },
+    {
+      "name": "prefix, probe true",
+      "args": ["@text", 1],
+      "callees": {
+        "0x100193a0": {"name": "BigTable_StripPrefix", "conv": "thiscall", "args": ["ptr"], "ret": 1},
+        "0x10001fa0": {"name": "BigTable_Probe", "conv": "thiscall", "args": ["u32"], "ret": 1}
+      }
+    },
+    {
+      "name": "prefix, contains true, no login",
+      "args": ["@text", 1],
+      "memory": [{"addr": "0x100f1088", "u32": 0}],
+      "callees": {
+        "0x100193a0": {"name": "BigTable_StripPrefix", "conv": "thiscall", "args": ["ptr"], "ret": 1},
+        "0x10002120": {"name": "BigTable_Contains", "conv": "thiscall", "args": ["u32"], "ret": 1}
+      }
+    },
+    {
+      "name": "prefix, contains true, F154 not 1",
+      "args": ["@text", 1],
+      "memory": [{"addr": "@loginbig", "offset": "0x154", "u32": 2}],
+      "callees": {
+        "0x100193a0": {"name": "BigTable_StripPrefix", "conv": "thiscall", "args": ["ptr"], "ret": 1},
+        "0x10002120": {"name": "BigTable_Contains", "conv": "thiscall", "args": ["u32"], "ret": 1}
+      }
+    },
+    {
+      "name": "prefix, contains true, F154 1, recurse",
+      "args": ["@text", 1],
+      "callees": {
+        "0x100193a0": {"name": "BigTable_StripPrefix", "conv": "thiscall", "args": ["ptr"], "ret": 1},
+        "0x10002120": {"name": "BigTable_Contains", "conv": "thiscall", "args": ["u32"], "ret": 1}
+      }
+    },
+    {
+      "name": "prefix, contains true, F154 1, flag 0",
+      "args": ["@text", 0],
+      "callees": {
+        "0x100193a0": {"name": "BigTable_StripPrefix", "conv": "thiscall", "args": ["ptr"], "ret": 1},
+        "0x10002120": {"name": "BigTable_Contains", "conv": "thiscall", "args": ["u32"], "ret": 1}
+      }
+    },
+    {
+      "name": "prefix, contains true, F154 1, F1a1 set",
+      "args": ["@text", 1],
+      "memory": [{"addr": "@loginbig", "offset": "0x1a1", "u8": 1}],
+      "callees": {
+        "0x100193a0": {"name": "BigTable_StripPrefix", "conv": "thiscall", "args": ["ptr"], "ret": 1},
+        "0x10002120": {"name": "BigTable_Contains", "conv": "thiscall", "args": ["u32"], "ret": 1}
+      }
+    },
+    {
+      "name": "prefix, contains true, F154 1, compare differs",
+      "args": ["@text", 1],
+      "callees": {
+        "0x100193a0": {"name": "BigTable_StripPrefix", "conv": "thiscall", "args": ["ptr"], "ret": 1},
+        "0x10002120": {"name": "BigTable_Contains", "conv": "thiscall", "args": ["u32"], "ret": 1},
+        "0x100454c0": {"name": "CXStr_CompareN (count from a CXStr the ctor stub cannot set: ignore)", "conv": "thiscall", "args": ["ptr", "ignore", "bool"], "ret": 1}
+      }
+    },
+    {
+      "name": "prefix, no contains, flag 0",
+      "args": ["@text", 0],
+      "callees": {
+        "0x100193a0": {"name": "BigTable_StripPrefix", "conv": "thiscall", "args": ["ptr"], "ret": 1}
+      }
+    },
+    {
+      "name": "prefix, no contains, flag 1",
+      "args": ["@text", 1],
+      "callees": {
+        "0x100193a0": {"name": "BigTable_StripPrefix", "conv": "thiscall", "args": ["ptr"], "ret": 1}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 58512,
+    "count": 150,
+    "args": [
+      {"choices": ["@text"]},
+      {}
+    ],
+    "memory": [
+      {"addr": "@loginbig", "offset": "0x154", "type": "int", "choices": [0, 1, 2]},
+      {"addr": "@loginbig", "offset": "0x1a1", "type": "u8", "choices": [0, 1]},
+      {"addr": "@loginbig", "offset": "0x19c", "type": "int", "range": [0, 12]},
+      {"addr": "@loginbig", "offset": "0x1e8", "type": "u32", "range": [0, 300]},
+      {"addr": "@loginbig", "offset": "0x1ec", "type": "u32", "choices": [0, 1]},
+      {"addr": "0x100f1078", "type": "u32", "range": [0, 300]},
+      {"addr": "0x100f107c", "type": "u32", "choices": [0, 1]},
+      {"addr": "@rep", "offset": "0x8", "type": "u32", "choices": [0, 5]}
+    ]
+  }
+}

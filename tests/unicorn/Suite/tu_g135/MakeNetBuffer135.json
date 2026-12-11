@@ -1,0 +1,106 @@
+{
+  "function": "MakeNetBuffer135_guess",
+  "original": "0x00600c60",
+  "sources": [
+    "src/Suite/tu_g135.cpp"
+  ],
+  "conv": "cdecl",
+  "args": [
+    {"name": "first", "type": "ptr"},
+    {"name": "firstLen", "type": "u32"},
+    {"name": "second", "type": "ptr"},
+    {"name": "secondLen", "type": "u32"}
+  ],
+  "ret": "ptr",
+  "objects": {
+    "obj": {
+      "size": "0x420",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@vtbl"}]
+    },
+    "vtbl": {
+      "size": "0x28",
+      "fill": "zero",
+      "init": [{"offset": "0x18", "u32": "@fn_data"}]
+    },
+    "fn_data": {"size": "0x4"},
+    "big": {"size": "0xC00", "fill": "random"},
+    "src1": {"size": "0x600", "fill": "random"},
+    "src2": {"size": "0x600", "fill": "random"}
+  },
+  "memory": [],
+  "rewrite_inline": [
+    "??0NetBuf128_guess@@QAE@H@Z",
+    "??0NetBuf256_guess@@QAE@H@Z",
+    "??0NetBuf512_guess@@QAE@H@Z",
+    "??0NetBuf1024_guess@@QAE@H@Z"
+  ],
+  "callees": {
+    "0x0060d071": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": "@obj"
+    },
+    "0x00604a90": {
+      "name": "NetBufferHeader::NetBufferHeader",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "this"
+    },
+    "0x00604ab0": {
+      "name": "NetBufferCopy::NetBufferCopy",
+      "conv": "thiscall",
+      "args": ["ptr", "int"],
+      "ret": "this"
+    },
+    "0x00600be0": {
+      "name": "Data (sized buffers' slot 6: this + 0x14)",
+      "conv": "thiscall",
+      "args": [],
+      "passthrough": true
+    },
+    "@fn_data": {
+      "name": "Data (copy buffer's slot 6)",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@big"
+    }
+  },
+  "cases": [
+    {"name": "c0-total-128", "args": ["@src1", 100, "@src2", 28]},
+    {"name": "c1-total-129", "args": ["@src1", 100, "@src2", 29]},
+    {"name": "c1-total-256", "args": ["@src1", 200, "@src2", 56]},
+    {"name": "c2-total-257", "args": ["@src1", 200, "@src2", 57]},
+    {"name": "c3-total-512", "args": ["@src1", 300, "@src2", 212]},
+    {"name": "c4-total-513", "args": ["@src1", 300, "@src2", 213]},
+    {"name": "c7-total-1024", "args": ["@src1", 1000, "@src2", 24]},
+    {"name": "default-total-1025", "args": ["@src1", 1000, "@src2", 25]},
+    {"name": "default-total-2000", "args": ["@src1", 1100, "@src2", 900]},
+    {"name": "first-null", "args": [0, 50, "@src2", 10]},
+    {"name": "second-null", "args": ["@src1", 50, 0, 10]},
+    {"name": "both-null", "args": [0, 7, 0, 9]},
+    {"name": "total-0", "args": ["@src1", 0, "@src2", 0]},
+    {"name": "odd-lengths", "args": ["@src1", 3, "@src2", 5]},
+    {"name": "total-1", "args": ["@src1", 1, 0, 0]},
+    {"name": "negative-total-default", "args": [0, "0xFFFFFF00", 0, 0]},
+    {"name": "negative-total-case0", "args": [0, "0xFFFFFF9C", 0, 0]},
+    {"name": "negative-total-127", "args": [0, "0xFFFFFF81", 0, 0]},
+    {"name": "negative-total-128", "args": [0, "0xFFFFFF80", 0, 0]},
+    {"name": "new-fails", "args": ["@src1", 10, "@src2", 10],
+     "callees": {"0x0060d071": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}}},
+    {"name": "new-fails-default", "args": ["@src1", 1000, "@src2", 100],
+     "callees": {"0x0060d071": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}}}
+  ],
+  "fuzz": {
+    "seed": 6294624,
+    "count": 150,
+    "args": [
+      {"choices": ["@src1", 0]},
+      {"range": [0, 1400]},
+      {"choices": ["@src2", 0]},
+      {"range": [0, 1400]}
+    ],
+    "memory": []
+  }
+}

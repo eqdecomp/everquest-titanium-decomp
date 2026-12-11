@@ -1197,8 +1197,8 @@ struct StatsPane_00549ccc_guess
 	Point_00549ccc_guess pos_20_guess;	// 0x20
 	char pad_28[0x3C];
 	unsigned int style_64_guess;		// 0x64
-	// EXTERNAL: TITANIUM 0x005A2490 StatsPane_00549ccc_guess::GetChild_guess
-	Owner_00549ccc_guess* GetChild_guess(const CXStr& name_guess);
+	// EXTERNAL: TITANIUM 0x005A2490 StatsPane_00549ccc_guess::GetSidlPiece
+	Owner_00549ccc_guess* GetSidlPiece(const CXStr& name_guess);
 };
 
 struct ProgressionListWnd_guess : CListWnd
@@ -1353,7 +1353,7 @@ CProgressionSelectionWnd_guess::CProgressionSelectionWnd_guess(CXWnd* parent_gue
 		member_1bc_guess = *anim_guess;
 	if (statsPane_1b4_guess != 0)
 	{
-		member_1bc_guess.owner_208_guess = statsPane_1b4_guess->GetChild_guess("ClassAnim");
+		member_1bc_guess.owner_208_guess = statsPane_1b4_guess->GetSidlPiece("ClassAnim");
 		if (member_1bc_guess.owner_208_guess != 0)
 			member_1bc_guess.owner_208_guess->callback_64_guess = new Callback_00549ccc_guess;
 		statsPane_1b4_guess->style_64_guess &= ~0x800;
@@ -1415,7 +1415,7 @@ void* CProgressionSelectionWnd_guess::DeletingDestructor_guess(unsigned char fla
 	return this;
 }
 
-#define g_00905ce4_guess EQ_GLOBAL(int, 0x00905CE4)
+#define pinstLocalPlayer EQ_GLOBAL(int, 0x00905CE4)
 
 struct Display_guess
 {
@@ -1443,7 +1443,7 @@ void CProgressionSelectionWnd_guess::ProcessFrame_guess(void)
 		if (g_display_guess->frameTime_0148_guess > field_210_guess)
 		{
 			field_210_guess = g_display_guess->frameTime_0148_guess + 1000;
-			if (g_monsterTemplateRegistry_guess == 0 || !g_monsterTemplateRegistry_guess->IsWithinRange_guess(g_00905ce4_guess))
+			if (g_monsterTemplateRegistry_guess == 0 || !g_monsterTemplateRegistry_guess->IsWithinRange_guess(pinstLocalPlayer))
 			{
 				pEverQuest->dsp_chat(pStringTable->getString(0x11CB, 0));
 				Slot48_guess(0, 1);

@@ -1,0 +1,95 @@
+{
+  "function": "SuiteTabWnd45_guess::PageOp_guess",
+  "original": "0x1006bf50",
+  "sources": [
+    "src/Suite/tu_045_CTabWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@tab",
+  "args": [
+    {"name": "index_guess", "type": "int"}
+  ],
+  "ret": "int",
+  "objects": {
+    "tab": {"size": "0x140", "fill": "random",
+      "init": [
+        {"offset": "0x68", "u32": "@text"},
+        {"offset": "0x11c", "u32": "@owner"},
+        {"offset": "0x120", "u32": "@frame"},
+        {"offset": "0x134", "u32": 1}
+      ]},
+    "text": {"size": "0x10", "fill": "random"},
+    "owner": {"size": "0x40", "fill": "random"},
+    "frame": {"size": "0x30", "fill": "random",
+      "init": [{"offset": "0x20", "u32": "@barpiece"}]},
+    "barpiece": {"size": "0x30", "fill": "random",
+      "init": [{"offset": "0x28", "u32": 5}]},
+    "page": {"size": "0x180", "fill": "random",
+      "init": [
+        {"offset": "0x15c", "u32": "@title"},
+        {"offset": "0x160", "u32": 16711680},
+        {"offset": "0x164", "u32": 255},
+        {"offset": "0x168", "u32": "@pframe_a"},
+        {"offset": "0x16c", "u32": "@pframe_b"}
+      ]},
+    "pframe_a": {"size": "0x30", "fill": "random",
+      "init": [{"offset": "0x24", "u32": 14}, {"offset": "0x28", "u32": 9}]},
+    "pframe_b": {"size": "0x30", "fill": "random",
+      "init": [{"offset": "0x24", "u32": 22}, {"offset": "0x28", "u32": 7}]},
+    "title": {"size": "0x20", "fill": "random",
+      "init": [{"offset": "0x8", "u32": 6}]}
+  },
+  "memory": [],
+  "callees": {
+    "0x1006bd30": {"name": "GetTabRect", "conv": "thiscall", "args": ["ignore", "int"], "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "0a000000140000006e0000003c000000"}]},
+    "0x1004d050": {"name": "GetClientClipRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "000000000000000080020000e0010000"}]},
+    "0x1004c390": {"name": "Intersect_guess", "conv": "thiscall", "args": ["ignore", "mem:16"], "ret": "arg0",
+      "writes": [
+        {"arg": 0, "offset": 0, "hex": "0a000000140000006400000046000000", "call": 0},
+        {"arg": 0, "offset": 0, "hex": "1e000000280000005a00000032000000", "call": 1}
+      ]},
+    "0x1006be20": {"name": "GetTabInnerRect", "conv": "thiscall", "args": ["ignore", "int"], "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "1e000000280000005a00000032000000"}]},
+    "0x1006bea0": {"name": "GetTab_guess", "conv": "thiscall", "args": ["int"], "ret": "@page"},
+    "0x1006bc10": {"name": "GetCurrentTab_guess", "conv": "thiscall", "args": [], "passthrough": true},
+    "0x1006bbc0": {"name": "GetTitle_guess", "conv": "thiscall", "args": ["ignore"], "passthrough": true},
+    "0x100432c0": {"name": "CXStr_FreeRep_guess", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x100719d0": {"name": "SuiteBg_Draw_guess", "conv": "thiscall", "args": ["mem:16", "mem:16"], "ret": 0},
+    "0x10074400": {"name": "SuiteFrame_Draw_guess", "conv": "thiscall", "args": ["mem:16", "mem:16", "int", "u32"], "ret": 0},
+    "0x100515e0": {"name": "SuiteText_DrawText_guess", "conv": "thiscall",
+      "args": ["mem:4", "int", "int", "int", "mem:16", "int", "int", "int"], "ret": 0}
+  },
+  "cases": [
+    {"name": "current tab, frame and title", "args": [1]},
+    {"name": "other tab, frame and title", "args": [0]},
+    {"name": "other tab, no frame", "args": [0],
+      "memory": [{"addr": "@page", "offset": "0x168", "u32": 0}]},
+    {"name": "current tab, no frame", "args": [1],
+      "memory": [{"addr": "@page", "offset": "0x16c", "u32": 0}]},
+    {"name": "current tab, null title", "args": [1],
+      "memory": [{"addr": "@page", "offset": "0x15c", "u32": 0}]},
+    {"name": "other tab, null title, no frame", "args": [0],
+      "memory": [{"addr": "@page", "offset": "0x15c", "u32": 0}, {"addr": "@page", "offset": "0x168", "u32": 0}]},
+    {"name": "other tab, title length 0", "args": [0],
+      "memory": [{"addr": "@title", "offset": "0x8", "u32": 0}]},
+    {"name": "current tab, zero-size frame", "args": [1],
+      "memory": [{"addr": "@pframe_b", "offset": "0x24", "u32": 0}, {"addr": "@pframe_b", "offset": "0x28", "u32": 0}]},
+    {"name": "other tab, tall bottom piece", "args": [0],
+      "memory": [{"addr": "@barpiece", "offset": "0x28", "u32": 40}]},
+    {"name": "index past the current tab", "args": [2]}
+  ],
+  "fuzz": {
+    "seed": 442192,
+    "count": 80,
+    "args": [{"choices": [0, 1, 2]}],
+    "memory": [
+      {"addr": "@tab", "offset": "0x134", "type": "int", "choices": [0, 1, 2]},
+      {"addr": "@title", "offset": "0x8", "type": "int", "choices": [0, 3]},
+      {"addr": "@barpiece", "offset": "0x28", "type": "int", "choices": [0, 5, 40]},
+      {"addr": "@pframe_a", "offset": "0x24", "type": "int", "choices": [0, 14, 300]},
+      {"addr": "@pframe_a", "offset": "0x28", "type": "int", "choices": [0, 9, 200]}
+    ]
+  }
+}

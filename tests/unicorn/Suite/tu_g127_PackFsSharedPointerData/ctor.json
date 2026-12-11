@@ -1,0 +1,76 @@
+{
+  "function": "PackFsElementNode_guess::PackFsElementNode_guess",
+  "original": "0x005dd8f0",
+  "sources": [
+    "src/Suite/tu_g127_PackFsSharedPointerData.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@packfselementnode",
+  "args": [
+    {
+      "name": "name_guess",
+      "type": "cstr"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "packfselementnode": {
+      "size": "0x64",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x005dc8e0": {
+      "name": "PackFsShared_guess::PackFsShared_guess",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ],
+      "passthrough": true
+    },
+    "0x005dd580": {
+      "name": "ListHeadVt_guess::ListHeadVt_guess",
+      "conv": "thiscall",
+      "args": [],
+      "passthrough": true
+    },
+    "0x005df390": {
+      "name": "Buffer_guess::SetStr_guess",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": [
+        "abc"
+      ]
+    },
+    {
+      "name": "empty",
+      "args": [
+        ""
+      ]
+    },
+    {
+      "name": "long_name",
+      "args": [
+        "element_name_with_more_text"
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 6150384,
+    "count": 100,
+    "args": [
+      {}
+    ],
+    "memory": []
+  },
+  "_survivors": "L1272: base ctor 0x005DC8E0 (run natively) already zeroes +0x18, and ListHeadVt ctor at +0x34 does not touch it; L1273: same for +0x14, the store repeats the base ctor's zero"
+}

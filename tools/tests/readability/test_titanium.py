@@ -139,7 +139,7 @@ def snapshot_tree(repo: Path) -> dict:
 # --- registry ----------------------------------------------------------------------------------------------------
 
 def test_registry_knows_titanium(ti):
-    assert R.repo_clients(ti) == ("titanium",)
+    assert R.repo_clients(ti) == ("titanium", "titanium_eqmain")
     reg = R.build(ti, "titanium")
     assert "include/titanium/eqaddr.h" in reg.files                  # include/titanium belongs to titanium
     e = reg.entries[0x0040100A]

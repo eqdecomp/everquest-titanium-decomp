@@ -1,0 +1,125 @@
+{
+  "function": "SuiteWnd016_guess::PlaceRect_guess",
+  "original": "0x1004fc30",
+  "sources": [
+    "src/Suite/tu_016_CXWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@wnd",
+  "args": [
+    {
+      "name": "place",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "wnd": {"size": "0x40", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@vtbl"},
+      {"offset": "0x28", "u32": "@parent"}
+    ]},
+    "vtbl": {"size": "0x100", "fill": "random", "init": [
+      {"offset": "0xf8", "u32": "@fn_entry"}
+    ]},
+    "parent": {"size": "0x40", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@pvtbl"}
+    ]},
+    "pvtbl": {"size": "0x100", "fill": "random", "init": [
+      {"offset": "0xe4", "u32": "@fn_screenrect"}
+    ]},
+    "place": {"size": "0x80", "fill": "random", "init": [
+      {"offset": "0x24", "u32": 1},
+      {"offset": "0x28", "u8": 1},
+      {"offset": "0x48", "u32": 10},
+      {"offset": "0x4c", "u32": 20},
+      {"offset": "0x6c", "u32": 300},
+      {"offset": "0x70", "u32": 200}
+    ]},
+    "ui": {"size": "0x10", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@mgr"}
+    ]},
+    "mgr": {"size": "0x200", "fill": "random", "init": [
+      {"offset": "0xf4", "u32": 3},
+      {"offset": "0xf8", "u32": "@table"}
+    ]},
+    "table": {"size": "0x20", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "0x11111111"},
+      {"offset": "0x4", "u32": "0x22222222"},
+      {"offset": "0x8", "u32": "0x33333333"}
+    ]},
+    "fn_entry": {"size": "0x10"},
+    "fn_screenrect": {"size": "0x10"}
+  },
+  "memory": [
+    {"addr": "0x102E27EC", "u32": "@ui"}
+  ],
+  "callees": {
+    "0x1004f350": {
+      "name": "SetRect_guess",
+      "conv": "thiscall",
+      "args": ["mem:16"],
+      "ret": 0
+    },
+    "0x10003550": {
+      "name": "ThrowPlace_guess",
+      "conv": "cdecl",
+      "args": [],
+      "noreturn": true
+    },
+    "@fn_screenrect": {
+      "name": "GetScreenRect_guess",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "arg0",
+      "writes": [
+        {"arg": 0, "offset": 0, "hex": "64000000320000005802000090010000"}
+      ]
+    },
+    "@fn_entry": {
+      "name": "Slot62_guess",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {"name": "relative, middle entry", "args": ["@place"]},
+    {"name": "parent null", "args": ["@place"],
+     "memory": [{"addr": "@wnd", "offset": "0x28", "u32": 0}]},
+    {"name": "flag clear", "args": ["@place"],
+     "memory": [{"addr": "@place", "offset": "0x28", "u8": 0}]},
+    {"name": "entry zero", "args": ["@place"],
+     "memory": [{"addr": "@table", "offset": "0x4", "u32": 0}]},
+    {"name": "index 0", "args": ["@place"],
+     "memory": [{"addr": "@place", "offset": "0x24", "u32": 0}]},
+    {"name": "index count-1", "args": ["@place"],
+     "memory": [{"addr": "@place", "offset": "0x24", "u32": 2}]},
+    {"name": "index == count throws", "args": ["@place"],
+     "memory": [{"addr": "@place", "offset": "0x24", "u32": 3}]},
+    {"name": "index -1 throws", "args": ["@place"],
+     "memory": [{"addr": "@place", "offset": "0x24", "u32": "0xffffffff"}]},
+    {"name": "table null throws", "args": ["@place"],
+     "memory": [{"addr": "@mgr", "offset": "0xf8", "u32": 0}]},
+    {"name": "negative screen origin", "args": ["@place"],
+     "callees": {"@fn_screenrect": {
+        "name": "GetScreenRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+        "writes": [{"arg": 0, "offset": 0, "hex": "f6fffffffbffffff0a00000014000000"}]}}}
+  ],
+  "fuzz": {
+    "seed": 326704,
+    "count": 150,
+    "args": [{"choices": ["@place"]}],
+    "memory": [
+      {"addr": "@wnd", "offset": "0x28", "type": "u32", "choices": [0, "@parent"]},
+      {"addr": "@place", "offset": "0x28", "type": "u8", "choices": [0, 1, 2, 255]},
+      {"addr": "@place", "offset": "0x24", "type": "int", "choices": [-2, -1, 0, 1, 2, 3, 4]},
+      {"addr": "@place", "offset": "0x48", "type": "int", "choices": [0, 5, -7, 1000]},
+      {"addr": "@place", "offset": "0x4c", "type": "int", "choices": [0, 9, -3, 777]},
+      {"addr": "@place", "offset": "0x6c", "type": "int", "choices": [0, 50, -20, 640]},
+      {"addr": "@place", "offset": "0x70", "type": "int", "choices": [0, 40, -11, 480]},
+      {"addr": "@mgr", "offset": "0xf4", "type": "int", "choices": [0, 1, 2, 3]},
+      {"addr": "@table", "offset": "0x0", "type": "u32", "choices": [0, "0x11111111"]},
+      {"addr": "@table", "offset": "0x4", "type": "u32", "choices": [0, "0x22222222"]}
+    ]
+  }
+}

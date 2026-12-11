@@ -1040,8 +1040,8 @@ struct SpellLoadout_guess {
 
 // EXTERNAL: TITANIUM 0x0060C030 FUN_0060c030_guess
 int __cdecl FUN_0060c030_guess(const char* section, const char* key, int fallback);
-// EXTERNAL: TITANIUM 0x0060BFA0 FUN_0060bfa0_guess
-void __cdecl FUN_0060bfa0_guess(const char* section, const char* key,
+// EXTERNAL: TITANIUM 0x0060BFA0 GetIniValueWithDefaults_guess
+void __cdecl GetIniValueWithDefaults_guess(const char* section, const char* key,
     const char* fallback, char* buffer, int size);
 // EXTERNAL: TITANIUM 0x00576FA0 FUN_00576fa0_guess
 void __cdecl FUN_00576fa0_guess(char* destination, const char* source, int size);
@@ -1229,7 +1229,7 @@ void LoadoutConfig_guess::Load_guess(int unused_guess) {
         loadout->inuse = FUN_0060c030_guess("SpellLoadouts", name, 0) != 0;
         if (loadout->inuse) {
             _sprintf_guess(name, "SpellLoadout%d.name", index);
-            FUN_0060bfa0_guess("SpellLoadouts", name, "Unnamed", text, 0x18);
+            GetIniValueWithDefaults_guess("SpellLoadouts", name, "Unnamed", text, 0x18);
             text[0x18] = 0;
             FUN_0060e450_guess(loadout->name, text);
             loadout->inuse = 1;
@@ -1256,7 +1256,7 @@ void LoadoutConfig_guess::Load_guess(int unused_guess) {
         set->inuse = FUN_0060c030_guess("HBLoadouts", name, 0) != 0;
         if (set->inuse) {
             _sprintf_guess(name, "HBSet%d.name", index);
-            FUN_0060bfa0_guess("HBLoadouts", name, "Unnamed", text, 0x18);
+            GetIniValueWithDefaults_guess("HBLoadouts", name, "Unnamed", text, 0x18);
             text[0x18] = 0;
             FUN_0060e450_guess(set->name, text);
             _sprintf_guess(name, "HBSet%d.fileNum", index);
@@ -1284,7 +1284,7 @@ void LoadoutConfig_guess::Load_guess(int unused_guess) {
                 ++index;
                 hot->type = 0;
                 _sprintf_guess(page, "Page%dButton%d", remaining, index);
-                FUN_0060bfa0_guess(hotbar, page, "*NULL*", text, 0x100);
+                GetIniValueWithDefaults_guess(hotbar, page, "*NULL*", text, 0x100);
                 if (text[0] != '*') {
                     hot->type = text[0] - 0x41;
                     if (hot->type != 0) {
@@ -1306,7 +1306,7 @@ void LoadoutConfig_guess::Load_guess(int unused_guess) {
             next = remaining + 1;
             _sprintf_guess(page, "Page%dButton%d", index, next);
             _sprintf_guess(name, "%sName", page);
-            FUN_0060bfa0_guess("Socials", name, "*NULL*", text, 0x100);
+            GetIniValueWithDefaults_guess("Socials", name, "*NULL*", text, 0x100);
             if (text[0] != '*') {
                 next = 8;
                 if (EQ_GLOBAL(int, 0x00923D74) != 0) {
@@ -1320,7 +1320,7 @@ void LoadoutConfig_guess::Load_guess(int unused_guess) {
                 Social_guess* social = &g_socials_guess[remaining + row];
                 FUN_0060e450_guess(social->name, text);
                 _sprintf_guess(name, "%sColor", page);
-                FUN_0060bfa0_guess("Socials", name, "*NULL*", text, 0x100);
+                GetIniValueWithDefaults_guess("Socials", name, "*NULL*", text, 0x100);
                 if (text[0] != '*') {
                     social->color = (char)atol_guess(text);
                 }
@@ -1329,7 +1329,7 @@ void LoadoutConfig_guess::Load_guess(int unused_guess) {
                 do {
                     ++next;
                     _sprintf_guess(name, "%sLine%d", page, next);
-                    FUN_0060bfa0_guess("Socials", name, "*NULL*", text, 0x100);
+                    GetIniValueWithDefaults_guess("Socials", name, "*NULL*", text, 0x100);
                     if (text[0] != '*') {
                         FUN_0060e450_guess(lineDst, text);
                     }
@@ -1343,26 +1343,26 @@ void LoadoutConfig_guess::Load_guess(int unused_guess) {
 
     for (int i = 0; i < 6; ++i) {
         _sprintf_guess(name, "Ability%d", i + 1);
-        FUN_0060bfa0_guess("Abilities", name, "*NULL*", text, 0x100);
+        GetIniValueWithDefaults_guess("Abilities", name, "*NULL*", text, 0x100);
         if (text[0] != '*') {
             EQ_ARRAY(int, 0x0095D424)[i] = atol_guess(text);
         }
     }
     for (int i = 0; i < 4; ++i) {
         _sprintf_guess(name, "CombatSkill%d", i + 1);
-        FUN_0060bfa0_guess("CombatSkills", name, "*NULL*", text, 0x100);
+        GetIniValueWithDefaults_guess("CombatSkills", name, "*NULL*", text, 0x100);
         if (text[0] != '*') {
             EQ_ARRAY(int, 0x0095D414)[i] = atol_guess(text);
         }
     }
     for (int i = 0; i < 8; ++i) {
         _sprintf_guess(name, "CombatAbility%d", i + 1);
-        FUN_0060bfa0_guess("CombatAbilities", name, "*NULL*", text, 0x100);
+        GetIniValueWithDefaults_guess("CombatAbilities", name, "*NULL*", text, 0x100);
         if (text[0] != '*') {
             EQ_ARRAY(int, 0x0095D43C)[i] = atol_guess(text);
         }
     }
-    FUN_0060bfa0_guess("InspectText", "Text", "*NULL*", text, 0x100);
+    GetIniValueWithDefaults_guess("InspectText", "Text", "*NULL*", text, 0x100);
     if (text[0] != '*' && text[4] != '*') {
         FUN_0060e450_guess(EQ_ARRAY(char, 0x00985708), text);
     }

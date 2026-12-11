@@ -1,0 +1,118 @@
+{
+  "function": "SuiteTabWnd45_guess::PageStep_guess",
+  "original": "0x1006c150",
+  "sources": [
+    "src/Suite/tu_045_CTabWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@tab",
+  "args": [],
+  "ret": "int",
+  "objects": {
+    "tab": {
+      "size": "0x150",
+      "fill": "random",
+      "init": [
+        {"offset": "0x120", "u32": "@frame"},
+        {"offset": "0x124", "u32": 3},
+        {"offset": "0x134", "u32": 1}
+      ]
+    },
+    "frame": {
+      "size": "0x40",
+      "fill": "random",
+      "init": [
+        {"offset": "0x8", "u32": "@piece"}
+      ]
+    },
+    "piece": {
+      "size": "0x40",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x1006bc20": {
+      "name": "GetPageClientRect",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "arg0",
+      "writes": [
+        {"arg": 0, "offset": 0, "hex": "01000000020000000300000004000000", "call": 0},
+        {"arg": 0, "offset": 0, "hex": "05000000060000000700000008000000", "call": 1}
+      ]
+    },
+    "0x1004d050": {
+      "name": "GetClientClipRect",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "arg0",
+      "writes": [
+        {"arg": 0, "offset": 0, "hex": "c1000000c2000000c3000000c4000000", "call": 0},
+        {"arg": 0, "offset": 0, "hex": "d1000000d2000000d3000000d4000000", "call": 1},
+        {"arg": 0, "offset": 0, "hex": "e1000000e2000000e3000000e4000000", "call": 2},
+        {"arg": 0, "offset": 0, "hex": "f1000000f2000000f3000000f4000000", "call": 3},
+        {"arg": 0, "offset": 0, "hex": "b1000000b2000000b3000000b4000000", "call": 4},
+        {"arg": 0, "offset": 0, "hex": "a1000000a2000000a3000000a4000000", "call": 5}
+      ]
+    },
+    "0x10071800": {
+      "name": "TabFrame::Draw",
+      "conv": "thiscall",
+      "args": ["mem:16", "mem:16", "int"],
+      "ret": 0
+    },
+    "0x100712c0": {
+      "name": "TabFrame::GetPieceRect",
+      "conv": "thiscall",
+      "args": ["ignore", "mem:16", "int"],
+      "ret": 0,
+      "writes": [
+        {"arg": 0, "offset": 0, "hex": "91000000920000009300000094000000"}
+      ]
+    },
+    "0x1006bc00": {
+      "name": "GetNumTabs",
+      "conv": "thiscall",
+      "args": [],
+      "passthrough": true
+    },
+    "0x1006bd30": {
+      "name": "GetTabRect",
+      "conv": "thiscall",
+      "args": ["ignore", "int"],
+      "ret": "arg0",
+      "writes": [
+        {"arg": 0, "offset": 0, "hex": "11000000120000001300000014000000", "call": 0},
+        {"arg": 0, "offset": 0, "hex": "21000000220000002300000024000000", "call": 1},
+        {"arg": 0, "offset": 0, "hex": "31000000320000003300000034000000", "call": 2},
+        {"arg": 0, "offset": 0, "hex": "41000000420000004300000044000000", "call": 3},
+        {"arg": 0, "offset": 0, "hex": "51000000520000005300000054000000", "call": 4}
+      ]
+    },
+    "0x10074400": {
+      "name": "Piece::Draw",
+      "conv": "thiscall",
+      "args": ["mem:16", "mem:16", "int", "u32"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {"name": "three tabs, current 1", "expect": {"ret": 0}},
+    {"name": "no tabs", "memory": [{"addr": "@tab", "offset": "0x124", "u32": 0}]},
+    {"name": "negative count", "memory": [{"addr": "@tab", "offset": "0x124", "u32": "0xffffffff"}]},
+    {"name": "one tab, current 0", "memory": [{"addr": "@tab", "offset": "0x124", "u32": 1}, {"addr": "@tab", "offset": "0x134", "u32": 0}]},
+    {"name": "one tab, none current", "memory": [{"addr": "@tab", "offset": "0x124", "u32": 1}, {"addr": "@tab", "offset": "0x134", "u32": "0xffffffff"}]},
+    {"name": "four tabs, current last", "memory": [{"addr": "@tab", "offset": "0x124", "u32": 4}, {"addr": "@tab", "offset": "0x134", "u32": 3}]},
+    {"name": "four tabs, current first", "memory": [{"addr": "@tab", "offset": "0x124", "u32": 4}, {"addr": "@tab", "offset": "0x134", "u32": 0}]}
+  ],
+  "fuzz": {
+    "seed": 442704,
+    "count": 100,
+    "args": [],
+    "memory": [
+      {"addr": "@tab", "offset": "0x124", "type": "int", "choices": [-1, 0, 1, 2, 3, 4, 5]},
+      {"addr": "@tab", "offset": "0x134", "type": "int", "choices": [-1, 0, 1, 2, 3, 4, 5]}
+    ]
+  }
+}

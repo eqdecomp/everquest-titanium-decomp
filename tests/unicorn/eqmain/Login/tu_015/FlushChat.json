@@ -1,0 +1,220 @@
+{
+  "function": "LoginWndIfaceA_guess::FlushChat_guess",
+  "original": "0x10026770",
+  "sources": [
+    "src/eqmain/Login/tu_015.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@window+0x15c",
+  "args": [
+    {
+      "name": "queue_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "unused_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "window": {
+      "size": "0x224",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x1b8", "u32": "0x100"},
+        {"offset": "0x1bc", "u32": "0x101"},
+        {"offset": "0x1c0", "u32": "0x102"},
+        {"offset": "0x1c4", "u32": "0x103"},
+        {"offset": "0x1c8", "u32": "0x104"}
+      ]
+    },
+    "queue": {
+      "size": "0x14",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@msg0"},
+        {"offset": "0x8", "u32": 0},
+        {"offset": "0xc", "u32": 0},
+        {"offset": "0x10", "u32": 0}
+      ]
+    },
+    "msg0": {
+      "size": "0x14",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x4", "u32": "@rep0"},
+        {"offset": "0x8", "u32": 0},
+        {"offset": "0xc", "u32": 0},
+        {"offset": "0x10", "u32": 0}
+      ]
+    },
+    "msg1": {
+      "size": "0x14",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x4", "u32": "@rep1"},
+        {"offset": "0x8", "u32": 1},
+        {"offset": "0xc", "u32": 0},
+        {"offset": "0x10", "u32": "@msg0"}
+      ]
+    },
+    "rep0": {"size": "0x18", "fill": "zero"},
+    "rep1": {"size": "0x18", "fill": "zero"},
+    "manager": {"size": "0x4", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "0x100f108c", "u32": "@manager"}
+  ],
+  "callees": {
+    "0x1000aec0": {
+      "name": "LogChatStr",
+      "conv": "thiscall",
+      "args": ["mem:4"]
+    },
+    "0x10024db0": {
+      "name": "PrintChat",
+      "conv": "thiscall",
+      "args": ["mem:4", "int"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "empty queue",
+      "args": ["@queue", 0],
+      "memory": [
+        {"addr": "@queue", "offset": "0x0", "u32": 0}
+      ]
+    },
+    {
+      "name": "type 2 command colour",
+      "args": ["@queue", 1],
+      "memory": [
+        {"addr": "@msg0", "offset": "0x8", "u32": 2}
+      ]
+    },
+    {
+      "name": "type 1 tell colour",
+      "args": ["@queue", 2],
+      "memory": [
+        {"addr": "@msg0", "offset": "0x8", "u32": 1}
+      ]
+    },
+    {
+      "name": "type 3 system colour",
+      "args": ["@queue", 3],
+      "memory": [
+        {"addr": "@msg0", "offset": "0x8", "u32": 3}
+      ]
+    },
+    {
+      "name": "type 4 system colour",
+      "args": ["@queue", -1],
+      "memory": [
+        {"addr": "@msg0", "offset": "0x8", "u32": 4}
+      ]
+    },
+    {
+      "name": "type 0 player colour",
+      "args": ["@queue", 0],
+      "memory": [
+        {"addr": "@msg0", "offset": "0x8", "u32": 0}
+      ]
+    },
+    {
+      "name": "type 5 player colour",
+      "args": ["@queue", 2147483647],
+      "memory": [
+        {"addr": "@msg0", "offset": "0x8", "u32": 5}
+      ]
+    },
+    {
+      "name": "two messages",
+      "args": ["@queue", 9],
+      "memory": [
+        {"addr": "@msg0", "offset": "0x8", "u32": 2},
+        {"addr": "@msg0", "offset": "0xc", "u32": "@msg1"},
+        {"addr": "@msg1", "offset": "0x8", "u32": 1}
+      ]
+    },
+    {
+      "name": "else branch restart from next",
+      "args": ["@queue", 4],
+      "memory": [
+        {"addr": "@msg0", "offset": "0x8", "u32": 0},
+        {"addr": "@msg0", "offset": "0xc", "u32": "@msg1"},
+        {"addr": "@msg1", "offset": "0x8", "u32": 3}
+      ],
+      "callees": {
+        "0x10024db0": {"name": "PrintChat", "conv": "thiscall", "args": ["mem:4", "int"], "ret": 0,
+          "writes": [{"addr": "@queue+0x8", "hex": "00000000", "call": 0}]}
+      }
+    },
+    {
+      "name": "else branch empty next",
+      "args": ["@queue", 4],
+      "callees": {
+        "0x10024db0": {"name": "PrintChat", "conv": "thiscall", "args": ["mem:4", "int"], "ret": 0,
+          "writes": [{"addr": "@queue+0x8", "hex": "00000000", "call": 0}]}
+      }
+    },
+    {
+      "name": "else branch twice",
+      "args": ["@queue", 5],
+      "memory": [
+        {"addr": "@msg0", "offset": "0x8", "u32": 0},
+        {"addr": "@msg0", "offset": "0xc", "u32": "@msg1"},
+        {"addr": "@msg1", "offset": "0x8", "u32": 1}
+      ],
+      "callees": {
+        "0x10024db0": {"name": "PrintChat", "conv": "thiscall", "args": ["mem:4", "int"], "ret": 0,
+          "writes": [{"addr": "@queue+0x8", "hex": "00000000", "call": [0, 1]}]}
+      }
+    },
+    {
+      "name": "next clamp after callee dirties it",
+      "args": ["@queue", 6],
+      "callees": {
+        "0x10024db0": {"name": "PrintChat", "conv": "thiscall", "args": ["mem:4", "int"], "ret": 0,
+          "writes": [{"addr": "@queue+0xc", "hex": "01000000", "call": 0}]}
+      }
+    },
+    {
+      "name": "null text pointer",
+      "args": ["@queue", 1],
+      "memory": [
+        {"addr": "@msg0", "offset": "0x4", "u32": 0},
+        {"addr": "@msg0", "offset": "0x8", "u32": 2}
+      ]
+    },
+    {
+      "name": "negative colours",
+      "args": ["@queue", 1],
+      "memory": [
+        {"addr": "@window", "offset": "0x1c4", "u32": "0xffffffff"},
+        {"addr": "@msg0", "offset": "0x8", "u32": 2}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 10026770,
+    "count": 150,
+    "args": [
+      {"choices": ["@queue"]},
+      {"range": [-2, 16]}
+    ],
+    "memory": [
+      {"addr": "@queue", "offset": "0x0", "type": "ptr", "choices": [0, "@msg0", "@msg1"]},
+      {"addr": "@msg0", "offset": "0x4", "type": "ptr", "choices": [0, "@rep0"]},
+      {"addr": "@msg0", "offset": "0x8", "type": "int", "choices": [-1, 0, 1, 2, 3, 4, 5, 6]},
+      {"addr": "@msg0", "offset": "0xc", "type": "ptr", "choices": [0, "@msg1"]},
+      {"addr": "@msg1", "offset": "0x4", "type": "ptr", "choices": [0, "@rep1"]},
+      {"addr": "@msg1", "offset": "0x8", "type": "int", "choices": [-1, 0, 1, 2, 3, 4, 5, 6]},
+      {"addr": "@window", "offset": "0x1b8", "type": "u32", "choices": [0, 1, "0x100", "0xffffffff"]},
+      {"addr": "@window", "offset": "0x1c0", "type": "u32", "choices": [0, 1, "0x102", "0xffffffff"]},
+      {"addr": "@window", "offset": "0x1c4", "type": "u32", "choices": [0, 1, "0x103", "0xffffffff"]},
+      {"addr": "@window", "offset": "0x1c8", "type": "u32", "choices": [0, 1, "0x104", "0xffffffff"]}
+    ]
+  }
+}

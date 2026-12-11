@@ -1,0 +1,110 @@
+{
+  "function": "CXWndManager_guess::HandleRButtonUpAfterHeld_guess",
+  "original": "0x005b1580",
+  "sources": [
+    "src/Suite/tu_024_CXWndManager.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@mgr",
+  "args": [
+    {
+      "name": "pt_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "mgr": {
+      "size": "0x150",
+      "fill": "random",
+      "init": [
+        {"offset": 0, "u32": "@mgrvt"},
+        {"offset": "0x48", "u32": 0},
+        {"offset": "0x84", "u32": 0}
+      ]
+    },
+    "mgrvt": {"size": "0x10", "fill": "random", "init": [{"offset": 4, "u32": "@isusable"}]},
+    "isusable": {"size": "0x10", "fill": "zero"},
+    "wnda": {"size": "0x40", "fill": "random", "init": [{"offset": 0, "u32": "@vta"}, {"offset": "0x19", "u8": 0}]},
+    "vta": {"size": "0x60", "fill": "random", "init": [{"offset": "0x50", "u32": "@rbupa"}]},
+    "rbupa": {"size": "0x10", "fill": "zero"},
+    "wndb": {"size": "0x40", "fill": "random", "init": [{"offset": 0, "u32": "@vtb"}, {"offset": "0x19", "u8": 0}]},
+    "vtb": {"size": "0x60", "fill": "random", "init": [{"offset": "0x50", "u32": "@rbupb"}]},
+    "rbupb": {"size": "0x10", "fill": "zero"},
+    "pt": {"size": "0x8", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x005af6a0": {"name": "SetPoint_guess", "conv": "thiscall", "args": ["ptr"]},
+    "0x005ae730": {"name": "FindWnd_guess", "conv": "thiscall", "args": ["ptr", "ignore"], "ret": "@wnda",
+                   "writes": [{"arg": 1, "offset": 0, "hex": "0c000000"}]},
+    "0x005b0530": {"name": "HandleRButtonUp_guess", "conv": "thiscall", "args": ["ptr"], "ret": 7},
+    "0x005adf60": {"name": "GetKeyboardFlags_guess", "conv": "thiscall", "args": [], "ret": [3, 5]},
+    "@isusable": {"name": "IsUsableWnd_guess", "conv": "thiscall", "args": ["ptr"], "ret": 1},
+    "@rbupa": {"name": "A_Slot20", "conv": "thiscall", "args": ["ptr", "u32"]},
+    "@rbupb": {"name": "B_Slot20", "conv": "thiscall", "args": ["ptr", "u32"]}
+  },
+  "cases": [
+    {"name": "none found, no capture", "args": ["@pt"],
+     "callees": {"0x005ae730": {"name": "FindWnd_guess", "conv": "thiscall", "args": ["ptr", "ignore"], "ret": 0}},
+     "expect": {"ret": 0}},
+    {"name": "found usable", "args": ["@pt"], "expect": {"ret": 1}},
+    {"name": "found not usable", "args": ["@pt"],
+     "callees": {"@isusable": {"name": "IsUsableWnd_guess", "conv": "thiscall", "args": ["ptr"], "ret": 0}}},
+    {"name": "flag19 code 7 skips", "args": ["@pt"],
+     "memory": [{"addr": "@wnda", "offset": "0x19", "u8": 1}],
+     "callees": {"0x005ae730": {"name": "FindWnd_guess", "conv": "thiscall", "args": ["ptr", "ignore"], "ret": "@wnda",
+                                "writes": [{"arg": 1, "offset": 0, "hex": "07000000"}]}},
+     "expect": {"ret": 0}},
+    {"name": "flag19 code 8 ok", "args": ["@pt"],
+     "memory": [{"addr": "@wnda", "offset": "0x19", "u8": 1}],
+     "callees": {"0x005ae730": {"name": "FindWnd_guess", "conv": "thiscall", "args": ["ptr", "ignore"], "ret": "@wnda",
+                                "writes": [{"arg": 1, "offset": 0, "hex": "08000000"}]}},
+     "expect": {"ret": 1}},
+    {"name": "flag19 code 0x11 ok", "args": ["@pt"],
+     "memory": [{"addr": "@wnda", "offset": "0x19", "u8": 1}],
+     "callees": {"0x005ae730": {"name": "FindWnd_guess", "conv": "thiscall", "args": ["ptr", "ignore"], "ret": "@wnda",
+                                "writes": [{"arg": 1, "offset": 0, "hex": "11000000"}]}},
+     "expect": {"ret": 1}},
+    {"name": "flag19 code 0x12 skips", "args": ["@pt"],
+     "memory": [{"addr": "@wnda", "offset": "0x19", "u8": 1}],
+     "callees": {"0x005ae730": {"name": "FindWnd_guess", "conv": "thiscall", "args": ["ptr", "ignore"], "ret": "@wnda",
+                                "writes": [{"arg": 1, "offset": 0, "hex": "12000000"}]}},
+     "expect": {"ret": 0}},
+    {"name": "flag19 default code skips, capture set", "args": ["@pt"],
+     "memory": [{"addr": "@wnda", "offset": "0x19", "u8": 1}, {"addr": "@mgr", "offset": "0x48", "u32": "@wndb"}],
+     "callees": {"0x005ae730": {"name": "FindWnd_guess", "conv": "thiscall", "args": ["ptr", "ignore"], "ret": "@wnda"}},
+     "expect": {"ret": 1}},
+    {"name": "found and other capture", "args": ["@pt"],
+     "memory": [{"addr": "@mgr", "offset": "0x48", "u32": "@wndb"}], "expect": {"ret": 1}},
+    {"name": "found is capture", "args": ["@pt"],
+     "memory": [{"addr": "@mgr", "offset": "0x48", "u32": "@wnda"}], "expect": {"ret": 1}},
+    {"name": "none found, capture", "args": ["@pt"],
+     "memory": [{"addr": "@mgr", "offset": "0x48", "u32": "@wndb"}],
+     "callees": {"0x005ae730": {"name": "FindWnd_guess", "conv": "thiscall", "args": ["ptr", "ignore"], "ret": 0}},
+     "expect": {"ret": 1}},
+    {"name": "state 1 delegates", "args": ["@pt"],
+     "memory": [{"addr": "@mgr", "offset": "0x84", "u32": 1}, {"addr": "@mgr", "offset": "0x48", "u32": "@wndb"}],
+     "expect": {"ret": 1}},
+    {"name": "state 1 delegates, nothing", "args": ["@pt"],
+     "memory": [{"addr": "@mgr", "offset": "0x84", "u32": 1}],
+     "callees": {"0x005ae730": {"name": "FindWnd_guess", "conv": "thiscall", "args": ["ptr", "ignore"], "ret": 0}},
+     "expect": {"ret": 0}},
+    {"name": "state 0x14 handles", "args": ["@pt"],
+     "memory": [{"addr": "@mgr", "offset": "0x84", "u32": 20}, {"addr": "@mgr", "offset": "0x48", "u32": "@wndb"}],
+     "expect": {"ret": 1}},
+    {"name": "state 0x13 delegates", "args": ["@pt"],
+     "memory": [{"addr": "@mgr", "offset": "0x84", "u32": 19}], "expect": {"ret": 1}}
+  ],
+  "_survivors": "L2003: deleting skip_guess = true leaves the bool uninitialised; the mutant reads leftover register contents (nonzero here), which no input controls; the skip cases (code 7, 0x12, default 0x1e) cover the branch",
+  "fuzz": {
+    "seed": 5969280,
+    "count": 100,
+    "args": [{"choices": ["@pt"]}],
+    "memory": [
+      {"addr": "@mgr", "offset": "0x84", "type": "int", "choices": [0, 1, 19, 20, 21, -1]},
+      {"addr": "@mgr", "offset": "0x48", "type": "u32", "choices": [0, "@wnda", "@wndb"]},
+      {"addr": "@wnda", "offset": "0x19", "type": "u8", "choices": [0, 1, 255]}
+    ]
+  }
+}

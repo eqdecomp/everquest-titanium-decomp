@@ -31,8 +31,8 @@ struct SidlPiece_004e84e8_guess {
 };
 
 struct Page_004e84e8_guess {
-    // EXTERNAL: TITANIUM 0x005B7EA0 Page_004e84e8_guess::SetPage_guess
-    void SetPage_guess(int page);
+    // EXTERNAL: TITANIUM 0x005B7EA0 Page_004e84e8_guess::SetEditable
+    void SetEditable(int page);
 };
 
 struct TextSource_004e7fa3_guess {
@@ -125,8 +125,8 @@ struct CBookWndView_guess : CSidlScreenWndBase {
     TextSource_004e7fa3_guess* state_714;
     CBookWndView_guess(CXWnd* parent);
     bool SelectBook_guess(TextSource_004e7fa3_guess* source);
-    // EXTERNAL: TITANIUM 0x005A2490 CBookWndView_guess::ChildNumber_guess
-    CXWnd* ChildNumber_guess(const CXStr& name);
+    // EXTERNAL: TITANIUM 0x005A2490 CBookWndView_guess::GetSidlPiece
+    CXWnd* GetSidlPiece(const CXStr& name);
     // EXTERNAL: TITANIUM 0x004E814E CBookWndView_guess::PaginateText_guess
     void PaginateText_guess();
     void SetBookText_guess(const char* text);
@@ -525,16 +525,16 @@ CBookWndView_guess::CBookWndView_guess(CXWnd* parent)
         doneButton_168 = self->GetChildItem("DoneButton");
         page0_16c = (Page_004e84e8_guess*)self->GetChildItem("Page0");
         if (page0_16c != 0) {
-            page0_16c->SetPage_guess(0);
+            page0_16c->SetEditable(0);
         }
         page1_170 = (Page_004e84e8_guess*)self->GetChildItem("Page1");
         if (page1_170 != 0) {
-            page1_170->SetPage_guess(0);
+            page1_170->SetEditable(0);
         }
         page0Number_174 = 0;
         page1Number_178 = 0;
-        page0Number_174 = (CXWnd*)ChildNumber_guess("Page0Number");
-        page1Number_178 = (CXWnd*)ChildNumber_guess("Page1Number");
+        page0Number_174 = (CXWnd*)GetSidlPiece("Page0Number");
+        page1Number_178 = (CXWnd*)GetSidlPiece("Page1Number");
         index_30c = 0;
         flag_310 = 0;
         int remaining = 100;

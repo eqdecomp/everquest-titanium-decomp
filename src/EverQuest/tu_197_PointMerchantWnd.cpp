@@ -18,8 +18,8 @@ struct Entry_guess {
     char pad_guess[0x48];
     int value48_guess; // 0x48
 
-    // EXTERNAL: TITANIUM 0x005EC760 Entry_guess::IsStackable_guess
-    unsigned char IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 Entry_guess::IsStackable
+    unsigned char IsStackable();
     // EXTERNAL: TITANIUM 0x005E0620 Entry_guess::checkFlag_guess
     int checkFlag_guess(int flag_guess);
     // EXTERNAL: TITANIUM 0x005ECC30 Entry_guess::GetCount_guess
@@ -1500,7 +1500,7 @@ void StatusOwner_guess::handleEntry_guess(Entry_guess* entry_guess) {
         }
     }
     if (entry_guess->GetItemClass_guess() == 0
-            && entry_guess->IsStackable_guess() != 0) {
+            && entry_guess->IsStackable() != 0) {
         buildTokenString_guess(message_guess,
             0x229C + (count_guess == 1) * 2,
             g_stringDisplay_guess->sanitizeName_guess(
@@ -1872,7 +1872,7 @@ struct QueueOwner_guess {
     void update_guess(int first_guess, int second_guess, int third_guess);
 };
 
-#define g_flag9254b4_guess EQ_GLOBAL(int, 0x009254B4)
+#define g_panelFlagB_guess EQ_GLOBAL(int, 0x009254B4)
 
 // ConfirmPurchase_guess is misnamed: asks to confirm buying `mode_guess` of the selected item (dialog 0x64), or buys at once
 // when 0x9254B4 is set (probably a no-confirm option).
@@ -1883,7 +1883,7 @@ void QueueOwner_guess::ConfirmPurchase_guess(int mode_guess) {
     QueueSlot_guess** entry_guess =
         &self_guess->slots_guess[self_guess->index_guess];
     self_guess->value_guess = (*entry_guess)->value40_guess;
-    if (g_flag9254b4_guess == 0) {
+    if (g_panelFlagB_guess == 0) {
         QueueSlot_guess* slot_guess = *entry_guess;
         char buffer_guess[500];
         char local14_guess[12];
@@ -1934,7 +1934,7 @@ void StatusOwner_guess::applySlot_guess(int slot_guess) {
         return;
     }
     int flag_guess;
-    if (entry_guess->IsStackable_guess()) {
+    if (entry_guess->IsStackable()) {
         flag_guess = entry_guess->value48_guess;
     }
     else {
@@ -2126,7 +2126,7 @@ void Wrapper_guess::HandleSellReply_guess(CreepRequest_guess* request_guess) {
                         }
                     }
                 }
-                if (g_charData_guess->GetEntry_guess(request_guess->id_guess)->IsStackable_guess()) {
+                if (g_charData_guess->GetEntry_guess(request_guess->id_guess)->IsStackable()) {
                     Entry_guess* out_guess = 0;
                     int index_guess;
                     MoveItemQty_guess(g_charData_guess->GetSlot_guess(request_guess->id_guess),
@@ -2181,7 +2181,7 @@ void Wrapper_guess::HandleSellReply_guess(CreepRequest_guess* request_guess) {
                     dispatch10_guess(request_guess->count_guess);
                     g_modeManager_guess->WavePlay_guess(0x8a, 0);
                     pEverQuest->dsp_chat(buffer_guess, 0x114, 1);
-                    if (group_entry_guess->GetChild_guess(sub_guess)->IsStackable_guess()) {
+                    if (group_entry_guess->GetChild_guess(sub_guess)->IsStackable()) {
                         Entry_guess* out_guess = 0;
                         int index_guess;
                         MoveItemQty_guess(group_entry_guess->GetValue_guess(sub_guess),

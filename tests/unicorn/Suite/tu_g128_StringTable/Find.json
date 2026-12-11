@@ -1,0 +1,122 @@
+{
+  "function": "SortedPtrs128_guess::Find_guess",
+  "original": "0x005df8b0",
+  "sources": [
+    "src/Suite/tu_g128_StringTable.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@sortedptrs128",
+  "args": [
+    {
+      "name": "key_guess",
+      "type": "u32"
+    },
+    {
+      "name": "base_guess",
+      "type": "int"
+    },
+    {
+      "name": "count_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "sortedptrs128": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@arr"},
+        {"offset": "0x4", "u32": 16},
+        {"offset": "0x8", "u32": 16}
+      ]
+    },
+    "ents": {
+      "size": "0x40",
+      "fill": "random",
+      "init": [
+        {"offset": "0x00", "u32": 10},
+        {"offset": "0x04", "u32": 20},
+        {"offset": "0x08", "u32": 30},
+        {"offset": "0x0c", "u32": 40},
+        {"offset": "0x10", "u32": 50},
+        {"offset": "0x14", "u32": 60},
+        {"offset": "0x18", "u32": 70},
+        {"offset": "0x1c", "u32": 80},
+        {"offset": "0x20", "u32": 90},
+        {"offset": "0x24", "u32": 100},
+        {"offset": "0x28", "u32": 110},
+        {"offset": "0x2c", "u32": 120},
+        {"offset": "0x30", "u32": 130},
+        {"offset": "0x34", "u32": 140},
+        {"offset": "0x38", "u32": "0x80000000"},
+        {"offset": "0x3c", "u32": "0xfffffff0"}
+      ]
+    },
+    "arr": {
+      "size": "0x40",
+      "fill": "random",
+      "init": [
+        {"offset": "0x00", "u32": "@ents+0x00"},
+        {"offset": "0x04", "u32": "@ents+0x04"},
+        {"offset": "0x08", "u32": "@ents+0x08"},
+        {"offset": "0x0c", "u32": "@ents+0x0c"},
+        {"offset": "0x10", "u32": "@ents+0x10"},
+        {"offset": "0x14", "u32": "@ents+0x14"},
+        {"offset": "0x18", "u32": "@ents+0x18"},
+        {"offset": "0x1c", "u32": "@ents+0x1c"},
+        {"offset": "0x20", "u32": "@ents+0x20"},
+        {"offset": "0x24", "u32": "@ents+0x24"},
+        {"offset": "0x28", "u32": "@ents+0x28"},
+        {"offset": "0x2c", "u32": "@ents+0x2c"},
+        {"offset": "0x30", "u32": "@ents+0x30"},
+        {"offset": "0x34", "u32": "@ents+0x34"},
+        {"offset": "0x38", "u32": "@ents+0x38"},
+        {"offset": "0x3c", "u32": "@ents+0x3c"}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {},
+  "cases": [
+    {"name": "empty", "args": [80, 0, 0]},
+    {"name": "found_middle", "args": [90, 0, 16]},
+    {"name": "found_first", "args": [10, 0, 16]},
+    {"name": "found_last", "args": ["0xfffffff0", 0, 16]},
+    {"name": "found_high_bit", "args": ["0x80000000", 0, 16]},
+    {"name": "found_lower", "args": [30, 0, 16]},
+    {"name": "found_upper", "args": [130, 0, 16]},
+    {"name": "missing_below", "args": [5, 0, 16]},
+    {"name": "missing_between", "args": [55, 0, 16]},
+    {"name": "missing_above_signed", "args": ["0x7fffffff", 0, 16]},
+    {"name": "missing_top", "args": ["0xffffffff", 0, 16]},
+    {"name": "base_offset_found", "args": [60, 3, 7]},
+    {"name": "base_offset_outside", "args": [20, 3, 7]},
+    {"name": "count_one_hit", "args": [40, 3, 1]},
+    {"name": "count_one_miss", "args": [50, 3, 1]},
+    {"name": "count_two", "args": [50, 3, 2]},
+    {"name": "count_three_left", "args": [40, 3, 3]},
+    {"name": "count_odd", "args": [140, 0, 15]},
+    {"name": "duplicates_probe_order", "args": [50, 0, 16], "memory": [
+      {"addr": "@ents", "offset": "0x10", "u32": 50}, {"addr": "@ents", "offset": "0x14", "u32": 50},
+      {"addr": "@ents", "offset": "0x18", "u32": 50}, {"addr": "@ents", "offset": "0x1c", "u32": 50},
+      {"addr": "@ents", "offset": "0x20", "u32": 50}, {"addr": "@ents", "offset": "0x24", "u32": 50},
+      {"addr": "@ents", "offset": "0x28", "u32": 50}, {"addr": "@ents", "offset": "0x2c", "u32": 50}]},
+    {"name": "duplicates_probe_order_odd", "args": [50, 1, 13], "memory": [
+      {"addr": "@ents", "offset": "0x10", "u32": 50}, {"addr": "@ents", "offset": "0x14", "u32": 50},
+      {"addr": "@ents", "offset": "0x18", "u32": 50}, {"addr": "@ents", "offset": "0x1c", "u32": 50},
+      {"addr": "@ents", "offset": "0x20", "u32": 50}, {"addr": "@ents", "offset": "0x24", "u32": 50},
+      {"addr": "@ents", "offset": "0x28", "u32": 50}, {"addr": "@ents", "offset": "0x2c", "u32": 50}]}
+  ],
+  "_survivors": "L1107: `>` vs `>=` is equivalent, value == key already returned on the line before",
+  "fuzz": {
+    "seed": 6158512,
+    "count": 200,
+    "args": [
+      {"choices": [0, 5, 10, 15, 20, 30, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120, 125, 130, 140, 141, "0x7fffffff", "0x80000000", "0x80000001", "0xfffffff0", "0xffffffff"]},
+      {"range": [0, 4]},
+      {"range": [0, 12]}
+    ],
+    "memory": []
+  }
+}

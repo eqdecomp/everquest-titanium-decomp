@@ -1,0 +1,196 @@
+{
+  "function": "RunTable012_guess::FindAll_guess",
+  "original": "0x10047910",
+  "sources": [
+    "src/Suite/tu_012_CXMLSOMDocumentBase.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@runtable012",
+  "args": [
+    {
+      "name": "value_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "out_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "bool",
+  "objects": {
+    "runtable012": {
+      "size": "0x38",
+      "fill": "random",
+      "init": [
+        {"offset": "0x24", "u32": 3},
+        {"offset": "0x28", "u32": 2},
+        {"offset": "0x2c", "u32": "@chunktab"}
+      ]
+    },
+    "chunktab": {
+      "size": "0x8",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@chunk0"},
+        {"offset": "0x4", "u32": "@chunk1"}
+      ]
+    },
+    "chunk0": {"size": "0x1c0", "fill": "random"},
+    "chunk1": {"size": "0x1c0", "fill": "random"},
+    "rep": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 1}
+      ]
+    },
+    "value": {
+      "size": "0x4",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@rep"}
+      ]
+    },
+    "out": {
+      "size": "0x1c",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 0},
+        {"offset": "0x8", "u32": 3},
+        {"offset": "0xc", "u32": 2},
+        {"offset": "0x10", "u32": "@ochunks"},
+        {"offset": "0x18", "u8": 1}
+      ]
+    },
+    "ochunks": {
+      "size": "0x18",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@oarr0"},
+        {"offset": "0x4", "u32": "@oarr1"},
+        {"offset": "0x8", "u32": "@oarr2"},
+        {"offset": "0xc", "u32": "@oarr3"},
+        {"offset": "0x10", "u32": "@oarr4"},
+        {"offset": "0x14", "u32": "@oarr5"}
+      ]
+    },
+    "oarr0": {"size": "0x10", "fill": "random"},
+    "oarr1": {"size": "0x10", "fill": "random"},
+    "oarr2": {"size": "0x10", "fill": "random"},
+    "oarr3": {"size": "0x10", "fill": "random"},
+    "oarr4": {"size": "0x10", "fill": "random"},
+    "oarr5": {"size": "0x10", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10046f90": {
+      "name": "RunTable012_guess::FindFirst_guess",
+      "conv": "thiscall",
+      "args": ["mem:4"],
+      "ret": [3, 0, 6, -1]
+    },
+    "0x10089790": {
+      "name": "IntList012_guess::Assure_guess",
+      "conv": "thiscall",
+      "args": ["int"]
+    },
+    "0x10043580": {
+      "name": "CXStr::operator=",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": "this"
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "three found from empty list",
+      "args": ["@value", "@out"],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "none found, empty list",
+      "args": ["@value", "@out"],
+      "callees": {
+        "0x10046f90": {"name": "FindFirst", "conv": "thiscall", "args": ["mem:4"], "ret": -1}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "none found, list already has entries",
+      "args": ["@value", "@out"],
+      "memory": [{"addr": "@out", "offset": "0x0", "u32": 1}],
+      "callees": {
+        "0x10046f90": {"name": "FindFirst", "conv": "thiscall", "args": ["mem:4"], "ret": -1}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "list count negative: nothing appended",
+      "args": ["@value", "@out"],
+      "memory": [{"addr": "@out", "offset": "0x0", "u32": 4294967295}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "list disabled: nothing stored",
+      "args": ["@value", "@out"],
+      "memory": [{"addr": "@out", "offset": "0x18", "u8": 0}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "assure disables on second call",
+      "args": ["@value", "@out"],
+      "callees": {
+        "0x10089790": {"name": "Assure", "conv": "thiscall", "args": ["int"],
+                       "writes": [{"addr": "@out+0x18", "hex": "00", "call": 1}]}
+      }
+    },
+    {
+      "name": "start mid list, crosses chunks",
+      "args": ["@value", "@out"],
+      "memory": [{"addr": "@out", "offset": "0x0", "u32": 7}],
+      "callees": {
+        "0x10046f90": {"name": "FindFirst", "conv": "thiscall", "args": ["mem:4"], "ret": [7, 4, 1, 5, 2, -1]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "zero index found at start",
+      "args": ["@value", "@out"],
+      "memory": [{"addr": "@out", "offset": "0x0", "u32": 3}],
+      "callees": {
+        "0x10046f90": {"name": "FindFirst", "conv": "thiscall", "args": ["mem:4"], "ret": [0, -1]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "null key string",
+      "args": ["@value", "@out"],
+      "memory": [{"addr": "@value", "offset": "0x0", "u32": 0}]
+    },
+    {
+      "name": "key refcount at -1 (inc gives zero)",
+      "args": ["@value", "@out"],
+      "memory": [{"addr": "@rep", "offset": "0x0", "u32": 4294967295}]
+    }
+  ],
+  "fuzz": {
+    "seed": 293136,
+    "count": 150,
+    "args": [
+      {"choices": ["@value"]},
+      {"choices": ["@out"]}
+    ],
+    "memory": [
+      {"addr": "@out", "offset": "0x0", "type": "int", "range": [-3, 12]},
+      {"addr": "@out", "offset": "0x18", "type": "u8", "choices": [0, 1, 2]},
+      {"addr": "@value", "offset": "0x0", "type": "ptr", "choices": [0, "@rep"], "p": 0.3},
+      {"addr": "@rep", "offset": "0x0", "type": "int", "range": [-2, 5]}
+    ]
+  }
+}

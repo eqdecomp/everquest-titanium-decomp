@@ -1,0 +1,536 @@
+{
+  "function": "LoginBig_guess::AddRecordPass_guess",
+  "original": "0x1000f370",
+  "sources": [
+    "src/eqmain/Login/tu_006.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loginbig",
+  "args": [
+    {
+      "name": "list_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "type_guess",
+      "type": "int"
+    },
+    {
+      "name": "a_guess",
+      "type": "int"
+    },
+    {
+      "name": "b_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "loginbig": {
+      "size": "0x338",
+      "fill": "random",
+      "init": [
+        {"offset": "0xd0", "u32": 0},
+        {"offset": "0xd4", "u32": 0},
+        {"offset": "0xe4", "u32": 0}
+      ]
+    },
+    "list": {
+      "size": "0x18",
+      "fill": "zero"
+    },
+    "rec1": {
+      "size": "0x48",
+      "fill": "zero"
+    },
+    "rec2": {
+      "size": "0x48",
+      "fill": "zero"
+    },
+    "rec3": {
+      "size": "0x48",
+      "fill": "zero"
+    },
+    "rec4": {
+      "size": "0x48",
+      "fill": "zero"
+    },
+    "rec5": {
+      "size": "0x48",
+      "fill": "zero"
+    },
+    "n1": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@rec1"},
+        {"offset": "0x4", "u32": "@n2"}
+      ]
+    },
+    "n2": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@rec2"},
+        {"offset": "0x4", "u32": "@n3"},
+        {"offset": "0x8", "u32": "@n1"}
+      ]
+    },
+    "n3": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@rec3"},
+        {"offset": "0x4", "u32": "@n4"},
+        {"offset": "0x8", "u32": "@n2"}
+      ]
+    },
+    "n4": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@rec4"},
+        {"offset": "0x4", "u32": "@n5"},
+        {"offset": "0x8", "u32": "@n3"}
+      ]
+    },
+    "n5": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@rec5"},
+        {"offset": "0x8", "u32": "@n4"}
+      ]
+    },
+    "sel1": {"size": "0xc", "fill": "zero"},
+    "sel2": {"size": "0xc", "fill": "zero"},
+    "sel3": {"size": "0xc", "fill": "zero"},
+    "sel4": {"size": "0xc", "fill": "zero"},
+    "sel5": {"size": "0xc", "fill": "zero"},
+    "sel6": {"size": "0xc", "fill": "zero"},
+    "sel7": {"size": "0xc", "fill": "zero"},
+    "sel8": {"size": "0xc", "fill": "zero"},
+    "sel9": {"size": "0xc", "fill": "zero"},
+    "sel10": {"size": "0xc", "fill": "zero"},
+    "sel11": {"size": "0xc", "fill": "zero"},
+    "sel12": {"size": "0xc", "fill": "zero"},
+    "out1": {"size": "0xc", "fill": "zero"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": ["@sel1", "@sel2", "@sel3", "@sel4", "@sel5", "@sel6",
+              "@sel7", "@sel8", "@sel9", "@sel10", "@sel11", "@sel12"]
+    },
+    "0x100989a1": {
+      "name": "operator_delete",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "0x10016f90": {
+      "name": "List_Remove",
+      "conv": "thiscall",
+      "args": ["mem:4"],
+      "passthrough": true
+    },
+    "0x100450d0": {
+      "name": "CXStr_Compare",
+      "conv": "thiscall",
+      "args": ["ptr", "int"],
+      "ret": [1]
+    },
+    "0x1000c820": {
+      "name": "List_Clear",
+      "conv": "thiscall",
+      "args": []
+    },
+    "kernel32.dll!HeapFree": {
+      "name": "HeapFree",
+      "conv": "stdcall",
+      "args": ["u32", "u32", "u32"],
+      "ret": 1
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993",
+    "??3@YAXPAX@Z": "0x100989a1"
+  },
+  "coverage_ok": {
+    "1000F3FB-1000F3FD": "operator_new never returns null in the fixture, so the null-node path after a matching record is dead",
+    "1000F4E5-1000F4F2": "needs Count>0 with First==0 in the temporary list, which only a null node from operator_new could produce; that state spins the while loop forever",
+    "1000F592-1000F5A8": "the temporary list's cursor is already null when its Remove runs after the walk, so GetNext's cur-is-null path cannot run in the second loop",
+    "1000F5E0-1000F5E2": "operator_new never returns null in the fixture, so the null-node path after the selected record is dead"
+  },
+  "_survivors": "L5029: the temporary list's NextNode is only read by the GetNext cur-is-null path (1000F592-1000F5A8), which the harness cannot reach: Remove runs after the walk and the write is to the caller's stack frame, excluded from comparison",
+  "cases": [
+    {
+      "name": "empty_list",
+      "args": ["@list", 1, 0, 0]
+    },
+    {
+      "name": "one_nomatch",
+      "args": ["@list", 1, 0, 0],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 1},
+        {"addr": "@n1", "offset": "0x4", "u32": 0}
+      ]
+    },
+    {
+      "name": "one_match_asc",
+      "args": ["@list", 1, 0, 0],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 1},
+        {"addr": "@n1", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1}
+      ]
+    },
+    {
+      "name": "one_match_desc",
+      "args": ["@list", 1, 0, 1],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 1},
+        {"addr": "@n1", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1}
+      ]
+    },
+    {
+      "name": "two_mode0_asc_neg",
+      "args": ["@list", 1, 0, 0],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1}
+      ],
+      "callees": {
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [-1]}
+      }
+    },
+    {
+      "name": "two_mode0_asc_pos",
+      "args": ["@list", 1, 0, 0],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1}
+      ],
+      "callees": {
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [1]}
+      }
+    },
+    {
+      "name": "two_mode0_asc_zero",
+      "args": ["@list", 1, 0, 0],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1}
+      ],
+      "callees": {
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [0]}
+      }
+    },
+    {
+      "name": "two_mode0_desc_pos",
+      "args": ["@list", 1, 0, 1],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1}
+      ],
+      "callees": {
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [1]}
+      }
+    },
+    {
+      "name": "two_mode0_desc_neg",
+      "args": ["@list", 1, 0, 1],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1}
+      ],
+      "callees": {
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [-1]}
+      }
+    },
+    {
+      "name": "two_mode1_asc_less",
+      "args": ["@list", 1, 1, 0],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1},
+        {"addr": "@rec1", "offset": "0x44", "u32": 5},
+        {"addr": "@rec2", "offset": "0x44", "u32": 3}
+      ]
+    },
+    {
+      "name": "two_mode1_asc_more",
+      "args": ["@list", 1, 1, 0],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1},
+        {"addr": "@rec1", "offset": "0x44", "u32": 3},
+        {"addr": "@rec2", "offset": "0x44", "u32": 5}
+      ]
+    },
+    {
+      "name": "two_mode1_desc_more",
+      "args": ["@list", 1, 1, 1],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1},
+        {"addr": "@rec1", "offset": "0x44", "u32": 3},
+        {"addr": "@rec2", "offset": "0x44", "u32": 5}
+      ]
+    },
+    {
+      "name": "two_mode1_desc_less",
+      "args": ["@list", 1, 1, 1],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1},
+        {"addr": "@rec1", "offset": "0x44", "u32": 5},
+        {"addr": "@rec2", "offset": "0x44", "u32": 3}
+      ]
+    },
+    {
+      "name": "two_mode1_equal",
+      "args": ["@list", 1, 1, 0],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1},
+        {"addr": "@rec1", "offset": "0x44", "u32": 4},
+        {"addr": "@rec2", "offset": "0x44", "u32": 4}
+      ]
+    },
+    {
+      "name": "two_mode2_asc_less",
+      "args": ["@list", 1, 2, 0],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1},
+        {"addr": "@rec1", "offset": "0x40", "u32": 5},
+        {"addr": "@rec2", "offset": "0x40", "u32": 3}
+      ]
+    },
+    {
+      "name": "two_mode2_asc_more",
+      "args": ["@list", 1, 2, 0],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1},
+        {"addr": "@rec1", "offset": "0x40", "u32": 3},
+        {"addr": "@rec2", "offset": "0x40", "u32": 5}
+      ]
+    },
+    {
+      "name": "two_mode2_asc_equal_neg",
+      "args": ["@list", 1, 2, 0],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1},
+        {"addr": "@rec1", "offset": "0x40", "u32": 4},
+        {"addr": "@rec2", "offset": "0x40", "u32": 4}
+      ],
+      "callees": {
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [-1]}
+      }
+    },
+    {
+      "name": "two_mode2_asc_equal_pos",
+      "args": ["@list", 1, 2, 0],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1},
+        {"addr": "@rec1", "offset": "0x40", "u32": 4},
+        {"addr": "@rec2", "offset": "0x40", "u32": 4}
+      ],
+      "callees": {
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [1]}
+      }
+    },
+    {
+      "name": "two_mode2_desc_more",
+      "args": ["@list", 1, 2, 1],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1},
+        {"addr": "@rec1", "offset": "0x40", "u32": 3},
+        {"addr": "@rec2", "offset": "0x40", "u32": 5}
+      ]
+    },
+    {
+      "name": "two_mode2_desc_less",
+      "args": ["@list", 1, 2, 1],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1},
+        {"addr": "@rec1", "offset": "0x40", "u32": 5},
+        {"addr": "@rec2", "offset": "0x40", "u32": 3}
+      ]
+    },
+    {
+      "name": "two_mode2_desc_equal_pos",
+      "args": ["@list", 1, 2, 1],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1},
+        {"addr": "@rec1", "offset": "0x40", "u32": 4},
+        {"addr": "@rec2", "offset": "0x40", "u32": 4}
+      ],
+      "callees": {
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [1]}
+      }
+    },
+    {
+      "name": "two_mode2_desc_equal_neg",
+      "args": ["@list", 1, 2, 1],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1},
+        {"addr": "@rec1", "offset": "0x40", "u32": 4},
+        {"addr": "@rec2", "offset": "0x40", "u32": 4}
+      ],
+      "callees": {
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [-1]}
+      }
+    },
+    {
+      "name": "two_mode_other",
+      "args": ["@list", 1, 3, 0],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1},
+        {"addr": "@rec1", "offset": "0x44", "u32": 5},
+        {"addr": "@rec2", "offset": "0x44", "u32": 3}
+      ]
+    },
+    {
+      "name": "three_match_chain",
+      "args": ["@list", 1, 0, 0],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 3},
+        {"addr": "@n3", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@rec2", "offset": "0x30", "u32": 1},
+        {"addr": "@rec3", "offset": "0x30", "u32": 1}
+      ],
+      "callees": {
+        "0x100450d0": {"name": "CXStr_Compare", "conv": "thiscall", "args": ["ptr", "int"], "ret": [-1, -1, -1]}
+      }
+    },
+    {
+      "name": "output_nonempty",
+      "args": ["@list", 1, 0, 0],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 1},
+        {"addr": "@n1", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1},
+        {"addr": "@loginbig", "offset": "0xd0", "u32": "@out1"},
+        {"addr": "@loginbig", "offset": "0xd4", "u32": "@out1"},
+        {"addr": "@loginbig", "offset": "0xe4", "u32": 1}
+      ]
+    },
+    {
+      "name": "mixed_first_matches",
+      "args": ["@list", 1, 0, 0],
+      "memory": [
+        {"addr": "@list", "offset": "0x0", "u32": "@n1"},
+        {"addr": "@list", "offset": "0x14", "u32": 2},
+        {"addr": "@n2", "offset": "0x4", "u32": 0},
+        {"addr": "@rec1", "offset": "0x30", "u32": 1}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 58873,
+    "count": 150,
+    "args": [
+      {"choices": ["@list"]},
+      {"choices": [0, 1, 2, 3, 8, 16]},
+      {"choices": [-1, 0, 1, 2, 3]},
+      {"choices": [-1, 0, 1]}
+    ],
+    "memory": [
+      {"addr": "@list", "offset": "0x0", "type": "ptr", "choices": [0, "@n1"]},
+      {"addr": "@n1", "offset": "0x4", "type": "ptr", "choices": [0, "@n2"]},
+      {"addr": "@n2", "offset": "0x4", "type": "ptr", "choices": [0, "@n3"]},
+      {"addr": "@n3", "offset": "0x4", "type": "ptr", "choices": [0, "@n4"]},
+      {"addr": "@n4", "offset": "0x4", "type": "ptr", "choices": [0, "@n5"]},
+      {"addr": "@rec1", "offset": "0x30", "type": "u32", "choices": [0, 1, 2, 3, 8, 16]},
+      {"addr": "@rec2", "offset": "0x30", "type": "u32", "choices": [0, 1, 2, 3, 8, 16]},
+      {"addr": "@rec3", "offset": "0x30", "type": "u32", "choices": [0, 1, 2, 3, 8, 16]},
+      {"addr": "@rec4", "offset": "0x30", "type": "u32", "choices": [0, 1, 2, 3, 8, 16]},
+      {"addr": "@rec5", "offset": "0x30", "type": "u32", "choices": [0, 1, 2, 3, 8, 16]},
+      {"addr": "@rec1", "offset": "0x40", "type": "int", "range": [-3, 3]},
+      {"addr": "@rec2", "offset": "0x40", "type": "int", "range": [-3, 3]},
+      {"addr": "@rec3", "offset": "0x40", "type": "int", "range": [-3, 3]},
+      {"addr": "@rec1", "offset": "0x44", "type": "int", "range": [-3, 3]},
+      {"addr": "@rec2", "offset": "0x44", "type": "int", "range": [-3, 3]},
+      {"addr": "@rec3", "offset": "0x44", "type": "int", "range": [-3, 3]},
+      {"addr": "@loginbig", "offset": "0xd0", "type": "ptr", "choices": [0]},
+      {"addr": "@loginbig", "offset": "0xe4", "type": "int", "choices": [0]}
+    ]
+  }
+}

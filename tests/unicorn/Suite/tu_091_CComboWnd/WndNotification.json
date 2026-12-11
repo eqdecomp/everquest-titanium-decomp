@@ -1,0 +1,70 @@
+{
+  "function": "ComboSelWnd_guess::WndNotification_guess",
+  "original": "0x1008bd00",
+  "sources": [
+    "src/Suite/tu_091_CComboWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@wnd",
+  "args": [
+    {"name": "sender_guess", "type": "ptr"},
+    {"name": "code_guess", "type": "int"},
+    {"name": "data_guess", "type": "ptr"}
+  ],
+  "ret": "int",
+  "objects": {
+    "wnd": {"size": "0x140", "fill": "random",
+            "init": [{"offset": "0x28", "u32": "@owner"}, {"offset": "0x11c", "u32": "@list"}]},
+    "list": {"size": "0x120", "fill": "random", "init": [{"offset": "0x0", "u32": "@listvt"}]},
+    "listvt": {"size": "0x100", "fill": "random", "init": [{"offset": "0xc0", "u32": "@fn_show"}]},
+    "owner": {"size": "0x20", "fill": "random", "init": [{"offset": "0x0", "u32": "@ownervt"}]},
+    "ownervt": {"size": "0x100", "fill": "random", "init": [{"offset": "0x80", "u32": "@fn_notify"}]},
+    "ui": {"size": "0x10", "fill": "random", "init": [{"offset": "0x0", "u32": "@mgr"}]},
+    "mgr": {"size": "0x80", "fill": "random", "init": [{"offset": "0x6c", "u32": 2}]},
+    "sender": {"size": "0x120", "fill": "random"},
+    "data": {"size": "0x40", "fill": "random"},
+    "fn_show": {"size": "0x10", "fill": "zero"},
+    "fn_notify": {"size": "0x10", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "0x102E27EC", "u32": "@ui"}
+  ],
+  "callees": {
+    "@fn_show": {"name": "List::Show_guess", "conv": "thiscall", "args": ["int", "int"], "ret": 0},
+    "@fn_notify": {"name": "Owner::WndNotification_guess", "conv": "thiscall", "args": ["ptr", "int", "ptr"], "ret": 0}
+  },
+  "cases": [
+    {"name": "other sender", "args": ["@sender", 1, "@data"]},
+    {"name": "list, code 0", "args": ["@list", 0, "@data"]},
+    {"name": "list, code 2", "args": ["@list", 2, "@data"]},
+    {"name": "count 2 -> 1, owner null", "args": ["@list", 1, "@data"],
+     "memory": [{"addr": "@wnd", "offset": "0x28", "u32": 0}]},
+    {"name": "count 1 -> 0 clears, owner fails", "args": ["@list", 1, "@data"],
+     "memory": [{"addr": "@mgr", "offset": "0x6c", "u32": 1}],
+     "callees": {"@fn_notify": {"name": "Owner::WndNotification_guess", "conv": "thiscall", "args": ["ptr", "int", "ptr"], "ret": -1}},
+     "expect": {"ret": -1}},
+    {"name": "count 0 -> -1 clears, owner ok", "args": ["@list", 1, "@data"],
+     "memory": [{"addr": "@mgr", "offset": "0x6c", "u32": 0}],
+     "expect": {"ret": 0}},
+    {"name": "count 2, owner returns 1", "args": ["@list", 1, "@data"],
+     "callees": {"@fn_notify": {"name": "Owner::WndNotification_guess", "conv": "thiscall", "args": ["ptr", "int", "ptr"], "ret": 1}}},
+    {"name": "count -5, owner very negative", "args": ["@list", 1, "@data"],
+     "memory": [{"addr": "@mgr", "offset": "0x6c", "u32": "0xfffffffb"}],
+     "callees": {"@fn_notify": {"name": "Owner::WndNotification_guess", "conv": "thiscall", "args": ["ptr", "int", "ptr"], "ret": "0x80000000"}}},
+    {"name": "count min int", "args": ["@list", 1, "@data"],
+     "memory": [{"addr": "@mgr", "offset": "0x6c", "u32": "0x80000000"}]}
+  ],
+  "fuzz": {
+    "seed": 572672,
+    "count": 120,
+    "args": [
+      {"choices": ["@list", "@sender"]},
+      {"range": [-2, 3]},
+      {"choices": ["@data", 0]}
+    ],
+    "memory": [
+      {"addr": "@mgr", "offset": "0x6c", "type": "int", "choices": [-3, -1, 0, 1, 2, 7]},
+      {"addr": "@wnd", "offset": "0x28", "type": "ptr", "choices": [0, "@owner"]}
+    ]
+  }
+}

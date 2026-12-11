@@ -106,9 +106,16 @@ class Plan:
         for o, n in self.notes_macros:
             out.append({"client": self.client, "va": f"{self.va:08X}" if self.va is not None else None,
                         "kind": "macro", "old": o, "new": n})
+        for t in self.twins:
+            out += t.journal()
         return out
 
+    def all_vas(self) -> set:
+        """The VA of the rename and of its twins in the other images of a shared tree."""
+        return {p.va for p in [self, *self.twins] if p.va is not None}
+
     notes_macros: list = field(default_factory=list)
+    twins: list = field(default_factory=list)          # the same rename in the other images of a shared tree (Plans)
 
 
 # --- token-level replacement --------------------------------------------------------------------------------
@@ -451,7 +458,7 @@ def plan_rename(repo, client: str, old: str, new: str, *, reg=None, in_va=None, 
     if kind == "fn":
         _plan_fixtures(repo, client, reg, plan, va, old_q, new_q, rename_fixture_files, view_aliases)
         _plan_queue(repo, client, plan, va, old_q, new_q)
-        if csv_rows and R.clients.get(client).names:
+        if csv_rows and R.clients.get(client).names and not R.view_names(client):
             _plan_csv(repo, client, plan, va, old_q, new_q)
     if not plan.texts:
         raise Refused(f"{old}: nothing to change")
@@ -488,6 +495,17 @@ def mangled_rename(sym: str, old_s: str, new_s: str, cls: str | None = None, va:
     return "?" + new_s + "@" + m.group("scope") + "@" + tail
 
 
+def special_member(name: str) -> bool:
+    """`Cls::~Cls`, `Cls::Cls`, `Cls::operator=` (undecorated, or decorated `??0`/`??1`/`??_`/`??<op>`): a member
+    whose name is not a free identifier. At a VA another function has, it is an ICF fold of that function, never a
+    view name of it."""
+    if name.startswith("??"):
+        return True
+    u = R.undecorate(name) if name.startswith("?") else name
+    head, _, last = u.split("(")[0].rpartition("::")
+    return last.startswith("~") or last.startswith("operator") or (bool(head) and last == head.rsplit("::", 1)[-1])
+
+
 def renamed_symbol(sym: str, va: int, old_q: str, new_q: str, also=()) -> str | None:
     """A name that stands for the function at `va` in some view, renamed: decorated (`?Old@AnyClass@@...`),
     qualified (`View::Old` keeps its view's class), plain (`Old`), or a stale `FUN_<va>`/`FUN_<va>_guess`;
@@ -500,6 +518,8 @@ def renamed_symbol(sym: str, va: int, old_q: str, new_q: str, also=()) -> str | 
                 return nn
         return None
     head, _, last = sym.rpartition("::")
+    if special_member(sym):
+        return None                         # a ctor/dtor/operator sharing the VA (ICF fold): never relabeled
     if last == old_s or last in also or last.lower() in (f"fun_{va:08x}", f"fun_{va:08x}_guess"):
         return (head + "::" if head else "") + new_s
     return None
@@ -535,7 +555,9 @@ def marker_spellings(raw: str, va: int, old_s: str, new_s: str, token: str, reg=
     for m in EXT_LINE.finditer(raw):
         if m.group(2).upper() == token and int(m.group(3), 16) == va:
             u = R.undecorate(m.group(4))
-            if "::" in u and R.simple(u).lower() not in stale:
+            # one name per spelling: an address name in another letter case is the same name, but the VA's own
+            # address name (`FUN_10054190_guess` at 0x10054190) next to `FUN_10054190b_guess` is two
+            if "::" in u and not any(x.lower() == R.simple(u).lower() for x in here[u.rsplit("::", 1)[0]]):
                 here[u.rsplit("::", 1)[0]].add(R.simple(u))
     for m in EXT_LINE.finditer(raw):
         if m.group(2).upper() != token or int(m.group(3), 16) != va:
@@ -543,6 +565,11 @@ def marker_spellings(raw: str, va: int, old_s: str, new_s: str, token: str, reg=
         full = R.undecorate(m.group(4))
         sn = R.simple(full)
         if sn == old_s or sn in out:
+            continue
+        if special_member(m.group(4)):
+            if plan is not None:
+                plan.notes.append(f"kept {full} in {rel}: a constructor/destructor/operator at the same VA "
+                                  f"(an ICF fold), not a name of {old_s}")
             continue
         if sn.lower() in stale:
             out[sn] = new_s
@@ -1020,11 +1047,9 @@ def _plan_fixtures_by_va(repo, client, plan, va, old_q, new_q, rename_files=Fals
     `rewrite_aliases` keys whose value is the VA (any view's decorated name or `_Old`). A key with no VA value
     follows only when it is the old name in the old class (alias_new_key). `also`: view names the sources dropped
     for NEW (their aliases and labels follow too). Also tests/unicorn/crt_defaults.json."""
-    c = R.clients.get(client)
-    tdir = c.tests_dir(repo)
     old_s, new_s = R.simple(old_q), R.simple(new_q)
     vtags = (f"0x{va:08x}", f"0x{va:x}")
-    for f in sorted(tdir.rglob("*.json")) if tdir.is_dir() else []:
+    for f in [f for d in R.fixture_dirs(repo, client) for f in sorted(d.rglob("*.json"))]:
         rel = f.relative_to(repo).as_posix()
         if not R.clients.owns(client, rel):
             continue
@@ -1123,7 +1148,12 @@ def _alias_edits_by_va(raw: str, d: dict, va: int, old_q: str, new_q: str, rel: 
 
 
 def _plan_queue(repo, client, plan, va, old_q, new_q):
-    rel = R.clients.get(client).queue
+    for rel in R.queue_files(client):
+        _plan_queue_file(repo, client, plan, va, new_q, rel)
+
+
+def _plan_queue_file(repo, client, plan, va, new_q, rel):
+    """The VA's row in one queue file; a shared tree's queue (rows of several images) only the row of `client`."""
     p = repo / rel
     if not p.is_file():
         return
@@ -1133,7 +1163,9 @@ def _plan_queue(repo, client, plan, va, old_q, new_q):
     for line in raw.splitlines(True):
         if f'"{va:08X}"' in line or f'"{va:08x}"' in line:
             d = json.loads(line)
-            if int(d["address"], 16) == va and d.get("name") != new_q:
+            if d.get("image") and d["image"] != client:
+                pass
+            elif int(d["address"], 16) == va and d.get("name") != new_q:
                 m = re.search(r'("name"\s*:\s*)"%s"' % re.escape(_json_str(d.get("name") or "")), line)
                 if m:
                     edits.append((pos + m.start(), pos + m.end(), f'{m.group(1)}"{_json_str(new_q)}"',
@@ -1194,6 +1226,191 @@ def _va(s: str):
 
 
 # --- apply ----------------------------------------------------------------------------------------------------
+
+# --- shared trees (src/Suite, src/SoeLib: one source, compiled into several images) -------------------------------
+
+FN_LINE = re.compile(r"^[ \t]*//[ \t]*FUNCTION:[ \t]*(\w+)[ \t]+(0[xX][0-9a-fA-F]+)", re.M)
+
+
+def twin_va(raw: str, va: int, token: str, other_token: str) -> int | None:
+    """The VA `other_token`'s image gives the function that `token`'s `// FUNCTION:` line at `va` annotates: the
+    other `// FUNCTION:` line of the same annotation block (the comment lines right above one definition)."""
+    lines = raw.split("\n")
+    at = next((i for i, ln in enumerate(lines) if (m := FN_LINE.match(ln)) and m.group(1).upper() == token
+               and int(m.group(2), 16) == va), None)
+    if at is None:
+        return None
+    lo, hi = at, at
+    while lo > 0 and lines[lo - 1].lstrip().startswith("//"):
+        lo -= 1
+    while hi + 1 < len(lines) and lines[hi + 1].lstrip().startswith("//"):
+        hi += 1
+    for ln in lines[lo:hi + 1]:
+        m = FN_LINE.match(ln)
+        if m and m.group(1).upper() == other_token:
+            return int(m.group(2), 16)
+    return None
+
+
+def _primary_client(repo, client: str, old: str, in_va, reg_of) -> str:
+    """The image a rename is planned in: `client`, unless OLD is a VA that only another image of the repo annotates,
+    in a source `client` links too (a Suite function eqgame.exe has and eqmain.dll does not)."""
+    va = in_va if in_va is not None else (old if re.fullmatch(r"0[xX][0-9a-fA-F]+", old) else None)
+    if va is None:
+        return client
+    va = int(va, 16) if isinstance(va, str) else va
+    e = reg_of(client).entries.get(va)
+    if e is not None and (e.by("ann") or (in_va is None and e.define_names)):
+        return client
+    for o in R.repo_clients(repo):
+        if o == client:
+            continue
+        x = reg_of(o).entries.get(va)
+        if x is not None and x.by("ann") and client in R.owners(repo, x.by("ann")[0].path):
+            return o
+        if x is not None and in_va is None and x.by("define") and client in R.owners(repo, x.by("define")[0].path):
+            return o                        # a SUITE_GLOBAL named by the other image's address
+    return client
+
+
+def shared_clash(repo, client: str, reg, plan: Plan, twin: int | None, same_global=()) -> str | None:
+    """Why `plan`'s new name can't be used in image `client` (another owner of the shared source), else None: it is
+    a #define name there, or it already names another VA there (free function: any function or marker of that
+    simple name; member: that qualified name). Same rule as plan_rename's own refusals, across images: a name in a
+    shared source must mean one function in every image that compiles it."""
+    new_q, new_s = plan.new, R.simple(plan.new)
+    defs = all_define_names(repo, client, reg)
+    if new_s in defs and new_s not in {plan.old, R.simple(plan.old)}:
+        # a shared source's #define of this same global (a SUITE_GLOBAL another TU already names NEW) is no clash
+        rest = [f for f in defs[new_s] if f not in same_global]
+        if rest:
+            return f"{new_s} is a #define name in {client} ({', '.join(rest[:2])})"
+    hits = set()
+    for v, x in reg.entries.items():
+        if v == twin or (plan.kind != "fn" and v == plan.va):
+            continue
+        for s_ in x.by("ann") + x.by("external"):
+            u = R.undecorate(s_.name) if s_.name.startswith("?") else s_.name
+            if ("::" in new_q and u == new_q) or ("::" not in new_q and R.simple(u) == new_s):
+                hits.add(v)
+    if hits:
+        return (f"{new_q} is already the name of {', '.join(f'{v:08X}' for v in sorted(hits)[:3])} in {client} "
+                "(a shared-tree name must mean one function in every image)")
+    return None
+
+
+def merge_edits(raw: str, ea: list, eb: list) -> list:
+    """The union of two plans' edits of one file. The same edit twice counts once. Overlapping edits are compatible
+    when one covers the others and its replacement is what the covered edits make of its span (one image renames a
+    `// EXTERNAL:` marker's whole `Cls::Old`, the other only the word `Old` in that line, a comment to it): the
+    covering edit is kept. Anything else (two different texts for one span, a partial overlap) raises Refused."""
+    uniq = {}
+    for x in list(ea) + list(eb):
+        uniq.setdefault((x[0], x[1], x[2]), x)
+    edits = sorted(uniq.values(), key=lambda x: (x[0], -x[1]))
+    out, k = [], 0
+    while k < len(edits):
+        top = edits[k]
+        group, end = [top], top[1]
+        k += 1
+        while k < len(edits) and (edits[k][0] < end or (edits[k][0] == top[0] == end)):
+            group.append(edits[k])
+            end = max(end, edits[k][1])
+            k += 1
+        if len(group) > 1:
+            if end > top[1] or any(g[0] == top[0] and g[1] == top[1] for g in group[1:]):
+                raise Refused("two different edits of one span")
+            inner = sorted(group[1:], key=lambda x: x[0])
+            try:
+                got = apply_edits(raw[top[0]:top[1]], [(g[0] - top[0], g[1] - top[0], g[2]) for g in inner])
+            except Refused:
+                raise Refused("overlapping edits inside one span") from None
+            if got != top[2]:
+                raise Refused(f"two different edits of {raw[top[0]:top[1]]!r}: {top[2]!r} / {got!r}")
+        out.append(top)
+    return out
+
+
+def merge_plans(repo, a: Plan, b: Plan) -> Plan:
+    """`b`'s edits added to `a` (one file can be in both: a shared source), merged by merge_edits; a true conflict
+    (two different replacements of one span) is refused."""
+    for rel, eb in b.edits.items():
+        if rel not in a.texts:
+            a.edits[rel] = list(eb)
+            a.texts[rel] = b.texts[rel]
+            continue
+        raw = _read(repo, rel)
+        try:
+            merged = merge_edits(raw, a.edits[rel], eb)
+        except Refused as e:
+            raise Refused(f"{rel}: the {a.client} and {b.client} renames edit it differently ({e})") from None
+        a.texts[rel] = apply_edits(raw, merged)
+        a.edits[rel] = merged
+    a.renamed_files += [x for x in b.renamed_files if x not in a.renamed_files]
+    a.notes += [f"[{b.client}] {n}" for n in b.notes]
+    a.twins.append(b)
+    return a
+
+
+def suite_twin(e, ro) -> int | None:
+    """The VA image registry `ro` gives a global #defined in a shared source (a SUITE_GLOBAL's other address): the
+    entry with a define sighting of the same name in the same file. None: absent from that image (VA 0)."""
+    keys = {(s.name, s.path) for s in e.by("define") if R.clients.shared_tree(s.path) is not None}
+    hits = {v for v, x in ro.entries.items() if any((s.name, s.path) in keys for s in x.by("define"))}
+    if len(hits) > 1:
+        raise Refused(f"{', '.join(sorted({k[0] for k in keys}))} names {len(hits)} globals in {ro.client}")
+    return hits.pop() if hits else None
+
+
+def plan_shared(repo, client: str, old: str, new: str, regs: dict, in_va=None, **opts) -> Plan:
+    """plan_rename, safe for the shared trees. A function defined in a shared source is renamed in every image that
+    compiles it: its twin (the other `// FUNCTION:` line of the definition) gets the same plan in that image (its
+    markers, fixtures, queue row) and the plans are merged. NEW is refused when any owning image already uses it
+    for another VA. A local rename edits one shared file only (the gate builds it for each image). `regs`
+    ({client: Registry}, filled as needed) is the caller's cache."""
+    repo = Path(repo).resolve()
+
+    def reg_of(c):
+        if regs.get(c) is None:
+            regs[c] = R.build(repo, c)
+        return regs[c]
+    primary = _primary_client(repo, client, old, in_va, reg_of)
+    plan = plan_rename(repo, primary, old, new, reg=reg_of(primary), in_va=in_va, **opts)
+    if primary != client:
+        plan.notes.append(f"planned in {primary}: {client} has no annotation of that VA")
+    if plan.kind == "local" or plan.va is None:
+        return plan
+    e = reg_of(primary).entries.get(plan.va)
+    home = e.by("ann")[0].path if e is not None and e.by("ann") else None
+    touched = [r for r in plan.texts if R.clients.shared_tree(r) is not None]
+    if home and R.clients.shared_tree(home) is not None:
+        touched.append(home)
+    others = sorted({o for r in touched for o in R.owners(repo, r)} - {primary})
+    tok = R.clients.get(primary).token
+    for o in others:
+        ro = reg_of(o)
+        twin = None
+        if plan.kind == "fn" and home and R.clients.shared_tree(home) is not None:
+            twin = twin_va(_read(repo, home), plan.va, tok, R.clients.get(o).token)
+        elif plan.kind != "fn" and e is not None:
+            twin = suite_twin(e, ro)
+        same = ({x.path for x in e.by("define") if x.name == R.simple(plan.new)
+                 and R.clients.shared_tree(x.path) is not None} if plan.kind != "fn" and e is not None else set())
+        why = shared_clash(repo, o, ro, plan, twin, same)
+        if why:
+            raise Refused(why)
+        if twin is not None and plan.kind != "fn":
+            twin_plan = plan_rename(repo, o, f"0x{twin:08X}", plan.new, reg=ro, **opts)
+            merge_plans(repo, plan, twin_plan)
+            plan.notes.append(f"shared tree: {o} global 0x{twin:08X} (same SUITE_GLOBAL) renamed with it")
+        elif twin is not None and ro.entries.get(twin) is not None and ro.entries[twin].by("ann"):
+            twin_plan = plan_rename(repo, o, f"0x{twin:08X}", plan.new, reg=ro, **opts)
+            merge_plans(repo, plan, twin_plan)
+            plan.notes.append(f"shared tree: {o} twin 0x{twin:08X} renamed with it")
+        else:
+            plan.notes.append(f"shared tree: no {o} twin; checked {o}'s names")
+    return plan
+
 
 def write_plan(repo, plan: Plan, journal=None, txn=None):
     """Write the plan's files (through `txn`, a match_gate.Txn undo log, when given) and its journal lines."""
@@ -1284,12 +1501,11 @@ def main(argv=None) -> int:
 def apply_items(repo, client, items, opts, dry_run=False, journal=None, quiet=False, txn=None):
     """Plan and write `items` in order (the registry is rebuilt after a function or global rename).
     -> (rc, [(item, plan)] written); rc 2 when one was refused."""
-    reg = None
+    regs: dict = {}                         # client -> Registry (plan_shared builds the ones it needs)
     rc, done = 0, []
     for it in items:
         try:
-            reg = reg or R.build(repo, client)
-            plan = plan_rename(repo, client, it["old"], it["new"], reg=reg, in_va=it.get("in"), **opts)
+            plan = plan_shared(repo, client, it["old"], it["new"], regs, in_va=it.get("in"), **opts)
         except Refused as e:
             print(f"REFUSED {it['old']} -> {it['new']}: {e}")
             rc = 2
@@ -1298,11 +1514,13 @@ def apply_items(repo, client, items, opts, dry_run=False, journal=None, quiet=Fa
         if not dry_run:
             write_plan(repo, plan, journal, txn)
             done.append((it, plan))
-            if plan.kind == "local":        # one function body changed: keep the registry, refresh that text
-                for rel, text in plan.texts.items():
-                    reg.files[rel] = text
+            if plan.kind == "local":        # one function body changed: keep the registries, refresh that text
+                for reg in regs.values():
+                    for rel, text in plan.texts.items():
+                        if rel in reg.files:
+                            reg.files[rel] = text
             else:
-                reg = None                  # files changed: rescan before the next rename
+                regs.clear()                # files changed: rescan before the next rename
     return rc, done
 
 
@@ -1319,7 +1537,7 @@ def gated(repo, a, items, opts) -> int:
         rc, done = apply_items(repo, a.client, group, opts, quiet=a.quiet, txn=txn)
         if not done:
             return rc, None
-        vas = {p.va for _i, p in done if p.kind == "fn" and p.va is not None}
+        vas = {v for _i, p in done if p.kind == "fn" for v in p.all_vas()}
         try:
             v = MG.gate_txn(repo, txn, vas, cache=a.gate_cache, fixtures=a.fixtures)
         except BaseException:

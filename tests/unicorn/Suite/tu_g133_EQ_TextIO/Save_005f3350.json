@@ -1,0 +1,112 @@
+{
+  "function": "Rec5EDF30_guess::Save_guess",
+  "original": "0x005f3350",
+  "sources": [
+    "src/Suite/tu_g133_EQ_TextIO.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@rec5edf30",
+  "args": [
+    {
+      "name": "out_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "rec5edf30": {
+      "size": "0xD8",
+      "fill": "random"
+    },
+    "out": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 0},
+        {"offset": "0x4", "u32": "@buf"},
+        {"offset": "0x10", "u32": 0}
+      ]
+    },
+    "buf": {
+      "size": "0x400",
+      "fill": "zero"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x005ec030": {
+      "name": "TextIoSink_guess::Grow_guess",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ]
+    },
+    "0x005f32d0": {
+      "name": "Five5F32D0_guess::Save_guess",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "typical open sink",
+      "args": [
+        "@out"
+      ]
+    },
+    {
+      "name": "zero record",
+      "args": [
+        "@out"
+      ],
+      "memory": [
+        {"addr": "@rec5edf30", "size": 216, "fill": "zero"}
+      ]
+    },
+    {
+      "name": "closed sink (pos -1)",
+      "args": [
+        "@out"
+      ],
+      "memory": [
+        {"addr": "@out", "offset": "0x0", "hex": "ffffffff"}
+      ]
+    },
+    {
+      "name": "no data buffer",
+      "args": [
+        "@out"
+      ],
+      "memory": [
+        {"addr": "@out", "offset": "0x4", "u32": 0}
+      ]
+    },
+    {
+      "name": "pos 100 in the middle of the buffer",
+      "args": [
+        "@out"
+      ],
+      "memory": [
+        {"addr": "@out", "offset": "0x0", "u32": 100}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 6239056,
+    "count": 100,
+    "args": [
+      {
+        "choices": [
+          "@out"
+        ]
+      }
+    ],
+    "memory": [
+      {"addr": "@out", "offset": "0x0", "type": "int", "choices": [-1, 0, 1, 7, 100]},
+      {"addr": "@out", "offset": "0x4", "type": "ptr", "choices": ["@buf", 0]},
+      {"addr": "@out", "offset": "0x10", "type": "int", "range": [-100, 100]}
+    ]
+  }
+}

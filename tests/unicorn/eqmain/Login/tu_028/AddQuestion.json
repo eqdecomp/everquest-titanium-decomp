@@ -1,0 +1,444 @@
+{
+  "function": "LoginPollWnd_guess::AddQuestion_guess",
+  "original": "0x10031ea0",
+  "sources": [
+    "src/eqmain/Login/tu_028.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@pollwnd",
+  "args": [
+    {
+      "name": "question_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "area_rect_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "height_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "pollwnd": {
+      "size": "0x1e8",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x184",
+          "u32": "@parent"
+        },
+        {
+          "offset": "0x194",
+          "u32": "@tmpl"
+        }
+      ]
+    },
+    "question": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0xc",
+          "u32": "0x11111111"
+        }
+      ]
+    },
+    "area_rect": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x0",
+          "u32": 16
+        },
+        {
+          "offset": "0x4",
+          "u32": 32
+        },
+        {
+          "offset": "0x8",
+          "u32": 48
+        },
+        {
+          "offset": "0xc",
+          "u32": 80
+        }
+      ]
+    },
+    "tmpl": {
+      "size": "0xcc",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x68",
+          "u32": 4660
+        },
+        {
+          "offset": "0xc8",
+          "u32": 22136
+        }
+      ]
+    },
+    "parent": {
+      "size": "0x4",
+      "fill": "random"
+    },
+    "wnd": {
+      "size": "0x124",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x0",
+          "u32": "@vtbl"
+        }
+      ]
+    },
+    "vtbl": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [
+        {
+          "offset": "0xc0",
+          "u32": "@fn_show"
+        },
+        {
+          "offset": "0xf4",
+          "u32": "@fn_61"
+        },
+        {
+          "offset": "0xf8",
+          "u32": "@fn_62"
+        },
+        {
+          "offset": "0xfc",
+          "u32": "@fn_63"
+        }
+      ]
+    },
+    "fn_61": {
+      "size": "0x1",
+      "fill": "zero"
+    },
+    "fn_62": {
+      "size": "0x1",
+      "fill": "zero"
+    },
+    "fn_63": {
+      "size": "0x1",
+      "fill": "zero"
+    },
+    "fn_show": {
+      "size": "0x1",
+      "fill": "zero"
+    }
+  },
+  "memory": [
+    {
+      "addr": "@wnd",
+      "offset": "0x64",
+      "u32": 0
+    }
+  ],
+  "callees": {
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": [
+        "u32"
+      ],
+      "ret": "@wnd"
+    },
+    "0x1005d300": {
+      "name": "QuestionWnd_ctor",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "int",
+        "ptr"
+      ],
+      "ret": "this"
+    },
+    "0x100317e0": {
+      "name": "Layout",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "int",
+        "ptr",
+        "mem:16"
+      ],
+      "ret": 0,
+      "writes": [
+        {
+          "arg": 3,
+          "offset": 0,
+          "hex": "01000000020000003300000044000000"
+        }
+      ]
+    },
+    "0x1004f350": {
+      "name": "SetRect",
+      "conv": "thiscall",
+      "args": [
+        "mem:16"
+      ],
+      "ret": 0
+    },
+    "0x10019a90": {
+      "name": "QuestionList_Add",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ],
+      "ret": 0
+    },
+    "@fn_61": {
+      "name": "Slot61",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ],
+      "ret": 0
+    },
+    "@fn_62": {
+      "name": "Slot62",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ],
+      "ret": 0
+    },
+    "@fn_63": {
+      "name": "Slot63",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ],
+      "ret": 0
+    },
+    "@fn_show": {
+      "name": "Show",
+      "conv": "thiscall",
+      "args": [
+        "int",
+        "int"
+      ],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993"
+  },
+  "cases": [
+    {
+      "name": "null_question",
+      "args": [
+        0,
+        "@area_rect",
+        20
+      ]
+    },
+    {
+      "name": "no_template",
+      "args": [
+        "@question",
+        "@area_rect",
+        20
+      ],
+      "memory": [
+        {
+          "addr": "@pollwnd",
+          "offset": "0x194",
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "name": "with_template",
+      "args": [
+        "@question",
+        "@area_rect",
+        20
+      ],
+      "memory": [
+        {
+          "addr": "@wnd",
+          "offset": "0x64",
+          "u32": 1024
+        }
+      ]
+    },
+    {
+      "name": "flags_all_set",
+      "args": [
+        "@question",
+        "@area_rect",
+        1
+      ],
+      "memory": [
+        {
+          "addr": "@wnd",
+          "offset": "0x64",
+          "u32": "0xffffffff"
+        }
+      ]
+    },
+    {
+      "name": "negative_height",
+      "args": [
+        "@question",
+        "@area_rect",
+        -1
+      ]
+    },
+    {
+      "name": "flat_area",
+      "args": [
+        "@question",
+        "@area_rect",
+        0
+      ],
+      "memory": [
+        {
+          "addr": "@area_rect",
+          "offset": "0x4",
+          "u32": 7
+        },
+        {
+          "addr": "@area_rect",
+          "offset": "0xc",
+          "u32": 7
+        }
+      ]
+    },
+    {
+      "name": "negative_delta",
+      "args": [
+        "@question",
+        "@area_rect",
+        5
+      ],
+      "memory": [
+        {
+          "addr": "@area_rect",
+          "offset": "0x4",
+          "u32": 256
+        },
+        {
+          "addr": "@area_rect",
+          "offset": "0xc",
+          "u32": 80
+        }
+      ]
+    },
+    {
+      "name": "alloc_failure",
+      "args": [
+        "@question",
+        "@area_rect",
+        20
+      ],
+      "callees": {
+        "0x10098993": {
+          "name": "operator_new",
+          "conv": "cdecl",
+          "args": [
+            "u32"
+          ],
+          "ret": 0
+        }
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 10031,
+    "count": 150,
+    "args": [
+      {
+        "choices": [
+          0,
+          "@question"
+        ]
+      },
+      {
+        "choices": [
+          "@area_rect"
+        ]
+      },
+      {
+        "range": [-100, 1000]
+      }
+    ],
+    "memory": [
+      {
+        "addr": "@pollwnd",
+        "offset": "0x194",
+        "type": "u32",
+        "choices": [
+          0,
+          "@tmpl"
+        ]
+      },
+      {
+        "addr": "@pollwnd",
+        "offset": "0x184",
+        "type": "u32",
+        "choices": [
+          0,
+          "@parent"
+        ]
+      },
+      {
+        "addr": "@wnd",
+        "offset": "0x64",
+        "type": "u32",
+        "choices": [
+          0,
+          1024,
+          128,
+          1152,
+          "0xffffffff"
+        ]
+      },
+      {
+        "addr": "@tmpl",
+        "offset": "0x68",
+        "type": "int",
+        "range": [-100, 100]
+      },
+      {
+        "addr": "@tmpl",
+        "offset": "0xc8",
+        "type": "int",
+        "range": [-100, 100]
+      },
+      {
+        "addr": "@area_rect",
+        "offset": "0x0",
+        "type": "int",
+        "range": [-100, 100]
+      },
+      {
+        "addr": "@area_rect",
+        "offset": "0x4",
+        "type": "int",
+        "range": [-100, 100]
+      },
+      {
+        "addr": "@area_rect",
+        "offset": "0x8",
+        "type": "int",
+        "range": [-100, 100]
+      },
+      {
+        "addr": "@area_rect",
+        "offset": "0xc",
+        "type": "int",
+        "range": [-100, 100]
+      }
+    ]
+  }
+}

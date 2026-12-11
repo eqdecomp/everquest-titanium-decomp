@@ -1,0 +1,151 @@
+{
+  "function": "SpellGemSlot_guess::Slot04_guess",
+  "original": "0x100864a0",
+  "sources": [
+    "src/Suite/tu_083_CComboWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@spellgemslot",
+  "args": [
+    {"name": "combo", "type": "ptr"}
+  ],
+  "ret": "bool",
+  "_survivors": "L211: inner flag store is repeated after the merge at L218, so the final value is 1 either way and no stub runs in between; L215: made is already 0 on that branch (mem == 0); L231: same as L211 for the second allocation, repeated at L238",
+  "objects": {
+    "spellgemslot": {
+      "size": "0x130",
+      "fill": "zero",
+      "init": [
+        {"offset": "0xe8", "u32": "@subvtbl"}
+      ]
+    },
+    "subvtbl": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x10", "u32": "@fn_sub_slot4"}
+      ]
+    },
+    "fn_sub_slot4": {"size": "0x10", "fill": "zero"},
+    "combo": {"size": "0x40", "fill": "random"},
+    "slotA": {"size": "0x10", "fill": "zero"},
+    "slotB": {"size": "0x10", "fill": "zero"},
+    "madeA": {"size": "0x50", "fill": "random"},
+    "madeB": {"size": "0x50", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10084bb0": {"name": "SpellGemSlot::Func_10084BB0", "conv": "thiscall", "args": ["ptr"], "ret": 0},
+    "0x10048d10": {"name": "LinkNode::Func_10048D10", "conv": "thiscall", "args": ["ptr"], "ret": 0},
+    "0x10049270": {"name": "ComboArg::Func_10049270", "conv": "thiscall", "args": [], "ret": 1},
+    "0x10048c30": {"name": "ComboArg::Func_10048C30", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10046df0": {"name": "ComboArg::Func_10046DF0", "conv": "thiscall", "args": [], "ret": ["@slotA", "@slotB"]},
+    "0x10046550": {"name": "SuiteAlloc", "conv": "cdecl", "args": ["u32"], "ret": ["@madeA", "@madeB"]},
+    "0x100467b0": {"name": "Sub1C::Init", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10043f70": {"name": "NameStr::Match", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+    "0x100433c0": {"name": "CXStr::ctor", "conv": "thiscall", "args": ["cstr"], "ret": 0},
+    "0x10049560": {"name": "ComboArg::Func_10049560", "conv": "thiscall", "args": ["ignore", "ptr"], "ret": 0,
+      "writes": [{"arg": 0, "offset": 0, "hex": "01000000"}, {"arg": 1, "offset": 0, "hex": "07000000"}]},
+    "0x100432c0": {"name": "CXStr::dtor", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "@fn_sub_slot4": {"name": "SubE8::Slot04", "conv": "thiscall", "args": ["ptr"], "ret": 1}
+  },
+  "cases": [
+    {
+      "name": "no loop: iterator false",
+      "args": ["@combo"],
+      "callees": {
+        "0x10049270": {"name": "ComboArg::Func_10049270", "conv": "thiscall", "args": [], "ret": 0}
+      }
+    },
+    {
+      "name": "first alloc, match true",
+      "args": ["@combo"],
+      "callees": {
+        "0x10046df0": {"name": "ComboArg::Func_10046DF0", "conv": "thiscall", "args": [], "ret": ["@slotA", "@slotA"]}
+      }
+    },
+    {
+      "name": "first alloc, match false, next false",
+      "args": ["@combo"],
+      "callees": {
+        "0x10046df0": {"name": "ComboArg::Func_10046DF0", "conv": "thiscall", "args": [], "ret": ["@slotA", "@slotA"]},
+        "0x10043f70": {"name": "NameStr::Match", "conv": "thiscall", "args": ["cstr"], "ret": 0}
+      }
+    },
+    {
+      "name": "slot holds object with f00 set: skip",
+      "args": ["@combo"],
+      "memory": [
+        {"addr": "@slotA", "u32": "@madeA"},
+        {"addr": "@madeA", "offset": "0x0", "u32": 5}
+      ],
+      "callees": {
+        "0x10046df0": {"name": "ComboArg::Func_10046DF0", "conv": "thiscall", "args": [], "ret": ["@slotA", "@slotA"]}
+      }
+    },
+    {
+      "name": "second slot allocates and matches",
+      "args": ["@combo"],
+      "memory": [
+        {"addr": "@slotA", "u32": "@madeA"},
+        {"addr": "@madeA", "offset": "0x0", "u32": 0}
+      ],
+      "callees": {
+        "0x10046550": {"name": "SuiteAlloc", "conv": "cdecl", "args": ["u32"], "ret": ["@madeB"]}
+      }
+    },
+    {
+      "name": "second alloc null: faults on the flag store",
+      "args": ["@combo"],
+      "memory": [
+        {"addr": "@slotA", "u32": "@madeA"},
+        {"addr": "@madeA", "offset": "0x0", "u32": 0}
+      ],
+      "callees": {
+        "0x10046550": {"name": "SuiteAlloc", "conv": "cdecl", "args": ["u32"], "ret": 0}
+      }
+    },
+    {
+      "name": "null alloc: the original faults on the flag store",
+      "args": ["@combo"],
+      "callees": {
+        "0x10046df0": {"name": "ComboArg::Func_10046DF0", "conv": "thiscall", "args": [], "ret": ["@slotA"]},
+        "0x10046550": {"name": "SuiteAlloc", "conv": "cdecl", "args": ["u32"], "ret": 0}
+      }
+    },
+    {
+      "name": "no loop, CXStr pointers stay zero",
+      "args": ["@combo"],
+      "callees": {
+        "0x10049270": {"name": "ComboArg::Func_10049270", "conv": "thiscall", "args": [], "ret": 0},
+        "0x10049560": {"name": "ComboArg::Func_10049560", "conv": "thiscall", "args": ["ignore", "ptr"], "ret": 0,
+          "writes": [{"arg": 1, "offset": 0, "hex": "07000000"}]}
+      }
+    },
+    {
+      "name": "two iterations, both skip",
+      "args": ["@combo"],
+      "memory": [
+        {"addr": "@slotA", "u32": "@madeA"},
+        {"addr": "@madeA", "offset": "0x0", "u32": 5}
+      ],
+      "callees": {
+        "0x10046df0": {"name": "ComboArg::Func_10046DF0", "conv": "thiscall", "args": [], "ret": ["@slotA"]},
+        "0x10048c30": {"name": "ComboArg::Func_10048C30", "conv": "thiscall", "args": [], "ret": [1, 0]}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 550048,
+    "count": 80,
+    "args": [
+      {"choices": ["@combo"]}
+    ],
+    "memory": [
+      {"addr": "@slotA", "type": "u32", "choices": [0, "@madeA"]},
+      {"addr": "@slotB", "type": "u32", "choices": [0, "@madeB"]},
+      {"addr": "@madeA", "offset": "0x0", "type": "u32", "choices": [0, 5]},
+      {"addr": "@madeB", "offset": "0x0", "type": "u32", "choices": [0, 5]}
+    ]
+  }
+}

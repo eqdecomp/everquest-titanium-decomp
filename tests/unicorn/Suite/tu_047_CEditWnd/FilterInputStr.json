@@ -1,0 +1,160 @@
+{
+  "function": "EditView047_guess::FilterInputStr_guess",
+  "original": "0x1006d540",
+  "sources": [
+    "src/Suite/tu_047_CEditWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@view",
+  "args": [
+    {
+      "name": "text_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "view": {
+      "size": "0x240",
+      "fill": "random",
+      "init": [
+        {"offset": "0x22c", "u32": "@filt"},
+        {"offset": "0x230", "u32": 0}
+      ]
+    },
+    "text": {
+      "size": "0x4",
+      "fill": "random",
+      "init": [{"offset": 0, "u32": "@rep"}]
+    },
+    "rep": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [{"offset": 8, "u32": 3}]
+    },
+    "filt": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [{"offset": 8, "u32": 2}]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x100438e0": {
+      "name": "SetEncoding",
+      "conv": "thiscall",
+      "args": ["int"]
+    },
+    "0x10042a70": {
+      "name": "GetUnicode",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": [65, 18, 66, 19]
+    },
+    "0x1009aa62": {
+      "name": "_iswdigit",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": [0, 1, 1]
+    },
+    "0x1009aa7e": {
+      "name": "_iswalnum",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": [1, 0, 1]
+    },
+    "0x10043740": {
+      "name": "Delete",
+      "conv": "thiscall",
+      "args": ["int", "int"],
+      "writes": [
+        {"addr": "@rep", "offset": 8, "hex": "02000000", "call": 0},
+        {"addr": "@rep", "offset": 8, "hex": "01000000", "call": 1},
+        {"addr": "@rep", "offset": 8, "hex": "00000000", "call": 2}
+      ]
+    },
+    "0x1009aa51": {
+      "name": "_iswalpha",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": [1, 0, 1]
+    },
+    "0x100439c0": {
+      "name": "FindChar",
+      "conv": "thiscall",
+      "args": ["u32", "ignore"],
+      "ret": [0, 1, 0]
+    }
+  },
+  "rewrite_aliases": {
+    "_iswdigit": "0x1009aa62",
+    "_iswalnum": "0x1009aa7e",
+    "_iswalpha": "0x1009aa51"
+  },
+  "cases": [
+    {
+      "name": "mode 0: 0x12 deleted, filter null",
+      "args": ["@text"],
+      "memory": [{"addr": "@view", "offset": "0x22c", "u32": 0}]
+    },
+    {
+      "name": "mode 0: filter finds a char",
+      "args": ["@text"],
+      "memory": [{"addr": "@view", "offset": "0x230", "u32": 7}]
+    },
+    {
+      "name": "mode 1 letters",
+      "args": ["@text"],
+      "memory": [{"addr": "@view", "offset": "0x230", "u32": 1}]
+    },
+    {
+      "name": "mode 2 letters, filter empty",
+      "args": ["@text"],
+      "memory": [{"addr": "@view", "offset": "0x230", "u32": 2}, {"addr": "@filt", "offset": 8, "u32": 0}]
+    },
+    {
+      "name": "mode 3 digits, filter length 1",
+      "args": ["@text"],
+      "memory": [{"addr": "@view", "offset": "0x230", "u32": 3}, {"addr": "@filt", "offset": 8, "u32": 1}]
+    },
+    {
+      "name": "mode 4 alnum, filter negative length",
+      "args": ["@text"],
+      "memory": [{"addr": "@view", "offset": "0x230", "u32": 4}, {"addr": "@filt", "offset": 8, "u32": "0xffffffff"}]
+    },
+    {
+      "name": "mode 5 (default), filter never matches",
+      "args": ["@text"],
+      "memory": [{"addr": "@view", "offset": "0x230", "u32": 5}],
+      "callees": {"0x100439c0": {"conv": "thiscall", "args": ["u32", "ignore"], "ret": 0}}
+    },
+    {
+      "name": "mode 2: everything refused",
+      "args": ["@text"],
+      "memory": [{"addr": "@view", "offset": "0x230", "u32": 2}],
+      "callees": {"0x1009aa51": {"conv": "cdecl", "args": ["u32"], "ret": 0}}
+    },
+    {
+      "name": "text with no rep",
+      "args": ["@text"],
+      "memory": [{"addr": "@text", "offset": 0, "u32": 0}]
+    },
+    {
+      "name": "empty text",
+      "args": ["@text"],
+      "memory": [{"addr": "@rep", "offset": 8, "u32": 0}]
+    }
+  ],
+  "fuzz": {
+    "seed": 447808,
+    "count": 100,
+    "args": [
+      {"choices": ["@text"]}
+    ],
+    "memory": [
+      {"addr": "@view", "offset": "0x230", "type": "int", "choices": [0, 1, 2, 3, 4, 5]},
+      {"addr": "@filt", "offset": 8, "type": "int", "choices": [-1, 0, 1, 2]},
+      {"addr": "@rep", "offset": 8, "type": "int", "choices": [0, 1, 2, 3]}
+    ]
+  }
+}

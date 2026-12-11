@@ -1,0 +1,209 @@
+{
+  "function": "UiPathPairSet_guess::LoadCachedHandle_guess",
+  "original": "0x10095170",
+  "sources": [
+    "src/Suite/tu_100.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@uipathpairset",
+  "args": [
+    {
+      "name": "req_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "uipathpairset": {
+      "size": "0x40",
+      "fill": "random",
+      "init": [
+        {"offset": "0x4", "u32": 4},
+        {"offset": "0x8", "u32": "@slotdata"},
+        {"offset": "0x14", "u32": "@rep0"},
+        {"offset": "0x18", "u32": "@rep1"},
+        {"offset": "0x1C", "u32": "@def0"},
+        {"offset": "0x20", "u32": "@def1"}
+      ]
+    },
+    "req": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [
+        {"offset": "0x4", "u32": 0},
+        {"offset": "0x8", "u32": "@namerep"},
+        {"offset": "0x14", "u32": 2}
+      ]
+    },
+    "slotdata": {"size": "0x40", "fill": "zero"},
+    "slotout": {"size": "0x20", "fill": "zero"},
+    "rep0": {"size": "0x40", "fill": "zero", "init": [{"offset": "0x0", "u32": 1}, {"offset": "0x8", "u32": 8}]},
+    "rep1": {"size": "0x40", "fill": "zero", "init": [{"offset": "0x0", "u32": 1}, {"offset": "0x8", "u32": 3}]},
+    "repempty": {"size": "0x40", "fill": "zero", "init": [{"offset": "0x0", "u32": 1}, {"offset": "0x8", "u32": 0}]},
+    "def0": {"size": "0x40", "fill": "zero", "init": [{"offset": "0x0", "u32": 1}, {"offset": "0x8", "u32": 5}]},
+    "def1": {"size": "0x40", "fill": "zero", "init": [{"offset": "0x0", "u32": 1}, {"offset": "0x8", "u32": 5}]},
+    "replen1": {"size": "0x40", "fill": "zero", "init": [{"offset": "0x0", "u32": 1}, {"offset": "0x8", "u32": 1}]},
+    "namerep": {"size": "0x40", "fill": "zero", "init": [{"offset": "0x0", "u32": 1}, {"offset": "0x8", "u32": 4}]},
+    "ptxt": {"size": "0x40", "fill": "zero", "init": [{"offset": "0x14", "cstr": "zone/data.txt"}]},
+    "mtxt": {"size": "0x40", "fill": "zero", "init": [{"offset": "0x14", "cstr": "Warning: file zone/data.txt"}]},
+    "ntxt": {"size": "0x40", "fill": "zero", "init": [{"offset": "0x14", "cstr": "name.dds"}]},
+    "svc": {"size": "0x40", "fill": "zero", "init": [{"offset": "0x0", "u32": "@svctbl"}]},
+    "svctbl": {"size": "0x80", "fill": "zero", "init": [{"offset": "0x44", "u32": "@fn44"}]},
+    "fn44": {"size": "0x10", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "0x102E31D0", "u32": "@svc"}
+  ],
+  "callees": {
+    "0x10044320": {"name": "CXStr::Append", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x10044510": {"name": "CXStr::operator+=", "conv": "thiscall", "args": ["cstr"], "ret": 0},
+    "0x100435d0": {"name": "CXStr::operator=(const char*)", "conv": "thiscall", "args": ["cstr"], "ret": 0},
+    "0x10043580": {"name": "CXStr::operator=(const CXStr&)", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x10043910": {"name": "CXStr::operator char*", "conv": "thiscall", "args": [],
+                   "ret": ["@ptxt", "@mtxt", "@ptxt", "@ntxt"]},
+    "0x10070f90": {"name": "SuiteDoesFileExist", "conv": "cdecl", "args": ["cstr"], "ret": 1},
+    "0x100961a0": {"name": "LogUIError", "conv": "cdecl", "args": ["cstr"]},
+    "0x100432c0": {"name": "CXStr::FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x10094ed0": {"name": "SuiteSlotArray::At", "conv": "thiscall", "args": ["int"], "ret": "@slotout"},
+    "0x10003550": {"name": "SuiteSlotArray::Fail", "conv": "thiscall", "args": [], "noreturn": true},
+    "@fn44": {"name": "vt44", "conv": "thiscall", "args": ["cstr", "cstr", "int", "int"], "ret": 22136}
+  },
+  "cases": [
+    {
+      "name": "cached handle",
+      "args": ["@req"],
+      "memory": [
+        {"addr": "@req", "offset": "0x14", "u32": 1},
+        {"addr": "@slotdata", "offset": "0x1C", "u32": 4660}
+      ],
+      "expect": {"ret": 4660}
+    },
+    {
+      "name": "load found, handle stored",
+      "args": ["@req"],
+      "callees": {
+        "0x10043910": {"name": "CXStr::operator char*", "conv": "thiscall", "args": [],
+                       "ret": ["@ptxt", "@ptxt", "@ntxt"]}
+      },
+      "expect": {"ret": 22136}
+    },
+    {
+      "name": "load found, vt44 returns zero",
+      "args": ["@req"],
+      "callees": {
+        "0x10043910": {"name": "CXStr::operator char*", "conv": "thiscall", "args": [],
+                       "ret": ["@ptxt", "@ptxt", "@ntxt"]},
+        "@fn44": {"name": "vt44", "conv": "thiscall", "args": ["cstr", "cstr", "int", "int"], "ret": 0}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "not found, defaults path",
+      "args": ["@req"],
+      "callees": {
+        "0x10070f90": {"name": "SuiteDoesFileExist", "conv": "cdecl", "args": ["cstr"], "ret": 0}
+      },
+      "expect": {"ret": 22136}
+    },
+    {
+      "name": "not found, empty path",
+      "args": ["@req"],
+      "memory": [{"addr": "@uipathpairset", "offset": "0x14", "u32": "@repempty"}],
+      "callees": {
+        "0x10070f90": {"name": "SuiteDoesFileExist", "conv": "cdecl", "args": ["cstr"], "ret": 0}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "found, empty path",
+      "args": ["@req"],
+      "memory": [{"addr": "@uipathpairset", "offset": "0x14", "u32": "@repempty"}],
+      "callees": {
+        "0x10043910": {"name": "CXStr::operator char*", "conv": "thiscall", "args": [],
+                       "ret": ["@ptxt", "@ptxt", "@ntxt"]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "found, null path",
+      "args": ["@req"],
+      "memory": [{"addr": "@uipathpairset", "offset": "0x14", "u32": 0}],
+      "callees": {
+        "0x10043910": {"name": "CXStr::operator char*", "conv": "thiscall", "args": [],
+                       "ret": ["@ptxt", "@ptxt", "@ntxt"]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "second path index",
+      "args": ["@req"],
+      "memory": [{"addr": "@req", "offset": "0x4", "u32": 1}],
+      "callees": {
+        "0x10043910": {"name": "CXStr::operator char*", "conv": "thiscall", "args": [],
+                       "ret": ["@ptxt", "@ptxt", "@ntxt"]}
+      },
+      "expect": {"ret": 22136}
+    },
+    {
+      "name": "slot is -1",
+      "args": ["@req"],
+      "memory": [{"addr": "@req", "offset": "0x14", "u32": 4294967295}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "slot past count",
+      "args": ["@req"],
+      "memory": [{"addr": "@req", "offset": "0x14", "u32": 4}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "negative count, slot above the sign bit",
+      "args": ["@req"],
+      "memory": [
+        {"addr": "@uipathpairset", "offset": "0x4", "u32": 4294967280},
+        {"addr": "@req", "offset": "0x14", "u32": 2147483653}
+      ]
+    },
+    {
+      "name": "no slot data",
+      "args": ["@req"],
+      "memory": [{"addr": "@uipathpairset", "offset": "0x8", "u32": 0}]
+    },
+    {
+      "name": "count -1, slot -2",
+      "args": ["@req"],
+      "memory": [
+        {"addr": "@uipathpairset", "offset": "0x4", "u32": 4294967295},
+        {"addr": "@req", "offset": "0x14", "u32": 4294967294}
+      ]
+    },
+    {
+      "name": "found, path of length one",
+      "args": ["@req"],
+      "memory": [{"addr": "@uipathpairset", "offset": "0x14", "u32": "@replen1"}],
+      "callees": {
+        "0x10043910": {"name": "CXStr::operator char*", "conv": "thiscall", "args": [],
+                       "ret": ["@ptxt", "@ptxt", "@ntxt"]}
+      },
+      "expect": {"ret": 22136}
+    }
+  ],
+  "fuzz": {
+    "seed": 610672,
+    "count": 150,
+    "args": [
+      {
+        "choices": ["@req"]
+      }
+    ],
+    "memory": [
+      {"addr": "@req", "offset": "0x14", "type": "u32", "choices": [0, 1, 2, 3, 4, 4294967295]},
+      {"addr": "@req", "offset": "0x4", "type": "u32", "choices": [0, 1]},
+      {"addr": "@uipathpairset", "offset": "0x4", "type": "u32", "choices": [0, 1, 2, 4, 4294967280]},
+      {"addr": "@slotdata", "offset": "0xC", "type": "u32", "choices": [0, 4660]},
+      {"addr": "@slotdata", "offset": "0x1C", "type": "u32", "choices": [0, 4660]},
+      {"addr": "@slotdata", "offset": "0x2C", "type": "u32", "choices": [0, 4660]},
+      {"addr": "@slotdata", "offset": "0x3C", "type": "u32", "choices": [0, 4660]}
+    ]
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "function": "SuiteWndSlotsSb016_guess::GetHitTestRect_guess",
+  "_survivors": "L2934: the initial L = 0 is equivalent; every path that sets ok overwrites L first, and the default path returns (0,0,-1,-1) without reading L",
+  "original": "0x0059e1b0",
+  "sources": ["src/Suite/tu_016_CXWnd.cpp"],
+  "conv": "thiscall",
+  "this": "@suitewndslotssb016",
+  "args": [
+    {"name": "out_guess", "type": "u32"},
+    {"name": "code_guess", "type": "int"}
+  ],
+  "ret": "u32",
+  "objects": {
+    "suitewndslotssb016": {
+      "size": "0x120",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vtbl"},
+        {"offset": "0xc8", "u32": "@blk"}
+      ]
+    },
+    "vtbl": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [
+        {"offset": "0xdc", "u32": "@fn_slot55"},
+        {"offset": "0xe0", "u32": "@fn_slot56"},
+        {"offset": "0xe4", "u32": "@fn_slot57"}
+      ]
+    },
+    "fn_slot55": {"size": "0x4", "fill": "zero"},
+    "fn_slot56": {"size": "0x4", "fill": "zero"},
+    "fn_slot57": {"size": "0x4", "fill": "zero"},
+    "blk": {
+      "size": "0x400",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x24", "u32": "@rec"},
+        {"offset": "0xe4", "u32": "@rec"},
+        {"offset": "0x110", "u32": "@rec"},
+        {"offset": "0x1a0", "u32": "@rec"},
+        {"offset": "0x1cc", "u32": "@rec"},
+        {"offset": "0x1f8", "u32": "@rec"},
+        {"offset": "0x224", "u32": "@rec"}
+      ]
+    },
+    "rec": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x24", "u32": 3},
+        {"offset": "0x28", "u32": 5}
+      ]
+    },
+    "rect": {"size": "0x10", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x004d9160": {"name": "operator=", "conv": "thiscall", "args": ["ignore", "ignore"], "passthrough": true},
+    "0x0059d790": {"name": "GetBorderFrame_guess", "conv": "thiscall", "args": [], "passthrough": true},
+    "0x0059d7b0": {"name": "GetBlock294_guess", "conv": "thiscall", "args": [], "passthrough": true},
+    "0x0059d7d0": {"name": "GetBlock19C_guess", "conv": "thiscall", "args": [], "passthrough": true},
+    "0x0059d7f0": {"name": "GetBlock1C8_guess", "conv": "thiscall", "args": [], "passthrough": true},
+    "0x0059d820": {"name": "GetBlock1F4_guess", "conv": "thiscall", "args": [], "passthrough": true},
+    "0x0059d840": {"name": "GetBlockSub_guess", "conv": "thiscall", "args": [], "passthrough": true},
+    "0x0059cdb0": {"name": "GetPair_guess", "conv": "thiscall", "args": ["ignore"], "passthrough": true},
+    "0x005c0330": {"name": "Count_guess", "conv": "thiscall", "args": [], "ret": 2},
+    "0x0059d960": {
+      "name": "GetScreenRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "00000000000000006400000064000000"}]
+    },
+    "0x005c0a90": {
+      "name": "CalcRect_guess", "conv": "thiscall", "args": ["ignore", "ignore", "int"], "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "00000000000000003200000032000000"}]
+    },
+    "@fn_slot55": {
+      "name": "HitRect_guess", "conv": "thiscall", "args": ["ignore", "int"], "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "00000000000000006400000064000000"}]
+    },
+    "@fn_slot56": {
+      "name": "ClientRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "00000000000000006400000064000000"}]
+    },
+    "@fn_slot57": {
+      "name": "ScreenRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "00000000000000006400000064000000"}]
+    },
+    "kernel32.dll!MulDiv": {"name": "MulDiv", "conv": "stdcall", "args": ["int", "int", "int"], "ret": 7}
+  },
+  "cases": [
+    {"name": "zeros", "args": ["@rect", 0]},
+    {"name": "border_null_case_0x13", "args": ["@rect", 19],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 0}]},
+    {"name": "block19c_null_case_6", "args": ["@rect", 6],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0xc8", "u32": 0}]},
+    {"name": "block1f4_null_case_3", "args": ["@rect", 3],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 32}]},
+    {"name": "block1c8_null_case_5", "args": ["@rect", 5],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 65536}]},
+    {"name": "blocksub_null_case_4", "args": ["@rect", 4],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x5e", "u8": 0}, {"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 4}]},
+    {"name": "block294_null_case_7", "args": ["@rect", 7],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 4}, {"addr": "@suitewndslotssb016", "offset": "0xc8", "u32": 0}]},
+    {"name": "count_zero_case_7", "args": ["@rect", 7],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 4}],
+     "callees": {"0x005c0330": {"name": "Count_guess", "conv": "thiscall", "args": [], "ret": 0}}},
+    {"name": "half_small_case_8", "args": ["@rect", 8],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 1}, {"addr": "@suitewndslotssb016", "offset": "0x5e", "u8": 0}],
+     "callees": {"@fn_slot56": {"name": "ClientRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+                 "writes": [{"arg": 0, "offset": 0, "hex": "00000000000000006400000004000000"}]}}},
+    {"name": "half_small_case_9", "args": ["@rect", 9],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 3}, {"addr": "@suitewndslotssb016", "offset": "0x5e", "u8": 0}],
+     "callees": {"@fn_slot56": {"name": "ClientRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+                 "writes": [{"arg": 0, "offset": 0, "hex": "00000000000000006400000004000000"}]}}},
+    {"name": "narrow_case_0xd", "args": ["@rect", 13],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 2}, {"addr": "@suitewndslotssb016", "offset": "0x5e", "u8": 0}],
+     "callees": {"@fn_slot56": {"name": "ClientRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+                 "writes": [{"arg": 0, "offset": 0, "hex": "00000000000000000200000064000000"}]}}},
+    {"name": "narrow_case_0xe", "args": ["@rect", 14],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 3}, {"addr": "@suitewndslotssb016", "offset": "0x5e", "u8": 0}],
+     "callees": {"@fn_slot56": {"name": "ClientRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+                 "writes": [{"arg": 0, "offset": 0, "hex": "00000000000000000200000064000000"}]}}},
+    {"name": "case_0xa_mulret_3", "args": ["@rect", 10],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 1}, {"addr": "@suitewndslotssb016", "offset": "0x5e", "u8": 0},
+                {"addr": "@suitewndslotssb016", "offset": "0x108", "u32": 5}, {"addr": "@suitewndslotssb016", "offset": "0x10c", "u32": 7}],
+     "callees": {"@fn_slot55": {"name": "HitRect_guess", "conv": "thiscall", "args": ["ignore", "int"], "ret": "arg0",
+                 "writes": [{"arg": 0, "offset": 0, "hex": "00000000640000006400000000000000"}]},
+                 "kernel32.dll!MulDiv": {"name": "MulDiv", "conv": "stdcall", "args": ["int", "int", "int"], "ret": 3}}},
+    {"name": "case_0xa_mulret_20", "args": ["@rect", 10],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 1}, {"addr": "@suitewndslotssb016", "offset": "0x5e", "u8": 0},
+                {"addr": "@suitewndslotssb016", "offset": "0x108", "u32": 5}, {"addr": "@suitewndslotssb016", "offset": "0x10c", "u32": 7}],
+     "callees": {"@fn_slot55": {"name": "HitRect_guess", "conv": "thiscall", "args": ["ignore", "int"], "ret": "arg0",
+                 "writes": [{"arg": 0, "offset": 0, "hex": "00000000640000006400000000000000"}]},
+                 "kernel32.dll!MulDiv": {"name": "MulDiv", "conv": "stdcall", "args": ["int", "int", "int"], "ret": 20}}},
+    {"name": "case_0xa_mulret_150", "args": ["@rect", 10],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 1}, {"addr": "@suitewndslotssb016", "offset": "0x5e", "u8": 0},
+                {"addr": "@suitewndslotssb016", "offset": "0x108", "u32": 5}, {"addr": "@suitewndslotssb016", "offset": "0x10c", "u32": 7}],
+     "callees": {"@fn_slot55": {"name": "HitRect_guess", "conv": "thiscall", "args": ["ignore", "int"], "ret": "arg0",
+                 "writes": [{"arg": 0, "offset": 0, "hex": "00000000640000006400000000000000"}]},
+                 "kernel32.dll!MulDiv": {"name": "MulDiv", "conv": "stdcall", "args": ["int", "int", "int"], "ret": 150}}},
+    {"name": "case_0xa_vlimit_zero", "args": ["@rect", 10],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 1}, {"addr": "@suitewndslotssb016", "offset": "0x5e", "u8": 0},
+                {"addr": "@suitewndslotssb016", "offset": "0x108", "u32": 0}],
+     "callees": {"@fn_slot55": {"name": "HitRect_guess", "conv": "thiscall", "args": ["ignore", "int"], "ret": "arg0",
+                 "writes": [{"arg": 0, "offset": 0, "hex": "00000000640000006400000000000000"}]},
+                 "kernel32.dll!MulDiv": {"name": "MulDiv", "conv": "stdcall", "args": ["int", "int", "int"], "ret": 3}}},
+    {"name": "case_0xa_den_nonpositive", "args": ["@rect", 10],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 1}, {"addr": "@suitewndslotssb016", "offset": "0x5e", "u8": 0},
+                {"addr": "@suitewndslotssb016", "offset": "0x108", "u32": 5}, {"addr": "@suitewndslotssb016", "offset": "0x10c", "u32": 7}],
+     "callees": {"@fn_slot55": {"name": "HitRect_guess", "conv": "thiscall", "args": ["ignore", "int"], "ret": "arg0",
+                 "writes": [{"arg": 0, "offset": 0, "hex": "00000000640000006400000000000000"}]},
+                 "@fn_slot57": {"name": "ScreenRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+                 "writes": [{"arg": 0, "offset": 0, "hex": "00000000640000006400000000000000"}]}}},
+    {"name": "case_0xf_d_positive", "args": ["@rect", 15],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 2}, {"addr": "@suitewndslotssb016", "offset": "0x5e", "u8": 0}],
+     "callees": {"@fn_slot55": {"name": "HitRect_guess", "conv": "thiscall", "args": ["ignore", "int"], "ret": "arg0",
+                 "writes": [{"arg": 0, "offset": 0, "hex": "64000000000000000000000064000000"}]},
+                 "kernel32.dll!MulDiv": {"name": "MulDiv", "conv": "stdcall", "args": ["int", "int", "int"], "ret": 3}}},
+    {"name": "case_0xf_den_zero", "args": ["@rect", 15],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 2}, {"addr": "@suitewndslotssb016", "offset": "0x5e", "u8": 0},
+                {"addr": "@suitewndslotssb016", "offset": "0x110", "u32": 0}],
+     "callees": {"@fn_slot57": {"name": "ScreenRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+                 "writes": [{"arg": 0, "offset": 0, "hex": "00000000000000000000000064000000"}]}}},
+    {"name": "border_null_case_0x12", "args": ["@rect", 18],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x5e", "u8": 0}, {"addr": "@suitewndslotssb016", "offset": "0x5f", "u8": 0},
+                {"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 0}]},
+    {"name": "calc_inverted_case_0x12", "args": ["@rect", 18],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x5e", "u8": 0}, {"addr": "@suitewndslotssb016", "offset": "0x5f", "u8": 0},
+                {"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 64}],
+     "callees": {"0x005c0a90": {"name": "CalcRect_guess", "conv": "thiscall", "args": ["ignore", "ignore", "int"], "ret": "arg0",
+                 "writes": [{"arg": 0, "offset": 0, "hex": "32000000000000000a00000032000000"}]}}},
+    {"name": "client_inverted_lr_case_2", "args": ["@rect", 2],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 0}],
+     "callees": {"@fn_slot56": {"name": "ClientRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+                 "writes": [{"arg": 0, "offset": 0, "hex": "64000000000000000000000064000000"}]}}},
+    {"name": "pos_case_3", "args": ["@rect", 3],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 36}]},
+    {"name": "pos_case_4", "args": ["@rect", 4],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x5e", "u8": 0}, {"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 20}]},
+    {"name": "pos_case_5", "args": ["@rect", 5],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 65540}]},
+    {"name": "pos_case_6", "args": ["@rect", 6],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 12}]},
+    {"name": "pos_case_8_flag4", "args": ["@rect", 8],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x5e", "u8": 0}, {"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 5}]},
+    {"name": "client_inverted_tb_case_2", "args": ["@rect", 2],
+     "memory": [{"addr": "@suitewndslotssb016", "offset": "0x64", "u32": 0}],
+     "callees": {"@fn_slot56": {"name": "ClientRect_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+                 "writes": [{"arg": 0, "offset": 0, "hex": "00000000640000006400000000000000"}]}}}
+  ],
+  "fuzz": {
+    "seed": 5890480,
+    "count": 300,
+    "args": [{"choices": ["@rect"]}, {"range": [0, 31]}],
+    "memory": [
+      {"addr": "@suitewndslotssb016", "offset": "0x64", "type": "u32",
+       "choices": [0, 1, 2, 3, 4, 5, 6, 7, 12, 13, 14, 15, 16, 20, 36, 64, 68, 127,
+                   65536, 65540, 65541, 65542, 65543, 65548, 65549, 65556, 65572, 65600, 65604, 65604]},
+      {"addr": "@suitewndslotssb016", "offset": "0x5e", "type": "u8", "choices": [0, 0, 0, 1]},
+      {"addr": "@suitewndslotssb016", "offset": "0x5f", "type": "u8", "choices": [0, 0, 0, 1]},
+      {"addr": "@suitewndslotssb016", "offset": "0xc8", "type": "u32", "choices": ["@blk", "@blk", "@blk", 0]},
+      {"addr": "@suitewndslotssb016", "offset": "0x108", "type": "int", "choices": [-3, 0, 1, 2, 5, 40, -150, 150]},
+      {"addr": "@suitewndslotssb016", "offset": "0x10c", "type": "int", "choices": [-4, 0, 3, 7, 20]},
+      {"addr": "@suitewndslotssb016", "offset": "0x110", "type": "int", "choices": [-3, 0, 1, 2, 5, 40, -150, 150]},
+      {"addr": "@suitewndslotssb016", "offset": "0x114", "type": "int", "choices": [-4, 0, 3, 7, 20]}
+    ]
+  }
+}

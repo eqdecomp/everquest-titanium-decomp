@@ -30,7 +30,8 @@ from eqd_unicorn.extent import load_fragments  # noqa: E402
 
 MIN_SIZE = 12
 LIB_FILES = ("libcpmt.lib", "libcmt.lib")
-PROBE_FLAGS = {"titanium": ["/O1", "/GS", "/GX", "/Gy", "/MT", "/GR-"]}
+PROBE_FLAGS = {"titanium": ["/O1", "/GS", "/GX", "/Gy", "/MT", "/GR-"],
+               "titanium_eqmain": ["/O2", "/GS", "/GX", "/Gy", "/MT", "/GR-"]}   # a local working folder
 PROBE = r"""// Instances of the toolchain's own STL with common element types: all members, each its own COMDAT.
 #pragma warning(disable: 4786 4530)
 #include <string>

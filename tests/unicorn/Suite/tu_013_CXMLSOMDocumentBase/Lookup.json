@@ -1,0 +1,128 @@
+{
+  "function": "SomDoc013_guess::Lookup_guess",
+  "original": "0x100483e0",
+  "sources": [
+    "src/Suite/tu_013_CXMLSOMDocumentBase.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@doc",
+  "args": [
+    {"name": "result", "type": "ptr"},
+    {"name": "key_guess", "type": "ptr"}
+  ],
+  "ret": "u32",
+  "objects": {
+    "doc": {"size": "0x20", "fill": "random"},
+    "key": {"size": "0x4", "fill": "random"},
+    "result": {"size": "0x4", "fill": "random"},
+    "ref": {"size": "0x8", "fill": "random", "init": [{"offset": "0x0", "u32": "@node"}]},
+    "ref1": {"size": "0x8", "fill": "random", "init": [{"offset": "0x0", "u32": 0}]},
+    "ref2": {"size": "0x8", "fill": "random", "init": [{"offset": "0x0", "u32": 0}]},
+    "ref3": {"size": "0x8", "fill": "random", "init": [{"offset": "0x0", "u32": 0}]},
+    "node": {"size": "0x50", "fill": "random", "init": [
+      {"offset": "0xc", "u32": 3}, {"offset": "0x14", "u32": 1}, {"offset": "0x18", "u32": 1},
+      {"offset": "0x1c", "u32": "@tbl"}]},
+    "n1": {"size": "0x50", "fill": "random", "init": [
+      {"offset": "0xc", "u32": 2}, {"offset": "0x14", "u32": 1}, {"offset": "0x18", "u32": 1},
+      {"offset": "0x1c", "u32": "@tbl"}]},
+    "n2": {"size": "0x50", "fill": "random", "init": [
+      {"offset": "0xc", "u32": 2}, {"offset": "0x14", "u32": 1}, {"offset": "0x18", "u32": 1},
+      {"offset": "0x1c", "u32": "@tbl2"}]},
+    "n3": {"size": "0x50", "fill": "random", "init": [
+      {"offset": "0xc", "u32": 2}, {"offset": "0x14", "u32": 3}, {"offset": "0x18", "u32": 2},
+      {"offset": "0x1c", "u32": "@tbl3"}]},
+    "tbl": {"size": "0x10", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@c0"}, {"offset": "0x4", "u32": "@c1"}, {"offset": "0x8", "u32": "@c2"}]},
+    "tbl2": {"size": "0x10", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@c1"}, {"offset": "0x4", "u32": "@c2"}]},
+    "tbl3": {"size": "0x10", "fill": "random", "init": [
+      {"offset": "0x0", "u32": "@c3"}]},
+    "c0": {"size": "0x10", "fill": "random", "init": [
+      {"offset": "0x4", "u32": "@rep0"}, {"offset": "0xc", "u32": "@rep1"}]},
+    "c1": {"size": "0x10", "fill": "random", "init": [
+      {"offset": "0x4", "u32": "@rep2"}, {"offset": "0xc", "u32": 0}]},
+    "c2": {"size": "0x10", "fill": "random", "init": [
+      {"offset": "0x4", "u32": "@rep3"}, {"offset": "0xc", "u32": "@rep0"}]},
+    "c3": {"size": "0x20", "fill": "random", "init": [
+      {"offset": "0x4", "u32": "@rep0"}, {"offset": "0xc", "u32": "@rep1"},
+      {"offset": "0x14", "u32": "@rep2"}, {"offset": "0x1c", "u32": "@rep3"}]},
+    "rep0": {"size": "0x18", "fill": "random", "init": [{"offset": "0x0", "u32": 5}]},
+    "rep1": {"size": "0x18", "fill": "random", "init": [{"offset": "0x0", "u32": 1}]},
+    "rep2": {"size": "0x18", "fill": "random", "init": [{"offset": "0x0", "u32": "0xffffffff"}]},
+    "rep3": {"size": "0x18", "fill": "random", "init": [{"offset": "0x0", "u32": 100}]}
+  },
+  "memory": [],
+  "callees": {
+    "0x10046df0": {"name": "SomRefList_guess::Last_guess", "conv": "thiscall", "args": [], "ret": "@ref"},
+    "0x10046550": {"name": "Alloc013_guess", "conv": "cdecl", "args": ["u32"], "ret": ["@n1", "@n2", "@n3"]},
+    "0x100467b0": {"name": "ChunkList::ctor", "conv": "thiscall", "args": [], "ret": "this"},
+    "0x10043d60": {"name": "NamePair013_guess::Match_guess", "conv": "thiscall", "args": ["ptr"], "ret": [0, 0, 1]}
+  },
+  "cases": [
+    {"name": "match at index 2 (second chunk)", "args": ["@result", "@key"]},
+    {"name": "match at index 0", "args": ["@result", "@key"],
+     "callees": {"0x10043d60": {"name": "Match", "conv": "thiscall", "args": ["ptr"], "ret": [1]}}},
+    {"name": "match at index 1, other refcount", "args": ["@result", "@key"],
+     "callees": {"0x10043d60": {"name": "Match", "conv": "thiscall", "args": ["ptr"], "ret": [0, 1]}}},
+    {"name": "match at index 3, null value", "args": ["@result", "@key"],
+     "memory": [{"addr": "@node", "offset": "0xc", "u32": 5}],
+     "callees": {"0x10043d60": {"name": "Match", "conv": "thiscall", "args": ["ptr"], "ret": [0, 0, 0, 1]}}},
+    {"name": "no match, count 3", "args": ["@result", "@key"],
+     "callees": {"0x10043d60": {"name": "Match", "conv": "thiscall", "args": ["ptr"], "ret": [0]}}},
+    {"name": "count 0", "args": ["@result", "@key"],
+     "memory": [{"addr": "@node", "offset": "0xc", "u32": 0}]},
+    {"name": "count 1, match at last", "args": ["@result", "@key"],
+     "memory": [{"addr": "@node", "offset": "0xc", "u32": 1}],
+     "callees": {"0x10043d60": {"name": "Match", "conv": "thiscall", "args": ["ptr"], "ret": [1]}}},
+    {"name": "count 1, no match", "args": ["@result", "@key"],
+     "memory": [{"addr": "@node", "offset": "0xc", "u32": 1}],
+     "callees": {"0x10043d60": {"name": "Match", "conv": "thiscall", "args": ["ptr"], "ret": [0]}}},
+    {"name": "negative count", "args": ["@result", "@key"],
+     "memory": [{"addr": "@node", "offset": "0xc", "u32": "0xffffffff"}]},
+    {"name": "every ref empty: three nodes made", "args": ["@result", "@key"],
+     "callees": {
+       "0x10046df0": {"name": "Last", "conv": "thiscall", "args": [], "ret": ["@ref1", "@ref2", "@ref3"]},
+       "0x10043d60": {"name": "Match", "conv": "thiscall", "args": ["ptr"], "ret": [1]}}},
+    {"name": "empty refs, two loops then match", "args": ["@result", "@key"],
+     "callees": {
+       "0x10046df0": {"name": "Last", "conv": "thiscall", "args": [], "ret": ["@ref1", "@ref2", "@ref", "@ref", "@ref3"]},
+       "0x10043d60": {"name": "Match", "conv": "thiscall", "args": ["ptr"], "ret": [0, 1]}}},
+    {"name": "empty ref, made node has count 0", "args": ["@result", "@key"],
+     "memory": [{"addr": "@n1", "offset": "0xc", "u32": 0}],
+     "callees": {"0x10046df0": {"name": "Last", "conv": "thiscall", "args": [], "ret": ["@ref1"]}}},
+    {"name": "alloc fails in first block", "args": ["@result", "@key"],
+     "callees": {
+       "0x10046df0": {"name": "Last", "conv": "thiscall", "args": [], "ret": ["@ref1"]},
+       "0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": [0]}}},
+    {"name": "alloc fails in second block", "args": ["@result", "@key"],
+     "callees": {
+       "0x10046df0": {"name": "Last", "conv": "thiscall", "args": [], "ret": ["@ref", "@ref1"]},
+       "0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": [0]}}},
+    {"name": "alloc fails in third block", "args": ["@result", "@key"],
+     "callees": {
+       "0x10046df0": {"name": "Last", "conv": "thiscall", "args": [], "ret": ["@ref", "@ref", "@ref1"]},
+       "0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": [0]},
+       "0x10043d60": {"name": "Match", "conv": "thiscall", "args": ["ptr"], "ret": [1]}}},
+    {"name": "made node with wider mask (index 3 in one chunk)", "args": ["@result", "@key"],
+     "callees": {
+       "0x10046df0": {"name": "Last", "conv": "thiscall", "args": [], "ret": ["@ref", "@ref", "@ref", "@ref", "@ref", "@ref", "@ref", "@ref", "@ref", "@ref", "@ref", "@ref1"]},
+       "0x10046550": {"name": "Alloc", "conv": "cdecl", "args": ["u32"], "ret": ["@n3"]},
+       "0x10043d60": {"name": "Match", "conv": "thiscall", "args": ["ptr"], "ret": [0, 0, 0, 1]}},
+     "memory": [{"addr": "@node", "offset": "0xc", "u32": 5}, {"addr": "@node", "offset": "0x14", "u32": 3},
+                {"addr": "@node", "offset": "0x18", "u32": 2}, {"addr": "@node", "offset": "0x1c", "u32": "@tbl3"}]}
+  ],
+  "fuzz": {
+    "seed": 295904,
+    "count": 120,
+    "args": [{"choices": ["@result"]}, {"choices": ["@key"]}],
+    "memory": [
+      {"addr": "@node", "offset": "0xc", "type": "int", "range": [-2, 6]},
+      {"addr": "@ref", "offset": "0x0", "type": "ptr", "choices": ["@node", "@n1"], "p": 0.5},
+      {"addr": "@c0", "offset": "0x4", "type": "ptr", "choices": ["@rep0", "@rep2", 0]},
+      {"addr": "@c0", "offset": "0xc", "type": "ptr", "choices": ["@rep1", "@rep3", 0]},
+      {"addr": "@c1", "offset": "0x4", "type": "ptr", "choices": ["@rep2", 0]},
+      {"addr": "@c2", "offset": "0x4", "type": "ptr", "choices": ["@rep3", 0]},
+      {"addr": "@rep0", "offset": "0x0", "type": "int", "range": [-3, 3]}
+    ]
+  }
+}

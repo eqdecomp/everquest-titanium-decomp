@@ -1,0 +1,163 @@
+{
+  "function": "TextBinder097_guess::ResolveParam097_guess",
+  "original": "0x1008dfb0",
+  "sources": [
+    "src/Suite/tu_097_CDisplay.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@textbinder097",
+  "coverage_ok": {
+    "1008E126-1008E130": "result's dtor FreeRep after EmitParam: needs result.Ptr set; the scripted CXStr operator= writes nothing, and a passthrough one would dereference the FormatParam msg (Ptr=1)",
+    "1008E1AE-1008E1B8": "result's dtor FreeRep on the return-false exit: same cause as the span above"
+  },
+  "args": [
+    {"name": "id_guess", "type": "int"},
+    {"name": "key_guess", "type": "ptr"},
+    {"name": "handle_guess", "type": "u32"}
+  ],
+  "ret": "bool",
+  "objects": {
+    "textbinder097": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x90", "u32": "@writer"},
+        {"offset": "0x94", "u32": "@router"}
+      ]
+    },
+    "writer": {"size": "0x100", "fill": "zero"},
+    "router": {"size": "0x100", "fill": "zero"},
+    "key": {"size": "0x10", "fill": "zero"},
+    "rec": {
+      "size": "0x30",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x14", "u32": "@repk"},
+        {"offset": "0x18", "u32": "@repv"}
+      ]
+    },
+    "repk": {"size": "0x20", "fill": "zero"},
+    "repv": {"size": "0x20", "fill": "zero"},
+    "tstr": {"size": "0x20", "fill": "zero"},
+    "heapbuf": {"size": "0x40", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "@tstr", "cstr": "abc"}
+  ],
+  "callees": {
+    "0x100433c0": {"name": "CXStr::CXStr", "conv": "thiscall", "args": ["cstr"], "ret": "keep", "passthrough": true},
+    "kernel32.dll!HeapAlloc": {"name": "HeapAlloc", "conv": "stdcall", "args": ["ignore", "ignore", "ignore"], "ret": "@heapbuf"},
+    "0x10043580": {"name": "CXStr::operator=", "conv": "thiscall", "args": ["u32"], "ret": "keep"},
+    "0x10001010": {"name": "CXStr::CXStr(copy)", "conv": "thiscall", "args": ["u32"], "ret": "keep"},
+    "0x100432c0": {"name": "CXStr::FreeRep", "conv": "thiscall", "args": ["u32"], "ret": "keep"},
+    "0x10072310": {"name": "TextWriter::Find097", "conv": "thiscall", "args": ["int", "int"], "ret": "@rec"},
+    "0x1008dc80": {"name": "TextBinder::ProbeParam097", "conv": "thiscall", "args": ["u32", "u32", "ignore"], "ret": 1},
+    "0x10043d60": {"name": "CXStrCmp::Match097", "conv": "thiscall", "args": ["u32"], "ret": 1},
+    "0x100723a0": {"name": "TextWriter::WriteText097", "conv": "thiscall", "args": ["u32"], "ret": 7},
+    "0x10072640": {"name": "TextWriter::Chained097", "conv": "thiscall", "args": ["int", "int"], "ret": 1},
+    "0x10043670": {"name": "CXStrAppend::AppendChar097", "conv": "thiscall", "args": ["int"], "ret": "keep"},
+    "0x10044320": {"name": "CXStrAppend::AppendText097", "conv": "thiscall", "args": ["u32"], "ret": "keep"},
+    "0x10049890": {"name": "TextBinder::EmitParam097", "conv": "thiscall", "args": ["int", "ignore"], "ret": 1},
+    "0x10043910": {"name": "CXStr::operator char*", "conv": "thiscall", "args": [], "ret": "@tstr"},
+    "0x10044ed0": {
+      "name": "FormatParam097",
+      "conv": "cdecl",
+      "args": ["ignore", "cstr"],
+      "varargs": "printf",
+      "ret": "keep",
+      "writes": [{"arg": 0, "offset": 0, "hex": "01000000"}]
+    }
+  },
+  "cases": [
+    {
+      "name": "no parameter pointer",
+      "args": [1, "@key", 1],
+      "memory": [{"addr": "@textbinder097", "offset": "0x90", "u32": 0}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "no parameter pointer, zero handle",
+      "args": [0, "@key", 0],
+      "memory": [{"addr": "@textbinder097", "offset": "0x90", "u32": 0}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "record matches, emit true",
+      "args": [1, "@key", 65538],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "record matches, emit false",
+      "args": [1, "@key", 65538],
+      "callees": {
+        "0x10049890": {"name": "TextBinder::EmitParam097", "conv": "thiscall", "args": ["int", "ignore"], "ret": 0}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "record key differs, chain ok",
+      "args": [1, "@key", 65538],
+      "callees": {
+        "0x10043d60": {"name": "CXStrCmp::Match097", "conv": "thiscall", "args": ["u32"], "ret": 0}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "record key differs, chain ok, emit false",
+      "args": [1, "@key", 65538],
+      "callees": {
+        "0x10043d60": {"name": "CXStrCmp::Match097", "conv": "thiscall", "args": ["u32"], "ret": 0},
+        "0x10049890": {"name": "TextBinder::EmitParam097", "conv": "thiscall", "args": ["int", "ignore"], "ret": 0}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "record key differs, chain fails (class mismatch)",
+      "args": [1, "@key", 65538],
+      "callees": {
+        "0x10043d60": {"name": "CXStrCmp::Match097", "conv": "thiscall", "args": ["u32"], "ret": 0},
+        "0x10072640": {"name": "TextWriter::Chained097", "conv": "thiscall", "args": ["int", "int"], "ret": 0}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "no record, probe finds it",
+      "args": [1, "@key", 65538],
+      "callees": {
+        "0x10072310": {"name": "TextWriter::Find097", "conv": "thiscall", "args": ["int", "int"], "ret": 0}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "no record, probe fails (couldn't find)",
+      "args": [1, "@key", 65538],
+      "callees": {
+        "0x10072310": {"name": "TextWriter::Find097", "conv": "thiscall", "args": ["int", "int"], "ret": 0},
+        "0x1008dc80": {"name": "TextBinder::ProbeParam097", "conv": "thiscall", "args": ["u32", "u32", "ignore"], "ret": 0}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "no record, probe fails, emit false",
+      "args": [1, "@key", 65538],
+      "callees": {
+        "0x10072310": {"name": "TextWriter::Find097", "conv": "thiscall", "args": ["int", "int"], "ret": 0},
+        "0x1008dc80": {"name": "TextBinder::ProbeParam097", "conv": "thiscall", "args": ["u32", "u32", "ignore"], "ret": 0},
+        "0x10049890": {"name": "TextBinder::EmitParam097", "conv": "thiscall", "args": ["int", "ignore"], "ret": 0}
+      },
+      "expect": {"ret": 0}
+    }
+  ],
+  "fuzz": {
+    "seed": 581552,
+    "count": 120,
+    "args": [
+      {"range": [-4, 30]},
+      {"choices": ["@key"]},
+      {}
+    ],
+    "memory": [
+      {"addr": "@textbinder097", "offset": "0x90", "type": "u32", "choices": ["@writer", 0]}
+    ]
+  }
+}

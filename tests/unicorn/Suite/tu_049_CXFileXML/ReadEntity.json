@@ -1,0 +1,128 @@
+{
+  "function": "TokenSource_guess::ReadEntity_guess",
+  "original": "0x1006f8a0",
+  "sources": [
+    "src/Suite/tu_049_CXFileXML.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@tokensource",
+  "args": [
+    {
+      "name": "out",
+      "type": "ptr"
+    }
+  ],
+  "ret": "bool",
+  "coverage_ok": {
+    "1006F946-1006F94F": "CXStr destructor frees the name's rep only when AppendChar stored one; the harness cannot write through a callee's this (a stack local), so the rep stays null",
+    "1006F936-1006F939": "switch default: state is only ever 0 or 1, so the state>=0 loop test after an unknown state never runs",
+    "1006F9B7-1006F9C0": "same CXStr destructor release on the found path; rep stays null for the same reason"
+  },
+  "objects": {
+    "tokensource": {
+      "size": "0x28",
+      "fill": "random",
+      "init": [
+        {"offset": "0x19", "u8": 0},
+        {"offset": "0x1c", "u32": "@text"},
+        {"offset": "0x20", "u32": 4},
+        {"offset": "0x24", "u32": 0}
+      ]
+    },
+    "text": {
+      "size": "0x20",
+      "fill": "zero",
+      "init": [{"offset": "0", "cstr": "amp;"}]
+    },
+    "out": {
+      "size": "0x10",
+      "fill": "random"
+    },
+    "rep": {"size": "0x20", "fill": "random"},
+    "name0": {"size": "8", "fill": "zero", "init": [{"offset": "0", "cstr": "lt"}]},
+    "name1": {"size": "8", "fill": "zero", "init": [{"offset": "0", "cstr": "amp"}]},
+    "name2": {"size": "8", "fill": "zero", "init": [{"offset": "0", "cstr": "quot"}]}
+  },
+  "memory": [
+    {"addr": "0x100D56D0", "u32": "@name0"},
+    {"addr": "0x100D56D4", "u32": "0x11111160"},
+    {"addr": "0x100D56D8", "u32": "@name1"},
+    {"addr": "0x100D56DC", "u32": "0x22222226"},
+    {"addr": "0x100D56E0", "u32": "@name2"},
+    {"addr": "0x100D56E4", "u32": "0x33333322"},
+    {"addr": "0x100D56E8", "u32": 0},
+    {"addr": "0x100D56EC", "u32": 0}
+  ],
+  "callees": {
+    "0x10043670": {
+      "name": "NameStr::AppendChar",
+      "conv": "thiscall",
+      "args": ["char"],
+      "ret": 0
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "0x10043f70": {
+      "name": "NameStr::Compare",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": [0, 1]
+    }
+  },
+  "cases": [
+    {"name": "found second row", "args": ["@out"]},
+    {"name": "found via unget char", "args": ["@out"],
+     "memory": [{"addr": "@tokensource", "offset": "0x19", "u8": 97},
+                {"addr": "@text", "cstr": "mp;"}, {"addr": "@tokensource", "offset": "0x20", "u32": 3}]},
+    {"name": "unget char then end of text", "args": ["@out"],
+     "memory": [{"addr": "@tokensource", "offset": "0x19", "u8": 97},
+                {"addr": "@tokensource", "offset": "0x20", "u32": 0}]},
+    {"name": "only one row: not found", "args": ["@out"],
+     "memory": [{"addr": "0x100D56D8", "u32": 0}]},
+    {"name": "empty table", "args": ["@out"],
+     "memory": [{"addr": "0x100D56D0", "u32": 0}]},
+    {"name": "first char semicolon", "args": ["@out"],
+     "memory": [{"addr": "@text", "cstr": ";ab"}]},
+    {"name": "empty text", "args": ["@out"],
+     "memory": [{"addr": "@tokensource", "offset": "0x20", "u32": 0}]},
+    {"name": "pos at length", "args": ["@out"],
+     "memory": [{"addr": "@tokensource", "offset": "0x24", "u32": 4}]},
+    {"name": "pos past length", "args": ["@out"],
+     "memory": [{"addr": "@tokensource", "offset": "0x24", "u32": 7}]},
+    {"name": "negative length", "args": ["@out"],
+     "memory": [{"addr": "@tokensource", "offset": "0x20", "u32": "0xffffffff"}]},
+    {"name": "no semicolon before end", "args": ["@out"],
+     "memory": [{"addr": "@text", "cstr": "ampx"}]},
+    {"name": "nul inside name", "args": ["@out"],
+     "memory": [{"addr": "@text", "hex": "61003b00"}]},
+    {"name": "first char nul", "args": ["@out"],
+     "memory": [{"addr": "@text", "hex": "003b0000"}]},
+    {"name": "one char then semicolon", "args": ["@out"],
+     "memory": [{"addr": "@text", "cstr": "a;"}]},
+    {"name": "start mid text", "args": ["@out"],
+     "memory": [{"addr": "@tokensource", "offset": "0x24", "u32": 1}, {"addr": "@text", "cstr": ";gt;"}]},
+    {"name": "long name", "args": ["@out"],
+     "memory": [{"addr": "@text", "cstr": "abcdefg;"}, {"addr": "@tokensource", "offset": "0x20", "u32": 8}]}
+  ],
+  "fuzz": {
+    "seed": 456864,
+    "count": 150,
+    "args": [{"choices": ["@out"]}],
+    "memory": [
+      {"addr": "@tokensource", "offset": "0x19", "type": "u8", "choices": [0, 0, 0, 59, 97]},
+      {"addr": "@tokensource", "offset": "0x20", "type": "int", "range": [-1, 9]},
+      {"addr": "@tokensource", "offset": "0x24", "type": "int", "range": [0, 5]},
+      {"addr": "@text", "offset": "0", "type": "u8", "choices": [0, 59, 97, 98]},
+      {"addr": "@text", "offset": "1", "type": "u8", "choices": [0, 59, 97, 98]},
+      {"addr": "@text", "offset": "2", "type": "u8", "choices": [0, 59, 97, 98]},
+      {"addr": "@text", "offset": "3", "type": "u8", "choices": [0, 59, 97, 98]},
+      {"addr": "@text", "offset": "4", "type": "u8", "choices": [0, 59, 97]},
+      {"addr": "0x100D56D8", "type": "u32", "choices": [0, "@name1"]},
+      {"addr": "0x100D56D0", "type": "u32", "choices": [0, "@name0", "@name0"]}
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "function": "LoginEulaWnd_guess::Visit_guess",
+  "original": "0x1002ddf0",
+  "sources": [
+    "src/eqmain/Login/tu_020.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loginscreen+0x15c",
+  "args": [
+    {"name": "list_guess", "type": "ptr"}
+  ],
+  "ret": "void",
+  "objects": {
+    "loginscreen": {"size": "0x190", "fill": "random"},
+    "list": {"size": "0x10", "fill": "random"},
+    "node1": {"size": "0x10", "fill": "random"},
+    "node2": {"size": "0x10", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10021270": {"name": "WndList_First", "conv": "thiscall", "args": [], "ret": "@node1"},
+    "0x10043f70": {"name": "Wnd_IsType", "conv": "thiscall", "args": ["cstr"], "ret": [1, 0]},
+    "0x1002dd20": {"name": "AddTextField", "conv": "thiscall", "args": ["ptr"], "ret": 0},
+    "0x100212a0": {"name": "WndList_Next", "conv": "thiscall", "args": [], "ret": ["@node2", 0]},
+    "0x100432c0": {"name": "CXStr_FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0}
+  },
+  "coverage_ok": {
+    "1002DE68-1002DE72": "unused_guess is default-constructed and never assigned, so its rep stays null and FreeRep is never called"
+  },
+  "cases": [
+    {
+      "name": "null list: nothing happens",
+      "args": [0]
+    },
+    {
+      "name": "empty list: First returns null",
+      "args": ["@list"],
+      "callees": {
+        "0x10021270": {"name": "WndList_First", "conv": "thiscall", "args": [], "ret": 0}
+      }
+    },
+    {
+      "name": "one node, not a textfield",
+      "args": ["@list"],
+      "callees": {
+        "0x10043f70": {"name": "Wnd_IsType", "conv": "thiscall", "args": ["cstr"], "ret": 0},
+        "0x100212a0": {"name": "WndList_Next", "conv": "thiscall", "args": [], "ret": 0}
+      }
+    },
+    {
+      "name": "one textfield: AddTextField once",
+      "args": ["@list"],
+      "callees": {
+        "0x10043f70": {"name": "Wnd_IsType", "conv": "thiscall", "args": ["cstr"], "ret": 1},
+        "0x100212a0": {"name": "WndList_Next", "conv": "thiscall", "args": [], "ret": 0}
+      }
+    },
+    {
+      "name": "two nodes, only the second is a textfield",
+      "args": ["@list"],
+      "callees": {
+        "0x10043f70": {"name": "Wnd_IsType", "conv": "thiscall", "args": ["cstr"], "ret": [0, 1]},
+        "0x100212a0": {"name": "WndList_Next", "conv": "thiscall", "args": [], "ret": ["@node2", 0]}
+      }
+    },
+    {
+      "name": "two textfields: AddTextField twice",
+      "args": ["@list"],
+      "callees": {
+        "0x10043f70": {"name": "Wnd_IsType", "conv": "thiscall", "args": ["cstr"], "ret": [1, 1]},
+        "0x100212a0": {"name": "WndList_Next", "conv": "thiscall", "args": [], "ret": ["@node2", 0]}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 187888,
+    "count": 100,
+    "args": [
+      {"choices": [0, "@list"]}
+    ],
+    "memory": []
+  }
+}

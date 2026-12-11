@@ -1,0 +1,434 @@
+{
+  "function": "CXWndManager_guess::HandleMouseDispatch_guess",
+  "original": "0x10056500",
+  "sources": [
+    "src/Suite/tu_024_CXWndManager.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@cxwndmanager",
+  "args": [
+    {
+      "name": "pt_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "cxwndmanager": {
+      "size": "0x150",
+      "fill": "random",
+      "init": [
+        {"offset": "0x00", "u32": "@mgrvtbl"},
+        {"offset": "0x48", "u32": "@wnd"},
+        {"offset": "0x6c", "u32": 2},
+        {"offset": "0x74", "u32": 100},
+        {"offset": "0x78", "u32": 200},
+        {"offset": "0x84", "u32": 0},
+        {"offset": "0x88", "u32": 3}
+      ]
+    },
+    "mgrvtbl": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x04", "u32": "@fn_slot1"}
+      ]
+    },
+    "wndvtbl": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x38", "u32": "@fn_slot14"},
+        {"offset": "0x68", "u32": "@fn_slot26"},
+        {"offset": "0xd8", "u32": "@fn_slot54"}
+      ]
+    },
+    "wnd": {
+      "size": "0x120",
+      "fill": "random",
+      "init": [
+        {"offset": "0x00", "u32": "@wndvtbl"}
+      ]
+    },
+    "active": {
+      "size": "0x120",
+      "fill": "random",
+      "init": [
+        {"offset": "0x00", "u32": "@wndvtbl"}
+      ]
+    },
+    "fn_slot1": {"size": "4"},
+    "fn_slot14": {"size": "4"},
+    "fn_slot54": {"size": "4"},
+    "fn_slot26": {"size": "4"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10055b50": {
+      "name": "SetPoint",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": 0
+    },
+    "0x10055020": {
+      "name": "FindWnd",
+      "conv": "thiscall",
+      "args": ["ptr", "ptr"],
+      "ret": "@wnd",
+      "writes": [{"arg": 1, "offset": 0, "hex": "1e 00 00 00"}]
+    },
+    "0x10054950": {
+      "name": "GetKeyboardFlags",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x10054a40": {
+      "name": "ClearWndRefs",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "0x10054a90": {
+      "name": "ClearWndRefsB",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "0x100549e0": {
+      "name": "DeactivateWnd",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "0x10054a20": {
+      "name": "ActivateWnd",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    },
+    "@fn_slot1": {
+      "name": "ManagerSlot1",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": [1]
+    },
+    "@fn_slot14": {
+      "name": "WndSlot14",
+      "conv": "thiscall",
+      "args": ["ptr", "int"],
+      "ret": [0]
+    },
+    "@fn_slot54": {
+      "name": "WndSlot54",
+      "conv": "thiscall",
+      "args": ["ptr", "ptr"],
+      "ret": 0,
+      "writes": [{"arg": 1, "offset": 0, "hex": "05 00 00 00"}]
+    },
+    "@fn_slot26": {
+      "name": "WndSlot26",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "found is active, usable, move accepted",
+      "args": [1],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "found is active, move returns -100",
+      "args": [1],
+      "callees": {
+        "@fn_slot14": {
+          "name": "WndSlot14",
+          "conv": "thiscall",
+          "args": ["ptr", "int"],
+          "ret": [-100]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "found is active but not usable",
+      "args": [1],
+      "callees": {
+        "@fn_slot1": {
+          "name": "ManagerSlot1",
+          "conv": "thiscall",
+          "args": ["ptr"],
+          "ret": [0]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "no found but active capture is moved",
+      "args": [1],
+      "callees": {
+        "0x10055020": {
+          "name": "FindWnd",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0],
+          "writes": [{"arg": 1, "offset": 0, "hex": "05 00 00 00"}]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "no found and no active",
+      "args": [1],
+      "callees": {
+        "0x10055020": {
+          "name": "FindWnd",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0],
+          "writes": [{"arg": 1, "offset": 0, "hex": "1e 00 00 00"}]
+        }
+      },
+      "memory": [
+        {"addr": "@cxwndmanager", "offset": "0x48", "u32": 0}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "other state with count above zero",
+      "args": [1],
+      "memory": [
+        {"addr": "@cxwndmanager", "offset": "0x84", "u32": 1}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "other state with count reaching zero",
+      "args": [1],
+      "memory": [
+        {"addr": "@cxwndmanager", "offset": "0x84", "u32": 1},
+        {"addr": "@cxwndmanager", "offset": "0x6c", "u32": 1}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "mouse up state, code 3",
+      "args": [1],
+      "memory": [
+        {"addr": "@cxwndmanager", "offset": "0x84", "u32": 21},
+        {"addr": "@cxwndmanager", "offset": "0x88", "u32": 3}
+      ],
+      "callees": {
+        "0x10055020": {
+          "name": "FindWnd",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": "@wnd",
+          "writes": [{"arg": 1, "offset": 0, "hex": "03 00 00 00"}]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "mouse up state, code 4",
+      "args": [1],
+      "memory": [
+        {"addr": "@cxwndmanager", "offset": "0x84", "u32": 21},
+        {"addr": "@cxwndmanager", "offset": "0x88", "u32": 4}
+      ],
+      "callees": {
+        "0x10055020": {
+          "name": "FindWnd",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": "@wnd",
+          "writes": [{"arg": 1, "offset": 0, "hex": "04 00 00 00"}]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "mouse up state, code 5",
+      "args": [1],
+      "memory": [
+        {"addr": "@cxwndmanager", "offset": "0x84", "u32": 21},
+        {"addr": "@cxwndmanager", "offset": "0x88", "u32": 5}
+      ],
+      "callees": {
+        "0x10055020": {
+          "name": "FindWnd",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": "@wnd",
+          "writes": [{"arg": 1, "offset": 0, "hex": "05 00 00 00"}]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "mouse up state, code 6, count reaches zero",
+      "args": [1],
+      "memory": [
+        {"addr": "@cxwndmanager", "offset": "0x84", "u32": 21},
+        {"addr": "@cxwndmanager", "offset": "0x88", "u32": 6},
+        {"addr": "@cxwndmanager", "offset": "0x6c", "u32": 1}
+      ],
+      "callees": {
+        "0x10055020": {
+          "name": "FindWnd",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": "@wnd",
+          "writes": [{"arg": 1, "offset": 0, "hex": "06 00 00 00"}]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "mouse up state, code outside the table",
+      "args": [1],
+      "memory": [
+        {"addr": "@cxwndmanager", "offset": "0x84", "u32": 21},
+        {"addr": "@cxwndmanager", "offset": "0x88", "u32": 7}
+      ],
+      "callees": {
+        "0x10055020": {
+          "name": "FindWnd",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": "@wnd",
+          "writes": [{"arg": 1, "offset": 0, "hex": "07 00 00 00"}]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "mouse up state, code differs from stored code",
+      "args": [1],
+      "memory": [
+        {"addr": "@cxwndmanager", "offset": "0x84", "u32": 21},
+        {"addr": "@cxwndmanager", "offset": "0x88", "u32": 3}
+      ],
+      "callees": {
+        "0x10055020": {
+          "name": "FindWnd",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": "@wnd",
+          "writes": [{"arg": 1, "offset": 0, "hex": "04 00 00 00"}]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "mouse up state, found is not the active window",
+      "args": [1],
+      "memory": [
+        {"addr": "@cxwndmanager", "offset": "0x84", "u32": 21},
+        {"addr": "@cxwndmanager", "offset": "0x88", "u32": 4},
+        {"addr": "@cxwndmanager", "offset": "0x48", "u32": "@active"}
+      ],
+      "callees": {
+        "0x10055020": {
+          "name": "FindWnd",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": "@wnd",
+          "writes": [{"arg": 1, "offset": 0, "hex": "04 00 00 00"}]
+        }
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "mouse up state, found and active are null",
+      "args": [1],
+      "memory": [
+        {"addr": "@cxwndmanager", "offset": "0x84", "u32": 21},
+        {"addr": "@cxwndmanager", "offset": "0x88", "u32": 3},
+        {"addr": "@cxwndmanager", "offset": "0x48", "u32": 0}
+      ],
+      "callees": {
+        "0x10055020": {
+          "name": "FindWnd",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": [0],
+          "writes": [{"arg": 1, "offset": 0, "hex": "03 00 00 00"}]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "mouse down state saves the point",
+      "args": [1],
+      "memory": [
+        {"addr": "@cxwndmanager", "offset": "0x84", "u32": 22},
+        {"addr": "@cxwndmanager", "offset": "0x74", "u32": 111},
+        {"addr": "@cxwndmanager", "offset": "0x78", "u32": 222}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "state 0x14 still dispatches the move",
+      "args": [1],
+      "memory": [
+        {"addr": "@cxwndmanager", "offset": "0x84", "u32": 20}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "found differs from active, move returns -100",
+      "args": [1],
+      "memory": [
+        {"addr": "@cxwndmanager", "offset": "0x48", "u32": "@active"}
+      ],
+      "callees": {
+        "@fn_slot14": {
+          "name": "WndSlot14",
+          "conv": "thiscall",
+          "args": ["ptr", "int"],
+          "ret": [-100]
+        }
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "found set, no active window",
+      "args": [1],
+      "memory": [
+        {"addr": "@cxwndmanager", "offset": "0x48", "u32": 0}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "FindWnd leaves the initial code value in place",
+      "args": [1],
+      "callees": {
+        "0x10055020": {
+          "name": "FindWnd",
+          "conv": "thiscall",
+          "args": ["ptr", "ptr"],
+          "ret": "@wnd"
+        }
+      },
+      "expect": {"ret": 1}
+    }
+  ],
+  "fuzz": {
+    "seed": 565001,
+    "count": 120,
+    "args": [
+      {"range": [-10, 1000]}
+    ],
+    "memory": [
+      {"addr": "@cxwndmanager", "offset": "0x48", "type": "ptr", "choices": ["@wnd", "@active", 0]},
+      {"addr": "@cxwndmanager", "offset": "0x6c", "type": "int", "choices": [0, 1, 2, 3]},
+      {"addr": "@cxwndmanager", "offset": "0x74", "type": "int", "range": [-50, 500]},
+      {"addr": "@cxwndmanager", "offset": "0x78", "type": "int", "range": [-50, 500]},
+      {"addr": "@cxwndmanager", "offset": "0x84", "type": "int", "choices": [0, 1, 2, 3, 4, 5, 6, 20, 21, 22, 23, 30]},
+      {"addr": "@cxwndmanager", "offset": "0x88", "type": "int", "choices": [0, 3, 4, 5, 6, 7, 30]}
+    ]
+  }
+}

@@ -203,8 +203,8 @@ struct Widget_guess {
     void ClearAllSel();
     // EXTERNAL: TITANIUM 0x0059BB50 Widget_guess::Fill_guess
     void Fill_guess(JournalList_guess* list_guess);
-    // EXTERNAL: TITANIUM 0x0059C360 Widget_guess::SetCurSel_guess
-    void SetCurSel_guess(int index_guess);
+    // EXTERNAL: TITANIUM 0x0059C360 Widget_guess::SetChoice
+    void SetChoice(int index_guess);
     // EXTERNAL: TITANIUM 0x005229CA Widget_guess::ClearControls_guess
     void ClearControls_guess();
 };
@@ -260,8 +260,8 @@ struct NameSource_guess {
 #define pinstCJournalNPCWnd_guess EQ_GLOBAL(NameSource_guess*, 0x00850CA4)
 
 struct ChoiceWnd_guess : CXWnd {
-    // EXTERNAL: TITANIUM 0x0059C3A0 ChoiceWnd_guess::GetCurChoice_guess
-    int GetCurChoice_guess();
+    // EXTERNAL: TITANIUM 0x0059C3A0 ChoiceWnd_guess::GetCurChoice
+    int GetCurChoice();
     // EXTERNAL: TITANIUM 0x0059C3B0 ChoiceWnd_guess::GetChoice_guess
     CXStr GetChoice_guess();
 };
@@ -795,7 +795,7 @@ void CJournalNPCWndView_guess::SelectJournalItem_guess(int index_guess) {
                 ((CStmlWnd*)sink_1ec)->SetSTMLText(text_guess, true, 0);
             }
             if (widget_1e0 != 0) {
-                widget_1e0->SetCurSel_guess(item_guess->index_014 + 1);
+                widget_1e0->SetChoice(item_guess->index_014 + 1);
             }
             selectedItem_0180_guess = (int)item_guess;
         } else {
@@ -1193,7 +1193,7 @@ int CJournalNPCWnd_guess::HandleNotification_guess(CXWnd* sender_guess,
             JournalList_guess list_guess;
             if (dialogList_1e8 != 0) {
                 JournalListBuffer_guess* buffer_guess = (JournalListBuffer_guess*)&list_guess;
-                int index_guess = ((ChoiceWnd_guess*)categorySelect_1e0)->GetCurChoice_guess() - 1;
+                int index_guess = ((ChoiceWnd_guess*)categorySelect_1e0)->GetCurChoice() - 1;
                 LookupName_guess* name_guess = pinstCJournalNPCWnd_guess->table_160->Find_guess(index_guess);
                 int value_guess = name_guess != 0 ? name_guess->pad_000 : -1;
                 dialogList_1e8->Fill_guess(&list_guess);
@@ -1208,7 +1208,7 @@ int CJournalNPCWnd_guess::HandleNotification_guess(CXWnd* sender_guess,
             return 0;
         }
         if (sender_guess == categoryFilter_1dc) {
-            if (((ChoiceWnd_guess*)categoryFilter_1dc)->GetCurChoice_guess() == 0) {
+            if (((ChoiceWnd_guess*)categoryFilter_1dc)->GetCurChoice() == 0) {
                 categoryId_01a0_guess = -1;
             } else {
                 CXStr choice_guess = ((ChoiceWnd_guess*)categoryFilter_1dc)->GetChoice_guess();

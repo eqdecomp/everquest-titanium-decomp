@@ -623,8 +623,8 @@ struct EQ_Item_guess {
     int Ready_guess();
     // EXTERNAL: TITANIUM 0x005E0EC0 EQ_Item_guess::GetName_guess
     char* GetName_guess();
-    // EXTERNAL: TITANIUM 0x005EC760 EQ_Item_guess::IsStackable_guess
-    bool IsStackable_guess();
+    // EXTERNAL: TITANIUM 0x005EC760 EQ_Item_guess::IsStackable
+    bool IsStackable();
 };
 
 struct EQText_guess {
@@ -857,7 +857,7 @@ struct Display_0056e7_guess {
     float PlayerDistance_guess(const void* first_guess, const void* second_guess, float scale_guess);
 };
 
-#define g_display_0056e7_guess EQ_GLOBAL(Display_0056e7_guess*, 0x00905D24)
+#define pinstCDisplay EQ_GLOBAL(Display_0056e7_guess*, 0x00905D24)
 #define g_busy_0056e7_guess EQ_GLOBAL(int, 0x009248D0)
 
 // Activation check: tribute data loaded and the window built, and the NPC is a tribute master within
@@ -868,7 +868,7 @@ bool Pending_guess::CanActivate_guess() {
     // Class 63, Tribute Master.
     if (g_spawn_0056_guess == 0 || g_spawn_0056_guess->flag_252_guess != '?') {
         ok = false;
-    } else if (g_display_0056e7_guess->PlayerDistance_guess(g_spawn_0056_guess, g_other_0056_guess, 1.0f) > 20.0f) {
+    } else if (pinstCDisplay->PlayerDistance_guess(g_spawn_0056_guess, g_other_0056_guess, 1.0f) > 20.0f) {
         ok = false;
     }
     if (holder_168_guess != 0) {
@@ -1240,11 +1240,11 @@ void Tick_0056e7_guess::OnProcessFrame_guess() {
         if (flag_1ac_guess != 0) {
             RebuildRows_guess();
         }
-        if (g_display_0056e7_guess->tick_148_guess >= next_1d0_guess) {
-            next_1d0_guess = g_display_0056e7_guess->tick_148_guess + 500;
+        if (pinstCDisplay->tick_148_guess >= next_1d0_guess) {
+            next_1d0_guess = pinstCDisplay->tick_148_guess + 500;
             bool run = true;
             if (g_spawn_0056_guess != 0) {
-                float measured = g_display_0056e7_guess->PlayerDistance_guess(
+                float measured = pinstCDisplay->PlayerDistance_guess(
                     g_spawn_0056_guess, g_other_0056_guess, 0.0f);
                 if (!(measured > 20.0f && g_busy_0056e7_guess == 0)) {
                     run = false;
@@ -1466,7 +1466,7 @@ int TributeMasterWnd_0056e8_guess::WndNotification_guess(CXWnd* sender_guess,
                 return 0;
             }
             if (field_1c4_guess != 0 && *field_1c4_guess != 0) {
-                if ((*field_1c4_guess)->IsStackable_guess()) {
+                if ((*field_1c4_guess)->IsStackable()) {
                     CXRect rect_guess;
                     CXRect* values_guess = ((Source_guess*)donateButton_170_guess)
                         ->Slot57_guess(&rect_guess);

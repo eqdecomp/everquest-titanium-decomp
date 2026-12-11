@@ -1,0 +1,84 @@
+{
+  "function": "CXStrInt_guess::SetInt_guess",
+  "original": "0x10043ad0",
+  "sources": [
+    "src/SoeLib/tu_009_CXStr.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "0x100d8100",
+  "args": [
+    {"name": "value_guess", "type": "int"},
+    {"name": "width_guess", "type": "int"},
+    {"name": "fill_guess", "type": "int"}
+  ],
+  "ret": "ptr",
+  "memory": [
+    {"addr": "0x100d8180", "size": 64, "fill": "zero"},
+    {"addr": "0x100d8100", "size": 16, "fill": "random"}
+  ],
+  "callees": {
+    "0x100996e9": {
+      "name": "_sprintf",
+      "conv": "cdecl",
+      "args": ["ignore", "cstr"],
+      "varargs": "printf",
+      "ret": 1,
+      "writes": [{"arg": 0, "offset": 0, "hex": "3100"}]
+    },
+    "0x10043060": {
+      "name": "FUN_10043060 (AllocRep: this->Ptr = rep at 0x100d8180)",
+      "conv": "thiscall",
+      "args": ["u32", "u32"],
+      "ret": 0,
+      "writes": [{"addr": "0x100d8100", "hex": "80810d10"}]
+    },
+    "0x10043810": {
+      "name": "FUN_10043810 (Insert: the rep's length becomes 0x7fffffff, so the width loop ends)",
+      "conv": "thiscall",
+      "args": ["u32", "u32"],
+      "ret": 0,
+      "writes": [{"addr": "0x100d8188", "hex": "ffffff7f"}]
+    }
+  },
+  "rewrite_aliases": {
+    "_sprintf": "0x100996e9"
+  },
+  "_survivors": "L426: len == 0 means strlen found the NUL at buf[0], so the memcpy of len+1 = 1 byte writes the same 0 the else branch writes; equivalent, no input tells them apart",
+  "cases": [
+    {"name": "typical: text of one char, one pad", "args": [5, 3, 32]},
+    {"name": "text already wide enough", "args": [7, 1, 48]},
+    {"name": "width zero", "args": [9, 0, 1]},
+    {"name": "negative width", "args": [3, -4, 32]},
+    {
+      "name": "empty text",
+      "args": [0, 2, 32],
+      "callees": {
+        "0x100996e9": {
+          "name": "_sprintf",
+          "conv": "cdecl",
+          "args": ["ignore", "cstr"],
+          "varargs": "printf",
+          "ret": 0,
+          "writes": [{"arg": 0, "offset": 0, "hex": "00"}]
+        }
+      }
+    },
+    {
+      "name": "no rep allocated (Ptr stays 0, loop sees 0)",
+      "args": [0, 0, 32],
+      "callees": {
+        "0x10043060": {
+          "name": "FUN_10043060 (AllocRep leaves Ptr null)",
+          "conv": "thiscall",
+          "args": ["u32", "u32"],
+          "ret": 0
+        }
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 277200,
+    "count": 100,
+    "args": [{}, {}, {}]
+  }
+}

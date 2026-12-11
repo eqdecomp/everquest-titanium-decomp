@@ -381,12 +381,12 @@ struct Holder_guess
     void Begin_guess();
     // EXTERNAL: TITANIUM 0x0059C8D0 Holder_guess::Add_guess
     void Add_guess(const CXStr& text_guess);
-    // EXTERNAL: TITANIUM 0x0059C360 Holder_guess::End_guess
-    void End_guess(int id_guess);
+    // EXTERNAL: TITANIUM 0x0059C360 Holder_guess::SetChoice
+    void SetChoice(int id_guess);
     // EXTERNAL: TITANIUM 0x0059C330 Holder_guess::SetColors_guess
     void SetColors_guess(int a, int b, int c);
-    // EXTERNAL: TITANIUM 0x0059C3A0 Holder_guess::GetCurChoice_guess
-    int GetCurChoice_guess();
+    // EXTERNAL: TITANIUM 0x0059C3A0 Holder_guess::GetCurChoice
+    int GetCurChoice();
 };
 
 struct Target_guess
@@ -813,7 +813,7 @@ void Target_guess::Refresh_guess()
             {
                 holder_164_guess->Add_guess(collection_guess->Item_guess(i_guess).CStr_guess());
             }
-            holder_164_guess->End_guess(collection_guess->field_1c_guess);
+            holder_164_guess->SetChoice(collection_guess->field_1c_guess);
         }
     }
 }
@@ -1144,7 +1144,7 @@ CMailWnd_guess::CMailWnd_guess(CXWnd* parent)
         if (characterBox_164 != 0)
         {
             characterBox_164->SetColors_guess(-1, 0xffffff00, 0xff808080);
-            characterBox_164->End_guess(0);
+            characterBox_164->SetChoice(0);
         }
         addressBookButton_16c = ((CSidlScreenWnd*)this)->GetChildItem("AddressBookButton");
         optionsButton_168 = ((CSidlScreenWnd*)this)->GetChildItem("OptionsButton");
@@ -1854,7 +1854,7 @@ int CMailWnd_guess::WndNotification_guess(CXWnd* sender, unsigned int message, v
         else if (sender == (CXWnd*)characterBox_164)
         {
             if (g_service_guess != 0 && g_service_guess->Get_guess() != 0)
-                g_service_guess->Get_guess()->SelectMailbox_guess(characterBox_164->GetCurChoice_guess());
+                g_service_guess->Get_guess()->SelectMailbox_guess(characterBox_164->GetCurChoice());
         }
         else if (sender == addressBookButton_16c)
         {

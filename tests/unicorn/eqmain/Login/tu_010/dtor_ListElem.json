@@ -1,0 +1,122 @@
+{
+  "function": "ListElem_guess::~ListElem_guess",
+  "original": "0x10017130",
+  "sources": [
+    "src/eqmain/Login/tu_010.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@listelem",
+  "args": [],
+  "ret": "void",
+  "objects": {
+    "listelem": {
+      "size": "0x3c",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x4", "u32": "@buckets"}
+      ]
+    },
+    "buckets": {"size": "0x20", "fill": "zero"},
+    "tree1": {"size": "0x38", "fill": "zero"},
+    "tree2": {"size": "0x38", "fill": "zero"},
+    "tree3": {"size": "0x38", "fill": "zero"},
+    "n1": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@tree1"},
+        {"offset": "0x4", "u32": "@n2"}
+      ]
+    },
+    "n2": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@tree2"},
+        {"offset": "0x4", "u32": "@n3"},
+        {"offset": "0x8", "u32": "@n1"}
+      ]
+    },
+    "n3": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@tree3"},
+        {"offset": "0x8", "u32": "@n2"}
+      ]
+    }
+  },
+  "rewrite_aliases": {
+    "??3@YAXPAX@Z": "0x100989a1",
+    "??_V@YAXPAX@Z": "0x100989a1"
+  },
+  "callees": {
+    "0x10017030": {"name": "Tree_dtor", "conv": "thiscall", "args": [], "passthrough": true},
+    "0x100989a1": {"name": "operator_delete", "conv": "cdecl", "args": ["u32"], "ret": 0},
+    "0x1000c820": {"name": "ChildList_dtor", "conv": "thiscall", "args": []},
+    "0x10016a90": {"name": "StrTriple_dtor", "conv": "thiscall", "args": [], "passthrough": true},
+    "0x10016b40": {"name": "HashBuckets_Clear", "conv": "thiscall", "args": [], "passthrough": true}
+  },
+  "cases": [
+    {"name": "empty_list", "args": []},
+    {"name": "one_node", "args": [],
+     "memory": [
+       {"addr": "@listelem", "offset": "0x24", "u32": "@n1"},
+       {"addr": "@n1", "offset": "0x4", "u32": 0}
+     ]},
+    {"name": "two_nodes", "args": [],
+     "memory": [
+       {"addr": "@listelem", "offset": "0x24", "u32": "@n1"},
+       {"addr": "@n2", "offset": "0x4", "u32": 0}
+     ]},
+    {"name": "three_nodes", "args": [],
+     "memory": [
+       {"addr": "@listelem", "offset": "0x24", "u32": "@n1"}
+     ]},
+    {"name": "three_nodes_from_second", "args": [],
+     "memory": [
+       {"addr": "@listelem", "offset": "0x24", "u32": "@n2"}
+     ]},
+    {"name": "null_value_first", "args": [],
+     "memory": [
+       {"addr": "@listelem", "offset": "0x24", "u32": "@n1"},
+       {"addr": "@n1", "offset": "0x0", "u32": 0},
+       {"addr": "@n2", "offset": "0x4", "u32": 0}
+     ]},
+    {"name": "null_value_middle", "args": [],
+     "memory": [
+       {"addr": "@listelem", "offset": "0x24", "u32": "@n1"},
+       {"addr": "@n2", "offset": "0x0", "u32": 0}
+     ]},
+    {"name": "null_value_last", "args": [],
+     "memory": [
+       {"addr": "@listelem", "offset": "0x24", "u32": "@n1"},
+       {"addr": "@n3", "offset": "0x0", "u32": 0}
+     ]},
+    {"name": "single_null_value", "args": [],
+     "memory": [
+       {"addr": "@listelem", "offset": "0x24", "u32": "@n1"},
+       {"addr": "@n1", "offset": "0x0", "u32": 0},
+       {"addr": "@n1", "offset": "0x4", "u32": 0}
+     ]},
+    {"name": "no_buckets", "args": [],
+     "memory": [
+       {"addr": "@listelem", "offset": "0x4", "u32": 0}
+     ]}
+  ],
+  "fuzz": {
+    "seed": 1701,
+    "count": 120,
+    "args": [],
+    "memory": [
+      {"addr": "@listelem", "offset": "0x24", "type": "ptr", "choices": [0, "@n1", "@n2", "@n3"]},
+      {"addr": "@listelem", "offset": "0x4", "type": "ptr", "choices": [0, "@buckets"]},
+      {"addr": "@n1", "offset": "0x0", "type": "ptr", "choices": [0, "@tree1"]},
+      {"addr": "@n2", "offset": "0x0", "type": "ptr", "choices": [0, "@tree2"]},
+      {"addr": "@n3", "offset": "0x0", "type": "ptr", "choices": [0, "@tree3"]}
+    ]
+  },
+  "coverage_ok": {
+    "100171C7-100171DF": "dead: inside the walk the cursor is never null (it becomes null only after the last node, where the next is null too, so the walk ends)"
+  }
+}

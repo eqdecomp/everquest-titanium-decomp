@@ -1,0 +1,114 @@
+{
+  "function": "KeyEntry28_guess::KeyEntry28_guess",
+  "original": "0x10074270",
+  "sources": [
+    "src/Suite/tu_057_vt100C0C00.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@keyentry28",
+  "args": [
+    {
+      "name": "src",
+      "type": "ptr"
+    },
+    {
+      "name": "v",
+      "type": "ptr"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "keyentry28": {
+      "size": "0x28",
+      "fill": "random"
+    },
+    "src": {
+      "size": "0x14",
+      "fill": "random"
+    },
+    "v": {
+      "size": "0x10",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "_survivors": "L253: +0x14 already holds -1 from the member ctor, and CXStr::operator= (the only call between) writes only its own pointer at +0x08, so the repeated -1 store cannot be observed",
+  "callees": {
+    "0x10043580": {
+      "name": "CXStr::operator=",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": [
+        "@src",
+        "@v"
+      ]
+    },
+    {
+      "name": "src fields set",
+      "memory": [
+        {"addr": "@src", "offset": "0x0", "u32": 1},
+        {"addr": "@src", "offset": "0x4", "u32": 7},
+        {"addr": "@src", "offset": "0x8", "u32": 0},
+        {"addr": "@src", "offset": "0xc", "u32": "0x11223344"},
+        {"addr": "@src", "offset": "0x10", "u32": "0xffffffff"},
+        {"addr": "@v", "offset": "0x0", "u32": 5},
+        {"addr": "@v", "offset": "0x4", "u32": 6},
+        {"addr": "@v", "offset": "0x8", "u32": "0x80000000"},
+        {"addr": "@v", "offset": "0xc", "u32": 9}
+      ],
+      "args": [
+        "@src",
+        "@v"
+      ]
+    },
+    {
+      "name": "zeros",
+      "memory": [
+        {"addr": "@src", "offset": "0x0", "u32": 0},
+        {"addr": "@src", "offset": "0x4", "u32": 0},
+        {"addr": "@src", "offset": "0xc", "u32": 0},
+        {"addr": "@src", "offset": "0x10", "u32": 0},
+        {"addr": "@v", "offset": "0x0", "u32": 0},
+        {"addr": "@v", "offset": "0x4", "u32": 0},
+        {"addr": "@v", "offset": "0x8", "u32": 0},
+        {"addr": "@v", "offset": "0xc", "u32": 0}
+      ],
+      "args": [
+        "@src",
+        "@v"
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 475760,
+    "count": 100,
+    "args": [
+      {
+        "choices": [
+          "@src"
+        ]
+      },
+      {
+        "choices": [
+          "@v"
+        ]
+      }
+    ],
+    "memory": [
+      {"addr": "@src", "offset": "0x0", "type": "int", "choices": [0, 1, 255]},
+      {"addr": "@src", "offset": "0x4", "type": "int", "choices": [0, 1, -1, 12345]},
+      {"addr": "@src", "offset": "0xc", "type": "int", "choices": [0, 2, -7]},
+      {"addr": "@src", "offset": "0x10", "type": "int", "choices": [0, 3, -9]},
+      {"addr": "@v", "offset": "0x0", "type": "int", "choices": [0, 4, -1]},
+      {"addr": "@v", "offset": "0xc", "type": "int", "choices": [0, 8, -2]}
+    ]
+  }
+}

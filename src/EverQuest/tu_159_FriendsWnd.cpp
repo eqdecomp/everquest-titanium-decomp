@@ -333,7 +333,7 @@ void __cdecl do_ignore_guess(void* manager_guess, char* name_guess);
 #define g_text_0065499c_guess EQ_ARRAY(char, 0x0065499C)
 #define g_fmt_0063f53c_guess EQ_ARRAY(char, 0x0063F53C)
 #define g_logName_0063f53f_guess EQ_ARRAY(char, 0x0063F53F)
-#define g_gaugeScale_00642d70_guess EQ_GLOBAL(float, 0x00642D70)
+#define g_lodScale_guess EQ_GLOBAL(float, 0x00642D70)
 #define g_gaugeScale_00641088_guess EQ_GLOBAL(float, 0x00641088)
 #define g_gaugeRate_00654998_guess EQ_GLOBAL(float, 0x00654998)
 #define g_gaugeBase_0064a0c0_guess EQ_GLOBAL(float, 0x0064A0C0)
@@ -531,7 +531,7 @@ struct CGaugeWnd_guess : GaugeDtorBase_guess {
 };
 
 #define gFriendsList_guess EQ_ARRAY(char, 0x0095A1B4)
-#define g_records_0095bab4_guess EQ_ARRAY(char, 0x0095BAB4)
+#define gIgnoreList_guess EQ_ARRAY(char, 0x0095BAB4)
 #define g_records_0095d3b4_guess EQ_ARRAY(char, 0x0095D3B4)
 
 struct GaugeFlag_guess {
@@ -766,7 +766,7 @@ void CFriendsWndView_guess::RefreshFriendsList_guess() {
             }
             ++index;
             record += 0x40;
-        } while ((int)record < (int)g_records_0095bab4_guess);
+        } while ((int)record < (int)gIgnoreList_guess);
     }
     if (flag168_guess != 0) {
         flag168_guess->flag_005d_guess = 0;
@@ -780,7 +780,7 @@ void CFriendsWndView_guess::RefreshIgnoreList_guess() {
         rows184_guess->ClearAllSel();
         rows184_guess->Slot76_guess();
         int index = 0;
-        char* record = g_records_0095bab4_guess;
+        char* record = gIgnoreList_guess;
         do {
             if (*record != 0) {
                 CXStr text(record);
@@ -1408,7 +1408,7 @@ int CFriendsWnd_guess::Draw() {
         // empty, in purple (0xFF800080); the lines fill in grey when +0x128 is 1.
         } else if (errorLine_guess == 0 && outcome_guess.state_guess < -9) {
             int amount_guess = (int)((g_gaugeBase_0064a0c0_guess -
-                currentValue_guess * g_gaugeScale_00642d70_guess) *
+                currentValue_guess * g_lodScale_guess) *
                 g_gaugeFactor_00640e20_guess);
             if (amount_guess > 0) {
                 if (value15c_guess != 0) {

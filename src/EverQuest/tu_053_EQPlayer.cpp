@@ -3449,7 +3449,7 @@ struct AutoAttack_guess {
 
 #define g_rangeCheck_guess EQ_GLOBAL(RangeCheck_guess*, 0x00905D24)
 #define g_autoAttack_guess EQ_GLOBAL(AutoAttack_guess, 0x00923770)
-#define g_flag92384c_guess EQ_GLOBAL(char, 0x0092384C)
+#define g_magicBusy_guess EQ_GLOBAL(char, 0x0092384C)
 #define g_flag9858c8_guess EQ_GLOBAL(char, 0x009858C8)
 
 // EXTERNAL: TITANIUM 0x0046D655 GetTimeMs_guess
@@ -6679,7 +6679,7 @@ static void SetPcLight_guess(EQPlayer_guess* player, unsigned char light) {
 
 #define g_playerList_guess EQ_GLOBAL(EQPlayer_guess*, 0x00905CC4)
 #define g_controlledPlayer_guess EQ_GLOBAL(EQPlayer_guess*, 0x00905CE4)
-#define g_player905d04_guess EQ_GLOBAL(EQPlayer_guess*, 0x00905D04)
+#define pinstTarget EQ_GLOBAL(EQPlayer_guess*, 0x00905D04)
 #define g_player923cd4_guess EQ_GLOBAL(EQPlayer_guess*, 0x00923CD4)
 #define g_value923cc4_guess EQ_GLOBAL(int, 0x00923CC4)
 #define g_player905cf8_guess EQ_GLOBAL(EQPlayer_guess*, 0x00905CF8)
@@ -6855,7 +6855,7 @@ char EQPlayer_guess::SetNameSpriteTint() {
             }
         }
     }
-    if (this == g_player905d04_guess) {
+    if (this == pinstTarget) {
         int red = 0xff - ((0xff - color[2]) / 10) * g_pulseStep_guess;
         green_guess = 0xff - ((0xff - color[1]) / 10) * g_pulseStep_guess;
         int blue = 0xff - ((0xff - color[0]) / 10) * g_pulseStep_guess;
@@ -6975,7 +6975,7 @@ int EQPlayer_guess::SetNameSpriteState(bool show) {
         if (inRaid && type == 1 && g_nameRaid_guess != 0 &&
             (g_nameRaid_guess->Check_guess(g_pcView_guess, 1, 1) ||
              g_nameRaid_guess->Check_guess(g_pcView_guess, 0x11, 1))) {
-            if (g_player905d04_guess == this || ContainsPlayer_guess(&group->field_170, 1, this) ||
+            if (pinstTarget == this || ContainsPlayer_guess(&group->field_170, 1, this) ||
                 ContainsPlayer_guess(group->field_174, 3, this) ||
                 ContainsPlayer_guess(group->field_180, 3, this) ||
                 ContainsPlayer_guess(group->field_18c, 3, this)) {
@@ -8181,7 +8181,7 @@ int EQPlayerCore_guess::DoAttack(unsigned char kind, unsigned char skill, int ta
     int delay;
     // Nothing happens without a character object and an actor, for an illegal target, or for our own spawn
     // while 0x0092384C is set. Every other exit also returns 1; the value says nothing about a hit.
-    if ((g_flag92384c_guess != 0 && this == EQ_GLOBAL(EQPlayerCore_guess*, 0x00905CE4)) ||
+    if ((g_magicBusy_guess != 0 && this == EQ_GLOBAL(EQPlayerCore_guess*, 0x00905CE4)) ||
         pCharInfo_0218_guess == 0 || handler == 0 || !CanAttack_guess(target)) {
         return 1;
     }
@@ -8576,10 +8576,10 @@ struct StateNotify_guess {
 
 #define g_stateNotify_guess EQ_GLOBAL(StateNotify_guess*, 0x00905D00)
 
-#define g_stateValue923994_guess EQ_GLOBAL(int, 0x00923994)
-#define g_stateValue905d28_guess EQ_GLOBAL(int, 0x00905D28)
-#define g_stateValue923864_guess EQ_GLOBAL(int, 0x00923864)
-#define g_stateValue923868_guess EQ_GLOBAL(int, 0x00923868)
+#define g_tickCampTime_guess EQ_GLOBAL(int, 0x00923994)
+#define g_tickCampTarget_guess EQ_GLOBAL(int, 0x00905D28)
+#define g_tickPendingTime_guess EQ_GLOBAL(int, 0x00923864)
+#define g_tickPendingValue_guess EQ_GLOBAL(int, 0x00923868)
 
 // Stand state (+0x251; EQEmu animation codes: 'd' 100 stand, 'n' sit, 'o' crouch, 'i' kneel, 's' lying,
 // 'x' corpse): blocks standing into a ceiling, tells the server, and plays the matching animation.
@@ -8605,15 +8605,15 @@ void EQPlayer_guess::ChangePosition_guess(unsigned char state) {
     if (this == g_player905cf8_guess) {
         g_value923860_guess = 0;
         if (this == g_controlledPlayer_guess) {
-            if (g_stateValue923994_guess != 0) {
-                g_stateValue923994_guess = 0;
-                g_stateValue905d28_guess = 0;
+            if (g_tickCampTime_guess != 0) {
+                g_tickCampTime_guess = 0;
+                g_tickCampTarget_guess = 0;
                 g_textSink_guess->dsp_chat(pStringTable->getString(0x3002, 0));
             }
-            if (g_stateValue923864_guess != 0) {
+            if (g_tickPendingTime_guess != 0) {
                 g_textSink_guess->dsp_chat(pStringTable->getString(0x30d1, 0));
-                g_stateValue923864_guess = 0;
-                g_stateValue923868_guess = 0;
+                g_tickPendingTime_guess = 0;
+                g_tickPendingValue_guess = 0;
             }
             if (standState == 'n') {
                 g_textSink_guess->Clear_guess();
@@ -9346,8 +9346,8 @@ EQPlayer_guess::~EQPlayer_guess() {
     if (pCharInfo != 0) {
         GetPc_guess()->player_008 = 0;
     }
-    if (g_player905d04_guess == this) {
-        g_player905d04_guess = 0;
+    if (pinstTarget == this) {
+        pinstTarget = 0;
     }
     if (g_player923cd4_guess == this) {
         g_value923cc4_guess = -1;
@@ -9770,7 +9770,7 @@ struct AppearanceSaved_guess {
 };
 
 #define g_actorRegistry_guess EQ_GLOBAL(ActorRegistry_guess*, 0x0099E36C)
-#define g_player905ce4_guess EQ_GLOBAL(EQPlayer_guess*, 0x00905CE4)
+#define pinstLocalPlayer EQ_GLOBAL(EQPlayer_guess*, 0x00905CE4)
 
 // The spawn with the shortest name whose display name starts with `text`'s, skipping `ignored`.
 // FUNCTION: TITANIUM 0x0047981D
@@ -9878,7 +9878,7 @@ void EQPlayer_guess::ApplyIllusion_guess(const AppearanceUpdate_guess* update) {
             materials_01e0_guess[0] = oldAnimation;
             faceHair = (unsigned char)saved.faceHair_guess;
             gender = oldGender;
-            if (this != g_player905ce4_guess) {
+            if (this != pinstLocalPlayer) {
                 return;
             }
             int textId = -1;
@@ -9956,7 +9956,7 @@ void EQPlayer_guess::ApplyIllusion_guess(const AppearanceUpdate_guess* update) {
     DisplayWeaponsAndArmor_guess();
     FUN_0048a945_guess();
     pActorInfo->deathTime_0068_guess = 0;
-    if (this == g_player905ce4_guess) {
+    if (this == pinstLocalPlayer) {
         g_display2_guess->SetViewActorByName_guess(name_120);
         if (g_pcClient_guess != 0) {
             g_pcClient_guess->ReapplyBuffEffects_guess(0);
@@ -9965,7 +9965,7 @@ void EQPlayer_guess::ApplyIllusion_guess(const AppearanceUpdate_guess* update) {
     if (saved.typeOrMount_guess != 0) {
         ((EQPlayer_guess*)saved.typeOrMount_guess)->MakeRiderMountUp_guess();
     }
-    ((AnimPlayer_guess*)g_player905ce4_guess->GetAnimation_guess())->Play_guess(0x47, 0, 0, 1.0f, 1);
+    ((AnimPlayer_guess*)pinstLocalPlayer->GetAnimation_guess())->Play_guess(0x47, 0, 0, 1.0f, 1);
     if (g_display2_guess->FUN_00437464_guess() != 0) {
         g_actorRegistry_guess->Notify_guess(saved.actor_guess, (void*)pActorInfo->actorInstance_0000_guess);
     }

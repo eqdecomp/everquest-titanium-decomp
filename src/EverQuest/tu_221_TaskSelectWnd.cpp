@@ -276,7 +276,7 @@ struct CDisplayView_guess {
     float PlayerDistance_guess(int a, int b, float c);
 };
 #define g_clock_guess EQ_GLOBAL(CDisplayView_guess*, 0x00905D24)
-#define g_int_905ce4_guess EQ_GLOBAL(int, 0x00905CE4)
+#define pinstLocalPlayer EQ_GLOBAL(int, 0x00905CE4)
 
 // Every 500 ms, closes the window when the task giver is gone or more than 60 units away.
 // FUNCTION: TITANIUM 0x0055BB5E
@@ -286,7 +286,7 @@ int CTaskSelectWnd_guess::OnProcessFrame_guess()
         if (g_clock_guess->tick_guess >= (unsigned int)nextUpdateTime_649a4_guess) {
             nextUpdateTime_649a4_guess = g_clock_guess->tick_guess + 500;
             int id_guess = FUN_00401b28_guess(taskGiverId_170_guess);
-            if (id_guess == 0 || g_clock_guess->PlayerDistance_guess(id_guess, g_int_905ce4_guess, 0.0f) > 60.0f) {
+            if (id_guess == 0 || g_clock_guess->PlayerDistance_guess(id_guess, pinstLocalPlayer, 0.0f) > 60.0f) {
                 ((LayoutTarget_guess*)this)->Slot34_guess();
             }
         }

@@ -58,11 +58,29 @@ class BuildError(RuntimeError):
     pass
 
 
-def image_cflags(path) -> list[str]:
+def build_image(path, client=None):
+    """The image a shared-tree source (clients.SharedTree) is being built for: `client`, else EQD_IMAGE (compare
+    and the match runner set it for their --client), when the tree has that image; else the tree's primary image
+    (the one without a src/ prefix, as before the tree was shared). None for any other source."""
+    from . import clients
+    t = clients.shared_tree(path)
+    if t is None:
+        return None
+    for cid in (client, os.environ.get("EQD_IMAGE")):
+        if cid in t.clients:
+            return cid
+    return next((cid for cid in t.clients if clients.get(cid).primary), t.clients[0])
+
+
+def image_cflags(path, client=None) -> list[str]:
     """The default options of the image a source belongs to, by its path (`.../src/<prefix>/...`, clients.py
     `cflags` and `cflags_dirs`): image defaults followed by matching folder rules. Applied before the file's own
-    CFLAGS lines."""
+    CFLAGS lines. A shared tree's source (src/Suite/...) takes the tree's options instead, plus
+    `/DEQD_IMAGE_<TOKEN>` for the image it is built for (build_image: `client`, else EQD_IMAGE)."""
     from . import clients
+    t = clients.shared_tree(path)
+    if t is not None:
+        return list(t.cflags) + [f"/DEQD_IMAGE_{clients.get(build_image(path, client)).token}"]
     c, folders = clients.image_of_source(path)
     if c is None:
         return []
@@ -74,13 +92,13 @@ def image_cflags(path) -> list[str]:
     return out
 
 
-def source_cflags(path, like=None, base=None) -> list[str]:
+def source_cflags(path, like=None, base=None, client=None) -> list[str]:
     """The extra options of a source: its image's defaults (image_cflags, by the path of `like` when given: a
     copy of a repo source compiled elsewhere, e.g. permute's candidates), then what it asks for with
     `// CFLAGS: ...` lines (in order). `/MT` is allowed only when it matches the build's base. Other runtime
-    model options remain refused."""
+    model options remain refused. `client`: the image a shared-tree source is built for (image_cflags)."""
     base = list(base or DEFAULT_CFLAGS)
-    out = image_cflags(like or path)
+    out = image_cflags(like or path, client)
     for n, line in enumerate(Path(path).read_text(encoding="utf-8", errors="replace").splitlines(), 1):
         m = _CFLAGS_LINE.match(line)
         if not m:
@@ -93,11 +111,11 @@ def source_cflags(path, like=None, base=None) -> list[str]:
     return out
 
 
-def cflags_for(path, base=None, like=None) -> list[str]:
+def cflags_for(path, base=None, like=None, client=None) -> list[str]:
     """DEFAULT_CFLAGS (or `base`) with the source's own CFLAGS applied: an optimization level replaces the
-    base one, everything else is appended. `like`: as source_cflags."""
+    base one, everything else is appended. `like`, `client`: as source_cflags."""
     base = list(base or DEFAULT_CFLAGS)
-    extra = source_cflags(path, like, base)
+    extra = source_cflags(path, like, base, client)
     if any(t in OPT_LEVELS for t in extra):
         base = [t for t in base if t not in OPT_LEVELS]
     return base + extra
@@ -260,7 +278,7 @@ def _run(cmd, env, cwd, ok=(0,)):
 
 
 def build_dll(name: str, sources, out_dir, include_dirs=(), defines=(), vc6=None, cflags=None,
-              libs=(), cache_dir=None, trap_unresolved=False) -> tuple[Path, Path]:
+              libs=(), cache_dir=None, trap_unresolved=False, image=None) -> tuple[Path, Path]:
     """Compile `sources` and link them into a DLL (+ .map). Returns (dll, map).
 
     With a build cache (`cache_dir`; None = buildcache.default_cache_dir(): EQD_UNICORN_CACHE, else
@@ -271,6 +289,9 @@ def build_dll(name: str, sources, out_dir, include_dirs=(), defines=(), vc6=None
     (hash stamp next to the DLL).
     `trap_unresolved`: link symbols no object or library defines as int3 traps instead of failing (images whose
     sources are byte-match TUs that compile but were never meant to link: Titanium; see _compile_and_link).
+    `image`: the client a shared-tree source (src/Suite/...) is built for (build_image; None = EQD_IMAGE, else
+    the tree's primary image). A test harness passes its own image, so an eqmain.dll fixture of a Suite function
+    runs the eqmain build of it, not the eqgame one.
     """
     vc6 = Path(vc6 or os.environ.get("EQD_VC6") or DEFAULT_VC6)
     if not (vc6 / "Bin" / "CL.EXE").is_file():
@@ -287,13 +308,17 @@ def build_dll(name: str, sources, out_dir, include_dirs=(), defines=(), vc6=None
     for s in sources:
         tc = source_toolchain_dir(s, vc6)
         tc = "" if tc == vc6 else str(tc)
-        groups.setdefault((tc, tuple(cflags_for(s, cflags))), []).append(s)
+        groups.setdefault((tc, tuple(cflags_for(s, cflags, client=image))), []).append(s)
+    # A shared-tree source carries `// EXTERNAL:` markers of every image of the tree (the runner adds the
+    # twin's line); only the built image's markers map, else the two VAs disagree and nothing is mapped.
+    from . import clients
+    ext_client = image.upper() if image and any(clients.shared_tree(s) for s in sources) else None
 
     if cache_dir is None:
         cache_dir = buildcache.default_cache_dir()
     if cache_dir:
         return _build_cached(name, sources, groups, out_dir, include_dirs, defines, vc6, libs, Path(cache_dir),
-                             trap_unresolved)
+                             trap_unresolved, ext_client)
 
     obj_dir = out_dir / f"{name}_obj"
     obj_dir.mkdir(parents=True, exist_ok=True)
@@ -302,7 +327,7 @@ def build_dll(name: str, sources, out_dir, include_dirs=(), defines=(), vc6=None
     # Stamp: options + every source + every header under the include dirs.
     h = hashlib.sha256(repr((cflags, sorted(groups), [str(s) for s in sources], list(map(str, include_dirs)),
                              list(defines), list(libs), str(vc6), FLTUSED_SRC, SYSTEM_LIBS, LINK_EXTRA,
-                             trap_unresolved)).encode())
+                             trap_unresolved, ext_client)).encode())
     for f in sources + sorted(p for d in include_dirs for p in Path(d).rglob("*") if p.is_file()):
         h.update(str(f).encode())
         h.update(Path(f).read_bytes())
@@ -310,7 +335,8 @@ def build_dll(name: str, sources, out_dir, include_dirs=(), defines=(), vc6=None
     digest = h.hexdigest()
     if dll.is_file() and mapf.is_file() and stamp.is_file() and stamp.read_text() == digest:
         return dll, mapf
-    _compile_and_link(sources, groups, out_dir, obj_dir, dll, mapf, include_dirs, defines, vc6, libs, trap_unresolved)
+    _compile_and_link(sources, groups, out_dir, obj_dir, dll, mapf, include_dirs, defines, vc6, libs, trap_unresolved,
+                      ext_client)
     stamp.write_text(digest)
     return dll, mapf
 
@@ -320,8 +346,10 @@ def _cl_base(vc6, flags, include_dirs, defines) -> list:
             + [f"/D{d}" for d in defines])
 
 
-def _build_cached(name, sources, groups, out_dir, include_dirs, defines, vc6, libs, cache_dir, trap_unresolved=False):
-    fixed = (LINK_BASE, FLTUSED_SRC, SYSTEM_LIBS, LINK_EXTRA) + (("trap_unresolved",) if trap_unresolved else ())
+def _build_cached(name, sources, groups, out_dir, include_dirs, defines, vc6, libs, cache_dir, trap_unresolved=False,
+                  ext_client=None):
+    fixed = ((LINK_BASE, FLTUSED_SRC, SYSTEM_LIBS, LINK_EXTRA) + (("trap_unresolved",) if trap_unresolved else ())
+             + ((f"externs={ext_client}",) if ext_client else ()))
     recipe = buildcache.recipe_key(groups, sources, include_dirs, defines, libs, vc6, fixed)
     hit = buildcache.lookup(cache_dir, recipe)
     if hit is not None:
@@ -345,7 +373,7 @@ def _build_cached(name, sources, groups, out_dir, include_dirs, defines, vc6, li
         before = buildcache.hash_headers(sorted(headers))
         dll, mapf = work / f"{name}.dll", work / f"{name}.map"
         _compile_and_link(sources, groups, work, obj_dir, dll, mapf, include_dirs, defines, vc6, libs,
-                          trap_unresolved)
+                          trap_unresolved, ext_client)
         # Store only if nothing changed under our feet (the key must describe what was compiled).
         unchanged = (buildcache.hash_headers(sorted(headers)) == before
                      and buildcache.recipe_key(groups, sources, include_dirs, defines, libs, vc6, fixed) == recipe
@@ -370,7 +398,7 @@ def _build_cached(name, sources, groups, out_dir, include_dirs, defines, vc6, li
 
 
 def _compile_and_link(sources, groups, out_dir, obj_dir, dll, mapf, include_dirs, defines, vc6, libs,
-                      trap_unresolved=False):
+                      trap_unresolved=False, ext_client=None):
     env = toolchain_env(vc6)
     for (tc, flags), group in groups.items():
         cvc6 = Path(tc) if tc else vc6
@@ -385,9 +413,9 @@ def _compile_and_link(sources, groups, out_dir, obj_dir, dll, mapf, include_dirs
     _run([str(vc6 / "Bin" / "CL.EXE"), "/nologo", "/c", f"/Fo{obj_dir}\\", str(flt)], env, out_dir)
     objs.append(str(obj_dir / "eqd_fltused.obj"))
     # Vftables the sources mark `// EXTERNAL:`: their stores get the client's address.
-    externs.patch_vftable_refs(dict(zip(sources, objs[:-1])), include_dirs)
+    externs.patch_vftable_refs(dict(zip(sources, objs[:-1])), include_dirs, ext_client)
     # EQ_METHOD calls, and functions the sources declare with an `// EXTERNAL:` marker: `jmp va` stubs.
-    ext, _problems = externs.build_map(dict(zip(sources, objs[:-1])), include_dirs)
+    ext, _problems = externs.build_map(dict(zip(sources, objs[:-1])), include_dirs, ext_client)
     stubs = thiscall_stubs.write_stub_obj(objs[:-1], obj_dir / "eqd_thiscall_stubs.obj", ext)
     if stubs:
         objs.append(str(stubs))

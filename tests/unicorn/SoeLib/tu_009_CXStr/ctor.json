@@ -1,0 +1,183 @@
+{
+  "function": "CXStrLimit_guess::CXStrLimit_guess",
+  "original": "0x10043430",
+  "sources": [
+    "src/SoeLib/tu_009_CXStr.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@cxstrlimit",
+  "args": [
+    {
+      "name": "limit_guess",
+      "type": "int"
+    },
+    {
+      "name": "text_guess",
+      "type": "cstr"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "rep": {
+      "size": "0x100",
+      "fill": "random"
+    },
+    "cxstrlimit": {
+      "size": "0x4",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10043060": {
+      "name": "FUN_10043060",
+      "conv": "thiscall",
+      "args": [
+        "u32",
+        "u32"
+      ],
+      "ret": 0,
+      "writes": [
+        {
+          "addr": "@cxstrlimit",
+          "offset": 0,
+          "hex": "00000060"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "typical_short",
+      "args": [
+        10,
+        "abc"
+      ]
+    },
+    {
+      "name": "null_text",
+      "args": [
+        4,
+        0
+      ]
+    },
+    {
+      "name": "empty_text",
+      "args": [
+        4,
+        ""
+      ]
+    },
+    {
+      "name": "limit_zero_empty",
+      "args": [
+        0,
+        ""
+      ]
+    },
+    {
+      "name": "limit_equal_len",
+      "args": [
+        3,
+        "abc"
+      ]
+    },
+    {
+      "name": "limit_shorter",
+      "args": [
+        2,
+        "abcdef"
+      ]
+    },
+    {
+      "name": "limit_longer",
+      "args": [
+        100,
+        "abcdef"
+      ]
+    },
+    {
+      "name": "negative_limit",
+      "args": [
+        -1,
+        "abc"
+      ]
+    },
+    {
+      "name": "negative_five",
+      "args": [
+        -5,
+        "abcdef"
+      ]
+    },
+    {
+      "name": "long_text_capped",
+      "args": [
+        200,
+        "the quick brown fox jumps over the lazy dog 0123456789"
+      ]
+    },
+    {
+      "name": "alloc_fails_text",
+      "args": [
+        5,
+        "abc"
+      ],
+      "callees": {
+        "0x10043060": {
+          "name": "FUN_10043060",
+          "conv": "thiscall",
+          "args": [
+            "u32",
+            "u32"
+          ],
+          "ret": 0
+        }
+      }
+    },
+    {
+      "name": "alloc_fails_null_text",
+      "args": [
+        5,
+        0
+      ],
+      "callees": {
+        "0x10043060": {
+          "name": "FUN_10043060",
+          "conv": "thiscall",
+          "args": [
+            "u32",
+            "u32"
+          ],
+          "ret": 0
+        }
+      }
+    }
+  ],
+  "_survivors": "L360: the emulator stack starts zeroed, so deleting the null-text len_guess = 0 leaves the same value; L362: len_guess == limit_guess assigns the same value, so >= is unobservable; L368: the following Ptr->text[len_guess] = 0 writes the terminator the shorter memcpy omits",
+  "fuzz": {
+    "seed": 275504,
+    "count": 150,
+    "args": [
+      {
+        "range": [
+          -3,
+          60
+        ]
+      },
+      {
+        "choices": [
+          "",
+          "a",
+          "ab",
+          "abc",
+          "abcd",
+          "abcdefgh",
+          "abcdefghijklmnopqrstuvwxyz",
+          "0123456789abcdefghijklmnopqrstuvwxyz"
+        ]
+      }
+    ],
+    "memory": []
+  }
+}

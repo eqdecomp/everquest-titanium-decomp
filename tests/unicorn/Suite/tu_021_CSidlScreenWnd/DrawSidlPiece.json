@@ -1,0 +1,106 @@
+{
+  "function": "SuiteSidlWnd21_guess::DrawSidlPiece_guess",
+  "original": "0x005a22d0",
+  "sources": [
+    "src/Suite/tu_021_CSidlScreenWnd.cpp"
+  ],
+  "_survivors": "L746: the zero-init of the local rect is never observable: kinds 2 and 3 overwrite all four fields with GetPieceRect's result before any read, other kinds never read it (the original's stores to the same local are equally dead)",
+  "conv": "thiscall",
+  "this": "@wnd",
+  "args": [
+    {"name": "piece_guess", "type": "ptr"},
+    {"name": "rect_guess", "type": "ptr"},
+    {"name": "clip_guess", "type": "ptr"}
+  ],
+  "ret": "int",
+  "objects": {
+    "wnd": {"size": "0x160", "fill": "random"},
+    "piece": {"size": "0x6c", "fill": "random",
+      "init": [
+        {"offset": "0x2c", "u32": 7},
+        {"offset": "0x5c", "u32": 33},
+        {"offset": "0x60", "u32": 1},
+        {"offset": "0x64", "u32": "@anim"}
+      ]},
+    "rect": {"size": "0x10", "fill": "random"},
+    "clip": {"size": "0x10", "fill": "random"},
+    "finder": {"size": "0x20", "fill": "random"},
+    "ui": {"size": "0x10", "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@mgr"}]},
+    "mgr": {"size": "0x110", "fill": "random",
+      "init": [{"offset": "0x104", "u32": "@font2"}]},
+    "font": {"size": "0x10", "fill": "random"},
+    "font2": {"size": "0x10", "fill": "random"},
+    "anim": {"size": "0x10", "fill": "random"}
+  },
+  "memory": [
+    {"addr": "0x0099D3F4", "u32": "@finder"},
+    {"addr": "0x0099D334", "u32": "@ui"}
+  ],
+  "callees": {
+    "0x005b4750": {"name": "FindPieceKind", "conv": "thiscall", "args": ["ptr"], "ret": 2},
+    "0x005a17b0": {"name": "GetPieceRect", "conv": "thiscall", "args": ["ignore", "ptr", "ptr"], "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "0b0000001600000021000000ac000000"}]},
+    "0x0043a6e4": {"name": "GetFont", "conv": "thiscall", "args": ["int"], "ret": "@font"},
+    "0x005a3a60": {"name": "DrawWrappedText", "conv": "thiscall",
+      "args": ["ptr", "mem:16", "ptr", "int", "u32", "int"], "ret": 0},
+    "0x005c0c30": {"name": "Trace", "conv": "cdecl", "args": ["cstr", "cstr", "cstr", "int"]},
+    "0x005b1910": {"name": "AnimDraw", "conv": "thiscall", "args": ["mem:16", "ptr", "int", "u32"], "ret": 0}
+  },
+  "cases": [
+    {"name": "kind 0", "args": ["@piece", "@rect", "@clip"],
+      "callees": {"0x005b4750": {"name": "FindPieceKind", "conv": "thiscall", "args": ["ptr"], "ret": 0}}},
+    {"name": "kind 1", "args": ["@piece", "@rect", "@clip"],
+      "callees": {"0x005b4750": {"name": "FindPieceKind", "conv": "thiscall", "args": ["ptr"], "ret": 1}}},
+    {"name": "kind 4 (default)", "args": ["@piece", "@rect", "@clip"],
+      "callees": {"0x005b4750": {"name": "FindPieceKind", "conv": "thiscall", "args": ["ptr"], "ret": 4}}},
+    {"name": "kind -1 (default, unsigned bound)", "args": ["@piece", "@rect", "@clip"],
+      "callees": {"0x005b4750": {"name": "FindPieceKind", "conv": "thiscall", "args": ["ptr"], "ret": -1}}},
+    {"name": "text: flag clear", "args": ["@piece", "@rect", "@clip"],
+      "memory": [{"addr": "@piece", "offset": "0x60", "u32": 0}]},
+    {"name": "text: flag only in the low byte", "args": ["@piece", "@rect", "@clip"],
+      "memory": [{"addr": "@piece", "offset": "0x60", "u32": 256}]},
+    {"name": "text: font found, draw ok", "args": ["@piece", "@rect", "@clip"]},
+    {"name": "text: draw returns 1", "args": ["@piece", "@rect", "@clip"],
+      "callees": {"0x005a3a60": {"name": "DrawWrappedText", "conv": "thiscall",
+        "args": ["ptr", "mem:16", "ptr", "int", "u32", "int"], "ret": 1}}},
+    {"name": "text: draw fails", "args": ["@piece", "@rect", "@clip"],
+      "callees": {"0x005a3a60": {"name": "DrawWrappedText", "conv": "thiscall",
+        "args": ["ptr", "mem:16", "ptr", "int", "u32", "int"], "ret": -1}}},
+    {"name": "text: no font, manager font, draw fails", "args": ["@piece", "@rect", "@clip"],
+      "callees": {"0x0043a6e4": {"name": "GetFont", "conv": "thiscall", "args": ["int"], "ret": 0},
+        "0x005a3a60": {"name": "DrawWrappedText", "conv": "thiscall",
+          "args": ["ptr", "mem:16", "ptr", "int", "u32", "int"], "ret": -2147483648}}},
+    {"name": "text: no font, manager font, draw ok", "args": ["@piece", "@rect", "@clip"],
+      "callees": {"0x0043a6e4": {"name": "GetFont", "conv": "thiscall", "args": ["int"], "ret": 0}}},
+    {"name": "text: no font at all", "args": ["@piece", "@rect", "@clip"],
+      "memory": [{"addr": "@mgr", "offset": "0x104", "u32": 0}],
+      "callees": {"0x0043a6e4": {"name": "GetFont", "conv": "thiscall", "args": ["int"], "ret": 0}}},
+    {"name": "anim: none", "args": ["@piece", "@rect", "@clip"],
+      "memory": [{"addr": "@piece", "offset": "0x64", "u32": 0}],
+      "callees": {"0x005b4750": {"name": "FindPieceKind", "conv": "thiscall", "args": ["ptr"], "ret": 3}}},
+    {"name": "anim: draw ok", "args": ["@piece", "@rect", "@clip"],
+      "callees": {"0x005b4750": {"name": "FindPieceKind", "conv": "thiscall", "args": ["ptr"], "ret": 3}}},
+    {"name": "anim: draw returns 1", "args": ["@piece", "@rect", "@clip"],
+      "callees": {"0x005b4750": {"name": "FindPieceKind", "conv": "thiscall", "args": ["ptr"], "ret": 3},
+        "0x005b1910": {"name": "AnimDraw", "conv": "thiscall", "args": ["mem:16", "ptr", "int", "u32"], "ret": 1}}},
+    {"name": "anim: draw fails", "args": ["@piece", "@rect", "@clip"],
+      "callees": {"0x005b4750": {"name": "FindPieceKind", "conv": "thiscall", "args": ["ptr"], "ret": 3},
+        "0x005b1910": {"name": "AnimDraw", "conv": "thiscall", "args": ["mem:16", "ptr", "int", "u32"], "ret": -1}}}
+  ],
+  "fuzz": {
+    "seed": 5907152,
+    "count": 100,
+    "args": [
+      {"choices": ["@piece"]},
+      {"choices": ["@rect"]},
+      {"choices": ["@clip"]}
+    ],
+    "memory": [
+      {"addr": "@piece", "offset": "0x60", "type": "u8", "choices": [0, 1, 255]},
+      {"addr": "@piece", "offset": "0x5c", "type": "int", "range": [-100, 100]},
+      {"addr": "@piece", "offset": "0x2c", "type": "int", "range": [-5, 50]},
+      {"addr": "@mgr", "offset": "0x104", "type": "u32", "choices": [0, "@font2"]}
+    ]
+  }
+}

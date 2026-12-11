@@ -1,0 +1,125 @@
+{
+  "function": "CStrRepPool_guess::Alloc_guess",
+  "original": "0x100428c0",
+  "sources": [
+    "src/SoeLib/tu_008.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@cstrreppool",
+  "args": [
+    {
+      "name": "size",
+      "type": "int"
+    },
+    {
+      "name": "encoding",
+      "type": "int"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "cstrreppool": {
+      "size": "0x100",
+      "fill": "random"
+    },
+    "rep0": {
+      "size": "0x40",
+      "fill": "random",
+      "init": [{"offset": "0x14", "u32": "@rep0next"}]
+    },
+    "rep0next": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "rep1": {
+      "size": "0x40",
+      "fill": "random",
+      "init": [{"offset": "0x14", "u32": "0x0"}]
+    },
+    "rep2": {
+      "size": "0x40",
+      "fill": "random",
+      "init": [{"offset": "0x14", "u32": "@rep0"}]
+    },
+    "newrep": {
+      "size": "0x40",
+      "fill": "random"
+    }
+  },
+  "memory": [
+    {"addr": "0x100D55C8", "u32": 16},
+    {"addr": "0x100D55CC", "u32": "@rep0"},
+    {"addr": "0x100D55D0", "u32": 32},
+    {"addr": "0x100D55D4", "u32": 0},
+    {"addr": "0x100D55D8", "u32": 64},
+    {"addr": "0x100D55DC", "u32": "@rep2"},
+    {"addr": "0x100D55E0", "u32": 0},
+    {"addr": "0x100D55E4", "u32": "@rep1"},
+    {"addr": "0x102E2484", "u32": 0}
+  ],
+  "callees": {
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": [
+        "u32"
+      ],
+      "ret": "@newrep"
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993"
+  },
+  "cases": [
+    {"name": "bucket0 hit, free rep", "args": [1, 7]},
+    {"name": "bucket0 boundary 16", "args": [16, 2]},
+    {"name": "size 0 -> bucket0", "args": [0, 0]},
+    {"name": "negative size -> bucket0", "args": [-5, 1]},
+    {"name": "bucket1 17, empty free list -> new 32", "args": [17, 3]},
+    {"name": "bucket1 boundary 32", "args": [32, 3]},
+    {"name": "bucket2 33, free rep", "args": [33, 4]},
+    {"name": "bucket2 boundary 64", "args": [64, 4]},
+    {"name": "past last bucket 65 -> rounded", "args": [65, 5]},
+    {"name": "large 0x2000 rounded", "args": [8192, 5]},
+    {"name": "large 0x2001 rounded", "args": [8193, 5]},
+    {"name": "large 0x3fff rounded", "args": [16383, 5]},
+    {"name": "empty table, rounding", "args": [10, 6],
+     "memory": [{"addr": "0x100D55C8", "u32": 0}]},
+    {"name": "empty table negative size", "args": [-9000, 6],
+     "memory": [{"addr": "0x100D55C8", "u32": 0}]},
+    {"name": "empty table, negative terminator: no rounding", "args": [10, 6],
+     "memory": [{"addr": "0x100D55C8", "u32": "0xffffffff"}]},
+    {"name": "negative terminator after bucket2: no rounding", "args": [100, 6],
+     "memory": [{"addr": "0x100D55E0", "u32": "0xfffffff0"}]},
+    {"name": "bucket0 free empty -> new 16", "args": [5, 8],
+     "memory": [{"addr": "0x100D55CC", "u32": 0}]},
+    {"name": "alloc already failed, miss", "args": [100, 9],
+     "memory": [{"addr": "0x102E2484", "u32": 1}]},
+    {"name": "alloc already failed, free hit", "args": [1, 9],
+     "memory": [{"addr": "0x102E2484", "u32": 1}]},
+    {"name": "alloc already failed, empty bucket", "args": [20, 9],
+     "memory": [{"addr": "0x102E2484", "u32": 2}]},
+    {"name": "new fails", "args": [100, 10],
+     "callees": {"0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}}},
+    {"name": "new fails from bucket", "args": [20, 10],
+     "callees": {"0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}}}
+  ],
+  "fuzz": {
+    "seed": 272576,
+    "count": 150,
+    "args": [
+      {"range": [-20000, 20000]},
+      {}
+    ],
+    "memory": [
+      {"addr": "0x100D55C8", "type": "int", "choices": [-1, 0, 8, 16, 100]},
+      {"addr": "0x100D55CC", "type": "ptr", "choices": [0, "@rep0", "@rep1"]},
+      {"addr": "0x100D55D0", "type": "int", "choices": [-3, 0, 32, 200, 9000]},
+      {"addr": "0x100D55D4", "type": "ptr", "choices": [0, "@rep2"]},
+      {"addr": "0x100D55D8", "type": "int", "choices": [0, 64, 300, 12000]},
+      {"addr": "0x100D55DC", "type": "ptr", "choices": [0, "@rep2", "@rep0"]},
+      {"addr": "0x100D55E0", "type": "int", "choices": [0, -1]},
+      {"addr": "0x102E2484", "type": "int", "choices": [0, 0, 0, 1]}
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "function": "SuiteDrawLasso016_guess",
+  "original": "0x005a00e0",
+  "sources": [
+    "src/Suite/tu_016_CXWnd.cpp"
+  ],
+  "_survivors": "L810: swapping x0 and x1 when they are equal leaves the same values; L815: same for y0 and y1; L824: min of two equal ints is the same whichever side is picked; L826: same for the bottom cap",
+  "conv": "cdecl",
+  "args": [
+    {"name": "rect", "type": "ptr"},
+    {"name": "color", "type": "int"},
+    {"name": "clip", "type": "ptr"}
+  ],
+  "ret": "int",
+  "objects": {
+    "rect": {"size": "0x10", "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 10},
+        {"offset": "0x4", "u32": 20},
+        {"offset": "0x8", "u32": 110},
+        {"offset": "0xc", "u32": 220}
+      ]},
+    "clip": {"size": "0x10", "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x4", "u32": 2},
+        {"offset": "0x8", "u32": 500},
+        {"offset": "0xc", "u32": 400}
+      ]},
+    "ui": {"size": "0x10", "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@mgr"}]},
+    "mgr": {"size": "0x100", "fill": "random",
+      "init": [
+        {"offset": "0xec", "u32": 640},
+        {"offset": "0xf0", "u32": 480}
+      ]}
+  },
+  "memory": [
+    {"addr": "0x0099D334", "u32": "@ui"}
+  ],
+  "callees": {
+    "0x0059d2e0": {
+      "name": "SuiteDrawColoredCall016_guess",
+      "conv": "cdecl",
+      "args": ["mem:16", "int", "mem:16"],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {"?SuiteDrawColoredCall016_guess@@YAHPAUSuiteRectPtr016_guess@@HPBUSuiteRect016_guess@@@Z": "0x0059d2e0"},
+  "cases": [
+    {"name": "plain, clip inside screen", "args": ["@rect", 7, "@clip"]},
+    {"name": "x swapped", "args": ["@rect", 7, "@clip"],
+      "memory": [{"addr": "@rect", "offset": "0x0", "u32": 300}]},
+    {"name": "y swapped", "args": ["@rect", 7, "@clip"],
+      "memory": [{"addr": "@rect", "offset": "0x4", "u32": 900}]},
+    {"name": "x equal, y equal", "args": ["@rect", 7, "@clip"],
+      "memory": [{"addr": "@rect", "offset": "0x0", "u32": 110}, {"addr": "@rect", "offset": "0x4", "u32": 220}]},
+    {"name": "x by one, y by one swapped", "args": ["@rect", 7, "@clip"],
+      "memory": [{"addr": "@rect", "offset": "0x0", "u32": 111}, {"addr": "@rect", "offset": "0x4", "u32": 221}]},
+    {"name": "screen narrower than clip", "args": ["@rect", 7, "@clip"],
+      "memory": [{"addr": "@mgr", "offset": "0xec", "u32": 300}, {"addr": "@mgr", "offset": "0xf0", "u32": 200}]},
+    {"name": "screen equal to clip", "args": ["@rect", 7, "@clip"],
+      "memory": [{"addr": "@mgr", "offset": "0xec", "u32": 500}, {"addr": "@mgr", "offset": "0xf0", "u32": 400}]},
+    {"name": "screen one below clip", "args": ["@rect", 7, "@clip"],
+      "memory": [{"addr": "@mgr", "offset": "0xec", "u32": 499}, {"addr": "@mgr", "offset": "0xf0", "u32": 399}]},
+    {"name": "negative clip edges (signed compare)", "args": ["@rect", 7, "@clip"],
+      "memory": [{"addr": "@clip", "offset": "0x8", "u32": -5}, {"addr": "@clip", "offset": "0xc", "u32": -9}]},
+    {"name": "negative screen size (signed compare)", "args": ["@rect", 7, "@clip"],
+      "memory": [{"addr": "@mgr", "offset": "0xec", "u32": -3}, {"addr": "@mgr", "offset": "0xf0", "u32": -4}]},
+    {"name": "first draw fails", "args": ["@rect", 7, "@clip"],
+      "callees": {"0x0059d2e0": {"name": "SuiteDrawColoredCall016_guess", "conv": "cdecl", "args": ["mem:16", "int", "mem:16"], "ret": [-1]}}},
+    {"name": "second draw fails", "args": ["@rect", 7, "@clip"],
+      "callees": {"0x0059d2e0": {"name": "SuiteDrawColoredCall016_guess", "conv": "cdecl", "args": ["mem:16", "int", "mem:16"], "ret": [0, -1]}}},
+    {"name": "third draw fails", "args": ["@rect", 7, "@clip"],
+      "callees": {"0x0059d2e0": {"name": "SuiteDrawColoredCall016_guess", "conv": "cdecl", "args": ["mem:16", "int", "mem:16"], "ret": [1, 0, -2]}}},
+    {"name": "fourth draw fails", "args": ["@rect", 7, "@clip"],
+      "callees": {"0x0059d2e0": {"name": "SuiteDrawColoredCall016_guess", "conv": "cdecl", "args": ["mem:16", "int", "mem:16"], "ret": [0, 0, 0, -2147483648]}}},
+    {"name": "callee scribbles on the edge rect", "args": ["@rect", 7, "@clip"],
+      "callees": {"0x0059d2e0": {"name": "SuiteDrawColoredCall016_guess", "conv": "cdecl", "args": ["mem:16", "int", "mem:16"], "ret": 0,
+        "writes": [{"arg": 0, "offset": 0, "hex": "efbeaddeefbeaddeefbeaddeefbeadde", "call": [0, 1, 2]}]}}},
+    {"name": "all draws positive", "args": ["@rect", -1, "@clip"],
+      "callees": {"0x0059d2e0": {"name": "SuiteDrawColoredCall016_guess", "conv": "cdecl", "args": ["mem:16", "int", "mem:16"], "ret": [5, 1, 2147483647, 3]}}}
+  ],
+  "fuzz": {
+    "seed": 5898464,
+    "count": 150,
+    "args": [
+      {"choices": ["@rect"]},
+      {},
+      {"choices": ["@clip"]}
+    ],
+    "memory": [
+      {"addr": "@rect", "offset": "0x0", "type": "int", "count": 4, "range": [-60, 60]},
+      {"addr": "@clip", "offset": "0x0", "type": "int", "count": 4, "range": [-60, 60]},
+      {"addr": "@mgr", "offset": "0xec", "type": "int", "count": 2, "range": [-60, 60]}
+    ]
+  }
+}

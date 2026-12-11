@@ -381,7 +381,7 @@ struct DispatchSlots_guess {
         int zero_guess, int zero2_guess);
 };
 
-#define g_copiedBlocks_00903ec0_guess EQ_ARRAY(CopiedBlock_guess*, 0x00903EC0)
+#define g_d1ae_records_guess EQ_ARRAY(CopiedBlock_guess*, 0x00903EC0)
 #define g_zeroFloat_0063f4cc_guess EQ_GLOBAL(float, 0x0063F4CC)
 #define g_dispatch_0099e368_guess EQ_GLOBAL(DispatchSlots_guess*, 0x0099E368)
 
@@ -391,7 +391,7 @@ SpellNode_guess* __cdecl MakePCloudInstance_guess(TransferRecordA_guess* records
 
 #define g_transferFloat_00985810_guess EQ_GLOBAL(float, 0x00985810)
 #define g_transferFloat_00985814_guess EQ_GLOBAL(float, 0x00985814)
-#define g_transferFlag_0092484c_guess EQ_GLOBAL(int, 0x0092484C)
+#define gShowSpellEffects_guess EQ_GLOBAL(int, 0x0092484C)
 #define g_transferResult_00905c04_guess EQ_GLOBAL(int, 0x00905C04)
 
 #define g_flag_00905d2d_guess EQ_GLOBAL(unsigned char, 0x00905D2D)
@@ -400,12 +400,12 @@ SpellNode_guess* __cdecl MakePCloudInstance_guess(TransferRecordA_guess* records
 #define g_value_00923cc4_guess EQ_GLOBAL(int, 0x00923CC4)
 #define g_time_00905d30_guess EQ_GLOBAL(unsigned int, 0x00905D30)
 #define g_state_009237b0_guess EQ_GLOBAL(int, 0x009237B0)
-#define g_value_009238fc_guess EQ_GLOBAL(unsigned int, 0x009238FC)
-#define g_value_00923900_guess EQ_GLOBAL(unsigned int, 0x00923900)
-#define g_value_00923904_guess EQ_GLOBAL(unsigned int, 0x00923904)
-#define g_value_00923908_guess EQ_GLOBAL(unsigned int, 0x00923908)
-#define g_value_0092390c_guess EQ_GLOBAL(unsigned int, 0x0092390C)
-#define g_value_00923910_guess EQ_GLOBAL(unsigned int, 0x00923910)
+#define g_infraRed_guess EQ_GLOBAL(unsigned int, 0x009238FC)
+#define g_infraGreen_guess EQ_GLOBAL(unsigned int, 0x00923900)
+#define g_infraBlue_guess EQ_GLOBAL(unsigned int, 0x00923904)
+#define g_ultraRed_guess EQ_GLOBAL(unsigned int, 0x00923908)
+#define g_ultraGreen_guess EQ_GLOBAL(unsigned int, 0x0092390C)
+#define g_ultraBlue_guess EQ_GLOBAL(unsigned int, 0x00923910)
 #define g_flag_00923842_guess EQ_GLOBAL(unsigned char, 0x00923842)
 #define g_flag_009237b7_guess EQ_GLOBAL(unsigned char, 0x009237B7)
 #define g_value_0078d850_guess EQ_GLOBAL(int, 0x0078D850)
@@ -420,16 +420,16 @@ SpellNode_guess* __cdecl MakePCloudInstance_guess(TransferRecordA_guess* records
 #define g_text_0063fe10_guess EQ_ARRAY(char, 0x0063FE10)
 #define g_sendDisabled_00923798_guess EQ_GLOBAL(unsigned char, 0x00923798)
 #define g_flag_00923884_guess EQ_GLOBAL(int, 0x00923884)
-#define g_flag_0092384d_guess EQ_GLOBAL(unsigned char, 0x0092384D)
-#define g_receivedRecordCount_00905cac_guess EQ_GLOBAL(int, 0x00905CAC)
+#define g_zoneState_guess EQ_GLOBAL(unsigned char, 0x0092384D)
+#define gLookupCount_guess EQ_GLOBAL(int, 0x00905CAC)
 #define g_selector_00924470_guess EQ_GLOBAL(int, 0x00924470)
-#define g_value_00923994_guess EQ_GLOBAL(int, 0x00923994)
-#define g_value_00905d28_guess EQ_GLOBAL(int, 0x00905D28)
+#define g_tickCampTime_guess EQ_GLOBAL(int, 0x00923994)
+#define g_tickCampTarget_guess EQ_GLOBAL(int, 0x00905D28)
 #define g_value_00923998_guess EQ_GLOBAL(unsigned int, 0x00923998)
 #define g_value_009239b4_guess EQ_GLOBAL(int, 0x009239B4)
 #define g_flag_009239a0_guess EQ_GLOBAL(unsigned char, 0x009239A0)
-#define g_value_00923864_guess EQ_GLOBAL(int, 0x00923864)
-#define g_value_00923868_guess EQ_GLOBAL(int, 0x00923868)
+#define g_tickPendingTime_guess EQ_GLOBAL(int, 0x00923864)
+#define g_tickPendingValue_guess EQ_GLOBAL(int, 0x00923868)
 #define g_value_009248d4_guess EQ_GLOBAL(int, 0x009248D4)
 #define g_value_009248d0_guess EQ_GLOBAL(int, 0x009248D0)
 #define g_value_00923d5c_guess EQ_GLOBAL(unsigned int, 0x00923D5C)
@@ -771,8 +771,8 @@ struct ItemSource_guess {
     char* FUN_005e0ec0_guess();
     // EXTERNAL: TITANIUM 0x005ECB20 ItemSource_guess::FUN_005ecb20_guess
     int FUN_005ecb20_guess(int value_guess);
-    // EXTERNAL: TITANIUM 0x005E3850 ItemSource_guess::FUN_005e3850_guess
-    void FUN_005e3850_guess(char* buffer_guess, unsigned int size_guess);
+    // EXTERNAL: TITANIUM 0x005E3850 ItemSource_guess::GetItemLinkHash
+    void GetItemLinkHash(char* buffer_guess, unsigned int size_guess);
     virtual void RefreshCounts_guess(int value_guess);
 };
 
@@ -832,8 +832,8 @@ struct LockedValues_guess {
 struct StringTable_guess {
     // EXTERNAL: TITANIUM 0x005DFA00 StringTable_guess::Lookup_guess
     char* Lookup_guess(int key_guess, int index_guess);
-    // EXTERNAL: TITANIUM 0x005DFA60 StringTable_guess::Load_guess
-    void Load_guess(char* path_guess, int mode_guess);
+    // EXTERNAL: TITANIUM 0x005DFA60 StringTable_guess::load_guess
+    void load_guess(char* path_guess, int mode_guess);
 };
 
 #define g_stringTable_guess EQ_GLOBAL(StringTable_guess*, 0x00905CB0)
@@ -1598,7 +1598,7 @@ int* BufferHolder_guess::GetOrCreateCachedItem_guess(int key_guess, const char* 
             item_guess->field04_guess = source_guess->FUN_005e0f60_guess() - 500;
             item_guess->field14_guess = source_guess->FUN_005e0ec0_guess();
             item_guess->field08_guess = source_guess->FUN_005ecb20_guess(1);
-            source_guess->FUN_005e3850_guess(buffer_guess, 0x400);
+            source_guess->GetItemLinkHash(buffer_guess, 0x400);
             item_guess->field10_guess = buffer_guess;
             source_guess->RefreshCounts_guess(1);
             Insert_guess(&item_guess, key_guess);
@@ -1782,7 +1782,7 @@ void __cdecl Handle_OP_SendZonepoints_guess(int unused1_guess, int unused2_guess
     if (count_guess >= 0x80) {
         return;
     }
-    g_receivedRecordCount_00905cac_guess = count_guess;
+    gLookupCount_guess = count_guess;
     for (int i = 0; i < count_guess; ++i) {
         reinterpret_cast<ReceivedRecord_guess*>(g_receivedRecords_009043e8_guess)[i] =
             reinterpret_cast<ReceivedRecord_guess*>(records_guess + 1)[i];
@@ -1805,7 +1805,7 @@ struct LookupRecord_guess {
 // FUNCTION: TITANIUM 0x004913AE
 int __cdecl GetTPCoordsFromIndex_guess(int key_guess, float* a_guess, float* b_guess,
     float* c_guess, float* d_guess, int* e_guess) {
-    int count_guess = g_receivedRecordCount_00905cac_guess;
+    int count_guess = gLookupCount_guess;
     for (int i = 0; i < count_guess; ++i) {
         if (key_guess == g_lookupRecords_009043e8_guess[i].key_guess) {
             *a_guess = g_lookupRecords_009043e8_guess[i].f04_guess;
@@ -2050,7 +2050,7 @@ struct Interface_guess {
 };
 
 #define g_status_00850c38_guess EQ_GLOBAL(Interface_guess*, 0x00850C38)
-#define g_status_00991a90_guess EQ_GLOBAL(Interface_guess*, 0x00991A90)
+#define pinstCGuildBankWnd_guess EQ_GLOBAL(Interface_guess*, 0x00991A90)
 
 
 // EXTERNAL: TITANIUM 0x00574860 FUN_00574860_guess
@@ -2076,10 +2076,10 @@ extern "C" int __cdecl _vsprintf(char* destination_guess, const char* format_gue
 #define g_mode_0085097c_guess EQ_GLOBAL(unsigned char, 0x0085097C)
 #define g_mode_00923b88_guess EQ_GLOBAL(unsigned char, 0x00923B88)
 #define g_defaultStart_00923b64_guess EQ_GLOBAL(float, 0x00923B64)
-#define g_defaultEnd_00923b74_guess EQ_GLOBAL(float, 0x00923B74)
-#define g_defaultRed_00923b57_guess EQ_GLOBAL(unsigned char, 0x00923B57)
-#define g_defaultGreen_00923b5b_guess EQ_GLOBAL(unsigned char, 0x00923B5B)
-#define g_defaultBlue_00923b5f_guess EQ_GLOBAL(unsigned char, 0x00923B5F)
+#define g_speedBase_guess EQ_GLOBAL(float, 0x00923B74)
+#define g_fogRed_guess EQ_GLOBAL(unsigned char, 0x00923B57)
+#define g_fogGreen_guess EQ_GLOBAL(unsigned char, 0x00923B5B)
+#define g_fogBlue_guess EQ_GLOBAL(unsigned char, 0x00923B5F)
 
 // CDisplay at 0x00905D24: fields at 0x12C, 0x130 and 0x14C are read by the color setter.
 struct Display_guess {
@@ -2136,7 +2136,7 @@ void EverQuestColor_guess::UpdateFog_guess(int unused_guess) {
                 end_guess = display_guess->field130_guess;
             } else {
                 start_guess = g_defaultStart_00923b64_guess;
-                end_guess = g_defaultEnd_00923b74_guess;
+                end_guess = g_speedBase_guess;
             }
             if (start_guess < 30.0f) {
                 start_guess = 30.0f;
@@ -2146,10 +2146,10 @@ void EverQuestColor_guess::UpdateFog_guess(int unused_guess) {
             }
         } else {
             start_guess = g_defaultStart_00923b64_guess;
-            r_guess = g_defaultRed_00923b57_guess;
-            g_guess = g_defaultGreen_00923b5b_guess;
-            end_guess = g_defaultEnd_00923b74_guess;
-            b_guess = g_defaultBlue_00923b5f_guess;
+            r_guess = g_fogRed_guess;
+            g_guess = g_fogGreen_guess;
+            end_guess = g_speedBase_guess;
+            b_guess = g_fogBlue_guess;
         }
     }
     if (r_guess < 1) {
@@ -2355,12 +2355,12 @@ void NoteUserActivity_guess() {
 // Infravision is a red tint (0x41,0x32,0x32), ultravision a blue one (0x50,0x50,0x78).
 // FUNCTION: TITANIUM 0x004917DD
 void GlobalState_guess::SetDefaultVisionColors_guess() {
-    g_value_00923900_guess = 0x32;
-    g_value_00923904_guess = 0x32;
-    g_value_009238fc_guess = 0x41;
-    g_value_00923908_guess = 0x50;
-    g_value_0092390c_guess = 0x50;
-    g_value_00923910_guess = 0x78;
+    g_infraGreen_guess = 0x32;
+    g_infraBlue_guess = 0x32;
+    g_infraRed_guess = 0x41;
+    g_ultraRed_guess = 0x50;
+    g_ultraGreen_guess = 0x50;
+    g_ultraBlue_guess = 0x78;
 }
 
 // Zone 121 caps light radius at 25 and zone 158 at 100; elsewhere it is effectively unlimited.
@@ -2388,7 +2388,7 @@ void __stdcall EmptyCallback2_guess(void* first_guess, void* second_guess) {
 }
 
 
-#define g_records_0095bab4_guess EQ_ARRAY(char, 0x0095BAB4)
+#define gIgnoreList_guess EQ_ARRAY(char, 0x0095BAB4)
 #define g_records_0095d3b4_guess EQ_ARRAY(char, 0x0095D3B4)
 #define gFriendsList_guess EQ_ARRAY(char, 0x0095A1B4)
 
@@ -2406,7 +2406,7 @@ void FUN_00492968_guess() {
 // Case-insensitive match over the ignore list: 100 names of 64 bytes at 0x95BAB4.
 // FUNCTION: TITANIUM 0x0049297B
 int GlobalState_guess::BeingIgnored_guess(unsigned int value_guess) {
-    char* record_guess = g_records_0095bab4_guess;
+    char* record_guess = gIgnoreList_guess;
     for (;;) {
         if (*record_guess != 0 && FUN_00574950_guess(value_guess, record_guess) == 0) {
             return 1;
@@ -2427,7 +2427,7 @@ int GlobalState_guess::IsFriend_guess(unsigned int value_guess) {
             return 1;
         }
         record_guess += 0x40;
-        if ((int)record_guess >= (int)g_records_0095bab4_guess) {
+        if ((int)record_guess >= (int)gIgnoreList_guess) {
             return 0;
         }
     }
@@ -2488,9 +2488,9 @@ struct PilotDisplay_guess {
 #define g_value_00923778_guess EQ_GLOBAL(int, 0x00923778)
 #define g_value_00923784_guess EQ_GLOBAL(int, 0x00923784)
 #define g_value_0092377c_guess EQ_GLOBAL(int, 0x0092377C)
-#define g_flag_00923840_guess EQ_GLOBAL(unsigned char, 0x00923840)
+#define g_inverseMouse_guess EQ_GLOBAL(unsigned char, 0x00923840)
 #define g_pilotFlag_00923843_guess EQ_GLOBAL(unsigned char, 0x00923843)
-#define g_value_00924858_guess EQ_GLOBAL(float, 0x00924858)
+#define g_smoothStep_guess EQ_GLOBAL(float, 0x00924858)
 #define g_pilotMode_guess EQ_GLOBAL(int, 0x00850CCC)
 #define g_pilotModes_guess EQ_ARRAY(PilotMode_guess*, 0x009254FC)
 #define g_pilotDisplay_guess EQ_GLOBAL(PilotDisplay_guess*, 0x00905D24)
@@ -2560,7 +2560,7 @@ void GlobalState_guess::ApplyMouseLook_guess(int active_guess) {
     if (g_localPlayer_guess->race_guess == 0x8d) {
         return;
     }
-    if (g_flag_00923840_guess != 0) {
+    if (g_inverseMouse_guess != 0) {
         g_value_009237d8_guess = -g_value_009237d8_guess;
     }
     local_guess = (float)g_value_009237d8_guess;
@@ -2630,7 +2630,7 @@ void GlobalState_guess::ApplyMouseLook_guess(int active_guess) {
         if (g_pilotMode_guess == 2) {
             g_pilotModes_guess[g_pilotMode_guess]->Slot10_guess(
                 g_pilotModes_guess[g_pilotMode_guess]->field2c_guess
-                - g_value_00924858_guess * local_guess);
+                - g_smoothStep_guess * local_guess);
         } else {
             float value_guess = g_pilotModes_guess[g_pilotMode_guess]->field30_guess - angle_guess;
             if (value_guess > 128.0f) {
@@ -3868,7 +3868,7 @@ char IsOkToTransact_guess() {
         return state_guess->value158_guess->field260_guess == 0x8d;
     }
     if (state_guess->field68_guess != 0 ||
-        g_value_00923994_guess != 0 ||
+        g_tickCampTime_guess != 0 ||
         g_value_009248d4_guess != 0 ||
         g_value_009248d0_guess != 0 ||
         (pinstCContainerMgr_guess != 0 &&
@@ -3890,8 +3890,8 @@ char IsOkToTransact_guess() {
          pinstCLootWnd_guess->IsVisible_guess() != 0) ||
         (pinstCBarterMerchantWnd_guess != 0 &&
          pinstCBarterMerchantWnd_guess->IsVisible_guess() != 0) ||
-        (g_status_00991a90_guess != 0 &&
-         g_status_00991a90_guess->FUN_0059dd30_guess() != 0)) {
+        (pinstCGuildBankWnd_guess != 0 &&
+         pinstCGuildBankWnd_guess->FUN_0059dd30_guess() != 0)) {
         return false;
     }
     return true;
@@ -3937,7 +3937,7 @@ struct SlotEntry_guess {
 
 #define g_slots_0095d4d3_guess EQ_ARRAY(SlotRecord_guess, 0x0095D4D3)
 #define g_slotEnd_009839dc_guess EQ_ARRAY(SlotRecord_guess, 0x009839DC)
-#define g_rowFlags_0095d45c_guess EQ_ARRAY(unsigned char, 0x0095D45C)
+#define gStringFlags_46_guess EQ_ARRAY(unsigned char, 0x0095D45C)
 #define g_bytes_009839e5_guess EQ_ARRAY(unsigned char, 0x009839E5)
 #define g_bytesEnd_00983b75_guess EQ_ARRAY(unsigned char, 0x00983B75)
 #define g_entries_00983b7c_guess EQ_ARRAY(SlotEntry_guess, 0x00983B7C)
@@ -3962,7 +3962,7 @@ void initCustom_guess() {
         flags_guess += 0x20;
     } while ((int)flags_guess < (int)g_sortEnd_00984bde_guess);
 
-    unsigned char* row_guess = g_rowFlags_0095d45c_guess;
+    unsigned char* row_guess = gStringFlags_46_guess;
     SlotRecord_guess* slot_guess = g_slots_0095d4d3_guess;
     do {
         for (int col_guess = 0; col_guess < 12; ++col_guess) {
@@ -4250,7 +4250,7 @@ SpellNode_guess* __cdecl MakePCloudInstance_guess(TransferRecordA_guess* records
     ActionPosition_guess* position_guess, int value7_guess) {
     int result_guess = 0;
     int sourceIndex_guess = nodeType_guess;
-    CopiedBlock_guess* source_guess = g_copiedBlocks_00903ec0_guess[sourceIndex_guess];
+    CopiedBlock_guess* source_guess = g_d1ae_records_guess[sourceIndex_guess];
     SlotRow_guess* rows_guess = reinterpret_cast<SlotRow_guess*>(records_guess);
     SlotBody_guess* slot_guess = &rows_guess[mode_guess].body_guess;
     if (source_guess == 0) {
@@ -5381,9 +5381,9 @@ ChatRecord_guess* __cdecl FUN_004c94ae_guess();
 #define g_promptBlocked_009043a4_guess EQ_GLOBAL(unsigned char, 0x009043A4)
 #define g_value_0092386c_guess EQ_GLOBAL(int, 0x0092386C)
 #define g_value_00923870_guess EQ_GLOBAL(int, 0x00923870)
-#define g_value_0092378c_guess EQ_GLOBAL(int, 0x0092378C)
+#define gAnonymousState_4756_guess EQ_GLOBAL(int, 0x0092378C)
 #define g_value_00923d28_guess EQ_GLOBAL(int, 0x00923D28)
-#define g_value_00923cc8_guess EQ_GLOBAL(int, 0x00923CC8)
+#define g_callbackTimer_guess EQ_GLOBAL(int, 0x00923CC8)
 #define g_value_00923cd4_guess EQ_GLOBAL(int, 0x00923CD4)
 #define g_value_00923ccc_guess EQ_GLOBAL(int, 0x00923CCC)
 #define g_value_00923cd0_guess EQ_GLOBAL(int, 0x00923CD0)
@@ -5391,7 +5391,7 @@ ChatRecord_guess* __cdecl FUN_004c94ae_guess();
 #define g_value_00923cdc_guess EQ_GLOBAL(int, 0x00923CDC)
 #define g_value_00923d00_guess EQ_GLOBAL(int, 0x00923D00)
 #define g_value_00923d04_guess EQ_GLOBAL(int, 0x00923D04)
-#define g_value_0092387c_guess EQ_GLOBAL(unsigned int, 0x0092387C)
+#define g_factorState_guess EQ_GLOBAL(unsigned int, 0x0092387C)
 #define g_value_00924198_guess EQ_GLOBAL(int, 0x00924198)
 #define g_value_00923cbc_guess EQ_GLOBAL(int, 0x00923CBC)
 #define g_value_00923cb4_guess EQ_GLOBAL(int, 0x00923CB4)
@@ -5427,17 +5427,17 @@ ChatRecord_guess* __cdecl FUN_004c94ae_guess();
 #define g_value_00923854_guess EQ_GLOBAL(int, 0x00923854)
 #define g_value_00923858_guess EQ_GLOBAL(int, 0x00923858)
 #define g_value_0092385c_guess EQ_GLOBAL(int, 0x0092385C)
-#define g_value_00923888_guess EQ_GLOBAL(int, 0x00923888)
+#define g_actionDisabled_guess EQ_GLOBAL(int, 0x00923888)
 #define g_value_00923890_guess EQ_GLOBAL(int, 0x00923890)
 #define g_value_0092388c_guess EQ_GLOBAL(int, 0x0092388C)
 #define g_value_00923894_guess EQ_GLOBAL(int, 0x00923894)
 #define g_value_009238d8_guess EQ_GLOBAL(int, 0x009238D8)
 #define g_value_009238dc_guess EQ_GLOBAL(int, 0x009238DC)
 #define g_value_009238e4_guess EQ_GLOBAL(int, 0x009238E4)
-#define g_value_00924678_guess EQ_GLOBAL(int, 0x00924678)
-#define g_value_0092467c_guess EQ_GLOBAL(int, 0x0092467C)
+#define gZoneState_guess EQ_GLOBAL(int, 0x00924678)
+#define gZoneRequest_guess EQ_GLOBAL(int, 0x0092467C)
 #define g_value_00924468_guess EQ_GLOBAL(int, 0x00924468)
-#define g_value_00923d18_guess EQ_GLOBAL(int, 0x00923D18)
+#define g_itemInfoFlag_guess EQ_GLOBAL(int, 0x00923D18)
 #define g_value_009237f0_guess EQ_GLOBAL(int, 0x009237F0)
 #define g_value_0092398c_guess EQ_GLOBAL(int, 0x0092398C)
 #define g_value_00923934_guess EQ_GLOBAL(int, 0x00923934)
@@ -5460,8 +5460,8 @@ ChatRecord_guess* __cdecl FUN_004c94ae_guess();
 #define g_flag_00923d33_guess EQ_GLOBAL(unsigned char, 0x00923D33)
 #define g_flag_00923d34_guess EQ_GLOBAL(unsigned char, 0x00923D34)
 #define g_flag_00923cc0_guess EQ_GLOBAL(unsigned char, 0x00923CC0)
-#define g_flag_0092384c_guess EQ_GLOBAL(unsigned char, 0x0092384C)
-#define g_flag_00923d7a_guess EQ_GLOBAL(unsigned char, 0x00923D7A)
+#define g_magicBusy_guess EQ_GLOBAL(unsigned char, 0x0092384C)
+#define g_loginFlag_guess EQ_GLOBAL(unsigned char, 0x00923D7A)
 #define g_flag_009237b4_guess EQ_GLOBAL(unsigned char, 0x009237B4)
 #define g_flag_00923d78_guess EQ_GLOBAL(unsigned char, 0x00923D78)
 #define g_flag_00923d79_guess EQ_GLOBAL(unsigned char, 0x00923D79)
@@ -5469,9 +5469,9 @@ ChatRecord_guess* __cdecl FUN_004c94ae_guess();
 #define g_flag_00923845_guess EQ_GLOBAL(unsigned char, 0x00923845)
 #define g_flag_00923992_guess EQ_GLOBAL(unsigned char, 0x00923992)
 #define g_flag_00923991_guess EQ_GLOBAL(unsigned char, 0x00923991)
-#define g_flag_00923990_guess EQ_GLOBAL(unsigned char, 0x00923990)
+#define g_toggleHotbar_guess EQ_GLOBAL(unsigned char, 0x00923990)
 #define g_value_009237ec_guess EQ_GLOBAL(unsigned char, 0x009237EC)
-#define g_flag_009237b5_guess EQ_GLOBAL(unsigned char, 0x009237B5)
+#define g_callbackEnabled_guess EQ_GLOBAL(unsigned char, 0x009237B5)
 #define g_flag_00924680_guess EQ_GLOBAL(unsigned char, 0x00924680)
 #define g_flag_00924675_guess EQ_GLOBAL(unsigned char, 0x00924675)
 #define g_flag_00924676_guess EQ_GLOBAL(unsigned char, 0x00924676)
@@ -5501,12 +5501,12 @@ void GlobalState_guess::ResetGameGlobals_guess() {
     g_flag_00923d32_guess = 0;
     g_flag_00923d33_guess = 0;
     g_flag_00923d34_guess = 0;
-    g_value_0092378c_guess = 0;
+    gAnonymousState_4756_guess = 0;
     g_value_00923d28_guess = 0;
     g_flag_00923842_guess = 0;
     g_flag_00923cc0_guess = 0;
     g_value_00923cc4_guess = -1;
-    g_value_00923cc8_guess = 0;
+    g_callbackTimer_guess = 0;
     g_value_00923ccc_guess = 0;
     g_value_00923cd0_guess = 0;
     g_value_00923cd4_guess = 0;
@@ -5516,12 +5516,12 @@ void GlobalState_guess::ResetGameGlobals_guess() {
     g_value_00923d00_guess = 0;
     g_value_00923d04_guess = -1;
     strcpy(EQ_ARRAY(char, 0x00923D98), EQ_ARRAY(char, 0x00649F18));
-    g_value_0092387c_guess = -1;
+    g_factorState_guess = -1;
     g_value_00924198_guess = 1;
     g_value_00923cbc_guess = 0;
-    g_flag_0092384c_guess = 0;
+    g_magicBusy_guess = 0;
     strcpy(EQ_ARRAY(char, 0x00923898), g_text_0063f53f_guess);
-    g_flag_0092384d_guess = 0;
+    g_zoneState_guess = 0;
     g_value_00923cb4_guess = 0;
     g_flag_009239dc_guess = 0;
     g_value_009239b8_guess = 0;
@@ -5536,14 +5536,14 @@ void GlobalState_guess::ResetGameGlobals_guess() {
     FUN_004c94ae_guess()->fieldf4_guess = 0;
     FUN_004c94ae_guess()->fieldf0_guess = 0;
     g_value_00923998_guess = 0;
-    g_value_00923994_guess = 0;
+    g_tickCampTime_guess = 0;
     g_value_009239a8_guess = 0;
     g_value_009239ac_guess = 0;
     g_value_009239b0_guess = 0;
     g_flag_00923d7b_guess = 0;
     g_value_00923ca4_guess = 0;
     g_value_00923ca0_guess = 0;
-    g_flag_00923d7a_guess = 0;
+    g_loginFlag_guess = 0;
     g_flag_00923d2c_guess = 0;
     g_flag_00923d2d_guess = 0;
     g_flag_00923d2e_guess = 0;
@@ -5572,8 +5572,8 @@ void GlobalState_guess::ResetGameGlobals_guess() {
     g_flag_009237b7_guess = 0;
     g_value_009238f8_guess = 0;
     g_value_00923860_guess = 0;
-    g_value_00923868_guess = 0;
-    g_value_00923864_guess = 0;
+    g_tickPendingValue_guess = 0;
+    g_tickPendingTime_guess = 0;
     g_value_0092478c_guess = 0;
     g_value_00923cb8_guess = 0;
     SetDefaultVisionColors_guess();
@@ -5589,7 +5589,7 @@ void GlobalState_guess::ResetGameGlobals_guess() {
     g_value_00923854_guess = 0;
     g_value_00923858_guess = 0;
     g_value_0092385c_guess = 0;
-    g_value_00923888_guess = 0;
+    g_actionDisabled_guess = 0;
     g_value_00923890_guess = 0;
     g_value_0092388c_guess = 0;
     g_value_00923894_guess = 0;
@@ -5599,8 +5599,8 @@ void GlobalState_guess::ResetGameGlobals_guess() {
     g_flag_009238e0_guess = 0;
     g_flag_00924675_guess = 0;
     g_flag_00924676_guess = 0;
-    g_value_00924678_guess = 1;
-    g_value_0092467c_guess = 0;
+    gZoneState_guess = 1;
+    gZoneRequest_guess = 0;
     int count_guess = 0x14;
     do {
         count_guess--;
@@ -5634,7 +5634,7 @@ void GlobalState_guess::ResetGameGlobals_guess() {
     g_flag_00923845_guess = 0;
     g_flag_00923992_guess = 0;
     g_flag_00923991_guess = 0;
-    g_flag_00923990_guess = 1;
+    g_toggleHotbar_guess = 1;
     g_value_009237ec_guess = 8;
     g_char_009237f4_guess = 0;
     g_value_009237ec_guess = ReadClientIniInt_guess("Defaults", "DefaultChannel", 8);
@@ -5648,7 +5648,7 @@ void GlobalState_guess::ResetGameGlobals_guess() {
             g_char_009237f4_guess = 0;
         }
     }
-    g_value_00923d18_guess = ReadClientIniInt_guess("Defaults", "ShowSpellDescriptions", 1);
+    g_itemInfoFlag_guess = ReadClientIniInt_guess("Defaults", "ShowSpellDescriptions", 1);
     g_value_009237f0_guess = ReadClientIniInt_guess("Defaults", "DefaultLanguage", 0);
     FUN_004ae514_guess(g_value_009237f0_guess, "Defaults", "DefaultLanguage");
     int* tab_guess = EQ_ARRAY(int, 0x00923964);
@@ -5666,7 +5666,7 @@ void GlobalState_guess::ResetGameGlobals_guess() {
     EQ_ARRAY(GlobalObj923770_guess, 0x00923770)->SetAutoFire_guess(0);
     g_state_009237b0_guess = 0;
     g_flag_00924680_guess = 1;
-    g_flag_009237b5_guess = 1;
+    g_callbackEnabled_guess = 1;
     g_promptBlocked_009043a4_guess = 0;
     char* slot5_guess = EQ_ARRAY(char, 0x0090424D);
     for (int i5_guess = 0; i5_guess < 5; i5_guess++) {
@@ -5967,7 +5967,7 @@ void GlobalState_guess::ReleasePendingRequest_guess(char flag_guess) {
     }
 }
 
-#define g_value_00983b80_guess EQ_GLOBAL(int, 0x00983B80)
+#define g_hotbarEntryValues_guess EQ_GLOBAL(int, 0x00983B80)
 #define g_flag_00983b7c_guess EQ_GLOBAL(unsigned char, 0x00983B7C)
 #define g_flag_009839e5_guess EQ_GLOBAL(unsigned char, 0x009839E5)
 #define g_value_00983b84_guess EQ_GLOBAL(unsigned char, 0x00983B84)
@@ -6027,7 +6027,7 @@ struct ContextResult_guess {
 // forage 0x1B for wood elves and iksar, hide 0x1D for dark elves, sneak 0x2A for halflings, vah shir).
 // FUNCTION: TITANIUM 0x00496E20
 void GlobalState_guess::SetDefaultClassHotButtons_guess() {
-    g_value_00983b80_guess = 0;
+    g_hotbarEntryValues_guess = 0;
     g_flag_00983b7c_guess = 1;
     g_flag_009839e5_guess = 1;
     ContextSelector_guess* selector_guess = reinterpret_cast<ContextSelector_guess*>(
@@ -6558,8 +6558,8 @@ void __cdecl FUN_004b6db3_guess();
 
 #define g_displayState_00903e84_guess EQ_GLOBAL(DisplayState_guess*, 0x00903E84)
 #define g_owned_00851390_guess EQ_GLOBAL(Owned44C426_guess*, 0x00851390)
-#define g_owned_00985d90_guess EQ_GLOBAL(Owned4CBAAF_guess*, 0x00985D90)
-#define g_owned_0079dbd4_guess EQ_GLOBAL(Owned424982_guess*, 0x0079DBD4)
+#define g_iterator_guess EQ_GLOBAL(Owned4CBAAF_guess*, 0x00985D90)
+#define g_chatLayout_guess EQ_GLOBAL(Owned424982_guess*, 0x0079DBD4)
 #define g_ownedStringTable_guess EQ_GLOBAL(OwnedStringTable_guess*, 0x00905CB0)
 #define g_ownedDisplay_guess EQ_GLOBAL(CDisplay_guess*, 0x00905D24)
 #define g_charData_guess EQ_GLOBAL(CharData_guess*, 0x00905D00)
@@ -6576,8 +6576,8 @@ void __cdecl FUN_004b6db3_guess();
 #define g_value_00905cc8_guess EQ_GLOBAL(int, 0x00905CC8)
 #define g_value_00905ccc_guess EQ_GLOBAL(int, 0x00905CCC)
 #define g_value_00905cd0_guess EQ_GLOBAL(int, 0x00905CD0)
-#define g_value_00905cd4_guess EQ_GLOBAL(int, 0x00905CD4)
-#define g_value_00905cd8_guess EQ_GLOBAL(int, 0x00905CD8)
+#define g_nodeHead_guess EQ_GLOBAL(int, 0x00905CD4)
+#define g_eqObjectListHead_guess EQ_GLOBAL(int, 0x00905CD8)
 #define g_value_00905cdc_guess EQ_GLOBAL(int, 0x00905CDC)
 #define g_buffer_00924830_guess EQ_GLOBAL(void*, 0x00924830)
 #define g_value_0092483c_guess EQ_GLOBAL(int, 0x0092483C)
@@ -6618,10 +6618,10 @@ void CEverQuest_guess::LoadStringTables_guess() {
         beta_guess = true;
     }
     sprintf(buf_guess, "eqstr_%s.txt", EQ_ARRAY(const char*, 0x00799830)[lang_guess]);
-    g_stringTable_guess->Load_guess(buf_guess, 3);
+    g_stringTable_guess->load_guess(buf_guess, 3);
     if (beta_guess) {
         sprintf(buf_guess, "betastr_%s.txt", EQ_ARRAY(const char*, 0x00799830)[lang_guess]);
-        g_stringTable_guess->Load_guess(buf_guess, 3);
+        g_stringTable_guess->load_guess(buf_guess, 3);
     }
     if (g_dbStringManager_guess != 0) {
         delete g_dbStringManager_guess;
@@ -6660,10 +6660,10 @@ CEverQuest_guess::~CEverQuest_guess() {
     FreeAudioTriggerManager_guess();
     delete g_owned_00851390_guess;
     g_owned_00851390_guess = 0;
-    delete g_owned_00985d90_guess;
-    g_owned_00985d90_guess = 0;
-    delete g_owned_0079dbd4_guess;
-    g_owned_0079dbd4_guess = 0;
+    delete g_iterator_guess;
+    g_iterator_guess = 0;
+    delete g_chatLayout_guess;
+    g_chatLayout_guess = 0;
     DestroyConnectionManager_guess();
     g_value_00905ca0_guess = 0;
     FUN_00574110_guess("Cleanup 4\n");
@@ -6728,8 +6728,8 @@ CEverQuest_guess::~CEverQuest_guess() {
     g_value_00905cc8_guess = 0;
     g_value_00905ccc_guess = 0;
     g_value_00905cd0_guess = 0;
-    g_value_00905cd4_guess = 0;
-    g_value_00905cd8_guess = 0;
+    g_nodeHead_guess = 0;
+    g_eqObjectListHead_guess = 0;
     g_value_00905cdc_guess = 0;
     if (g_buffer_00924830_guess != 0) {
         CrtFree_guess(g_buffer_00924830_guess);
@@ -7292,7 +7292,7 @@ void GlobalState_guess::Emote_guess() {
     };
     char line_guess[2048];
     ChatPacket_guess packet_guess;
-    if (g_flag_0092384d_guess == 0) {
+    if (g_zoneState_guess == 0) {
         _sprintf(line_guess, " %s", field17bb4_guess);
         DoPercentConvert_guess(line_guess, 1);
         packet_guess.id_guess = GetCurrentLanguage_guess();
@@ -7314,7 +7314,7 @@ void GlobalState_guess::send_gsay_guess() {
     char buffer_guess[2112];
     if (EQ_GLOBAL(unsigned char, 0x009043A4) == 0) {
         DspChat_guess(pStringTable->getString(0x3039, 0), 0x135, true);
-    } else if (g_sendDisabled_00923798_guess == 0 && g_flag_0092384d_guess == 0 &&
+    } else if (g_sendDisabled_00923798_guess == 0 && g_zoneState_guess == 0 &&
         g_flag_00923884_guess == 0) {
         FUN_0060e450_guess(text_guess, field17bb4_guess);
         DoPercentConvert_guess(text_guess, 1);
@@ -7330,7 +7330,7 @@ void GlobalState_guess::send_shout_guess() {
     char text_guess[2112];
     char buffer_guess[2112];
     if (g_globalState_guess->state_guess == 5 && g_sendDisabled_00923798_guess == 0 &&
-        g_flag_0092384d_guess == 0 && g_flag_00923884_guess == 0) {
+        g_zoneState_guess == 0 && g_flag_00923884_guess == 0) {
         SendNewText_guess(3, 0, (int)field17bb4_guess, 0);
         FUN_0060e450_guess(text_guess, field17bb4_guess);
         DoPercentConvert_guess(text_guess, 1);
@@ -7378,7 +7378,7 @@ void GlobalState_guess::send_chat_guess(int value_guess) {
 
     if (g_globalState_guess->state_guess == 5) {
         scratch_guess.owner_guess = this;
-        if (g_sendDisabled_00923798_guess == 0 && g_flag_0092384d_guess == 0 &&
+        if (g_sendDisabled_00923798_guess == 0 && g_zoneState_guess == 0 &&
             g_flag_00923884_guess == 0) {
             if (g_contextObject_guess != 0) {
                 int* next_index_guess = scratch_guess.selected_indices_guess;
@@ -7421,7 +7421,7 @@ void GlobalState_guess::send_auction_guess() {
     char text_guess[2112];
     char buffer_guess[2112];
     if (g_globalState_guess->state_guess == 5 && g_sendDisabled_00923798_guess == 0 &&
-        g_flag_0092384d_guess == 0 && g_flag_00923884_guess == 0 && pCharData != 0) {
+        g_zoneState_guess == 0 && g_flag_00923884_guess == 0 && pCharData != 0) {
         SendNewText_guess(4, 0, (int)field17bb4_guess, 0);
         FUN_0060e450_guess(text_guess, field17bb4_guess);
         DoPercentConvert_guess(text_guess, 1);
@@ -7436,7 +7436,7 @@ void GlobalState_guess::send_ooc_guess() {
     char text_guess[2112];
     char buffer_guess[2112];
     if (g_globalState_guess->state_guess == 5 && g_sendDisabled_00923798_guess == 0 &&
-        g_flag_0092384d_guess == 0 && g_flag_00923884_guess == 0) {
+        g_zoneState_guess == 0 && g_flag_00923884_guess == 0) {
         if (g_value_00923d5c_guess != 0) {
             DspChat_guess(pStringTable->getString(0x303f, 0), 0x0d, 1);
         } else {
@@ -7669,12 +7669,12 @@ void GlobalState_guess::ApplyPoison_guess(int value_guess) {
         if (g_resetOwner_guess->standState_0251_guess != 'n') {
             pEverQuest->dsp_chat(pStringTable->getString(0x305d, 0));
         } else {
-            if (g_value_00923864_guess != 0 || g_value_00923994_guess != 0 ||
+            if (g_tickPendingTime_guess != 0 || g_tickCampTime_guess != 0 ||
                 g_value_009248d4_guess != 0 || g_value_009248d0_guess != 0) {
                 return;
             }
-            g_value_00923864_guess = g_ownedDisplay_guess->field148_guess;
-            g_value_00923868_guess = value_guess;
+            g_tickPendingTime_guess = g_ownedDisplay_guess->field148_guess;
+            g_tickPendingValue_guess = value_guess;
             pEverQuest->dsp_chat(pStringTable->getString(0x305e, 0));
         }
     } else {
@@ -8063,7 +8063,7 @@ ListOwner_guess* ListOwner_guess::Release_guess(unsigned char flags_guess) {
     return this;
 }
 
-#define g_userdata_006492e8_guess EQ_ARRAY(char, 0x006492E8)
+#define g_userdata_guess EQ_ARRAY(char, 0x006492E8)
 #define g_pattern_006492dc_guess EQ_ARRAY(char, 0x006492DC)
 #define g_simple_006492d4_guess EQ_ARRAY(char, 0x006492D4)
 #define g_maps_006492cc_guess EQ_ARRAY(char, 0x006492CC)
@@ -8073,9 +8073,9 @@ ListOwner_guess* ListOwner_guess::Release_guess(unsigned char flags_guess) {
 void __cdecl CreateUserDirectories_guess() {
     char path_guess[0x800];
     WIN32_FIND_DATAA data_guess;
-    _sprintf(path_guess, g_pattern_006492dc_guess, g_userdata_006492e8_guess);
+    _sprintf(path_guess, g_pattern_006492dc_guess, g_userdata_guess);
     if (FindFirstFileA(path_guess, &data_guess) == INVALID_HANDLE_VALUE) {
-        _sprintf(path_guess, g_simple_006492d4_guess, g_userdata_006492e8_guess);
+        _sprintf(path_guess, g_simple_006492d4_guess, g_userdata_guess);
         CreateDirectoryA(path_guess, 0);
     }
     _sprintf(path_guess, g_pattern_006492dc_guess, g_maps_006492cc_guess);
@@ -8305,7 +8305,7 @@ struct RaceData_guess {
 };
 
 #define g_nameBuffer_00905c18_guess EQ_ARRAY(char, 0x00905C18)
-#define g_raceData_00903e80_guess EQ_GLOBAL(RaceData_guess*, 0x00903E80)
+#define g_resourceLookup_guess EQ_GLOBAL(RaceData_guess*, 0x00903E80)
 
 // Connects to the world (0x4B649F); a connection that brings no name is dropped. Loads spells_<lang>.txt,
 // racedata.txt and AnimationSounds.txt once and shows the window. Returns -1 (or -2 once on a retry).
@@ -8339,11 +8339,11 @@ int GlobalState_guess::DoLogin_guess(HWND hwnd_guess, int value_guess) {
             EQ_ARRAY(const char*, 0x00799830)[g_fontIndex_00923d74_guess]);
         g_owned_00985cc8_guess = new Owned4C7666_guess(spellsPath_guess);
     }
-    if (g_raceData_00903e80_guess == 0) {
+    if (g_resourceLookup_guess == 0) {
         char raceDataPath_guess[0x100] = {0};
         _sprintf(raceDataPath_guess, "racedata.txt",
             EQ_ARRAY(const char*, 0x00799830)[g_fontIndex_00923d74_guess]);
-        g_raceData_00903e80_guess = new RaceData_guess(raceDataPath_guess);
+        g_resourceLookup_guess = new RaceData_guess(raceDataPath_guess);
     }
     LoadAnimationSounds_guess("AnimationSounds.txt");
     ShowWindow(hwnd_guess, 10);
@@ -9220,13 +9220,13 @@ int __cdecl DoSpellEffect_guess(int mode_guess, TransferObject_guess* object_gue
         if (object_guess->field234_guess != 0) {
             if (g_transferFloat_00985810_guess > 0.0f &&
             g_transferFloat_00985814_guess > 0.0f &&
-            g_transferFlag_0092484c_guess != 0) {
+            gShowSpellEffects_guess != 0) {
                 int objectValue_guess = object_guess->field00_guess;
                 g_transferResult_00905c04_guess = SubmitEffectEmitters_guess(
                     objectValue_guess, mode_guess, object_guess->field234_guess,
                     first_guess, second_guess, value5_guess, value6_guess, value7_guess, 0);
             }
-        } else if (g_transferFlag_0092484c_guess != 0 || mode_guess == 1 ||
+        } else if (gShowSpellEffects_guess != 0 || mode_guess == 1 ||
             object_guess->FUN_0044ced9_guess() == 1) {
             DoParticleEffect_guess(mode_guess, object_guess->field22c_guess,
                 object_guess->field00_guess, first_guess, second_guess, 0,
@@ -9538,9 +9538,9 @@ void GlobalState_guess::PrepareToCamp_guess() {
     if (g_resetOwner_guess->standState_0251_guess == 'f') {
         return;
     }
-    if (g_value_00923994_guess != 0) {
-        g_value_00923994_guess = 0;
-        g_value_00905d28_guess = 0;
+    if (g_tickCampTime_guess != 0) {
+        g_tickCampTime_guess = 0;
+        g_tickCampTarget_guess = 0;
         DspChat_guess(pStringTable->getString(0x3002, 0));
         return;
     }
@@ -9559,9 +9559,9 @@ void GlobalState_guess::PrepareToCamp_guess() {
         DspChat_guess(pStringTable->getString(0x3004, 0));
         return;
     }
-    FUN_004912b1_guess(&g_connection_00905ca0_guess, 0x78c1, &g_value_00905d28_guess, 4, 1);
+    FUN_004912b1_guess(&g_connection_00905ca0_guess, 0x78c1, &g_tickCampTarget_guess, 4, 1);
     g_value_00923998_guess = FUN_0046d655_guess();
-    g_value_00923994_guess = g_value_00923998_guess + 30000;
+    g_tickCampTime_guess = g_value_00923998_guess + 30000;
     g_value_009239b4_guess = g_resetOwner_guess->hpCurrent_0274_guess;
     g_flag_009239a0_guess = 1;
     g_globalState_guess->DspChat_guess(pStringTable->getString(0x3005, 0));
@@ -9657,7 +9657,7 @@ struct TargetDisplayFlag_guess {
     unsigned char field11_guess;
 };
 
-#define g_targetDisplayFlag_00905d24_guess EQ_GLOBAL(TargetDisplayFlag_guess*, 0x00905D24)
+#define pinstCDisplay EQ_GLOBAL(TargetDisplayFlag_guess*, 0x00905D24)
 
 #define g_target_00905ce0_guess EQ_GLOBAL(ActorTarget_guess*, 0x00905CE0)
 
@@ -9899,12 +9899,12 @@ void GlobalState_guess::Disband_guess() {
 #define g_value_0099d3f8_guess EQ_GLOBAL(int, 0x0099D3F8)
 
 #define g_value_00905ce4_guess EQ_GLOBAL(int, 0x00905CE4)
-#define g_flag_0092384d_guess EQ_GLOBAL(unsigned char, 0x0092384D)
+#define g_zoneState_guess EQ_GLOBAL(unsigned char, 0x0092384D)
 #define g_flag_0092419c_guess EQ_GLOBAL(unsigned char, 0x0092419C)
 #define g_flag_00923788_guess EQ_GLOBAL(int, 0x00923788)
 #define g_value_00905ca4_guess EQ_GLOBAL(int, 0x00905CA4)
 #define g_flag_00924676_guess EQ_GLOBAL(unsigned char, 0x00924676)
-#define g_flag_00924673_guess EQ_GLOBAL(unsigned char, 0x00924673)
+#define g_tickCounter_guess EQ_GLOBAL(unsigned char, 0x00924673)
 #define g_value_009238f8_guess EQ_GLOBAL(int, 0x009238F8)
 
 struct CharDataE0C_guess {
@@ -10102,7 +10102,7 @@ void GlobalState_guess::GuildLeader_guess(const char* param_guess) {
 void GlobalState_guess::GuildSay_guess(int param_guess) {
     char buffer_guess[1024];
     if (g_sendDisabled_00923798_guess == 0 && g_flag_00923884_guess == 0 &&
-        g_flag_0092384d_guess == 0) {
+        g_zoneState_guess == 0) {
         if (g_charDataE0C_guess->field_e0c_guess == -1) {
             DspChat_guess(pStringTable->getString(0x2fd2, 0), 0x136, 1);
         } else {
@@ -10185,7 +10185,7 @@ void GlobalState_guess::send_social_guess(int emote_guess, const char* name_gues
     tHim_guess[0] = 0;
     self_guess[0] = 0;
     tSelf_guess[0] = 0;
-    if (g_flag_0092384d_guess != 0) {
+    if (g_zoneState_guess != 0) {
         return;
     }
     // The emote's target: a name in the argument, else the current target (0x3008 when the name is not
@@ -11548,7 +11548,7 @@ void GlobalState_guess::SavePC_guess(int first_guess, int second_guess,
                         g_value_009238f8_guess = 1;
                         FUN_004912b1_guess(&g_connection_00905ca0_guess, 0x736b,
                             &packet_guess, sizeof(packet_guess), 1);
-                        g_flag_00924673_guess = 0;
+                        g_tickCounter_guess = 0;
                         if (first_guess != 0) {
                             FUN_0046da4a_guess(text_guess, 0x3022,
                                 g_zoneDynamicRegion_guess->label_guess,
@@ -11556,7 +11556,7 @@ void GlobalState_guess::SavePC_guess(int first_guess, int second_guess,
                             DspChat_guess(text_guess);
                         }
                     } else {
-                        g_flag_00924673_guess = 0xb5;
+                        g_tickCounter_guess = 0xb5;
                     }
                 }
             }
@@ -11568,7 +11568,7 @@ void GlobalState_guess::SavePC_guess(int first_guess, int second_guess,
 // FUNCTION: TITANIUM 0x004A18F2
 void GlobalState_guess::send_tell_guess(int first_guess, int second_guess) {
     if (g_sendDisabled_00923798_guess == 0 && g_flag_00923884_guess == 0 &&
-        g_flag_0092384d_guess == 0) {
+        g_zoneState_guess == 0) {
         if (GetSpawnByName_guess(first_guess) == g_value_00905ce4_guess) {
             DspChat_guess(pStringTable->getString(0x3023, 0));
         } else {
@@ -11719,7 +11719,7 @@ struct Packet2c81_guess {
 #define g_paused_0095a174_guess EQ_GLOBAL(unsigned char, 0x0095A174)
 #define g_flag1d74_009858c7_guess EQ_GLOBAL(unsigned char, 0x009858C7)
 #define g_flag_00924670_guess EQ_GLOBAL(unsigned char, 0x00924670)
-#define g_flag_00924671_guess EQ_GLOBAL(unsigned char, 0x00924671)
+#define g_tickSecondaryReady_guess EQ_GLOBAL(unsigned char, 0x00924671)
 #define g_value_009257f0_guess EQ_GLOBAL(int, 0x009257F0)
 #define g_value_009257ec_guess EQ_GLOBAL(int, 0x009257EC)
 #define g_value_009257e4_guess EQ_GLOBAL(int, 0x009257E4)
@@ -11734,14 +11734,14 @@ struct Packet2c81_guess {
 #define g_value_00925538_guess EQ_GLOBAL(int, 0x00925538)
 #define g_value_0092553c_guess EQ_GLOBAL(int, 0x0092553C)
 #define g_value_00925524_guess EQ_GLOBAL(int, 0x00925524)
-#define g_value_00924998_guess EQ_GLOBAL(int, 0x00924998)
+#define g_stateTwo_guess EQ_GLOBAL(int, 0x00924998)
 #define g_value_00925564_guess EQ_GLOBAL(int, 0x00925564)
 #define g_value_00925568_guess EQ_GLOBAL(int, 0x00925568)
 #define g_value_00925570_guess EQ_GLOBAL(int, 0x00925570)
 #define g_value_00925574_guess EQ_GLOBAL(int, 0x00925574)
 #define g_time_00923854_guess EQ_GLOBAL(unsigned int, 0x00923854)
 #define g_time_00923858_guess EQ_GLOBAL(unsigned int, 0x00923858)
-#define g_flag_009254f7_guess EQ_GLOBAL(unsigned char, 0x009254F7)
+#define g_magicStandFlag_guess EQ_GLOBAL(unsigned char, 0x009254F7)
 #define g_value_009237b4_guess EQ_GLOBAL(unsigned char, 0x009237B4)
 #define g_count_00923d40_guess EQ_GLOBAL(int, 0x00923D40)
 #define g_count_00923d44_guess EQ_GLOBAL(int, 0x00923D44)
@@ -11819,8 +11819,8 @@ void GlobalState_guess::ProcessControls_guess() {
             g_self1d74_guess->DoAttack(0xd, 0, g_last1d74_guess);
         }
         if (g_flag1d74_009858c7_guess != 0 && active_guess != 0 && g_self1d74_guess != 0 &&
-            g_flag_00924671_guess != 0) {
-            g_flag_00924671_guess = 0;
+            g_tickSecondaryReady_guess != 0) {
+            g_tickSecondaryReady_guess = 0;
             g_self1d74_guess->DoAttack(0xe, 0, g_last1d74_guess);
         }
     }
@@ -11970,7 +11970,7 @@ void GlobalState_guess::ProcessControls_guess() {
             g_target1d74_guess->standState_0251_guess == 'o') {
             ApplyMouseLook_guess(active_guess);
         }
-    } else if (g_value_00924998_guess != 0 && g_selector1d74_guess == 0 &&
+    } else if (g_stateTwo_guess != 0 && g_selector1d74_guess == 0 &&
         g_value_00925564_guess == 0 && g_value_00925568_guess == 0) {
         if (motion_guess->field2c_guess > 0.0f) {
             if (motion_guess->field2c_guess > 10.0f) {
@@ -12044,7 +12044,7 @@ void GlobalState_guess::ProcessControls_guess() {
     }
     if (g_modeFlagA_guess != 0 || (g_keys_00923860_guess & 1) != 0 || g_flag_009237b7_guess != 0) {
         if (active_guess == 0) {
-            if (g_flag_009254f7_guess != 0 && g_modeFlagA_guess != 0) {
+            if (g_magicStandFlag_guess != 0 && g_modeFlagA_guess != 0) {
                 if (g_target1d74_guess->standState_0251_guess == 'n') {
                     g_globalState_guess->ToggleSit_guess();
                 } else if (pinstCLootWnd_guess->IsVisible_guess()) {
@@ -12347,7 +12347,7 @@ void TargetOwner_guess::ChatServerGiveTime_guess() {
                 ChatServerMessage_guess((int)configValue_guess);
             }
             field294_guess = 1;
-            g_owned_0079dbd4_guess->UpdateAutoJoinChannels_guess(g_charData_guess);
+            g_chatLayout_guess->UpdateAutoJoinChannels_guess(g_charData_guess);
         }
     }
 }
@@ -12708,7 +12708,7 @@ struct Owner24c_guess {
 
 #define g_flag_009858c8_guess EQ_GLOBAL(char, 0x009858C8)
 
-#define g_flag_0092384c_guess EQ_GLOBAL(unsigned char, 0x0092384C)
+#define g_magicBusy_guess EQ_GLOBAL(unsigned char, 0x0092384C)
 #define g_value_009248d8_guess EQ_GLOBAL(int, 0x009248D8)
 
 struct Dispatch851390_guess {
@@ -12723,7 +12723,7 @@ struct Dispatch851390_guess {
 // FUNCTION: TITANIUM 0x004A2F7A
 void GlobalObj923770_guess::SetAutoAttack_guess(unsigned char value_guess) {
     field62157_guess = value_guess;
-    if (g_flag_0092384c_guess != 0) {
+    if (g_magicBusy_guess != 0) {
         field62157_guess = 0;
         SetAutoFire_guess(0);
     }
@@ -12767,7 +12767,7 @@ void EverQuestSelf_guess::ResetCombatStateOnDeath_guess(int a_guess, int b_guess
 void GlobalObj923770_guess::SetAutoFire_guess(char value_guess) {
     bool changed_guess = field62158_guess != value_guess;
     field62158_guess = value_guess;
-    if (g_flag_0092384c_guess != 0) {
+    if (g_magicBusy_guess != 0) {
         field62157_guess = 0;
         field62158_guess = 0;
     }
@@ -13362,15 +13362,15 @@ void __cdecl ProcessMouseEvent_guess() {
         if (resetInput_guess != 0) {
             g_mousePending_00905d2d_guess = 1;
             g_flag_00923875_guess = g_flag_00923876_guess;
-            g_value_00923888_guess = 0;
+            g_actionDisabled_guess = 0;
             g_value_00923890_guess = 0;
             g_mouseMode_009858e8_guess = 0;
             return;
         }
-        if (g_flag_00923842_guess == 0 && g_value_00923888_guess != 0) {
+        if (g_flag_00923842_guess == 0 && g_actionDisabled_guess != 0) {
             g_mousePending_00905d2d_guess = 1;
             g_flag_00923875_guess = g_flag_00923876_guess;
-            g_value_00923888_guess = 0;
+            g_actionDisabled_guess = 0;
             g_value_00923890_guess = 0;
             g_mouseMode_009858e8_guess = 0;
             return;
@@ -13382,7 +13382,7 @@ void __cdecl ProcessMouseEvent_guess() {
             g_renderTarget_guess->FUN_005b1580_guess(position_guess);
             g_mousePending_00905d2d_guess = 1;
             g_flag_00923875_guess = g_flag_00923876_guess;
-            g_value_00923888_guess = 0;
+            g_actionDisabled_guess = 0;
             g_value_00923890_guess = 0;
             g_mouseMode_009858e8_guess = 0;
             return;
@@ -13390,10 +13390,10 @@ void __cdecl ProcessMouseEvent_guess() {
         position_guess[0] = g_mouseX_00988c88_guess;
         position_guess[1] = g_mouseY_00988c8c_guess;
         int moved_guess = g_renderTarget_guess->FUN_005b0530_guess(position_guess);
-        if (moved_guess != 0 || g_value_00923888_guess != 0 || resetInput_guess != 0) {
+        if (moved_guess != 0 || g_actionDisabled_guess != 0 || resetInput_guess != 0) {
             g_mousePending_00905d2d_guess = 1;
             g_flag_00923875_guess = g_flag_00923876_guess;
-            g_value_00923888_guess = 0;
+            g_actionDisabled_guess = 0;
             g_value_00923890_guess = 0;
             g_mouseMode_009858e8_guess = 0;
             return;
@@ -13403,7 +13403,7 @@ void __cdecl ProcessMouseEvent_guess() {
         g_mouseX_00988c88_guess, g_mouseY_00988c8c_guess);
     g_mousePending_00905d2d_guess = 1;
     g_flag_00923875_guess = g_flag_00923876_guess;
-    g_value_00923888_guess = 0;
+    g_actionDisabled_guess = 0;
     g_value_00923890_guess = 0;
     g_mouseMode_009858e8_guess = 0;
 }
@@ -13462,10 +13462,10 @@ struct WindowPipeline_guess {
     void FUN_005af6a0_guess(void* value_guess);
     // EXTERNAL: TITANIUM 0x005B06A0 WindowPipeline_guess::FUN_005b06a0_guess
     void FUN_005b06a0_guess();
-    // EXTERNAL: TITANIUM 0x005AF250 WindowPipeline_guess::FUN_005af250_guess
-    void FUN_005af250_guess();
-    // EXTERNAL: TITANIUM 0x005AF580 WindowPipeline_guess::FUN_005af580_guess
-    void FUN_005af580_guess();
+    // EXTERNAL: TITANIUM 0x005AF250 WindowPipeline_guess::DrawWindows
+    void DrawWindows();
+    // EXTERNAL: TITANIUM 0x005AF580 WindowPipeline_guess::DrawCursor
+    void DrawCursor();
 };
 
 struct BoundsPair_guess {
@@ -13545,9 +13545,9 @@ void GlobalState_guess::RunCharacterSelectLoop_guess() {
                 }
             }
             pipeline_guess->FUN_005b06a0_guess();
-            pipeline_guess->FUN_005af250_guess();
+            pipeline_guess->DrawWindows();
             if (g_flag_00923842_guess == 0) {
-                pipeline_guess->FUN_005af580_guess();
+                pipeline_guess->DrawCursor();
             }
         }
         g_loopDisplay_0099e364_guess->Slot37_guess();
@@ -13725,9 +13725,9 @@ CEverQuest_guess::CEverQuest_guess(int window_guess) {
         EQ_GLOBAL(int, 0x00924838) = EQ_GLOBAL(int, 0x00924830) + EQ_GLOBAL(int, 0x00924834);
     }
     field294_guess = 0;
-    g_owned_0079dbd4_guess = new Owned424982_guess();
+    g_chatLayout_guess = new Owned424982_guess();
     // Chat channels to rejoin come from AutoChannels.txt; the log file name defaults to log.txt.
-    g_owned_0079dbd4_guess->LoadAutoJoinChannels_guess("AutoChannels.txt");
+    g_chatLayout_guess->LoadAutoJoinChannels_guess("AutoChannels.txt");
     EQ_GLOBAL(int, 0x00905CE4) = 0;
     EQ_GLOBAL(int, 0x00905D00) = 0;
     field17bac_guess = 0;
@@ -14636,7 +14636,7 @@ CEverQuest_guess::CEverQuest_guess(int window_guess) {
     g_owned_00851390_guess = new Owned44C426_guess(EQ_GLOBAL(int, 0x00988DE0) != 0,
         sound44k_guess, speaker_guess);
     g_displayState_00903e84_guess = new DisplayState_guess();
-    g_owned_00985d90_guess = new Owned4CBAAF_guess();
+    g_iterator_guess = new Owned4CBAAF_guess();
     loadOptions_guess();
     CreateConnectionManager_guess();
 }
@@ -14649,10 +14649,10 @@ struct EnterWorldPacket_guess {
 };
 
 #define g_flag_009858c5_guess EQ_GLOBAL(unsigned char, 0x009858C5)
-#define g_resetTarget_009232f0_guess EQ_ARRAY(ResetTarget_guess, 0x009232F0)
+#define g_eventHub_guess EQ_ARRAY(ResetTarget_guess, 0x009232F0)
 #define g_cacheOwner_00985cf0_guess EQ_GLOBAL(CacheOwner_guess*, 0x00985CF0)
 #define g_float_00923bdc_guess EQ_GLOBAL(float, 0x00923BDC)
-#define g_float_00923bd8_guess EQ_GLOBAL(float, 0x00923BD8)
+#define g_queryFallbackRadius_guess EQ_GLOBAL(float, 0x00923BD8)
 #define g_float_00923b64_guess EQ_GLOBAL(float, 0x00923B64)
 #define g_float_00923b74_guess EQ_GLOBAL(float, 0x00923B74)
 #define g_byte_00923b57_guess EQ_GLOBAL(unsigned char, 0x00923B57)
@@ -14681,7 +14681,7 @@ void GlobalState_guess::DoCharacterSelection_guess() {
     FUN_004912b1_guess(&g_connection_00905ca0_guess, 0x5e99, 0, 0, 1);
     FlushMouse_guess();
     FlushKeyboard_guess();
-    g_resetTarget_009232f0_guess->FUN_00408410_guess(0);
+    g_eventHub_guess->FUN_00408410_guess(0);
     if (g_cacheOwner_00985cf0_guess != 0) {
         g_cacheOwner_00985cf0_guess->FUN_004c9ba7_guess();
         g_cacheOwner_00985cf0_guess->ClearKnowledgeBase_guess();
@@ -14697,7 +14697,7 @@ void GlobalState_guess::DoCharacterSelection_guess() {
     g_displayRoot_guess->SetDayPeriod_guess(0xc, 0);
     g_displayRoot_guess->SetSunLight_guess();
     g_displayRoot_guess->FUN_00436156_guess(0);
-    g_float_00923bd8_guess = g_float_00923bdc_guess = -40000.0f;
+    g_queryFallbackRadius_guess = g_float_00923bdc_guess = -40000.0f;
     g_float_00923b64_guess = 150.0f;
     g_float_00923b74_guess = 250.0f;
     g_byte_00923b57_guess = 200;
@@ -14811,9 +14811,9 @@ void GlobalState_guess::DoCharacterSelection_guess() {
                 }
             }
             g_loopPipeline_0099d3ec_guess->FUN_005b06a0_guess();
-            g_loopPipeline_0099d3ec_guess->FUN_005af250_guess();
+            g_loopPipeline_0099d3ec_guess->DrawWindows();
             if (g_flag_00923842_guess == 0) {
-                g_loopPipeline_0099d3ec_guess->FUN_005af580_guess();
+                g_loopPipeline_0099d3ec_guess->DrawCursor();
             }
         }
         g_loopDisplay_0099e364_guess->Slot37_guess();
@@ -14872,7 +14872,7 @@ void GlobalState_guess::DoCharacterSelection_guess() {
                         1000, 1000);
                     if (g_loopPipeline_0099d3ec_guess != 0) {
                         g_loopPipeline_0099d3ec_guess->FUN_005b06a0_guess();
-                        g_loopPipeline_0099d3ec_guess->FUN_005af250_guess();
+                        g_loopPipeline_0099d3ec_guess->DrawWindows();
                     }
                     if (g_displayRoot_guess->field13_guess == 0) {
                         ProcessGameEventsAndRender_guess();
@@ -15027,9 +15027,9 @@ void __cdecl fillEvilProcessNames_guess(int value_guess);
 #define g_netValue_00905cfc_guess EQ_GLOBAL(int, 0x00905CFC)
 #define g_netDisplay_00905d24_guess EQ_GLOBAL(NetDisplay_guess*, 0x00905D24)
 #define g_netScreen_0099e360_guess EQ_GLOBAL(NetScreen_guess*, 0x0099E360)
-#define g_netZoneAddr_00905c98_guess EQ_GLOBAL(int, 0x00905C98)
+#define g_queueGate_guess EQ_GLOBAL(int, 0x00905C98)
 #define g_netReset_0079dbd4_guess EQ_GLOBAL(NetReset424504_guess*, 0x0079DBD4)
-#define g_netNoName_00904004_guess EQ_ARRAY(char, 0x00904004)
+#define g_account_guess EQ_ARRAY(char, 0x00904004)
 
 // Login to char select: makes a placeholder PC and player ('load') in zone 190, loads that scene and
 // runs DoCharacterSelection. After Enter World it waits in state 3 up to 180 s for the zone address
@@ -15080,7 +15080,7 @@ void GlobalState_guess::StartNetworkGame(int unused1_guess, int unused2_guess,
                 FUN_0060e450_guess(name_guess,
                     charNames_guess[g_charSelect_00850b9c_guess->selected_guess]);
             } else {
-                FUN_0060e450_guess(name_guess, g_netNoName_00904004_guess);
+                FUN_0060e450_guess(name_guess, g_account_guess);
             }
             delete g_netPlayer_00905d20_guess;
             g_netPlayer_00905d20_guess = 0;
@@ -15106,7 +15106,7 @@ void GlobalState_guess::StartNetworkGame(int unused1_guess, int unused2_guess,
             EQ_ARRAY(NetReset40abbf_guess, 0x00905D38)->FUN_0040abbf_guess(0);
             g_netReset_0079dbd4_guess->FUN_00424504_guess();
         }
-        g_netZoneAddr_00905c98_guess = 0;
+        g_queueGate_guess = 0;
         g_notice_00904228_guess = 0;
         g_notice_00905cb4_guess = 0;
         g_notice_00905cb8_guess = 0;
@@ -15118,7 +15118,7 @@ void GlobalState_guess::StartNetworkGame(int unused1_guess, int unused2_guess,
         unsigned int deadline_guess = FUN_0046d655_guess() + 180000;
         while (state_guess == 3) {
             reinterpret_cast<TargetOwner_guess*>(this)->ProcessMBox_guess();
-            if (g_netZoneAddr_00905c98_guess != 0) {
+            if (g_queueGate_guess != 0) {
                 g_globalState_guess->SetGameStateInline_guess(0xfd);
                 break;
             }
@@ -15133,7 +15133,7 @@ void GlobalState_guess::StartNetworkGame(int unused1_guess, int unused2_guess,
                         charNames_guess[g_charSelect_00850b9c_guess->selected_guess]);
                     FUN_004912b1_guess(&g_connection_00905ca0_guess, 0x7cba, &packet_guess,
                         sizeof(packet_guess), 1);
-                    g_netZoneAddr_00905c98_guess = 0;
+                    g_queueGate_guess = 0;
                     g_notice_00904228_guess = 0;
                     g_notice_00905cb4_guess = 0;
                     g_globalState_guess->SetGameStateInline_guess(3);
@@ -15229,7 +15229,7 @@ struct ZoneLookup_guess {
 #define g_zoneResult_00923d94_guess EQ_GLOBAL(int, 0x00923D94)
 #define g_zoneFlag_00923d7b_guess EQ_GLOBAL(unsigned char, 0x00923D7B)
 #define g_zoneFlag_00923d7a_guess EQ_GLOBAL(unsigned char, 0x00923D7A)
-#define g_zoneAngle_00923d20_guess EQ_GLOBAL(float, 0x00923D20)
+#define g_floorValue_guess EQ_GLOBAL(float, 0x00923D20)
 #define g_zoneName_00903fd8_guess EQ_ARRAY(char, 0x00903FD8)
 #define g_zoneY_00904244_guess EQ_GLOBAL(float, 0x00904244)
 #define g_zoneX_00903eb4_guess EQ_GLOBAL(float, 0x00903EB4)
@@ -15454,15 +15454,15 @@ char GlobalState_guess::MoveToZone_guess(int zone_guess, const char* reason_gues
     FUN_00407dc9_guess()->DisplayText(enterText_guess, 10, 10, 0xc0, 0, 1000, 1000);
     if (g_loopPipeline_0099d3ec_guess != 0) {
         g_loopPipeline_0099d3ec_guess->FUN_005b06a0_guess();
-        g_loopPipeline_0099d3ec_guess->FUN_005af250_guess();
+        g_loopPipeline_0099d3ec_guess->DrawWindows();
         if (g_flag_00923842_guess == 0) {
-            g_loopPipeline_0099d3ec_guess->FUN_005af580_guess();
+            g_loopPipeline_0099d3ec_guess->DrawCursor();
         }
     }
     if (g_displayRoot_guess->field13_guess == 0) {
         ProcessGameEventsAndRender_guess();
     }
-    g_zoneAngle_00923d20_guess = g_displayPlayer_guess->CameraAngle;
+    g_floorValue_guess = g_displayPlayer_guess->CameraAngle;
     g_zoneChar_00905d00_guess->zoneInstance_guess = zone_guess;
     if (g_sendDisabled_00923798_guess == 0 && g_flag_00923884_guess == 0) {
         SavePCOnZone_guess(home_guess);
@@ -15741,7 +15741,7 @@ ActorTarget_guess* __cdecl FUN_00401b28_guess(int actorId_guess);
 #define g_loopFlag_009043a4_guess EQ_GLOBAL(unsigned char, 0x009043A4)
 #define g_actorSlots_00904390_guess EQ_ARRAY(int, 0x00904390)
 #define g_actorSlotFlags_0090424d_guess EQ_ARRAY(unsigned char, 0x0090424D)
-#define g_actorSlotFlagsEnd_0090438d_guess EQ_ARRAY(unsigned char, 0x0090438D)
+#define g_stateRecordsEnd_guess EQ_ARRAY(unsigned char, 0x0090438D)
 #define g_forwardedObjectWithArg_guess EQ_GLOBAL(ForwardedObjectWithArg_guess*, 0x00850C38)
 #define g_contextTargetView_guess EQ_GLOBAL(ContextTargetView_guess*, 0x00905D00)
 
@@ -15814,7 +15814,7 @@ void __cdecl do_consider_guess(Actor7356_guess* actor_guess, const char* text_gu
 #define g_value_0079dba0_guess EQ_GLOBAL(int, 0x0079DBA0)
 #define pinstRadiantCrystalCurrency_guess EQ_GLOBAL(int, 0x0098593C)
 #define pinstEbonCrystalCurrency_guess EQ_GLOBAL(int, 0x00985904)
-#define g_value_00924848_guess EQ_GLOBAL(int, 0x00924848)
+#define gInspectOthers_guess EQ_GLOBAL(int, 0x00924848)
 #define g_flag_009858c7_guess EQ_GLOBAL(char, 0x009858C7)
 
 struct Actor998824State_guess {
@@ -16065,7 +16065,7 @@ int GlobalState_guess::LootCorpse_guess(Actor7356_guess* actor_guess, int zero_g
         reinterpret_cast<Actor998824View_guess*>(g_self7356_guess)->field1a8_guess->field68_guess == 0 &&
         reinterpret_cast<Actor998824View_guess*>(g_self7356_guess)->field1a8_guess->field158_guess == 0 &&
         g_value_009248d4_guess == 0 && g_value_009248d0_guess == 0 &&
-        g_value_00923994_guess == 0 && EQ_GLOBAL(int, 0x00905D18) == 0) {
+        g_tickCampTime_guess == 0 && EQ_GLOBAL(int, 0x00905D18) == 0) {
         float limit_guess = reinterpret_cast<Actor998824View_guess*>(actor_guess)->heightOffset_0238_guess;
         if (g_ownedDisplay_guess->PlayerDistance_guess(actor_guess,
             reinterpret_cast<int>(g_self7356_guess), EQ_GLOBAL(float, 0x00640E5C)) >
@@ -16220,7 +16220,7 @@ void GlobalState_guess::LeftClickedOnPlayer(ActorTarget_guess* target_guess) {
 
     TargetInfoView_guess* info_guess = reinterpret_cast<TargetInfoView_guess*>(
         g_charData_guess->Info_guess());
-    if (info_guess->field88_guess != 0 || g_targetDisplayFlag_00905d24_guess->field11_guess != 0) {
+    if (info_guess->field88_guess != 0 || pinstCDisplay->field11_guess != 0) {
         this->RequestTrade_guess(target_guess);
     }
 }
@@ -16250,7 +16250,7 @@ void GlobalState_guess::RightClickedOnPlayer(Actor7356_guess* actor_guess) {
                         g_displayCharData_guess->vbtable_C284[1]] & 0x20) != 0 &&
                     g_ownedDisplay_guess->PlayerDistance_guess(actor_guess,
                         reinterpret_cast<int>(g_self7356_guess), 1.0f) <= 20.0f) {
-                    g_resetTarget_009232f0_guess->RequestAdventureInfo_guess(actor_guess);
+                    g_eventHub_guess->RequestAdventureInfo_guess(actor_guess);
                     return;
                 }
             } else if (race_guess == 0x3d) {
@@ -16467,7 +16467,7 @@ void GlobalState_guess::RightClickedOnPlayer(Actor7356_guess* actor_guess) {
         }
         do_consider_guess(actor_guess, g_text_0063fe10_guess);
     }
-    if (g_ownedDisplay_guess->field10_guess == 0 && g_value_00924848_guess != 0) {
+    if (g_ownedDisplay_guess->field10_guess == 0 && gInspectOthers_guess != 0) {
         g_globalState_guess->doInspect(reinterpret_cast<SourceRecord_guess*>(actor_guess));
     }
 }
@@ -17830,7 +17830,7 @@ void EverQuestSelf_guess::ReportDeath_guess(void* rawPacket_guess) {
     if (g_loopFlag_009043a4_guess != 0) {
         int* actors_guess = g_actorSlots_00904390_guess;
         unsigned char* enabled_guess = g_actorSlotFlags_0090424d_guess;
-        unsigned char* end_guess = g_actorSlotFlagsEnd_0090438d_guess;
+        unsigned char* end_guess = g_stateRecordsEnd_guess;
         do {
             if (*enabled_guess != 0 && *actors_guess == reinterpret_cast<int>(actor_guess)) {
                 reinterpret_cast<ActorMutation_guess*>(*actors_guess)->field274_guess = -11;
@@ -18197,7 +18197,7 @@ void FriendOwner_guess::Refresh_guess() {
                 names_guess.Push_guess(record_guess);
             }
             record_guess += 0x40;
-        } while ((int)record_guess < (int)g_records_0095bab4_guess);
+        } while ((int)record_guess < (int)gIgnoreList_guess);
         if (names_guess.Size_guess() > 0) {
             FriendPair_guess pair_guess(FriendName_guess("Friends"), names_guess,
                 FriendName_guess(g_text_0063f53f_guess), 1);
@@ -18215,8 +18215,8 @@ void FriendOwner_guess::Refresh_guess() {
 char* __cdecl GetCustomIniFilename_guess();
 // EXTERNAL: TITANIUM 0x006104F0 __stat
 int __cdecl __stat(const char* path_guess, void* info_guess);
-// EXTERNAL: TITANIUM 0x0060BFA0 FUN_0060bfa0_guess
-void __cdecl FUN_0060bfa0_guess(const char* section_guess,
+// EXTERNAL: TITANIUM 0x0060BFA0 GetIniValueWithDefaults_guess
+void __cdecl GetIniValueWithDefaults_guess(const char* section_guess,
     const char* key_guess, const char* default_guess, char* value_guess,
     unsigned int size_guess);
 // EXTERNAL: TITANIUM 0x0060BF60 FUN_0060bf60_guess
@@ -18238,7 +18238,7 @@ void FriendOwner_guess::ProcessLocalPCIni_guess(int mode_guess) {
     char key_guess[128];
     char* path_guess = GetCustomIniFilename_guess();
     int status_guess = __stat(path_guess, info_guess);
-    char* friendEnd_guess = g_records_0095bab4_guess;
+    char* friendEnd_guess = gIgnoreList_guess;
     char* ignoredEnd_guess = g_records_0095d3b4_guess;
     if (status_guess != 0) {
         char* record_guess = gFriendsList_guess;
@@ -18286,7 +18286,7 @@ void FriendOwner_guess::ProcessLocalPCIni_guess(int mode_guess) {
         mode_guess = 0;
         do {
             _sprintf(key_guess, "Friend%d", mode_guess);
-            FUN_0060bfa0_guess("Friends", key_guess, "*NULL*", entry_guess, 0x20);
+            GetIniValueWithDefaults_guess("Friends", key_guess, "*NULL*", entry_guess, 0x20);
             if (entry_guess[0] == '*') {
                 *record_guess = 0;
             } else {
@@ -18300,7 +18300,7 @@ void FriendOwner_guess::ProcessLocalPCIni_guess(int mode_guess) {
         mode_guess = 0;
         do {
             _sprintf(key_guess, "Ignored%d", mode_guess);
-            FUN_0060bfa0_guess("Ignored", key_guess, "*NULL*", entry_guess, 0x20);
+            GetIniValueWithDefaults_guess("Ignored", key_guess, "*NULL*", entry_guess, 0x20);
             if (entry_guess[0] == '*') {
                 *record_guess = 0;
             } else {
@@ -18479,7 +18479,7 @@ extern "C" unsigned int __cdecl _control87(unsigned int value_guess, unsigned in
 #define g_mainLoopControlledMoveTime_guess EQ_GLOBAL(unsigned int, 0x009238F0)
 #define g_mainLoopFlag_009237b9_guess EQ_GLOBAL(unsigned char, 0x009237B9)
 #define g_mainLoopFlag_00988c76_guess EQ_GLOBAL(unsigned char, 0x00988C76)
-#define g_mainLoopValue_009254c4_guess EQ_GLOBAL(int, 0x009254C4)
+#define g_dispatchB_guess EQ_GLOBAL(int, 0x009254C4)
 #define g_mainLoopFrameTime_guess EQ_GLOBAL(int, 0x00790114)
 #define g_mainLoopValue_00905d10_guess EQ_GLOBAL(int, 0x00905D10)
 #define g_mainLoopValue_00905d14_guess EQ_GLOBAL(int, 0x00905D14)
@@ -18567,7 +18567,7 @@ void GlobalState_guess::DoMainLoop(HWND window_guess) {
         } else {
             if (reinterpret_cast<CEverQuest_guess*>(this)->IFoundMyVehicle_guess() != 0) {
                 g_globalState_guess->SetGameState(5);
-                g_flag_00923d7a_guess = 1;
+                g_loginFlag_guess = 1;
                 return;
             }
             FUN_00574110_guess(
@@ -18614,7 +18614,7 @@ void GlobalState_guess::DoMainLoop(HWND window_guess) {
             for (int index_guess = 0; index_guess < g_mainLoopChar_guess->GetMaxBuffs_guess();
                     index_guess++) {
                 if (*g_mainLoopChar_guess->GetBuff_guess(index_guess) != 0) {
-                    g_flag_00923990_guess = 1;
+                    g_toggleHotbar_guess = 1;
                 }
             }
             if (g_mainLoopCache_guess->FUN_004c9bfd_guess() != 0) {
@@ -18656,7 +18656,7 @@ void GlobalState_guess::DoMainLoop(HWND window_guess) {
             }
         }
         FUN_00574110_guess("DoMainLoop: completed second while(!ReadyEnterWorld).");
-        g_owned_0079dbd4_guess->UpdateAutoJoinChannels_guess(g_mainLoopChar_guess);
+        g_chatLayout_guess->UpdateAutoJoinChannels_guess(g_mainLoopChar_guess);
         if (g_value_00924198_guess == 1) {
             g_value_00924198_guess = 0;
             if (g_mainLoopPlayer_guess->GuildID != 0xffffffff) {
@@ -18739,7 +18739,7 @@ void GlobalState_guess::DoMainLoop(HWND window_guess) {
         if (g_mainLoopChar_guess->HasFlag20_guess()) {
             g_mainLoopObject9232f0_guess->FUN_004082df_guess();
         }
-        if (g_flag_00923d7a_guess != 0) {
+        if (g_loginFlag_guess != 0) {
             if (static_cast<MainLoopActorInfo_guess*>(g_mainLoopPlayer_guess->pActorInfo)
                     ->field68_guess != 0) {
                 g_mainLoopDisplay_guess->RestoreCameraMode_guess();
@@ -18784,9 +18784,9 @@ void GlobalState_guess::DoMainLoop(HWND window_guess) {
                         &g_mainLoopPlayer_guess->SpawnID, 4, 1);
                 }
                 WaitForDisconnectAndProcessMessages_guess();
-                switch (g_value_00905d28_guess) {
+                switch (g_tickCampTarget_guess) {
                 case 2:
-                    g_value_00905d28_guess = 0;
+                    g_tickCampTarget_guess = 0;
                 case 1:
                     g_value_00923794_guess = 0xfd;
                     break;
@@ -19063,9 +19063,9 @@ void GlobalState_guess::DoMainLoop(HWND window_guess) {
                 g_loopPipeline_0099d3ec_guess->FUN_005b06a0_guess();
             }
             if (g_flag_00850508_guess != 3) {
-                g_loopPipeline_0099d3ec_guess->FUN_005af250_guess();
+                g_loopPipeline_0099d3ec_guess->DrawWindows();
                 if (g_flag_00923842_guess == 0) {
-                    g_loopPipeline_0099d3ec_guess->FUN_005af580_guess();
+                    g_loopPipeline_0099d3ec_guess->DrawCursor();
                 }
             }
         }
@@ -19080,7 +19080,7 @@ void GlobalState_guess::DoMainLoop(HWND window_guess) {
         int delay_guess;
         if (g_mainLoopFlag_00988c76_guess != 0) {
             delay_guess = 100;
-        } else if (g_mainLoopValue_009254c4_guess == 100) {
+        } else if (g_dispatchB_guess == 100) {
             delay_guess = 1;
         } else {
             delay_guess = g_mainLoopFrameTime_guess -
@@ -19207,8 +19207,8 @@ void __cdecl FUN_0049129c_guess(char* value_guess);
 #define g_processItems_00903ea0_guess EQ_ARRAY(BufferHolder_guess, 0x00903EA0)
 #define g_processInstance_00923774_guess EQ_GLOBAL(int, 0x00923774)
 #define g_processLoops_00988de8_guess EQ_GLOBAL(int, 0x00988DE8)
-#define g_processAuth_00904208_guess EQ_GLOBAL(int, 0x00904208)
-#define g_processZoneName_00904104_guess EQ_ARRAY(char, 0x00904104)
+#define g_worldAuthenticationStatus_guess EQ_GLOBAL(int, 0x00904208)
+#define g_host_guess EQ_ARRAY(char, 0x00904104)
 #define g_processValue_00850910_guess EQ_GLOBAL(int, 0x00850910)
 #define g_processValue_009237ac_guess EQ_GLOBAL(int, 0x009237AC)
 #define g_processTable_00904248_guess EQ_ARRAY(char, 0x00904248)
@@ -19233,7 +19233,7 @@ void GlobalState_guess::ProcessGame_guess(HWND window_guess, int instance_guess)
                 if (g_connection_00905ca0_guess == 0 ||
                     reinterpret_cast<LockedValues_guess*>(g_connection_00905ca0_guess)
                         ->GetField88_guess() == 1) {
-                    g_processAuth_00904208_guess = 1;
+                    g_worldAuthenticationStatus_guess = 1;
                     g_connection_00905ca0_guess = FUN_004b649f_guess(window_guess, instance_guess);
                     if (g_connection_00905ca0_guess != 0) {
                         g_connection_00905ca0_guess->BeginWait_guess(
@@ -19272,7 +19272,7 @@ void GlobalState_guess::ProcessGame_guess(HWND window_guess, int instance_guess)
                 FUN_004912b1_guess(&g_connection_00905ca0_guess, 0x7cba, &packet_guess,
                     sizeof(packet_guess), 1);
                 g_globalState_guess->SetGameStateInline_guess(3);
-                g_netZoneAddr_00905c98_guess = 0;
+                g_queueGate_guess = 0;
                 g_notice_00904228_guess = 0;
                 g_notice_00905cb4_guess = 0;
                 if (g_processPC_guess != 0) {
@@ -19288,7 +19288,7 @@ void GlobalState_guess::ProcessGame_guess(HWND window_guess, int instance_guess)
                         : 0);
                 while (state_guess == 3) {
                     reinterpret_cast<TargetOwner_guess*>(this)->ProcessMBox_guess();
-                    if (g_netZoneAddr_00905c98_guess != 0) {
+                    if (g_queueGate_guess != 0) {
                         g_globalState_guess->SetGameStateInline_guess(0xfd);
                         break;
                     }
@@ -19334,27 +19334,27 @@ void GlobalState_guess::ProcessGame_guess(HWND window_guess, int instance_guess)
                 g_processPC_guess = 0;
             }
             g_processPC_guess = new ProcessPC_guess;
-            if (g_processZoneName_00904104_guess[0] != 0 &&
-                _strnicmp(g_processZoneName_00904104_guess, "eqworld", 7) != 0) {
-                if (g_processLookup_guess->FUN_005f6f20_guess(g_processZoneName_00904104_guess) == 0) {
+            if (g_host_guess[0] != 0 &&
+                _strnicmp(g_host_guess, "eqworld", 7) != 0) {
+                if (g_processLookup_guess->FUN_005f6f20_guess(g_host_guess) == 0) {
                     g_processLookup_guess->FUN_005f6b00_guess(0, 0x3e5,
-                        g_processZoneName_00904104_guess, g_processZoneName_00904104_guess,
+                        g_host_guess, g_host_guess,
                         0, 0, 0, 0, 0);
                     if (g_processLookup_guess->FUN_005f6f20_guess(
-                            g_processZoneName_00904104_guess) == 0) {
-                        FUN_0060e450_guess(g_processZoneName_00904104_guess, "qeynos");
+                            g_host_guess) == 0) {
+                        FUN_0060e450_guess(g_host_guess, "qeynos");
                     }
                 }
                 g_processPC_guess->FUN_005f0790_guess(0,
-                    g_processLookup_guess->FUN_005f6f20_guess(g_processZoneName_00904104_guess));
+                    g_processLookup_guess->FUN_005f6f20_guess(g_host_guess));
                 g_processPC_guess->zone_guess =
-                    g_processLookup_guess->FUN_005f6f20_guess(g_processZoneName_00904104_guess);
+                    g_processLookup_guess->FUN_005f6f20_guess(g_host_guess);
             } else {
                 g_processPC_guess->FUN_005f0790_guess(0, 1);
                 g_processPC_guess->zone_guess = 1;
-                FUN_0060e450_guess(g_processZoneName_00904104_guess, "qeynos");
+                FUN_0060e450_guess(g_host_guess, "qeynos");
             }
-            g_processPC_guess->name_guess.Set_guess(g_netNoName_00904004_guess);
+            g_processPC_guess->name_guess.Set_guess(g_account_guess);
         }
         g_flag_00850508_guess = 2;
         g_processValue_00850910_guess = 2;
@@ -19363,9 +19363,9 @@ void GlobalState_guess::ProcessGame_guess(HWND window_guess, int instance_guess)
             g_processDisplay_guess->StopWorldDisplay_guess();
         }
         while (state_guess != 0xff) {
-            if (g_flag_00923d7a_guess != 0) {
+            if (g_loginFlag_guess != 0) {
                 FUN_00574110_guess("Beginning EnterZone block.\n");
-                g_processAuth_00904208_guess = 1;
+                g_worldAuthenticationStatus_guess = 1;
                 int countdown_guess = 5;
                 do {
                     countdown_guess--;
@@ -19383,7 +19383,7 @@ void GlobalState_guess::ProcessGame_guess(HWND window_guess, int instance_guess)
                     g_globalState_guess->fieldb50_guess = 0;
                     Sleep(2500);
                 } while (countdown_guess != 0);
-                g_flag_00923d7a_guess = 0;
+                g_loginFlag_guess = 0;
                 if (g_connection_00905ca0_guess == 0) {
                     FUN_00574110_guess(
                         "ERROR: Unable to get player name, g_world is NULL, not connected.\n");
@@ -19401,7 +19401,7 @@ void GlobalState_guess::ProcessGame_guess(HWND window_guess, int instance_guess)
                     return;
                 }
                 g_globalState_guess->SetGameStateInline_guess(3);
-                g_netZoneAddr_00905c98_guess = 0;
+                g_queueGate_guess = 0;
                 g_notice_00904228_guess = 0;
                 FUN_0046d655_guess();
                 if (SendSpellChecksum_guess(0) == 0) {
@@ -19434,7 +19434,7 @@ void GlobalState_guess::ProcessGame_guess(HWND window_guess, int instance_guess)
                 }
                 while (state_guess == 3) {
                     reinterpret_cast<TargetOwner_guess*>(this)->ProcessMBox_guess();
-                    if (g_netZoneAddr_00905c98_guess != 0) {
+                    if (g_queueGate_guess != 0) {
                         g_globalState_guess->SetGameState(5);
                         FUN_0046d655_guess();
                         break;
@@ -19745,6 +19745,6 @@ void GlobalState_guess::SavePCOnZone_guess(int home_guess) {
         FUN_004912b1_guess(&g_connection_00905ca0_guess, 0x1540, &packet_guess,
             sizeof(packet_guess), 1);
     }
-    g_flag_00924673_guess = 0;
+    g_tickCounter_guess = 0;
     g_flag_00923788_guess = 0;
 }

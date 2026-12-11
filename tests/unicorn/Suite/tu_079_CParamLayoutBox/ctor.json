@@ -1,0 +1,90 @@
+{
+  "function": "CParamPage_guess::CParamPage_guess",
+  "original": "0x1007f450",
+  "sources": [
+    "src/Suite/tu_079_CParamLayoutBox.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@cbookwndsuite",
+  "args": [],
+  "ret": "ptr",
+  "objects": {
+    "cbookwndsuite": {
+      "size": "0x18C",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x1007eb70": {
+      "name": "CParamControl_guess::CParamControl_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "this"
+    },
+    "0x10078630": {
+      "name": "CParamRGB_guess::CParamRGB_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "this"
+    },
+    "0x100467b0": {
+      "name": "ListA170_guess::ListA170_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "this"
+    },
+    "0x100435d0": {
+      "name": "CXStr::operator=",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": "this"
+    },
+    "0x1005a3f0": {
+      "name": "BookEC_guess::Assign_guess",
+      "conv": "thiscall",
+      "args": [
+        "mem:28"
+      ],
+      "ret": "this"
+    },
+    "0x10045bc0": {
+      "name": "BookList_guess::~BookList_guess",
+      "conv": "thiscall",
+      "args": []
+    }
+  },
+  "cases": [
+    {
+      "name": "random_object",
+      "args": []
+    },
+    {
+      "name": "zeroed_object",
+      "args": [],
+      "memory": [
+        {"addr": "@cbookwndsuite", "size": "0x18C", "fill": "zero"}
+      ]
+    },
+    {
+      "name": "fields_preset",
+      "args": [],
+      "memory": [
+        {"addr": "@cbookwndsuite", "offset": "0x8", "u32": "0xFFFFFFFF"},
+        {"addr": "@cbookwndsuite", "offset": "0xE8", "u32": "0x12345678"},
+        {"addr": "@cbookwndsuite", "offset": "0x14C", "u32": 7},
+        {"addr": "@cbookwndsuite", "offset": "0x150", "u32": 9}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 521296,
+    "count": 60,
+    "args": [],
+    "memory": [
+      {"addr": "@cbookwndsuite", "size": "0x18C"}
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "function": "Profile5F0F50_guess::Profile5F0F50_guess",
+  "original": "0x005f0f50",
+  "sources": [
+    "src/Suite/tu_g133_EQ_TextIO.cpp"
+  ],
+  "_note": "ctor of a class with a virtual base: hidden in-charge flag (ret 4); vbase at +0xC284 (0x14C bytes), vbptr at +8",
+  "conv": "thiscall",
+  "this": "@profile5f0f50",
+  "args": ["int"],
+  "ret": "ptr",
+  "objects": {
+    "profile5f0f50": {
+      "size": "0xC3D0",
+      "fill": "random",
+      "init": [{"offset": "0x8", "u32": "0x00668854"}]
+    }
+  },
+  "rewrite_data_aliases": {"??_8Profile5F0F50_guess@@7B@": "0x00668854"},
+  "memory": [],
+  "callees": {
+    "0x005fb0d0": {"name": "CharVbase_ctor", "conv": "thiscall", "args": []},
+    "0x005ed990": {"name": "Chain16N_Rehash", "conv": "thiscall", "args": ["int"]},
+    "0x005544af": {"name": "ChainD1_Rehash", "conv": "thiscall", "args": ["int"]},
+    "0x005eda80": {"name": "ChainD2_Rehash", "conv": "thiscall", "args": ["int"]},
+    "0x00608c20": {"name": "Block104A_ctor", "conv": "thiscall", "args": []},
+    "0x00608d80": {"name": "Block104B_ctor", "conv": "thiscall", "args": []},
+    "0x0060cbf0": {"name": "ChainD3_Rehash", "conv": "thiscall", "args": ["int"]},
+    "0x005ed430": {"name": "Make", "conv": "thiscall", "args": [], "ret": "0x12345678"},
+    "0x005ec1a0": {"name": "Add", "conv": "thiscall", "args": ["ptr"]},
+    "0x005eea00": {"name": "Reset", "conv": "thiscall", "args": []}
+  },
+  "cases": [
+    {"name": "in_charge", "args": [1]},
+    {"name": "not_in_charge", "args": [0]},
+    {"name": "in_charge_other_nonzero", "args": [7]},
+    {"name": "make_returns_null", "args": [1], "callees": {"0x005ed430": {"name": "Make", "conv": "thiscall", "args": [], "ret": 0}}}
+  ],
+  "fuzz": {
+    "seed": 6229840,
+    "count": 60,
+    "args": [{"type": "int", "choices": [0, 1, 2, -1]}],
+    "memory": []
+  }
+}

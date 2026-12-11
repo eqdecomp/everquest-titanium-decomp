@@ -1,0 +1,177 @@
+{
+  "function": "NodeHolder_guess::ReadList_guess",
+  "original": "0x005ec250",
+  "sources": [
+    "src/Suite/tu_g131_EQ_Character.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@holder",
+  "args": [
+    {
+      "name": "r",
+      "type": "ptr"
+    },
+    {
+      "name": "tag",
+      "type": "int"
+    }
+  ],
+  "ret": "bool",
+  "objects": {
+    "holder": {
+      "size": "0x8",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@old"}]
+    },
+    "old": {
+      "size": "0x14",
+      "fill": "random"
+    },
+    "r": {
+      "size": "0xC",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@buf"},
+        {"offset": "0x4", "u32": 32},
+        {"offset": "0x8", "u32": 0}
+      ]
+    },
+    "buf": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 2},
+        {"offset": "0x4", "u32": 4660},
+        {"offset": "0x8", "u32": 3},
+        {"offset": "0xC", "u32": 22136}
+      ]
+    },
+    "n1": {"size": "0x14", "fill": "random"},
+    "n2": {"size": "0x14", "fill": "random"},
+    "n3": {"size": "0x14", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x005ec150": {
+      "name": "NodeHolder_guess::Clear_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x0060d071": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": [
+        "u32"
+      ],
+      "ret": ["@n1", "@n2", "@n3"]
+    },
+    "0x005ec0c0": {
+      "name": "NodeGroup_guess::Load_guess",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "int"
+      ]
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x0060d071",
+    "?Clear_guess@NodeHolder_guess@@QAEXXZ": "0x005ec150",
+    "?Load_guess@NodeGroup_guess@@QAEXPAUReadCursor_guess@@H@Z": "0x005ec0c0"
+  },
+  "cases": [
+    {
+      "name": "two nodes, both reads ok",
+      "args": ["@r", 7]
+    },
+    {
+      "name": "one node, empty head",
+      "args": ["@r", 1],
+      "memory": [
+        {"addr": "@holder", "offset": "0x0", "u32": 0},
+        {"addr": "@buf", "offset": "0x0", "u32": 1}
+      ]
+    },
+    {
+      "name": "three nodes from pos 8",
+      "args": ["@r", -1],
+      "memory": [
+        {"addr": "@r", "offset": "0x8", "u32": 8}
+      ]
+    },
+    {
+      "name": "count zero",
+      "args": ["@r", 5],
+      "memory": [
+        {"addr": "@buf", "offset": "0x0", "u32": 0}
+      ]
+    },
+    {
+      "name": "both reads fail",
+      "args": ["@r", 1],
+      "memory": [
+        {"addr": "@r", "offset": "0x8", "u32": 29}
+      ]
+    },
+    {
+      "name": "length 8 exact, both ok",
+      "args": ["@r", 1],
+      "memory": [
+        {"addr": "@r", "offset": "0x4", "u32": 8},
+        {"addr": "@buf", "offset": "0x0", "u32": 1}
+      ]
+    },
+    {
+      "name": "length 7, second read fails",
+      "args": ["@r", 1],
+      "memory": [
+        {"addr": "@r", "offset": "0x4", "u32": 7}
+      ]
+    },
+    {
+      "name": "length 4 exact, second read fails",
+      "args": ["@r", 1],
+      "memory": [
+        {"addr": "@r", "offset": "0x4", "u32": 4},
+        {"addr": "@buf", "offset": "0x0", "u32": 1}
+      ]
+    },
+    {
+      "name": "length 3, first read fails",
+      "args": ["@r", 1],
+      "memory": [
+        {"addr": "@r", "offset": "0x4", "u32": 3}
+      ]
+    },
+    {
+      "name": "pos 24, second read at 28 ok",
+      "args": ["@r", 1],
+      "memory": [
+        {"addr": "@r", "offset": "0x8", "u32": 24},
+        {"addr": "@buf", "offset": "0x18", "u32": 1}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 6210128,
+    "count": 120,
+    "args": [
+      {
+        "choices": [
+          "@r"
+        ]
+      },
+      {}
+    ],
+    "memory": [
+      {"addr": "@r", "offset": "0x4", "type": "int", "choices": [0, 3, 4, 7, 8, 11, 12, 16, 32]},
+      {"addr": "@r", "offset": "0x8", "type": "int", "choices": [0, 4, 8, 24, 28, 29]},
+      {"addr": "@buf", "offset": "0x0", "type": "int", "choices": [0, 1, 2, 3]},
+      {"addr": "@buf", "offset": "0x4", "type": "int", "choices": [0, 1, 2, 3]},
+      {"addr": "@buf", "offset": "0x8", "type": "int", "choices": [0, 1, 2, 3]},
+      {"addr": "@buf", "offset": "0x18", "type": "int", "choices": [0, 1, 2, 3]},
+      {"addr": "@buf", "offset": "0x1C", "type": "int", "choices": [0, 1, 2, 3]},
+      {"addr": "@holder", "offset": "0x0", "type": "int", "choices": [0, "@old"]}
+    ]
+  }
+}

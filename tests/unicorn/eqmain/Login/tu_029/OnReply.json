@@ -1,0 +1,261 @@
+{
+  "function": "Login029Callback_guess::OnReply_guess",
+  "original": "0x100340b0",
+  "sources": [
+    "src/eqmain/Login/tu_029.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@login029callback",
+  "args": [
+    {
+      "name": "chat_guess",
+      "type": "bool"
+    },
+    {
+      "name": "arg_guess",
+      "type": "int"
+    },
+    {
+      "name": "s_guess",
+      "type": "int"
+    },
+    {
+      "name": "a3_guess",
+      "type": "int"
+    },
+    {
+      "name": "a4_guess",
+      "type": "int"
+    },
+    {
+      "name": "a5_guess",
+      "type": "int"
+    },
+    {
+      "name": "a6_guess",
+      "type": "int"
+    },
+    {
+      "name": "a7_guess",
+      "type": "int"
+    },
+    {
+      "name": "a8_guess",
+      "type": "int"
+    },
+    {
+      "name": "a9_guess",
+      "type": "int"
+    },
+    {
+      "name": "a10_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "login029callback": {
+      "size": "0x4c",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0xc",
+          "u32": "@rep"
+        }
+      ]
+    },
+    "rep": {
+      "size": "0x18",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0",
+          "u32": 0
+        }
+      ]
+    },
+    "srep": {
+      "size": "0x18",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0",
+          "u32": 0
+        }
+      ]
+    },
+    "manager": {
+      "size": 4,
+      "fill": "random"
+    }
+  },
+  "memory": [
+    {
+      "addr": "0x100f1090",
+      "u32": "@manager"
+    }
+  ],
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "callees": {
+    "0x100433c0": {
+      "name": "CXStr_ctor",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": 0
+    },
+    "0x10015f90": {
+      "name": "Show",
+      "conv": "thiscall",
+      "args": [
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "ret": 0
+    },
+    "0x10033170": {
+      "name": "SetEnabled",
+      "conv": "thiscall",
+      "args": [
+        "char"
+      ]
+    },
+    "0x10014600": {
+      "name": "Request",
+      "conv": "thiscall",
+      "args": [
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32",
+        "u32"
+      ],
+      "ret": 0
+    },
+    "0x100432c0": {
+      "name": "FreeRep",
+      "conv": "thiscall",
+      "args": [
+        "u32"
+      ],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "chat_with_text_and_str",
+      "args": [
+        1,
+        0,
+        "@srep",
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "reply_with_text_and_str",
+      "args": [
+        0,
+        7,
+        "@srep",
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "chat_no_text_no_str",
+      "args": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "memory": [
+        {
+          "addr": "@login029callback",
+          "offset": "0xc",
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "name": "reply_no_text_no_str",
+      "args": [
+        0,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "memory": [
+        {
+          "addr": "@login029callback",
+          "offset": "0xc",
+          "u32": 0
+        }
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 213168,
+    "count": 100,
+    "args": [
+      {
+        "choices": [0, 1]
+      },
+      {
+        "range": [-4, 30]
+      },
+      {
+        "choices": [0, "@srep"]
+      },
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {},
+      {}
+    ],
+    "memory": [
+      {
+        "addr": "@login029callback",
+        "offset": "0xc",
+        "type": "ptr",
+        "choices": [0, "@rep"]
+      }
+    ]
+  }
+}

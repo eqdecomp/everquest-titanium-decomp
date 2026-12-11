@@ -1,0 +1,61 @@
+{
+  "function": "KeyedTable090_guess::~KeyedTable090_guess",
+  "original": "0x1008b210",
+  "sources": [
+    "src/Suite/tu_090_vt100C3018.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@keyedtable090",
+  "args": [],
+  "ret": "void",
+  "objects": {
+    "keyedtable090": {
+      "size": "0x30",
+      "fill": "random",
+      "init": [{"offset": "0x4", "u32": "@rep"}]
+    },
+    "rep": {
+      "size": "0x20",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x1008b010": {
+      "name": "KeyedTable090_guess::Clear_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x10045bc0": {
+      "name": "KeyedList090_guess::~KeyedList090_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "text holds a rep: FreeRep called, field cleared",
+      "args": []
+    },
+    {
+      "name": "empty text: no FreeRep",
+      "args": [],
+      "memory": [{"addr": "@keyedtable090", "offset": "0x4", "u32": 0}]
+    }
+  ],
+  "fuzz": {
+    "seed": 569872,
+    "count": 60,
+    "args": [],
+    "memory": [
+      {"addr": "@keyedtable090", "offset": "0x4", "type": "int", "choices": [0, "@rep", 1, 305419896]}
+    ]
+  }
+}

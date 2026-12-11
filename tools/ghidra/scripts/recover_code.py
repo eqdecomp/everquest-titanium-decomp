@@ -346,7 +346,7 @@ class Recover:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("client", choices=("trilogy", "eqgfx", "eqmain", "titanium"))   # eqgfx, eqmain, titanium: pointer-only functions
+    ap.add_argument("client", choices=("trilogy", "eqgfx", "eqmain", "titanium", "titanium_eqmain"))   # eqgfx, eqmain, titanium, titanium_eqmain: pointer-only functions
     ap.add_argument("--dry-run", action="store_true", help="do everything, roll back, save nothing")
     ap.add_argument("--only", help="comma list of names (send_social) / addresses (0042A26F) to fix or create")
     ap.add_argument("--all", action="store_true", help="also create every clean missed function")

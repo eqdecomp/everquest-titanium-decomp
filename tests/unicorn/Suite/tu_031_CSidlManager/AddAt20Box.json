@@ -1,0 +1,90 @@
+{
+  "function": "SidlManager031_guess::AddAt20Box_guess",
+  "original": "0x1005a210",
+  "sources": [
+    "src/Suite/tu_031_CSidlManager.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@sidlmanager031",
+  "args": [
+    {
+      "name": "box_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "sidlmanager031": {
+      "size": "0x120",
+      "fill": "random",
+      "init": [
+        {"offset": "0xe8", "u32": 3},
+        {"offset": "0xec", "u32": "@elems"}
+      ]
+    },
+    "elems": {
+      "size": "0x100",
+      "fill": "random"
+    },
+    "box": {
+      "size": "0x40",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10058d60": {
+      "name": "Reserve031_guess",
+      "conv": "thiscall",
+      "args": ["int"]
+    },
+    "0x10057850": {
+      "name": "GetText_guess",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "78563412"}]
+    },
+    "0x10046080": {
+      "name": "Store031_guess",
+      "conv": "thiscall",
+      "args": ["ignore", "int"],
+      "ret": 1
+    },
+    "0x100432c0": {
+      "name": "FreeRep_guess",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {"name": "typical", "args": ["@box"]},
+    {"name": "empty list", "args": ["@box"],
+     "memory": [{"addr": "@sidlmanager031", "offset": "0xe8", "u32": 0}]},
+    {"name": "negative count skips add", "args": ["@box"],
+     "memory": [{"addr": "@sidlmanager031", "offset": "0xe8", "u32": "0xffffffff"}]},
+    {"name": "count min int", "args": ["@box"],
+     "memory": [{"addr": "@sidlmanager031", "offset": "0xe8", "u32": "0x80000000"}]},
+    {"name": "null elements after reserve", "args": ["@box"],
+     "memory": [{"addr": "@sidlmanager031", "offset": "0xec", "u32": 0}]},
+    {"name": "reserve clears elements", "args": ["@box"],
+     "callees": {"0x10058d60": {"name": "Reserve031_guess", "conv": "thiscall", "args": ["int"],
+                                "writes": [{"addr": "@sidlmanager031+0xec", "hex": "00000000"}]}}},
+    {"name": "empty text, no free", "args": ["@box"],
+     "callees": {"0x10057850": {"name": "GetText_guess", "conv": "thiscall", "args": ["ignore"], "ret": "arg0",
+                                "writes": [{"arg": 0, "offset": 0, "hex": "00000000"}]}}},
+    {"name": "null box", "args": [0]}
+  ],
+  "fuzz": {
+    "seed": 368993,
+    "count": 100,
+    "args": [
+      {"choices": ["@box", "@box", "@box", 0]}
+    ],
+    "memory": [
+      {"addr": "@sidlmanager031", "offset": "0xe8", "type": "int", "choices": [-2, -1, 0, 1, 5, 20, 63]},
+      {"addr": "@sidlmanager031", "offset": "0xec", "type": "u32", "choices": [0, "@elems", "@elems"]}
+    ]
+  }
+}

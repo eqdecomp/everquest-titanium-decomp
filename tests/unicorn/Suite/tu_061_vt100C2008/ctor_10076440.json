@@ -1,0 +1,85 @@
+{
+  "function": "Vtbl_100C2008Cfg_guess::Vtbl_100C2008Cfg_guess",
+  "original": "0x10076440",
+  "sources": [
+    "src/Suite/tu_061_vt100C2008.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@obj",
+  "args": [
+    {
+      "name": "cfg_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "obj": {
+      "size": "0x80",
+      "fill": "random",
+      "init": [
+        {"offset": "0x4", "u32": 5},
+        {"offset": "0xc", "u32": 3},
+        {"offset": "0x10", "u32": 2},
+        {"offset": "0x14", "u32": "@table"},
+        {"offset": "0x1c", "u8": 1}
+      ]
+    },
+    "table": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@row0"},
+        {"offset": "0x4", "u32": "@row1"}
+      ]
+    },
+    "row0": {"size": "0x10", "fill": "random"},
+    "row1": {"size": "0x10", "fill": "random"},
+    "host": {"size": "0x10", "fill": "random"},
+    "cfg": {
+      "size": "0xf8",
+      "fill": "random"
+    }
+  },
+  "memory": [
+    {"addr": "0x102E2874", "u32": "@host"}
+  ],
+  "callees": {
+    "0x10075ad0": {
+      "name": "base_ctor",
+      "conv": "thiscall",
+      "args": ["ptr"]
+    },
+    "0x10089790": {
+      "name": "Grow_guess",
+      "conv": "thiscall",
+      "args": ["int"]
+    },
+    "0x1005a050": {
+      "name": "FindTemplateByXmlId2_guess",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": "0x1234"
+    }
+  },
+  "cases": [
+    {"name": "append at 5, cfg", "args": ["@cfg"]},
+    {"name": "append at 0, cfg", "args": ["@cfg"], "memory": [{"addr": "@obj", "offset": "0x4", "u32": 0}]},
+    {"name": "append at 3 (row0 last), no cfg", "args": [0], "memory": [{"addr": "@obj", "offset": "0x4", "u32": 3}]},
+    {"name": "append at 4 (row1 first)", "args": ["@cfg"], "memory": [{"addr": "@obj", "offset": "0x4", "u32": 4}]},
+    {"name": "disabled list", "args": ["@cfg"], "memory": [{"addr": "@obj", "offset": "0x1c", "u8": 0}]},
+    {"name": "negative count", "args": ["@cfg"], "memory": [{"addr": "@obj", "offset": "0x4", "u32": "0xffffffff"}]},
+    {"name": "negative count, no cfg", "args": [0], "memory": [{"addr": "@obj", "offset": "0x4", "u32": "0x80000000"}]}
+  ],
+  "fuzz": {
+    "seed": 484416,
+    "count": 120,
+    "args": [
+      {"choices": ["@cfg", 0]}
+    ],
+    "memory": [
+      {"addr": "@obj", "offset": "0x4", "type": "int", "range": [-3, 7]},
+      {"addr": "@obj", "offset": "0x1c", "type": "u8", "choices": [0, 1, 255]}
+    ]
+  }
+}

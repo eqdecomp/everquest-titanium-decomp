@@ -1,0 +1,68 @@
+{
+  "function": "SuiteWnd016_guess::GetNextChildWnd",
+  "original": "0x1004f6f0",
+  "sources": [
+    "src/Suite/tu_016_CXWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@suitewnd016",
+  "args": [
+    {
+      "name": "wnd_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "suitewnd016": {
+      "size": "0x108",
+      "fill": "random"
+    },
+    "wnd": {
+      "size": "0x108",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x1004cac0": {
+      "name": "SuiteWnd016_guess::GetNextSib",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 1515870810
+    }
+  },
+  "cases": [
+    {
+      "name": "child of this: returns its next sibling",
+      "memory": [{"addr": "@wnd", "offset": "0x28", "u32": "@suitewnd016"}],
+      "args": ["@wnd"]
+    },
+    {
+      "name": "child of another window: 0",
+      "memory": [{"addr": "@wnd", "offset": "0x28", "u32": "@wnd"}],
+      "args": ["@wnd"]
+    },
+    {
+      "name": "no parent: 0",
+      "memory": [{"addr": "@wnd", "offset": "0x28", "u32": 0}],
+      "args": ["@wnd"]
+    },
+    {
+      "name": "null window: 0",
+      "args": [0]
+    }
+  ],
+  "fuzz": {
+    "seed": 325360,
+    "count": 100,
+    "args": [
+      {
+        "choices": ["@wnd", 0]
+      }
+    ],
+    "memory": [
+      {"addr": "@wnd", "offset": "0x28", "type": "u32", "choices": ["@suitewnd016", "@wnd", 0, 1]}
+    ]
+  }
+}

@@ -213,16 +213,16 @@ struct ListSlots_guess {
 
 // Combo box: list at +0x11C, insert/select helpers.
 struct CComboWnd_guess : CXWnd {
-    // EXTERNAL: TITANIUM 0x0059C3A0 CComboWnd_guess::GetCurChoice_guess
-    int GetCurChoice_guess();
+    // EXTERNAL: TITANIUM 0x0059C3A0 CComboWnd_guess::GetCurChoice
+    int GetCurChoice();
     // EXTERNAL: TITANIUM 0x0059C3B0 CComboWnd_guess::GetText_guess
     CXStr GetText_guess();
     // EXTERNAL: TITANIUM 0x0059C3E0 CComboWnd_guess::Clear_guess
     void Clear_guess();
     // EXTERNAL: TITANIUM 0x0059C8D0 CComboWnd_guess::AddChoice_guess
     void AddChoice_guess(const CXStr& text_guess);
-    // EXTERNAL: TITANIUM 0x0059C360 CComboWnd_guess::SetCurSel_guess
-    void SetCurSel_guess(int index_guess);
+    // EXTERNAL: TITANIUM 0x0059C360 CComboWnd_guess::SetChoice
+    void SetChoice(int index_guess);
 };
 
 struct CXStrView_guess {
@@ -525,7 +525,7 @@ void CJournalCatWnd_guess::FillControls_guess(bool flag_guess) {
                 sel_guess = j_guess + 1;
             }
         }
-        ((CComboWnd_guess*)defaultChooser_guess)->SetCurSel_guess(sel_guess);
+        ((CComboWnd_guess*)defaultChooser_guess)->SetChoice(sel_guess);
     }
 }
 
@@ -703,7 +703,7 @@ int CJournalCatWnd_guess::WndNotification_guess(CXWnd* target_guess, int command
             UpdateButtons_guess();
             return 0;
         } else if (target_guess == defaultChooser_guess) {
-            int index_guess = ((CComboWnd_guess*)defaultChooser_guess)->GetCurChoice_guess();
+            int index_guess = ((CComboWnd_guess*)defaultChooser_guess)->GetCurChoice();
             if (index_guess == 0) {
                 defaultCategory_0180_guess = -1;
             } else {
@@ -819,7 +819,7 @@ void CJournalNPCWnd_guess::FillCategoryCombos_guess() {
                 ++i_guess;
             } while (i_guess < count_guess);
         }
-        combo_1dc_guess->SetCurSel_guess(chosen_1a0_guess + 1);
+        combo_1dc_guess->SetChoice(chosen_1a0_guess + 1);
     }
     int sel_guess = -1;
     int id_guess = -1;
@@ -839,7 +839,7 @@ void CJournalNPCWnd_guess::FillCategoryCombos_guess() {
                 ++i_guess;
             } while (i_guess < count_guess);
         }
-        combo_1e0_guess->SetCurSel_guess(sel_guess + 1);
+        combo_1e0_guess->SetChoice(sel_guess + 1);
     }
 }
 

@@ -320,8 +320,8 @@ struct Control_guess {
     char prefix_guess[0x5d];
     unsigned char state_guess; // 0x5d
 
-    // EXTERNAL: TITANIUM 0x0059C360 Control_guess::Notify_guess
-    void Notify_guess(int value_guess);
+    // EXTERNAL: TITANIUM 0x0059C360 Control_guess::SetChoice
+    void SetChoice(int value_guess);
 
     // EXTERNAL: TITANIUM 0x005BB140 Control_guess::SetCheck
     void SetCheck(int value_guess);
@@ -742,10 +742,10 @@ void CTrackingWnd_guess::UpdateTrackingControls_guess() {
                 g_trackFilterBits_guess.all_guess = 0;
             }
         }
-        control4018_guess->Notify_guess(g_trackSortMode_guess);
+        control4018_guess->SetChoice(g_trackSortMode_guess);
     }
     if (control4014_guess != 0)
-        control4014_guess->Notify_guess(EQ_GLOBAL(int, 0x00923CA8));
+        control4014_guess->SetChoice(EQ_GLOBAL(int, 0x00923CA8));
     if (control400c_guess != 0) {
         if (g_trackFilterBits_guess.bits_guess & 1)
             control400c_guess->SetCheck(1);

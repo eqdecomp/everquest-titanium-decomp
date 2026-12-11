@@ -1,0 +1,244 @@
+{
+  "function": "PackFsArchive_guess::addFileSystem_guess",
+  "original": "0x00579970",
+  "sources": [
+    "src/SoeLib/tu_g112_PackFS.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@packfsarchive",
+  "args": [
+    {"name": "text_guess", "type": "int"},
+    {"name": "hash_guess", "type": "u32"}
+  ],
+  "ret": "char",
+  "objects": {
+    "packfsarchive": {"size": "0x100", "fill": "random"},
+    "fn_dtor": {"size": "0x4", "fill": "zero"},
+    "heap0": {"size": "0x1000", "fill": "zero"},
+    "heap1": {"size": "0x1000", "fill": "zero"},
+    "heap2": {"size": "0x1000", "fill": "zero"},
+    "heap3": {"size": "0x1000", "fill": "zero"},
+    "heap4": {"size": "0x1000", "fill": "zero"},
+    "heap5": {"size": "0x1000", "fill": "zero"},
+    "heap6": {"size": "0x1000", "fill": "zero"},
+    "heap7": {"size": "0x1000", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "0x0099cf00", "u32": 0},
+    {"addr": "0x0099cf04", "u32": 256},
+    {"addr": "0x0099cf08", "u32": "0x0099cf40"},
+    {"addr": "0x0099cf0c", "u32": 9},
+
+    {"addr": "0x0099cf10", "u32": 0},
+    {"addr": "0x0099cf14", "u32": 256},
+    {"addr": "0x0099cf18", "u32": "0x0099cf40"},
+    {"addr": "0x0099cf1c", "u32": 0},
+
+    {"addr": "0x0099cf20", "u32": 0},
+    {"addr": "0x0099cf24", "u32": 0},
+    {"addr": "0x0099cf28", "u32": "0x0099cf50"},
+    {"addr": "0x0099cf2c", "u32": 0},
+    {"addr": "0x0099cf30", "u32": 0},
+
+    {"addr": "0x0099cf40", "cstr": "snd1.pfs"},
+
+    {"addr": "0x0099cf50", "u32": 0},
+    {"addr": "0x0099cf54", "u32": 256},
+    {"addr": "0x0099cf58", "u32": "0x0099cf60"},
+    {"addr": "0x0099cf60", "size": 12, "fill": "zero"},
+    {"addr": "0x0099cf70", "size": 12, "fill": "zero"},
+    {"addr": "0x0099cf80", "u32": 0},
+
+    {"addr": "0x0099cf90", "u32": 0},
+    {"addr": "0x0099cf94", "u32": 256},
+    {"addr": "0x0099cf98", "u32": "0x0099cf20"},
+
+    {"addr": "0x0099cfa0", "u32": 0},
+    {"addr": "0x0099cfa4", "u32": 256},
+    {"addr": "0x0099cfa8", "u32": "0x0099cfb0"},
+    {"addr": "0x0099cfac", "u32": 1},
+    {"addr": "0x0099cfb0", "size": 48, "fill": "zero"},
+
+    {"addr": "0x0099cfe0", "u32": 0},
+    {"addr": "0x0099cfe4", "u32": 256},
+    {"addr": "0x0099cfe8", "u32": "0x0099cff0"},
+    {"addr": "0x0099cff0", "size": 36, "fill": "zero"},
+
+    {"addr": "0x0099d020", "u32": "@fn_dtor"},
+    {"addr": "0x0099d030", "u32": "@fn_dtor"},
+    {"addr": "0x0099d040", "u32": "@fn_dtor"},
+
+    {"addr": "0x0099ce78", "u32": "0x0099cf80"},
+    {"addr": "0x007962b8", "u32": "0x12345678"},
+    {"addr": "0x0099ce70", "u8": 0},
+    {"addr": "0x0099ce50", "u32": 0},
+    {"addr": "0x0099ce80", "u32": 0}
+  ],
+  "callees": {
+    "kernel32.dll!EnterCriticalSection": {"conv": "stdcall", "args": ["ptr"], "ret": 0},
+    "kernel32.dll!LeaveCriticalSection": {"conv": "stdcall", "args": ["ptr"], "ret": 0},
+    "kernel32.dll!OutputDebugStringA": {"conv": "stdcall", "args": ["cstr"], "ret": 0},
+    "kernel32.dll!HeapAlloc": {"conv": "stdcall", "args": ["ptr", "u32", "u32"],
+                               "ret": ["@heap0", "@heap1", "@heap2", "@heap3", "@heap4", "@heap5", "@heap6", "@heap7"]},
+    "kernel32.dll!HeapFree": {"conv": "stdcall", "args": ["ptr", "u32", "ptr"], "ret": 1},
+    "kernel32.dll!GetProcessHeap": {"conv": "stdcall", "args": [], "ret": 1342177280},
+    "kernel32.dll!InitializeCriticalSection": {"conv": "stdcall", "args": ["ptr"], "ret": 0},
+    "kernel32.dll!DeleteCriticalSection": {"conv": "stdcall", "args": ["ptr"], "ret": 0},
+
+    "0x00579fa0": {"name": "Hash", "conv": "thiscall", "args": ["cstr", "u32"], "ret": 4660},
+    "0x00578280": {"name": "Find", "conv": "thiscall", "args": ["ignore", "mem:4"], "ret": 0,
+                   "writes": [{"arg": 0, "offset": 0, "hex": "80cf9900"}]},
+    "0x0060d071": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": "0x0099cf20"},
+    "0x00579880": {"name": "PackFSData_ctor", "conv": "thiscall", "args": [], "ret": "this"},
+    "0x00577560": {"name": "SuiteReport", "conv": "cdecl", "args": ["char", "cstr", "cstr"], "ret": 0},
+    "0x00578120": {"name": "holder_ctor", "conv": "thiscall", "args": ["ptr"], "passthrough": true},
+    "0x0061478d": {"name": "_open", "conv": "cdecl", "args": ["ptr", "u32"], "ret": 3},
+    "0x006141be": {"name": "_read", "conv": "cdecl", "args": ["u32", "ptr", "u32"],
+                   "ret": [4, 4, 4, 4, 12],
+                   "writes": [
+                     {"arg": 1, "offset": 0, "hex": "00100000", "call": 0},
+                     {"arg": 1, "offset": 0, "hex": "78563412", "call": 1},
+                     {"arg": 1, "offset": 0, "hex": "00000200", "call": 2},
+                     {"arg": 1, "offset": 0, "hex": "01000000", "call": 3},
+                     {"arg": 1, "offset": 0, "hex": "110000002200000033000000", "call": 4}
+                   ]},
+    "0x006143fb": {"name": "_lseek", "conv": "cdecl", "args": ["u32", "long", "int"], "ret": 0},
+    "0x005781a0": {"name": "array_ctor", "conv": "thiscall", "args": ["int"], "passthrough": true},
+    "0x005797c0": {"name": "Subscript", "conv": "thiscall", "args": ["mem:12"], "ret": "0x0099cf70"},
+    "0x0044ad03": {"name": "text_assign", "conv": "thiscall", "args": ["ptr"], "ret": "this"},
+    "0x005779b0": {"name": "ref_assign", "conv": "thiscall", "args": ["ptr"], "ret": "this"},
+    "0x00578ec0": {"name": "InsertValue", "conv": "thiscall", "args": ["ignore", "mem:8"], "ret": 0},
+    "0x006142ec": {"name": "_close", "conv": "cdecl", "args": ["u32"], "ret": 0},
+    "0x00577e60": {"name": "data_block_dtor", "conv": "thiscall", "args": ["int"], "ret": 0},
+    "0x00577f00": {"name": "array_block_dtor", "conv": "thiscall", "args": ["int"], "ret": 0},
+    "@fn_dtor": {"name": "block_dtor", "conv": "thiscall", "args": ["int"], "ret": 0}
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x0060d071",
+    "??4PackFsTextPtr_guess@@QAEAAV0@V0@@Z": "0x0044ad03",
+    "??4PackFsDataPtr_guess@@QAEAAV0@V0@@Z": "0x005779b0",
+    "__open": "0x0061478d",
+    "__read": "0x006141be",
+    "__lseek": "0x006143fb",
+    "__close": "0x006142ec"
+  },
+  "ignore_writes": [["0x0099cc50", "0x0099ce50"]],
+  "cases": [
+    {"name": "already_in_list", "args": ["0x0099cf00", 4660],
+     "memory": [{"addr": "0x0099ce78", "u32": "0x0099cf70"}]},
+
+    {"name": "open_fail", "args": ["0x0099cf00", 0],
+     "callees": {
+       "0x0061478d": {"name": "_open", "conv": "cdecl", "args": ["ptr", "u32"], "ret": -1}}},
+
+    {"name": "fd_zero_success", "args": ["0x0099cf00", 0],
+     "callees": {
+       "0x0061478d": {"name": "_open", "conv": "cdecl", "args": ["ptr", "u32"], "ret": 0},
+       "0x006141be": {"name": "_read", "conv": "cdecl", "args": ["u32", "ptr", "u32"],
+                      "ret": [4, 4, 4, 4, 12],
+                      "writes": [
+                        {"arg": 1, "offset": 0, "hex": "00100000", "call": 0},
+                        {"arg": 1, "offset": 0, "hex": "78563412", "call": 1},
+                        {"arg": 1, "offset": 0, "hex": "00000200", "call": 2},
+                        {"arg": 1, "offset": 0, "hex": "01000000", "call": 3},
+                        {"arg": 1, "offset": 0, "hex": "110000002200000033000000", "call": 4}
+                      ]}}},
+
+    {"name": "success_v3_one_entry", "args": ["0x0099cf00", 0],
+     "callees": {
+       "0x006141be": {"name": "_read", "conv": "cdecl", "args": ["u32", "ptr", "u32"],
+                      "ret": [4, 4, 4, 4, 12],
+                      "writes": [
+                        {"arg": 1, "offset": 0, "hex": "00100000", "call": 0},
+                        {"arg": 1, "offset": 0, "hex": "78563412", "call": 1},
+                        {"arg": 1, "offset": 0, "hex": "00000300", "call": 2},
+                        {"arg": 1, "offset": 0, "hex": "01000000", "call": 3},
+                        {"arg": 1, "offset": 0, "hex": "110000002200000033000000", "call": 4}
+                      ]}}},
+
+    {"name": "success_v2_tail_two_entries", "args": ["0x0099cf00", 0],
+     "memory": [{"addr": "0x0099ce80", "u32": "0x0099cfe0"}],
+     "callees": {
+       "0x006141be": {"name": "_read", "conv": "cdecl", "args": ["u32", "ptr", "u32"],
+                      "ret": [4, 4, 4, 4, 24],
+                      "writes": [
+                        {"arg": 1, "offset": 0, "hex": "00100000", "call": 0},
+                        {"arg": 1, "offset": 0, "hex": "78563412", "call": 1},
+                        {"arg": 1, "offset": 0, "hex": "00000200", "call": 2},
+                        {"arg": 1, "offset": 0, "hex": "02000000", "call": 3},
+                        {"arg": 1, "offset": 0, "hex": "110000002200000033000000440000005500000066000000", "call": 4}
+                      ]}}},
+
+    {"name": "bad_magic_invalid_version_zero_count", "args": ["0x0099cf00", 0],
+     "callees": {
+       "0x006141be": {"name": "_read", "conv": "cdecl", "args": ["u32", "ptr", "u32"],
+                      "ret": [4, 4, 4, 4],
+                      "writes": [
+                        {"arg": 1, "offset": 0, "hex": "00100000", "call": 0},
+                        {"arg": 1, "offset": 0, "hex": "78563412", "call": 1},
+                        {"arg": 1, "offset": 0, "hex": "00000400", "call": 2},
+                        {"arg": 1, "offset": 0, "hex": "00000000", "call": 3}
+                      ]}}},
+
+    {"name": "zero_offset", "args": ["0x0099cf00", 0],
+     "callees": {
+       "0x006141be": {"name": "_read", "conv": "cdecl", "args": ["u32", "ptr", "u32"],
+                      "ret": [4, 4, 4, 4],
+                      "writes": [
+                        {"arg": 1, "offset": 0, "hex": "00000000", "call": 0},
+                        {"arg": 1, "offset": 0, "hex": "78563412", "call": 1},
+                        {"arg": 1, "offset": 0, "hex": "00000200", "call": 2},
+                        {"arg": 1, "offset": 0, "hex": "05000000", "call": 3}
+                      ]}}},
+
+    {"name": "entry_read_mismatch", "args": ["0x0099cf00", 0],
+     "callees": {
+       "0x006141be": {"name": "_read", "conv": "cdecl", "args": ["u32", "ptr", "u32"],
+                      "ret": [4, 4, 4, 4, 0],
+                      "writes": [
+                        {"arg": 1, "offset": 0, "hex": "00100000", "call": 0},
+                        {"arg": 1, "offset": 0, "hex": "78563412", "call": 1},
+                        {"arg": 1, "offset": 0, "hex": "00000200", "call": 2},
+                        {"arg": 1, "offset": 0, "hex": "01000000", "call": 3}
+                      ]}}},
+
+    {"name": "alloc_fail", "args": ["0x0099cf00", 0],
+     "callees": {
+       "0x0060d071": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}}},
+
+    {"name": "null_text", "args": [0, 0]},
+
+    {"name": "zero_length_text", "args": ["0x0099cf10", 4660]},
+
+    {"name": "hash_zero_twice", "args": ["0x0099cf00", 0],
+     "callees": {
+       "0x00579fa0": {"name": "Hash", "conv": "thiscall", "args": ["cstr", "u32"], "ret": 0}}},
+
+    {"name": "trace_full", "args": ["0x0099cf00", 0],
+     "memory": [{"addr": "0x0099ce50", "u32": 64}]},
+
+    {"name": "refs_hit_zero", "args": ["0x0099cf00", 0],
+     "memory": [
+       {"addr": "0x0099cf00", "u32": "0x0099d030"},
+       {"addr": "0x0099cf04", "u32": 1},
+       {"addr": "0x0099cf90", "u32": "0x0099d020"},
+       {"addr": "0x0099cf94", "u32": 1},
+       {"addr": "0x0099cfa0", "u32": "0x0099d040"},
+       {"addr": "0x0099cfa4", "u32": 1}
+     ]}
+  ],
+  "fuzz": {
+    "seed": 5740913,
+    "count": 120,
+    "args": [
+      {"choices": ["0x0099cf00", "0x0099cf10", 0]},
+      {"choices": [0, 4660, 1, 4294967295]}
+    ],
+    "memory": [
+      {"addr": "0x0099ce78", "type": "u32", "choices": ["0x0099cf80", 0, "0x0099cf70"]},
+      {"addr": "0x0099ce80", "type": "u32", "choices": [0, "0x0099cfe0"]},
+      {"addr": "0x0099ce50", "type": "u32", "choices": [0, 63, 64, 65]},
+      {"addr": "0x0099ce70", "type": "u8", "choices": [0, 1]}
+    ]
+  }
+}

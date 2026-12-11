@@ -1,0 +1,152 @@
+{
+  "function": "CXStrInsert_guess::Insert_guess",
+  "original": "0x10044630",
+  "sources": [
+    "src/SoeLib/tu_009_CXStr.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@self",
+  "args": [
+    {
+      "name": "pos_guess",
+      "type": "int"
+    },
+    {
+      "name": "other_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "self": {
+      "size": "0x4",
+      "init": [{"offset": "0x0", "u32": "@repA"}]
+    },
+    "other": {
+      "size": "0x4",
+      "init": [{"offset": "0x0", "u32": "@repB"}]
+    },
+    "repA": {
+      "size": "0x80",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x4", "u32": 64},
+        {"offset": "0x8", "u32": 5},
+        {"offset": "0xc", "u32": 0}
+      ]
+    },
+    "repB": {
+      "size": "0x80",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x4", "u32": 64},
+        {"offset": "0x8", "u32": 3},
+        {"offset": "0xc", "u32": 0}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10042ac0": {
+      "name": "GetEncoding",
+      "conv": "thiscall",
+      "args": [],
+      "passthrough": true
+    },
+    "0x10043060": {
+      "name": "AllocRep",
+      "conv": "thiscall",
+      "args": ["int", "int"]
+    },
+    "0x1009b140": {
+      "name": "_memmove",
+      "conv": "cdecl",
+      "args": ["u32", "u32", "u32"],
+      "passthrough": true
+    },
+    "0x100438e0": {
+      "name": "SetEncoding",
+      "conv": "thiscall",
+      "args": ["int"]
+    },
+    "0x100432c0": {
+      "name": "FreeRep",
+      "conv": "thiscall",
+      "args": ["u32"]
+    }
+  },
+  "rewrite_aliases": {
+    "_memmove": "0x1009b140"
+  },
+  "cases": [
+    {"name": "ascii insert middle", "args": [2, "@other"]},
+    {"name": "ascii insert at start", "args": [0, "@other"]},
+    {"name": "ascii append at end", "args": [5, "@other"]},
+    {"name": "ascii pos one before end", "args": [4, "@other"]},
+    {"name": "ascii pos past end clamps", "args": [9, "@other"]},
+    {"name": "ascii pos one past end", "args": [6, "@other"]},
+    {"name": "negative pos clamps", "args": [-3, "@other"]},
+    {"name": "pos minus one", "args": [-1, "@other"]},
+    {"name": "other null rep", "args": [1, "@other"],
+     "memory": [{"addr": "@other", "offset": "0x0", "u32": 0}]},
+    {"name": "other empty", "args": [1, "@other"],
+     "memory": [{"addr": "@repB", "offset": "0x8", "u32": 0}]},
+    {"name": "wide insert middle", "args": [2, "@other"],
+     "memory": [{"addr": "@repA", "offset": "0xc", "u32": 1}, {"addr": "@repB", "offset": "0xc", "u32": 1}]},
+    {"name": "wide append", "args": [5, "@other"],
+     "memory": [{"addr": "@repA", "offset": "0xc", "u32": 1}, {"addr": "@repB", "offset": "0xc", "u32": 1}]},
+    {"name": "wide pos past end", "args": [12, "@other"],
+     "memory": [{"addr": "@repA", "offset": "0xc", "u32": 1}, {"addr": "@repB", "offset": "0xc", "u32": 1}]},
+    {"name": "same unknown encoding", "args": [2, "@other"],
+     "memory": [{"addr": "@repA", "offset": "0xc", "u32": 2}, {"addr": "@repB", "offset": "0xc", "u32": 2}]},
+    {"name": "this null, other ascii", "args": [3, "@other"],
+     "memory": [{"addr": "@self", "offset": "0x0", "u32": 0}]},
+    {"name": "this null, other wide", "args": [3, "@other"],
+     "memory": [{"addr": "@self", "offset": "0x0", "u32": 0}, {"addr": "@repB", "offset": "0xc", "u32": 1}]},
+    {"name": "mixed ascii this, wide other", "args": [2, "@other"],
+     "memory": [{"addr": "@repB", "offset": "0xc", "u32": 1}]},
+    {"name": "mixed ascii this, wide other, append", "args": [5, "@other"],
+     "memory": [{"addr": "@repB", "offset": "0xc", "u32": 1}]},
+    {"name": "mixed wide this, ascii other", "args": [2, "@other"],
+     "memory": [{"addr": "@repA", "offset": "0xc", "u32": 1}]},
+    {"name": "mixed wide this, ascii other, append", "args": [7, "@other"],
+     "memory": [{"addr": "@repA", "offset": "0xc", "u32": 1}]},
+    {"name": "mixed unknown this encoding", "args": [2, "@other"],
+     "memory": [{"addr": "@repA", "offset": "0xc", "u32": 2}]},
+    {"name": "alloc clears other (aliasing), ascii", "args": [2, "@other"],
+     "callees": {"0x10043060": {"name": "AllocRep", "conv": "thiscall", "args": ["int", "int"],
+                                "writes": [{"addr": "@other", "hex": "00000000"}]}}},
+    {"name": "alloc clears other (aliasing), wide", "args": [2, "@other"],
+     "memory": [{"addr": "@repA", "offset": "0xc", "u32": 1}, {"addr": "@repB", "offset": "0xc", "u32": 1}],
+     "callees": {"0x10043060": {"name": "AllocRep", "conv": "thiscall", "args": ["int", "int"],
+                                "writes": [{"addr": "@other", "hex": "00000000"}]}}}
+  ],
+  "_survivors": "L1539: the tmp rep is null only if SetEncoding nulls it, and its stub cannot write through ECX (a stack local); L1549: same null fallback, unreachable for the same reason",
+  "coverage_ok": {
+    "100448DC-100448DE": "tmp rep null after SetEncoding: the stub cannot write through ECX (a stack local)",
+    "1004483E-10044840": "tmp rep null after SetEncoding: the stub cannot write through ECX (a stack local)",
+    "10044873-10044875": "tmp rep null after SetEncoding: the stub cannot write through ECX (a stack local)",
+    "10044895-10044897": "tmp rep null after SetEncoding: the stub cannot write through ECX (a stack local)",
+    "100448B4-100448B6": "tmp rep null after SetEncoding: the stub cannot write through ECX (a stack local)",
+    "10044900-10044902": "tmp rep null after SetEncoding: the stub cannot write through ECX (a stack local)",
+    "10044921-10044923": "tmp rep null after SetEncoding: the stub cannot write through ECX (a stack local)"
+  },
+  "fuzz": {
+    "seed": 280112,
+    "count": 150,
+    "args": [
+      {"range": [-3, 25]},
+      {"choices": ["@other"]}
+    ],
+    "memory": [
+      {"addr": "@self", "offset": "0x0", "type": "u32", "choices": ["@repA", "@repA", "@repA", 0]},
+      {"addr": "@other", "offset": "0x0", "type": "u32", "choices": ["@repB", "@repB", "@repB", 0]},
+      {"addr": "@repA", "offset": "0x8", "type": "int", "range": [0, 20]},
+      {"addr": "@repA", "offset": "0xc", "type": "int", "choices": [0, 1, 2]},
+      {"addr": "@repB", "offset": "0x8", "type": "int", "range": [0, 20]},
+      {"addr": "@repB", "offset": "0xc", "type": "int", "choices": [0, 1, 2]}
+    ]
+  }
+}

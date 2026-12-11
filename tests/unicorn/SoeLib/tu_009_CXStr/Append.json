@@ -1,0 +1,200 @@
+{
+  "function": "CXStrAppend_guess::Append_guess",
+  "original": "0x10044510",
+  "sources": [
+    "src/SoeLib/tu_009_CXStr.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@cxstrappend",
+  "args": [
+    {
+      "name": "text_guess",
+      "type": "cstr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "cxstrappend": {
+      "size": "0x4",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "0x100d8100"}
+      ]
+    },
+    "fake": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "cstr": "de"},
+        {"offset": "0x8", "u32": 2},
+        {"offset": "0xc", "u32": 0},
+        {"offset": "0x14", "hex": "64006500"}
+      ]
+    },
+    "heapA": {"size": "0x100", "fill": "zero"},
+    "heapB": {"size": "0x100", "fill": "zero"},
+    "heapC": {"size": "0x100", "fill": "zero"},
+    "heapD": {"size": "0x100", "fill": "zero"},
+    "heapE": {"size": "0x100", "fill": "zero"},
+    "heapF": {"size": "0x100", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "0x100d8100", "size": "0x100", "fill": "zero"},
+    {"addr": "0x100d8100", "offset": "0x0", "u32": 1},
+    {"addr": "0x100d8100", "offset": "0x4", "u32": "0x80"}
+  ],
+  "callees": {
+    "0x10042ac0": {
+      "name": "CXStr::GetEncoding",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x10043060": {
+      "name": "CXStr::AllocRep",
+      "conv": "thiscall",
+      "args": ["int", "int"],
+      "ret": 0,
+      "writes": [
+        {"addr": "@cxstrappend", "offset": 0, "hex": "00810d10"}
+      ]
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": "keep"
+    },
+    "0x100433c0": {
+      "name": "CXStr::CXStr(const char*)",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": "keep"
+    },
+    "0x100438e0": {
+      "name": "CXStr::SetEncoding",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": "keep"
+    },
+    "0x10019380": {
+      "name": "CXStr::~CXStr",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "keep"
+    },
+    "0x1009b140": {
+      "name": "_memmove",
+      "conv": "cdecl",
+      "args": ["ptr", "ptr", "u32"],
+      "passthrough": true
+    },
+    "0x10098993": {
+      "name": "operator new",
+      "conv": "cdecl",
+      "args": ["int"],
+      "ret": ["@heapA", "@heapB", "@heapC", "@heapD", "@heapE", "@heapF"]
+    },
+    "0x100989a1": {
+      "name": "operator delete",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": "keep"
+    },
+    "kernel32.dll!HeapAlloc": {
+      "conv": "stdcall",
+      "args": ["ignore", "ignore", "int"],
+      "ret": ["@heapA", "@heapB", "@heapC", "@heapD", "@heapE", "@heapF"]
+    },
+    "kernel32.dll!HeapFree": {
+      "conv": "stdcall",
+      "args": ["ignore", "ignore", "u32"],
+      "ret": 1
+    },
+    "kernel32.dll!GetProcessHeap": {
+      "conv": "stdcall",
+      "args": [],
+      "ret": 1
+    }
+  },
+  "rewrite_aliases": {
+    "_memmove": "0x1009b140",
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0"
+  },
+  "cases": [
+    {
+      "name": "text null",
+      "args": [0]
+    },
+    {
+      "name": "text empty",
+      "args": [""]
+    },
+    {
+      "name": "ascii append",
+      "args": ["def"],
+      "memory": [
+        {"addr": "0x100d8100", "offset": "0x8", "u32": 3},
+        {"addr": "0x100d8100", "offset": "0xc", "u32": 0},
+        {"addr": "0x100d8100", "offset": "0x14", "cstr": "abc"}
+      ]
+    },
+    {
+      "name": "ascii append to empty text",
+      "args": ["x"],
+      "memory": [
+        {"addr": "0x100d8100", "offset": "0x8", "u32": 0},
+        {"addr": "0x100d8100", "offset": "0xc", "u32": 0},
+        {"addr": "0x100d8100", "offset": "0x14", "cstr": ""}
+      ]
+    },
+    {
+      "name": "wide append fake rep",
+      "args": ["@fake"],
+      "callees": {
+        "0x10042ac0": {"name": "CXStr::GetEncoding", "conv": "thiscall", "args": [], "ret": 1}
+      },
+      "memory": [
+        {"addr": "0x100d8100", "offset": "0x8", "u32": 2},
+        {"addr": "0x100d8100", "offset": "0xc", "u32": 1},
+        {"addr": "0x100d8100", "offset": "0x14", "hex": "61006200"}
+      ]
+    },
+    {
+      "name": "unknown encoding",
+      "args": ["x"],
+      "callees": {
+        "0x10042ac0": {"name": "CXStr::GetEncoding", "conv": "thiscall", "args": [], "ret": 2}
+      },
+      "memory": [
+        {"addr": "0x100d8100", "offset": "0x8", "u32": 1},
+        {"addr": "0x100d8100", "offset": "0xc", "u32": 2},
+        {"addr": "0x100d8100", "offset": "0x14", "cstr": "Q"}
+      ]
+    },
+    {
+      "name": "null this rep, allocation fails",
+      "args": ["abc"],
+      "callees": {
+        "0x10043060": {"name": "CXStr::AllocRep", "conv": "thiscall", "args": ["int", "int"], "ret": "keep"}
+      },
+      "memory": [
+        {"addr": "@cxstrappend", "offset": "0x0", "u32": 0}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 44510,
+    "count": 120,
+    "args": [
+      {"choices": [0, "", "a", "xy", "the quick brown fox", "0123456789abcdef"]}
+    ],
+    "memory": [
+      {"addr": "@cxstrappend", "offset": "0x0", "type": "ptr",
+       "choices": ["0x100d8100", 0]},
+      {"addr": "0x100d8100", "offset": "0x8", "type": "u32", "range": [0, 40]},
+      {"addr": "0x100d8100", "offset": "0xc", "type": "u32", "choices": [0, 2]},
+      {"addr": "0x100d8100", "offset": "0x14", "size": 64}
+    ]
+  }
+}

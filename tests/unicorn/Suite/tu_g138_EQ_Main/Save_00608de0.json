@@ -1,0 +1,121 @@
+{
+  "function": "Save608DE0_guess::Save_guess",
+  "original": "0x00608de0",
+  "sources": [
+    "src/Suite/tu_g138_EQ_Main.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@save608de0",
+  "args": [
+    {
+      "name": "s_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "save608de0": {
+      "size": "0x104",
+      "fill": "random"
+    },
+    "s": {
+      "size": "0x14",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 0},
+        {"offset": "0x4", "u32": "@buf"}
+      ]
+    },
+    "buf": {
+      "size": "0x200",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x005ec4d0": {
+      "name": "Write_guess",
+      "conv": "thiscall",
+      "args": [
+        "mem:4",
+        "int"
+      ]
+    },
+    "0x005f2dc0": {
+      "name": "WriteByte_guess",
+      "conv": "thiscall",
+      "args": [
+        "ptr"
+      ]
+    },
+    "0x005ec030": {
+      "name": "Reserve_guess",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "len 0, buffer set",
+      "args": ["@s"]
+    },
+    {
+      "name": "len 7, buffer set",
+      "args": ["@s"],
+      "memory": [{"addr": "@s", "offset": "0x0", "u32": 7}]
+    },
+    {
+      "name": "len -1, closed",
+      "args": ["@s"],
+      "memory": [{"addr": "@s", "offset": "0x0", "u32": "0xffffffff"}]
+    },
+    {
+      "name": "len min int, closed",
+      "args": ["@s"],
+      "memory": [{"addr": "@s", "offset": "0x0", "u32": "0x80000000"}]
+    },
+    {
+      "name": "buffer null",
+      "args": ["@s"],
+      "memory": [{"addr": "@s", "offset": "0x4", "u32": 0}]
+    },
+    {
+      "name": "buffer goes null after the tenth reserve",
+      "args": ["@s"],
+      "callees": {
+        "0x005ec030": {
+          "name": "Reserve_guess",
+          "conv": "thiscall",
+          "args": ["int"],
+          "writes": [{"addr": "@s+0x4", "hex": "00000000", "call": 9}]
+        }
+      }
+    },
+    {
+      "name": "len 3, all words zero",
+      "args": ["@s"],
+      "memory": [
+        {"addr": "@s", "offset": "0x0", "u32": 3},
+        {"addr": "@save608de0", "offset": "0x48", "size": 72, "fill": "zero"}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 6327776,
+    "count": 100,
+    "args": [
+      {
+        "choices": ["@s"]
+      }
+    ],
+    "memory": [
+      {"addr": "@s", "offset": "0x0", "type": "int", "choices": [-100, -2, -1, 0, 1, 2, 50, 400]},
+      {"addr": "@s", "offset": "0x4", "type": "ptr", "choices": ["@buf", 0], "p": 0.3},
+      {"addr": "@save608de0", "offset": "0x48", "size": 72},
+      {"addr": "@save608de0", "offset": "0x90", "size": 4},
+      {"addr": "@save608de0", "offset": "0xf4", "size": 16}
+    ]
+  }
+}

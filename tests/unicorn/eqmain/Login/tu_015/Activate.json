@@ -1,0 +1,201 @@
+{
+  "function": "LoginChatWnd_guess::Activate_guess",
+  "original": "0x10026030",
+  "sources": [
+    "src/eqmain/Login/tu_015.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@loginwnd",
+  "args": [],
+  "ret": "void",
+  "size": "0x40b",
+  "coverage_ok": {
+    "10026319-10026323": "CXStr ctor stub cannot write its this (writes only address stack args), so the admin string's Ptr stays 0 and the FreeRep call after it never runs",
+    "1002638A-10026394": "CXStr ctor stub cannot write its this, so the message string's Ptr stays 0 and the FreeRep call after it never runs"
+  },
+  "objects": {
+    "loginwnd": {
+      "size": "0x224",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@wndvt"},
+        {"offset": "0x15c", "u32": "@ifacevt"},
+        {"offset": "0x184", "u32": "@exitwnd"},
+        {"offset": "0x1a4", "u32": "@editwnd"},
+        {"offset": "0x1a8", "u32": "@bannerwnd"},
+        {"offset": "0x1ac", "u32": 0},
+        {"offset": "0x200", "u8": 1},
+        {"offset": "0x201", "u8": 0},
+        {"offset": "0x208", "u32": 0}
+      ]
+    },
+    "wndvt": {
+      "size": "0xe4",
+      "fill": "zero",
+      "init": [
+        {"offset": "0xe0", "u32": "@fn_slot56"}
+      ]
+    },
+    "ifacevt": {
+      "size": "0x60",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x5c", "u32": "@fn_slot23"}
+      ]
+    },
+    "adminvt": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [
+        {"offset": "0xc0", "u32": "@fn_slot48a"},
+        {"offset": "0xf4", "u32": "@fn_slot61"},
+        {"offset": "0xfc", "u32": "@fn_slot63"}
+      ]
+    },
+    "bannervt": {
+      "size": "0xc4",
+      "fill": "zero",
+      "init": [
+        {"offset": "0xc0", "u32": "@fn_slot48b"}
+      ]
+    },
+    "adminwnd": {"size": "0x180", "fill": "zero", "init": [{"offset": "0x0", "u32": "@adminvt"}]},
+    "exitwnd": {
+      "size": "0x180",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x7c", "u32": 319951244},
+        {"offset": "0xc8", "u32": 3368601800},
+        {"offset": "0x158", "u32": 344},
+        {"offset": "0x15c", "u32": 348},
+        {"offset": "0x160", "u32": 352},
+        {"offset": "0x164", "u32": 356},
+        {"offset": "0x168", "u32": 360},
+        {"offset": "0x16c", "u32": 364},
+        {"offset": "0x170", "u32": 368},
+        {"offset": "0x174", "u32": 372},
+        {"offset": "0x178", "u32": 376},
+        {"offset": "0x17c", "u32": 380}
+      ]
+    },
+    "bannerwnd": {"size": "0x120", "fill": "zero", "init": [{"offset": "0x0", "u32": "@bannervt"}]},
+    "editwnd": {"size": "0x4", "fill": "zero"},
+    "state": {"size": "0x4", "fill": "zero"},
+    "mgr": {
+      "size": "0x320",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x2dd", "u8": 1},
+        {"offset": "0x318", "u8": 0}
+      ]
+    },
+    "pool": {"size": "0x4", "fill": "zero"},
+    "idstring": {"size": "0x20", "fill": "zero", "init": [{"offset": "0x0", "cstr": "ServerStatus"}]},
+    "fn_slot23": {"size": "0x1", "fill": "zero"},
+    "fn_slot48a": {"size": "0x1", "fill": "zero"},
+    "fn_slot48b": {"size": "0x1", "fill": "zero"},
+    "fn_slot56": {"size": "0x1", "fill": "zero"},
+    "fn_slot61": {"size": "0x1", "fill": "zero"},
+    "fn_slot63": {"size": "0x1", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "0x100f1088", "u32": "@state"},
+    {"addr": "0x100f108c", "u32": "@mgr"},
+    {"addr": "0x100f1090", "u32": "@pool"}
+  ],
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0",
+    "??2@YAPAXI@Z": "0x10098993",
+    "?SetFocus@CXWnd@@QAEPAU1@XZ": "0x1004e640",
+    "?getString@StringTable@@QAEPADKPA_N@Z": "0x10022260"
+  },
+  "callees": {
+    "0x10035bf0": {"name": "ResetPages", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10024cb0": {"name": "Refresh", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10024d50": {"name": "Clear", "conv": "thiscall", "args": [], "ret": 0},
+    "0x1004e640": {"name": "SetFocus", "conv": "thiscall", "args": [], "ret": "keep"},
+    "0x10022ad0": {"name": "GetStatus", "conv": "thiscall", "args": [], "ret": 1},
+    "0x1000e350": {"name": "StartLogin", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10007800": {"name": "Get24c", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": "@adminwnd"},
+    "0x1006a500": {"name": "AdminWnd_ctor", "conv": "thiscall", "args": ["ptr", "int", "mem:16"], "ret": "this"},
+    "0x100433c0": {"name": "CXStr_ctor", "conv": "thiscall", "args": ["cstr"], "ret": "this"},
+    "0x100432c0": {"name": "FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x10022260": {"name": "getString", "conv": "thiscall", "args": ["u32", "ptr"], "ret": "@idstring",
+      "writes": [{"arg": 1, "offset": 0, "hex": "01"}]},
+    "0x100147d0": {"name": "Exit", "conv": "thiscall",
+      "args": ["ptr", "int", "ignore", "ignore", "ignore", "int", "int", "int", "int"], "ret": 0},
+    "0x10024780": {"name": "SetFields", "conv": "thiscall",
+      "args": ["u32", "u32", "u32", "u32", "u32", "u32", "u32", "u32"], "ret": 0},
+    "@fn_slot23": {"name": "Slot23", "conv": "thiscall", "args": ["ptr"], "ret": 0},
+    "@fn_slot48a": {"name": "AdminSlot48", "conv": "thiscall", "args": ["u8", "int"], "ret": 0},
+    "@fn_slot48b": {"name": "BannerSlot48", "conv": "thiscall", "args": ["int", "int"], "ret": 0},
+    "@fn_slot56": {"name": "Slot56", "conv": "thiscall", "args": ["ptr"], "ret": 0,
+      "writes": [{"arg": 0, "offset": 0, "hex": "11111111222222223333333344444444"}]},
+    "@fn_slot61": {"name": "Slot61", "conv": "thiscall", "args": ["int"], "ret": 0},
+    "@fn_slot63": {"name": "Slot63", "conv": "thiscall", "args": ["ptr"], "ret": 0}
+  },
+  "cases": [
+    {"name": "typical", "args": []},
+    {"name": "banner_null", "args": [],
+     "memory": [{"addr": "@loginwnd", "offset": "0x1a8", "u32": 0}]},
+    {"name": "f200_zero", "args": [],
+     "memory": [{"addr": "@loginwnd", "offset": "0x200", "u8": 0}]},
+    {"name": "edit_null", "args": [],
+     "memory": [{"addr": "@loginwnd", "offset": "0x1a4", "u32": 0}]},
+    {"name": "state_null", "args": [],
+     "memory": [{"addr": "0x100f1088", "u32": 0}]},
+    {"name": "status_zero", "args": [],
+     "callees": {"0x10022ad0": {"name": "GetStatus", "conv": "thiscall", "args": [], "ret": 0}}},
+    {"name": "admin_exists", "args": [],
+     "memory": [{"addr": "@loginwnd", "offset": "0x1ac", "u32": "@adminwnd"}]},
+    {"name": "admin_exists_f2dd0", "args": [],
+     "memory": [{"addr": "@loginwnd", "offset": "0x1ac", "u32": "@adminwnd"},
+                {"addr": "@mgr", "offset": "0x2dd", "u8": 0}]},
+    {"name": "no_admin_f2dd0", "args": [],
+     "memory": [{"addr": "@mgr", "offset": "0x2dd", "u8": 0}]},
+    {"name": "no_admin_exit_null", "args": [],
+     "memory": [{"addr": "@loginwnd", "offset": "0x184", "u32": 0}]},
+    {"name": "found_zero", "args": [],
+     "callees": {"0x10022260": {"name": "getString", "conv": "thiscall", "args": ["u32", "ptr"],
+       "ret": "@idstring", "writes": [{"arg": 1, "offset": 0, "hex": "00"}]}}},
+    {"name": "patch_flag", "args": [],
+     "memory": [{"addr": "@mgr", "offset": "0x318", "u8": 1}]},
+    {"name": "patch_and_not_found", "args": [],
+     "memory": [{"addr": "@mgr", "offset": "0x318", "u8": 1},
+                {"addr": "@mgr", "offset": "0x2dd", "u8": 0}],
+     "callees": {"0x10022260": {"name": "getString", "conv": "thiscall", "args": ["u32", "ptr"],
+       "ret": "@idstring", "writes": [{"arg": 1, "offset": 0, "hex": "00"}]}}},
+    {"name": "all_null", "args": [],
+     "memory": [{"addr": "@loginwnd", "offset": "0x1a8", "u32": 0},
+                {"addr": "@loginwnd", "offset": "0x1a4", "u32": 0},
+                {"addr": "@loginwnd", "offset": "0x184", "u32": 0},
+                {"addr": "@loginwnd", "offset": "0x200", "u8": 0},
+                {"addr": "@mgr", "offset": "0x2dd", "u8": 0},
+                {"addr": "0x100f1088", "u32": 0}]},
+    {"name": "admin_exists_patch", "args": [],
+     "memory": [{"addr": "@loginwnd", "offset": "0x1ac", "u32": "@adminwnd"},
+                {"addr": "@mgr", "offset": "0x318", "u8": 1}]},
+    {"name": "new_null", "args": [],
+     "callees": {"0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}}}
+  ],
+  "fuzz": {
+    "seed": 10026030,
+    "count": 150,
+    "args": [],
+    "memory": [
+      {"addr": "@loginwnd", "offset": "0x200", "type": "u8", "choices": [0, 1]},
+      {"addr": "@loginwnd", "offset": "0x201", "type": "u8", "choices": [0, 1]},
+      {"addr": "@loginwnd", "offset": "0x1a8", "type": "ptr", "choices": [0, "@bannerwnd"]},
+      {"addr": "@loginwnd", "offset": "0x1a4", "type": "ptr", "choices": [0, "@editwnd"]},
+      {"addr": "@loginwnd", "offset": "0x1ac", "type": "ptr", "choices": [0, "@adminwnd"]},
+      {"addr": "@loginwnd", "offset": "0x184", "type": "ptr", "choices": [0, "@exitwnd"]},
+      {"addr": "@mgr", "offset": "0x2dd", "type": "u8", "choices": [0, 1, 2]},
+      {"addr": "@mgr", "offset": "0x318", "type": "u8", "choices": [0, 1]},
+      {"addr": "0x100f1088", "type": "ptr", "choices": [0, "@state"]},
+      {"addr": "0x100f108c", "type": "ptr", "choices": ["@mgr"]},
+      {"addr": "0x100f1090", "type": "ptr", "choices": ["@pool"]}
+    ]
+  }
+}

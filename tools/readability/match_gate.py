@@ -23,6 +23,11 @@ wraps the check the match tooling already trusts, `compare.py --match` against t
    match tooling does; a fixture that also fails on the before side (the snapshot's "fixtures") is
    listed, not counted.
 
+Shared trees (src/Suite, src/SoeLib: one source compiled into eqgame.exe and eqmain.dll): a TU is compared in every
+image of the repo that compiles it (registry.owners), each with its own `// FUNCTION:` lines, and the verdict covers
+both: a function identical before in either image must stay identical after. The images' VAs don't overlap; each
+result row carries its "client".
+
 compare writes its objects under <build>/readability/titanium/ (never compare's own <build>/titanium/match), the
 fixtures' DLLs likewise; EQD_COMPILE_LOCK (the shared compiler lock) is passed through when set.
 Exit 0 = pass, 1 = fail, 2 = setup problem. Importable: snapshot(), check(), Txn (the undo log rename.py uses).
@@ -68,12 +73,14 @@ class Verdict:
     problems: list = field(default_factory=list)
     notes: list = field(default_factory=list)
     seconds: float = 0.0                                # gate_txn: wall time of the gate
+    images: list = field(default_factory=list)          # the images the TUs were compared in
 
     def report(self) -> str:
         out = [f"titanium match gate: {len(self.tus)} TU(s), {self.functions} functions "
                f"(identical {self.identical[0]} before, {self.identical[1]} after), {len(self.fixtures_run)} fixture(s)"
                + (f", {len(self.fixtures_failed)} failing" if self.fixtures_failed else "")
-               + (f", {self.seconds:.0f} s" if self.seconds else "")]
+               + (f", {self.seconds:.0f} s" if self.seconds else "")
+               + (f", images {' + '.join(self.images)}" if len(self.images) > 1 else "")]
         out += [f"  PROBLEM {p}" for p in self.problems]
         out += [f"  REGRESSION {r}" for r in self.regressions]
         out += [f"  FIXTURE FAIL {f}" for f in self.fixtures_failed]
@@ -463,17 +470,45 @@ def judge(before: dict, after: dict) -> list[str]:
         worse = ra > rb or (ra == rb and rb > 0 and (a.get("ndiff") or 0) > (b.get("ndiff") or 0))
         if worse:
             out.append(f"0x{va:08X} {a.get('name')}: {b['status']} -> {a['status']}"
-                       + (f" (ndiff {b.get('ndiff')} -> {a.get('ndiff')})" if a["status"] != "identical" else ""))
+                       + (f" (ndiff {b.get('ndiff')} -> {a.get('ndiff')})" if a["status"] != "identical" else "")
+                       + (f" [{a['client']}]" if a.get("client") not in (None, "titanium") else ""))
+    return out
+
+
+def tu_clients(repo: Path, tus) -> dict:
+    """{client: [TUs]}: each TU under every image of the repo that compiles it (a shared-tree source under each of
+    its images; a TU no image claims under the repo's first, as before)."""
+    repo = Path(repo)
+    ids = R.repo_clients(repo)
+    out: dict = {}
+    for t in tus:
+        for c in (R.owners(repo, t) or ids[:1]):
+            out.setdefault(c, []).append(t)
+    return out
+
+
+def compare_all(repo: Path, tus, cache: Path, tag: str, log=print) -> dict:
+    """compare_tus of `tus` in every image that compiles them -> {va: {..., "client"}} (the images' VAs don't
+    overlap; one VA from two images is a setup problem)."""
+    out: dict = {}
+    for client, group in tu_clients(repo, tus).items():
+        for va, row in compare_tus(repo, group, cache, tag, client=client, log=log).items():
+            row = dict(row, client=client)
+            if va in out and out[va].get("client") != client:
+                raise RuntimeError(f"0x{va:08X} is a function of {out[va]['client']} and {client}")
+            out[va] = row
     return out
 
 
 def snapshot(repo, files=None, cache=None, tag="before", tus=None, fixtures=None, log=print) -> dict:
-    """compare (and optionally fixtures) of the TUs of `files` on the tree as it is now. -> a JSON-able dict."""
+    """compare (and optionally fixtures) of the TUs of `files` on the tree as it is now, in every image that
+    compiles them. -> a JSON-able dict."""
     repo = Path(repo).resolve()
     cache = work_dir(repo, cache)
     tus = sorted(tus) if tus is not None else tus_of(repo, files or [])
-    res = compare_tus(repo, tus, cache, tag, log=log)
-    snap = {"tus": tus, "compare": {f"0x{k:08X}": v for k, v in res.items()}}
+    res = compare_all(repo, tus, cache, tag, log=log)
+    snap = {"tus": tus, "clients": {c: g for c, g in tu_clients(repo, tus).items()},
+            "compare": {f"0x{k:08X}": v for k, v in res.items()}}
     if fixtures:
         failed, skipped, _o = run_fixtures(repo, fixtures, cache, tag)
         snap["fixtures"] = {"run": list(fixtures), "failed": failed, "skipped": skipped}
@@ -500,7 +535,7 @@ def check(repo, before: dict, files=None, cache=None, vas=None, fixtures="rename
     if missing:
         v.problems.append(f"no before verdicts for {', '.join(missing)} (take the snapshot over them too)")
     try:
-        a = compare_tus(repo, tus, cache, tag, log=log)
+        a = compare_all(repo, tus, cache, tag, log=log)
     except RuntimeError as e:
         v.problems.append(str(e))
         v.ok = False
@@ -509,6 +544,7 @@ def check(repo, before: dict, files=None, cache=None, vas=None, fixtures="rename
     v.identical = (sum(1 for x in b.values() if x["status"] == "identical"),
                    sum(1 for x in a.values() if x["status"] == "identical"))
     v.regressions = judge(b, a)
+    v.images = sorted({x.get("client") for x in a.values() if x.get("client")})
     if vas is None:                                  # the VAs whose annotated name differs from the snapshot's
         vas = {va for va, x in a.items() if va in b and x.get("name") != b[va].get("name")}
     fx = select_fixtures(repo, vas, files, all_tus, fixtures)
@@ -722,7 +758,13 @@ def inert_edit(old: str, new: str, header_ids=lambda: set()) -> str | None:
         if a[0] != b[0] or a[1] != "dir" or b[1] != "dir" or not ma or not mb \
                 or ma.group(1).upper() != mb.group(1).upper() or int(ma.group(2), 16) != int(mb.group(2), 16):
             return None
-        words |= set(_ID.findall(R.undecorate(ma.group(3)))) ^ set(_ID.findall(R.undecorate(mb.group(3))))
+        ua, ub = R.undecorate(ma.group(3)), R.undecorate(mb.group(3))
+        words |= set(_ID.findall(ua)) ^ set(_ID.findall(ub))
+        # the member name itself on both sides: `Cls::~Cls` -> `Cls::New` drops the destructor, whose identifier
+        # (`Cls`) the code uses even though the symmetric difference only holds `New` (an eqmain dtor relabel
+        # was skipped as inert and its two callers' regressions never compiled)
+        for u in (ua, ub):
+            words |= set(_ID.findall(u.split("(")[0].rpartition("::")[2]))
         words |= {ma.group(3), mb.group(3)}
     code = {t for _l, k, t in so + sn if k == "id"} | \
         {m.group() for _l, k, t in so + sn if k == "pp" for m in _ID.finditer(t)}

@@ -1,0 +1,108 @@
+{
+  "function": "Entry12Array_guess::ReserveRows_guess",
+  "original": "0x1005f260",
+  "sources": [
+    "src/Suite/tu_037_CListWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@arr",
+  "args": [
+    {
+      "name": "count_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "arr": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 3},
+        {"offset": "0x4", "u32": "@oldbuf+4"},
+        {"offset": "0x8", "u32": 7},
+        {"offset": "0xc", "u8": 1}
+      ]
+    },
+    "oldbuf": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": 5}
+      ]
+    },
+    "newbuf": {
+      "size": "0x100",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": "@newbuf"
+    },
+    "0x10099845": {
+      "name": "eh_vector_constructor_iterator",
+      "conv": "stdcall",
+      "args": ["ptr", "u32", "int", "ignore", "ignore"],
+      "ret": 0
+    },
+    "0x10043580": {
+      "name": "CXStr::operator=",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": "this"
+    },
+    "0x10098a04": {
+      "name": "eh_vector_destructor_iterator",
+      "conv": "stdcall",
+      "args": ["ptr", "u32", "int", "ignore"],
+      "ret": 0
+    },
+    "0x100989a1": {
+      "name": "_free",
+      "conv": "cdecl",
+      "args": ["ptr"],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993"
+  },
+  "cases": [
+    {"name": "count zero", "args": [0]},
+    {"name": "count below size, has data", "args": [2]},
+    {"name": "count equal size, has data", "args": [3]},
+    {"name": "count above size, copy 3 rows", "args": [4]},
+    {"name": "count well above size", "args": [9]},
+    {"name": "negative count, has data", "args": [-1]},
+    {"name": "no data, small count", "args": [1],
+     "memory": [{"addr": "@arr", "offset": "0x4", "u32": 0}]},
+    {"name": "has data, size zero", "args": [2],
+     "memory": [{"addr": "@arr", "offset": "0x0", "u32": 0}]},
+    {"name": "has data, size negative", "args": [2],
+     "memory": [{"addr": "@arr", "offset": "0x0", "u32": "0xfffffffe"}]},
+    {"name": "has data, size one", "args": [2],
+     "memory": [{"addr": "@arr", "offset": "0x0", "u32": 1}]},
+    {"name": "new fails, has data", "args": [5],
+     "callees": {"0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}}},
+    {"name": "new fails, no data", "args": [5],
+     "memory": [{"addr": "@arr", "offset": "0x4", "u32": 0}],
+     "callees": {"0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}}}
+  ],
+  "fuzz": {
+    "seed": 389728,
+    "count": 120,
+    "args": [
+      {"type": "int", "range": [-2, 9]}
+    ],
+    "memory": [
+      {"addr": "@arr", "offset": "0x0", "type": "int", "range": [-2, 8]},
+      {"addr": "@arr", "offset": "0x4", "type": "u32", "choices": ["@oldbuf+4", 0]},
+      {"addr": "@arr", "offset": "0x8", "type": "int", "range": [0, 20]}
+    ]
+  }
+}

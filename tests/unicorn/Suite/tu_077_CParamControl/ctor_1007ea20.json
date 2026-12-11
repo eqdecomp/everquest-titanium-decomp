@@ -1,0 +1,70 @@
+{
+  "function": "CParamStaticHeader_guess::CParamStaticHeader_guess",
+  "original": "0x1007ea20",
+  "sources": [
+    "src/Suite/tu_077_CParamControl.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@vtbl_100c248c",
+  "args": [],
+  "ret": "ptr",
+  "objects": {
+    "vtbl_100c248c": {
+      "size": "0x134",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x1007e860": {
+      "name": "CParamStaticScreenPiece_guess::CParamStaticScreenPiece_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": "@vtbl_100c248c"
+    },
+    "0x10078630": {
+      "name": "CParamRGB_guess::CParamRGB_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100467b0": {
+      "name": "SegmentList108_guess::SegmentList108_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100435d0": {
+      "name": "CXStr::operator=",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "random_fill",
+      "args": []
+    },
+    {
+      "name": "preset_fields",
+      "args": [],
+      "memory": [
+        {"addr": "@vtbl_100c248c", "offset": "0x8", "u32": 7},
+        {"addr": "@vtbl_100c248c", "offset": "0xe0", "u32": 123},
+        {"addr": "@vtbl_100c248c", "offset": "0xe4", "u32": 456}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 518688,
+    "count": 50,
+    "args": [],
+    "memory": [
+      {"addr": "@vtbl_100c248c", "offset": "0xe0", "type": "int", "choices": [0, 1, -1, 305419896]},
+      {"addr": "@vtbl_100c248c", "offset": "0x8", "type": "int", "choices": [0, 19, -1]}
+    ]
+  }
+}

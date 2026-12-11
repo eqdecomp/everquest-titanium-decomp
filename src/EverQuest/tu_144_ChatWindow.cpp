@@ -368,8 +368,8 @@ struct VWnd_guess {
 };
 
 struct ContextMenu_guess : CListWnd {
-    // EXTERNAL: TITANIUM 0x00599070 ContextMenu_guess::ItemAt_guess
-    int ItemAt_guess(int* point);
+    // EXTERNAL: TITANIUM 0x00599070 ContextMenu_guess::GetItemAtPoint
+    int GetItemAtPoint(int* point);
     // EXTERNAL: TITANIUM 0x00560D80 ContextMenu_guess::GetEntryText_guess
     CXStr GetEntryText_guess();
 };
@@ -881,7 +881,7 @@ int CChatWindowView_guess::WndNotification_guess(CXWnd* sender, unsigned int mes
         point[0] = g_root_guess->inner_guess->mouse_x_74_guess;
         point[1] = g_root_guess->inner_guess->mouse_y_78_guess;
         ContextMenu_guess* menu = (ContextMenu_guess*)sender;
-        int index = menu->ItemAt_guess(point);
+        int index = menu->GetItemAtPoint(point);
         int id = (int)data;
         // 0x2A cycles the active window; 0x2D flips bit 0 of the output's style.
         if (id == 0x2a) {

@@ -1,0 +1,94 @@
+{
+  "function": "XmlText_guess::SetData_guess",
+  "original": "0x1006f830",
+  "sources": [
+    "src/Suite/tu_049_CXFileXML.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@xmltext",
+  "args": [
+    {
+      "name": "data",
+      "type": "ptr"
+    },
+    {
+      "name": "length",
+      "type": "u32"
+    }
+  ],
+  "ret": "bool",
+  "objects": {
+    "xmltext": {
+      "size": "0x28",
+      "fill": "random",
+      "init": [
+        {"offset": "0x1c", "u32": "@oldbuf"}
+      ]
+    },
+    "oldbuf": {
+      "size": "0x20",
+      "fill": "random"
+    },
+    "newbuf": {
+      "size": "0x48",
+      "fill": "random"
+    },
+    "src": {
+      "size": "0x48",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x100989a1": {
+      "name": "operator_delete",
+      "conv": "cdecl",
+      "args": [
+        "u32"
+      ],
+      "ret": 0
+    },
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": [
+        "u32"
+      ],
+      "ret": "@newbuf"
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993",
+    "??3@YAXPAX@Z": "0x100989a1"
+  },
+  "cases": [
+    {"name": "old buffer, len 0", "args": ["@src", 0]},
+    {"name": "old buffer, len 1", "args": ["@src", 1]},
+    {"name": "old buffer, len 3", "args": ["@src", 3]},
+    {"name": "old buffer, len 4", "args": ["@src", 4]},
+    {"name": "old buffer, len 5", "args": ["@src", 5]},
+    {"name": "old buffer, len 7", "args": ["@src", 7]},
+    {"name": "old buffer, len 8", "args": ["@src", 8]},
+    {"name": "old buffer, len 0x40", "args": ["@src", 64]},
+    {"name": "no old buffer, len 6", "args": ["@src", 6],
+     "memory": [{"addr": "@xmltext", "offset": "0x1c", "u32": 0}]},
+    {"name": "no old buffer, len 0", "args": ["@src", 0],
+     "memory": [{"addr": "@xmltext", "offset": "0x1c", "u32": 0}]},
+    {"name": "new fails, old buffer", "args": ["@src", 9],
+     "callees": {"0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}}},
+    {"name": "new fails, no old buffer", "args": ["@src", 2],
+     "memory": [{"addr": "@xmltext", "offset": "0x1c", "u32": 0}],
+     "callees": {"0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}}}
+  ],
+  "fuzz": {
+    "seed": 456752,
+    "count": 120,
+    "args": [
+      {"choices": ["@src", "@src+1", "@src+3"]},
+      {"range": [0, 64]}
+    ],
+    "memory": [
+      {"addr": "@xmltext", "offset": "0x1c", "type": "u32", "choices": [0, "@oldbuf"]}
+    ]
+  }
+}

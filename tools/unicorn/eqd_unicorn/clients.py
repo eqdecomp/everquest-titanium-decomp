@@ -50,6 +50,15 @@ class Client:
     local_types: bool = False       # types are file-local (Titanium's `_guess` names): a source's own `// EXTERNAL:`
                                     # marker beats another source's definition of the same decorated name
     new_ext: str = ".cpp"           # extension of a NEW source file (eqgfx: the t3d renderer is C, so ".c")
+    include: str = "trilogy"        # include/<include>/: the repo's shared headers (types.h, core_decls.h, crt.h)
+    sdks: tuple = ()                # [toolchain] keys of SDKs whose Include/ goes on this image's compile line, after
+                                    # the repo's include/ and before the toolchain's own headers (eqmain: DirectInput 8)
+    # Match-tool settings. An empty lane_cflags means the image's flags are not proven yet: the runner
+    # refuses to start for it.
+    lane_cflags: str = ""           # first line of a new source: `// CFLAGS: ...`
+    lane_image: str = ""            # the prompt's "Make functions of <lane_image> compile"
+    lane_notes: tuple = ()          # ((tools/docs file, name in the item), ...): the notes copied into each item
+    lane_crt_hint: str = ""         # one prompt sentence naming the image's CRT addresses by crt.h name
 
     @property
     def token(self) -> str:
@@ -102,17 +111,94 @@ CLIENTS = {
         compiler_detail="Visual C++ 6.0 SP4 (c2 12.0.8799) plus some SP5 objects, `/O1 /MT`",
         title="Trilogy renderer (eqgfx_dx7.dll)", hooks=False, graph_labels=False, units=True,
         siblings=("trilogy",), unit_max=40, new_ext=".c"),
-    # Titanium's game code is /O1 /GS /GX; Suite sources are /O2 without /GS. EQpfs is /O2-like but stays under
-    # the image's /GS default. Folder rules precede each source's own CFLAGS lines.
+    # Titanium's game code is /O1 /GS /GX. EQpfs is /O2-like but stays under the image's /GS default. Folder rules
+    # precede each source's own CFLAGS lines. src/Suite is a shared tree since (SHARED_TREES): its options are
+    # the tree's, and the `Suite` rule below no longer applies to it (it was wrong for Suite A, which has cookies).
     "titanium": Client(
         "titanium", "eq-titanium", "titanium/eqgame.exe", 0x00400000, toolchain="vc71",
         compiler="Visual C++ .NET 2003 RTM (13.10.3077)",
         compiler_detail="Visual C++ .NET 2003 RTM (cl 13.10.3077, link 7.10.3077), `/O1 /GS /GX /Gy`",
-        title="EverQuest Titanium", hooks=False, cflags=("/GS",),
+        title="EverQuest Titanium", hooks=False, cflags=("/GS",), names="eqgame",
         cflags_dirs=(("Suite", ("/O2", "/GS-")), ("EQpfs", ("/O2",))),
-        local_types=True,
+        local_types=True, include="titanium",
+        lane_cflags="// CFLAGS: /O1 /GS /GX /Gy /MT /GR-",
+        lane_image="EverQuest Titanium's eqgame.exe",
+        lane_notes=(("TITANIUM_MATCH_NOTES.md", "NOTES.md"), ("VC71_QUIRKS.md", "VC71_QUIRKS.md")),
+        lane_crt_hint="0x0060D0D5 is `operator delete`, 0x0060E07D `free`, 0x0060E3A3 `atoi`.",
+    ),
+    # Titanium's front end (login, server select) plus the Suite UI library and SOE lib code eqgame.exe also
+    # links (87% / 96% exact twins of eqgame's: a local working folder). Same compiler as eqgame.exe,
+    # but /O2, proven per span by compiling known source (zlib 1.1.2, deleting destructors, eqgame login twins;
+    # a local working folder): login and Suite A /O2 /GS, Suite B/C and the dbg lib /O2 /GS-, zlib /O2 /GS.
+    # Folder rules for the Suite and lib spans come with the TU map. No notes yet: the runner refuses to start
+    # until headers exist and the prompt is the /O2 one.
+    "titanium_eqmain": Client(
+        "titanium_eqmain", "eq-titanium", "titanium/eqmain.dll", 0x10000000, toolchain="vc71",
+        queue="queue/eqmain.jsonl", prefix="eqmain", names="eqmain",
+        crt_defaults="tests/unicorn/eqmain/crt_defaults.json",
+        compiler="Visual C++ .NET 2003 RTM (13.10.3077)",
+        compiler_detail="Visual C++ .NET 2003 RTM (cl 13.10.3077, link 7.10.3077), `/O2 /GS /GX /Gy` "
+                        "(login code; Suite B/C and the dbg lib without /GS)",
+        title="EverQuest Titanium front end (eqmain.dll)", hooks=False, graph_labels=False, units=True,
+        siblings=("titanium",), unit_max=40, local_types=True, include="eqmain",
+        cflags=("/O2", "/GS"), sdks=("dx9sdk",),
+        lane_cflags="// CFLAGS: /O2 /GS /GX /Gy /MT /GR-",
+        lane_image="EverQuest Titanium's eqmain.dll (login and server select)",
+        # Small prompt: the /O2 page, then only the eqgame sections that still hold at /O2 (about 14 KB, not 61).
+        lane_notes=(("TITANIUM_O2_NOTES.md", "NOTES.md"),
+                    ("TITANIUM_MATCH_NOTES.md", "NOTES.md",
+                     ("Never land these", "What counts", "Source form", "Referring to the rest of the client",
+                      "Shared headers", "Reading the asm as C++", "Destructors",
+                      "Shapes that look like register luck"))),
     ),
 }
+
+
+@dataclass(frozen=True)
+class SharedTree:
+    """A source folder of the primary image's src/ that several images of one repo link: the same objects, built
+    with the same compiler and flags (SOE's Suite UI library and its support library, in eqgame.exe and
+    eqmain.dll; a local working folder). A source there carries one `// FUNCTION: <IMAGE> 0x<va>` line per
+    image the function exists in; each image's compare sees only its own lines.
+
+    Its build options are the tree's, not any image's: `cflags` replace the image defaults and folder rules
+    (a file's own CFLAGS lines still come last), and `/DEQD_IMAGE_<TOKEN>` names the image being built for, so a
+    shared header can give a global its address in each image (include/suite/suite.h SUITE_GLOBAL). The span
+    a file belongs to decides its /GS (Suite A files say `// CFLAGS: /GS`), never the image."""
+    folder: str                     # under src/ (the primary image's tree)
+    clients: tuple                  # image ids, lead image first (the one a twin pair's queue row is keyed by)
+    cflags: tuple = ()
+    queue: str = ""                 # shared queue file (one row per image function; twins linked)
+    include: str = ""               # include/<include>/: the tree's headers (no other source's match header sees them)
+
+
+SHARED_TREES = (
+    SharedTree("Suite", ("titanium_eqmain", "titanium"), ("/O2", "/GS-"), "queue/suite.jsonl", "suite"),
+    SharedTree("SoeLib", ("titanium_eqmain", "titanium"), ("/O2", "/GS-"), "queue/suite.jsonl", "suite"),
+)
+
+
+def shared_tree(path):
+    """The SharedTree a path lies in, else None: `.../src/Suite/x.cpp` (absolute or repo-relative; the last src/
+    of the path counts), `tests/unicorn/Suite/...`, or a queue subsystem `Suite/tu_001`. Only the primary
+    image's tree counts (src/eqmain/Suite/... is eqmain's own folder)."""
+    parts = [x for x in PurePosixPath(str(path).replace("\\", "/")).parts if x not in ("", ".")]
+    low = [x.lower() for x in parts]
+    if "src" in low:
+        i = len(low) - 1 - low[::-1].index("src")
+    elif low[:2] == ["tests", "unicorn"]:
+        i = 1
+    else:
+        i = -1
+    if i + 2 >= len(low):                       # nothing below the folder
+        return None
+    return next((t for t in SHARED_TREES if t.folder.lower() == low[i + 1]), None)
+
+
+def shared_owners(path) -> tuple:
+    """The images that link a source path: its shared tree's clients, else ()."""
+    t = shared_tree(path)
+    return t.clients if t else ()
 
 
 # [toolchain] key -> what the prompt and the context bundle call it.
@@ -237,8 +323,45 @@ def client_of_path(rel, repo_clients=None, default: str = "trilogy") -> str:
     return default
 
 
+def client_of_va(va: int, candidates) -> str | None:
+    """Of the client ids `candidates`, the image whose preferred base is the highest one at or below `va`
+    (eqmain.dll at 0x10000000 above eqgame.exe at 0x00400000), else None."""
+    best = None
+    for cid in candidates:
+        c = CLIENTS.get(cid)
+        if c is not None and c.base <= va and (best is None or c.base > CLIENTS[best].base):
+            best = cid
+    return best
+
+
+def client_of_fixture(path, root, repo_clients=None, default: str = "trilogy") -> str:
+    """The image a fixture file runs against. A shared tree's fixture (tests/unicorn/Suite/...) holds functions of
+    every image of the tree in one folder: its `"original"` VA picks the image (client_of_va). Anything else, or
+    a fixture without a readable original: client_of_path of its repo-relative path."""
+    p = Path(path)
+    try:
+        rel = p.resolve().relative_to(Path(root).resolve()).as_posix()
+    except ValueError:
+        return default
+    t = shared_tree(rel)
+    if t is not None and p.suffix.lower() == ".json":
+        try:
+            import json
+            o = json.loads(p.read_text(encoding="utf-8")).get("original")
+            cid = client_of_va(int(o, 16), t.clients) if isinstance(o, str) else None
+        except (OSError, ValueError, AttributeError):
+            cid = None
+        if cid is not None:
+            return cid
+    return client_of_path(rel, repo_clients, default=default)
+
+
 def owns(client: str, rel) -> bool:
-    """True if the repo-relative source/fixture path (or subsystem) belongs to `client`."""
+    """True if the repo-relative source/fixture path (or subsystem) belongs to `client`. A shared tree's path
+    (src/Suite/...) belongs to every image of the tree, and to no other."""
+    t = shared_tree(rel)
+    if t is not None:
+        return client in t.clients
     c = get(client)
     peers = of_repo(c.repo) or [c]
     primary = next((x.id for x in peers if x.primary), c.id)

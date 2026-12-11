@@ -76,7 +76,7 @@ struct Display_48A026_guess {
     void ResetLocalPlayer_guess();
 };
 
-#define g_display_48A026_guess EQ_GLOBAL(Display_48A026_guess*, 0x00905D24)
+#define pinstCDisplay EQ_GLOBAL(Display_48A026_guess*, 0x00905D24)
 
 struct Vector_48A324_guess {
     float x_guess;
@@ -901,12 +901,12 @@ int State_48995D_guess::IsLedgeAhead_guess()
     char hit_guess = 0;
     float dx_guess = Speed_guess() * g_trig_guess->Cos_guess(heading_004c_guess);
     float dy_guess = Speed_guess() * g_trig_guess->Sin_guess(heading_004c_guess);
-    g_display_48A026_guess->probe_11c_guess->x_guess = position_0030_guess.x_guess + dx_guess;
-    g_display_48A026_guess->probe_11c_guess->y_guess = position_0030_guess.y_guess + dy_guess;
-    g_display_48A026_guess->probe_11c_guess->z_guess = position_0030_guess.z_guess - 1.0f;
-    if (g_world_48A026_guess->IsLoaded_guess(g_display_48A026_guess->probe_11c_guess)) {
-        Vector_48A324_guess* probe_guess = g_display_48A026_guess->probe_11c_guess;
-        hit_guess = g_display_48A026_guess->GetEnvironment_guess(probe_guess->x_guess, probe_guess->y_guess, probe_guess->z_guess, 0);
+    pinstCDisplay->probe_11c_guess->x_guess = position_0030_guess.x_guess + dx_guess;
+    pinstCDisplay->probe_11c_guess->y_guess = position_0030_guess.y_guess + dy_guess;
+    pinstCDisplay->probe_11c_guess->z_guess = position_0030_guess.z_guess - 1.0f;
+    if (g_world_48A026_guess->IsLoaded_guess(pinstCDisplay->probe_11c_guess)) {
+        Vector_48A324_guess* probe_guess = pinstCDisplay->probe_11c_guess;
+        hit_guess = pinstCDisplay->GetEnvironment_guess(probe_guess->x_guess, probe_guess->y_guess, probe_guess->z_guess, 0);
     }
     return hit_guess == 0;
 }
@@ -956,7 +956,7 @@ float State_48995D_guess::GetFloorHeightAt_guess(float x_guess, float y_guess, f
     float step_guess = 0.0f;
     if (pActorInfo_01a8_guess == 0)
         return -1e27f;
-    if (g_display_48A026_guess->GetValue2cf8_guess() != 0) {
+    if (pinstCDisplay->GetValue2cf8_guess() != 0) {
         step_guess = heightOffset_0238_guess * 0.1f;
         if (step_guess == 0.0f)
             step_guess = 0.1f;
@@ -1059,10 +1059,10 @@ char State_48995D_guess::Update_48A945_guess()
     if (pActorInfo_01a8_guess == 0)
         return 0;
     if (pActorInfo_01a8_guess->actorInstance_0000_guess == 0) {
-        g_display_48A026_guess->GetValue2cf8_guess();
+        pinstCDisplay->GetValue2cf8_guess();
         return 0;
     }
-    if (g_display_48A026_guess->GetValue2cf8_guess() != 0) {
+    if (pinstCDisplay->GetValue2cf8_guess() != 0) {
         if (race_0260_guess == 0x31) {
             current_guess = heading_004c_guess;
             PositionInterface_48A945_guess* interface_guess =
@@ -1229,7 +1229,7 @@ float State_48995D_guess::GetFloorHeightHere_guess(float lift_guess)
 // FUNCTION: TITANIUM 0x0048A6F2
 void State_48995D_guess::Update_48A6F2_guess()
 {
-    if (g_display_48A026_guess->GetValue2cf8_guess() != 0 && pActorInfo_01a8_guess != 0 && pActorInfo_01a8_guess->actorInstance_0000_guess != 0) {
+    if (pinstCDisplay->GetValue2cf8_guess() != 0 && pActorInfo_01a8_guess != 0 && pActorInfo_01a8_guess->actorInstance_0000_guess != 0) {
         float result_guess = GetFloorHeightHere_guess(0.0f);
         if (result_guess != -1e27f) {
             pActorInfo_01a8_guess->floorHeight_0048_guess = result_guess;
@@ -1253,8 +1253,8 @@ void State_48995D_guess::Update_48A6F2_guess()
 // @early-stop: budget, diff ndiff=7
 void State_48995D_guess::Update_48A793_guess(bool move_guess)
 {
-    if (pActorInfo_01a8_guess != 0 && g_display_48A026_guess->time_148_guess > pActorInfo_01a8_guess->value_06c_guess) {
-        pActorInfo_01a8_guess->value_06c_guess = g_display_48A026_guess->time_148_guess + 0x5dc;
+    if (pActorInfo_01a8_guess != 0 && pinstCDisplay->time_148_guess > pActorInfo_01a8_guess->value_06c_guess) {
+        pActorInfo_01a8_guess->value_06c_guess = pinstCDisplay->time_148_guess + 0x5dc;
         Data_4898_guess* data_guess = pActorInfo_01a8_guess;
         if (move_guess && IsLedgeAhead_guess()) {
             velocityZ_0044_guess += data_guess->value_0c0_guess * 3.0f;
@@ -1596,10 +1596,10 @@ void Player_48BA76_guess::Follow_48A447_guess(Vector_48A324_guess* position_gues
     if (floor_guess == EQ_GLOBAL(float, 0x00640EA0))
         floor_guess = z_guess;
 
-    if (!g_display_48A026_guess->s3dCollideSphereWithWorld_guess(current_guess->x_guess,
+    if (!pinstCDisplay->s3dCollideSphereWithWorld_guess(current_guess->x_guess,
             current_guess->y_guess, current_guess->z_guess, x_guess, y_guess, z_guess,
             &position_guess->x_guess, &position_guess->y_guess, &position_guess->z_guess, 2)) {
-        char clear_guess = (char)!g_display_48A026_guess->GetEnvironment_guess(
+        char clear_guess = (char)!pinstCDisplay->GetEnvironment_guess(
             x_guess, y_guess, floor_guess + 0.01f, (int*)0);
         if (clear_guess == 0) {
             x_guess = g_trig_guess->Cos_guess(heading_004c_guess) * -18.0f + position_guess->x_guess;
@@ -1608,10 +1608,10 @@ void Player_48BA76_guess::Follow_48A447_guess(Vector_48A324_guess* position_gues
                 x_guess, y_guess, z_guess + 1.0f, 1);
             if (floor_guess == EQ_GLOBAL(float, 0x00640EA0))
                 floor_guess = z_guess;
-            if (!g_display_48A026_guess->s3dCollideSphereWithWorld_guess(current_guess->x_guess,
+            if (!pinstCDisplay->s3dCollideSphereWithWorld_guess(current_guess->x_guess,
                     current_guess->y_guess, current_guess->z_guess, x_guess, y_guess, z_guess,
                     &position_guess->x_guess, &position_guess->y_guess, &position_guess->z_guess, 2)) {
-                char reverse_clear_guess = (char)!g_display_48A026_guess->GetEnvironment_guess(
+                char reverse_clear_guess = (char)!pinstCDisplay->GetEnvironment_guess(
                     x_guess, y_guess, floor_guess + 0.01f, (int*)0);
                 if (reverse_clear_guess == 0)
                     return;
@@ -1787,7 +1787,7 @@ void Player_48BA76_guess::Fix_489B0A_guess()
         Actor_489B0A_guess* actor_guess = pActorInfo_01a8_guess->actorInstance_0000_guess;
         if (actor_guess != 0)
             actor_guess->Update_028_guess();
-        unsigned int value_guess = (unsigned char)g_display_48A026_guess->GetEnvironment_guess(
+        unsigned int value_guess = (unsigned char)pinstCDisplay->GetEnvironment_guess(
             position_guess.x_guess, position_guess.y_guess, position_guess.z_guess, 0);
         if (value_guess != pActorInfo_01a8_guess->value_0a4_guess) {
             pActorInfo_01a8_guess->value_0a4_guess = value_guess;
@@ -1796,7 +1796,7 @@ void Player_48BA76_guess::Fix_489B0A_guess()
     }
     position_guess.z_guess += eyeHeight_0234_guess - heightOffset_0238_guess;
     if (g_world_48A026_guess->IsLoaded_guess(&position_guess)) {
-        unsigned int value_guess = (unsigned char)g_display_48A026_guess->GetEnvironment_guess(
+        unsigned int value_guess = (unsigned char)pinstCDisplay->GetEnvironment_guess(
             position_guess.x_guess, position_guess.y_guess, position_guess.z_guess, 0);
         if (value_guess != pActorInfo_01a8_guess->value_0a0_guess) {
             pActorInfo_01a8_guess->value_0a0_guess = value_guess;
@@ -1865,7 +1865,7 @@ void Player_48BA76_guess::Update_48BE7E_guess()
         EQ_GLOBAL(Source_48BE7E_guess*, 0x0099E364)->GetPosition_guess(&position_guess);
         if (fabs(position_guess.x_guess - EQ_GLOBAL(float, 0x0078D85C)) > 2.0f ||
             fabs(position_guess.y_guess - EQ_GLOBAL(float, 0x0078D858)) > 2.0f) {
-            g_display_48A026_guess->UpdateGrassDisplacement_guess();
+            pinstCDisplay->UpdateGrassDisplacement_guess();
             EQ_GLOBAL(float, 0x0078D85C) = position_guess.x_guess;
             EQ_GLOBAL(float, 0x0078D858) = position_guess.y_guess;
         }
@@ -1876,7 +1876,7 @@ void Player_48BA76_guess::Update_48BE7E_guess()
 // FUNCTION: TITANIUM 0x0048BA76
 int Player_48BA76_guess::MovePlayer()
 {
-    g_display_48A026_guess->time_148_guess = FUN_0046d655_guess();
+    pinstCDisplay->time_148_guess = FUN_0046d655_guess();
     if (this == 0) {
         FUN_00574110_guess("** this is NULL (in MovePlayer)!!!!\n");
     } else {
@@ -1969,17 +1969,17 @@ char Player_48BA76_guess::Pick_48ACEF_guess(Vector_48A324_guess* position_guess)
         move_y_guess = 0.0f;
         move_x_guess = 0.0f;
         if (pActorInfo_01a8_guess->value_0ad_guess >= 5 && pActorInfo_01a8_guess->value_130_guess == 0)
-            pActorInfo_01a8_guess->value_130_guess = g_display_48A026_guess->time_148_guess;
+            pActorInfo_01a8_guess->value_130_guess = pinstCDisplay->time_148_guess;
     }
     if (value_2e8_guess > 2 && move_x_guess < 0.01f && move_x_guess > -0.01f &&
         move_y_guess < 0.01f && move_y_guess > -0.01f &&
         move_z_guess < 0.01f && move_z_guess > -0.01f &&
         pActorInfo_01a8_guess->value_0ad_guess < 5) {
         if (pActorInfo_01a8_guess->value_130_guess == 0) {
-            pActorInfo_01a8_guess->value_130_guess = g_display_48A026_guess->time_148_guess;
+            pActorInfo_01a8_guess->value_130_guess = pinstCDisplay->time_148_guess;
             Player_48BA76_guess* linked_guess = pActorInfo_01a8_guess->rider_0160_guess;
             if (linked_guess != 0)
-                linked_guess->pActorInfo_01a8_guess->value_130_guess = g_display_48A026_guess->time_148_guess;
+                linked_guess->pActorInfo_01a8_guess->value_130_guess = pinstCDisplay->time_148_guess;
         }
         if (!busy_guess && speedRun_0048_guess == 0.0f) {
             stuck_guess = 1;
@@ -2165,7 +2165,7 @@ char Player_48BA76_guess::UpdateRegion_guess(Vector_48A324_guess* position_guess
     if ((int)flags_guess < 0) {
         void* result_state_guess = state_204_guess;
         ((State_48C_guess*)this)->UpdateIfCurrentWithArgs_guess((int)&adjusted_guess, 4);
-        if (Handle_48B42B_guess(&g_display_48A026_guess->message_015_guess, -1,
+        if (Handle_48B42B_guess(&pinstCDisplay->message_015_guess, -1,
                 &result_state_guess) != 0)
             return 1;
         if (result_state_guess == state_204_guess)
@@ -2240,7 +2240,7 @@ void State_48995D_guess::CheckForUnderFloor_guess()
         unsigned int local_player_guess = EQ_GLOBAL(unsigned int, 0x00905CE4);
         if (self_guess == 0 && pActorInfo_01a8_guess->rider_0160_guess != (int)local_player_guess) {
             if (type_0244_guess != 0 && EQ_GLOBAL(unsigned char, 0x00923B88) != 0) {
-                float ground_guess = g_display_48A026_guess->GetFloorHeight_guess(
+                float ground_guess = pinstCDisplay->GetFloorHeight_guess(
                     position_0030_guess.x_guess, position_0030_guess.y_guess, 32000.0f);
                 if (ground_guess == -1.0e27f)
                     return;
@@ -2250,7 +2250,7 @@ void State_48995D_guess::CheckForUnderFloor_guess()
                     message_guess.position_guess.z_guess = ground_guess;
                     WarpToPosition_guess(&message_guess.position_guess, heading_004c_guess);
                 } else {
-                    ground_guess = g_display_48A026_guess->GetFloorHeight_guess(
+                    ground_guess = pinstCDisplay->GetFloorHeight_guess(
                         position_0030_guess.x_guess, position_0030_guess.y_guess, ground_guess);
                     if (ground_guess == -1.0e27f)
                         return;
@@ -2291,7 +2291,7 @@ void State_48995D_guess::CheckForUnderFloor_guess()
             FUN_00574110_guess("hp = %f,%f, nfh = %f, soh = %f, cp = %x\n",
                 heading_004c_guess, value_05c_guess, height_guess, heightOffset_0238_guess, this);
             GetPositionQueue_48B6C5_guess()->Push_guess(&position_0030_guess, 8);
-            g_display_48A026_guess->ResetLocalPlayer_guess();
+            pinstCDisplay->ResetLocalPlayer_guess();
             FUN_00574110_guess("finished MoveLocalPlayerToSafeCoords.\n");
         }
     }
@@ -2407,7 +2407,7 @@ char Player_48BA76_guess::Check_48BB83_guess(Vector_48A324_guess* position_guess
         if (Check_48995D_guess()) {
             destination_guess = value_308_guess;
         } else {
-            destination_guess = g_display_48A026_guess->GetCeilingHeight_guess(
+            destination_guess = pinstCDisplay->GetCeilingHeight_guess(
                 position_guess->x_guess, position_guess->y_guess, position_guess->z_guess, height_guess);
         }
 
@@ -2429,7 +2429,7 @@ char Player_48BA76_guess::Check_48BB83_guess(Vector_48A324_guess* position_guess
             if (step_guess + floor_guess + 0.5f < destination_guess ||
                 destination_guess <= floor_guess) {
                 if (EQ_GLOBAL(unsigned char, 0x009237B9) != 0 &&
-                    EQ_GLOBAL(unsigned int, 0x009237BC) < g_display_48A026_guess->time_148_guess &&
+                    EQ_GLOBAL(unsigned int, 0x009237BC) < pinstCDisplay->time_148_guess &&
                     projected_guess + height_guess < destination_guess) {
                     EQ_GLOBAL(unsigned char, 0x009237B9) = 0;
                     EQ_GLOBAL(unsigned int, 0x009237BC) = 0;
@@ -2447,7 +2447,7 @@ char Player_48BA76_guess::Check_48BB83_guess(Vector_48A324_guess* position_guess
                     return 0;
                 EQ_GLOBAL(unsigned char, 0x009237B9) = 1;
                 EQ_GLOBAL(unsigned int, 0x009237BC) =
-                    g_display_48A026_guess->time_148_guess + 2000;
+                    pinstCDisplay->time_148_guess + 2000;
             }
         } else {
             value_2f8_guess = saved_speed_guess;
@@ -2500,16 +2500,16 @@ void Player_48BA76_guess::Apply_48BFA2_guess(char flag_guess)
             pActorInfo_01a8_guess->actorInstance_0000_guess->HasValues_154_guess(0x22) != 0) {
             int values_guess[3];
             pActorInfo_01a8_guess->actorInstance_0000_guess->GetValues_0c0_guess(0x22, values_guess, 1);
-            g_display_48A026_guess->UpdateActor_guess(pActorInfo_01a8_guess->light_0004_guess, values_guess);
+            pinstCDisplay->UpdateActor_guess(pActorInfo_01a8_guess->light_0004_guess, values_guess);
         } else {
-            g_display_48A026_guess->UpdatePosition_guess(pActorInfo_01a8_guess->light_0004_guess, &position_030_guess);
+            pinstCDisplay->UpdatePosition_guess(pActorInfo_01a8_guess->light_0004_guess, &position_030_guess);
         }
     }
 
     float heading_guess[3];
     actor_guess->GetHeading_05c_guess(heading_guess);
     if (race_260_guess == 0x6c) {
-        heading_guess[0] = g_display_48A026_guess->FixHeading_guess(heading_guess[0] + 8.0f);
+        heading_guess[0] = pinstCDisplay->FixHeading_guess(heading_guess[0] + 8.0f);
     } else {
         heading_guess[0] = heading_004c_guess;
         if (pActorInfo_01a8_guess->mount_015c_guess != 0 &&
@@ -2519,7 +2519,7 @@ void Player_48BA76_guess::Apply_48BFA2_guess(char flag_guess)
     }
     actor_guess->SetHeading_04c_guess(heading_guess);
 
-    if (g_display_48A026_guess->value_005_guess == 1 && type_0244_guess <= 1) {
+    if (pinstCDisplay->value_005_guess == 1 && type_0244_guess <= 1) {
         char changed_guess = value_058_guess != 0.0f || heading_guess[0] != heading_004c_guess;
         GetAnimation_guess()->Slot_0c_guess(changed_guess);
         if (pActorInfo_01a8_guess != 0 && pActorInfo_01a8_guess->rider_0160_guess != 0)

@@ -1,0 +1,174 @@
+{
+  "function": "EditView047_guess::ParseTags_guess",
+  "original": "0x1006e200",
+  "sources": [
+    "src/Suite/tu_047_CEditWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@editview047",
+  "args": [],
+  "ret": "void",
+  "objects": {
+    "editview047": {
+      "size": "0x400",
+      "fill": "random",
+      "init": [
+        {"offset": "0x74", "u32": "@text074"},
+        {"offset": "0x130", "u32": "@text130"},
+        {"offset": "0x224", "u32": 7}
+      ]
+    },
+    "text074": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x4", "u32": 32},
+        {"offset": "0x8", "u32": 6}
+      ]
+    },
+    "text130": {
+      "size": "0x40",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": 1},
+        {"offset": "0x4", "u32": 32},
+        {"offset": "0x8", "u32": 9}
+      ]
+    }
+  },
+  "memory": [
+    {"addr": "0x100C328C", "u32": 2},
+    {"addr": "0x100C3290", "u32": 2},
+    {"addr": "0x100C3294", "u32": 3},
+    {"addr": "0x100C3298", "u32": 1}
+  ],
+  "callees": {
+    "0x10043580": {
+      "name": "CXStr::operator=_guess",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": "keep"
+    },
+    "0x10042a70": {
+      "name": "CXStr::GetChar_guess",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": [18, 49, 65, 66, 18, 65]
+    },
+    "0x10043740": {
+      "name": "CXStr::Delete_guess",
+      "conv": "thiscall",
+      "args": ["int", "int"],
+      "ret": 0
+    },
+    "0x10057770": {
+      "name": "CXStr::Mid_guess",
+      "conv": "thiscall",
+      "args": ["ignore", "int", "int"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "40030060"}]
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep_guess",
+      "conv": "thiscall",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "0x1006e150": {
+      "name": "ReflowLines_guess",
+      "conv": "thiscall",
+      "args": ["u32"]
+    }
+  },
+  "cases": [
+    {
+      "name": "one_tag",
+      "args": []
+    },
+    {
+      "name": "plain_text",
+      "args": [],
+      "callees": {
+        "0x10042a70": {"name": "CXStr::GetChar_guess", "conv": "thiscall", "args": ["int"], "ret": [65]}
+      }
+    },
+    {
+      "name": "text_null",
+      "args": [],
+      "memory": [{"addr": "@editview047", "offset": "0x74", "u32": 0}]
+    },
+    {
+      "name": "empty_text",
+      "args": [],
+      "memory": [{"addr": "@text074", "offset": "0x8", "u32": 0}]
+    },
+    {
+      "name": "unterminated_tag",
+      "args": [],
+      "memory": [{"addr": "@text074", "offset": "0x8", "u32": 3}],
+      "callees": {
+        "0x10042a70": {"name": "CXStr::GetChar_guess", "conv": "thiscall", "args": ["int"],
+                       "ret": [18, 48, 65, 0, 65]}
+      }
+    },
+    {
+      "name": "tag_char_zero_first",
+      "args": [],
+      "memory": [{"addr": "@text074", "offset": "0x8", "u32": 3}],
+      "callees": {
+        "0x10042a70": {"name": "CXStr::GetChar_guess", "conv": "thiscall", "args": ["int"],
+                       "ret": [18, 0, 66]}
+      }
+    },
+    {
+      "name": "tag_closed_at_once",
+      "args": [],
+      "memory": [{"addr": "@text074", "offset": "0x8", "u32": 4}],
+      "callees": {
+        "0x10042a70": {"name": "CXStr::GetChar_guess", "conv": "thiscall", "args": ["int"],
+                       "ret": [65, 18, 18, 67]}
+      }
+    },
+    {
+      "name": "two_tags_after_unterminated",
+      "args": [],
+      "memory": [{"addr": "@text074", "offset": "0x8", "u32": 12}],
+      "callees": {
+        "0x10042a70": {"name": "CXStr::GetChar_guess", "conv": "thiscall", "args": ["int"],
+                       "ret": [18, 48, 0, 18, 49, 65, 66, 18, 65, 18, 50, 67, 68, 69, 70, 18, 71]}
+      }
+    },
+    {
+      "name": "mid_null_rep",
+      "args": [],
+      "memory": [{"addr": "@text074", "offset": "0x8", "u32": 8}],
+      "callees": {
+        "0x10042a70": {"name": "CXStr::GetChar_guess", "conv": "thiscall", "args": ["int"],
+                       "ret": [66, 18, 51, 65, 66, 67, 18, 65]},
+        "0x10057770": {"name": "CXStr::Mid_guess", "conv": "thiscall", "args": ["ignore", "int", "int"],
+                       "ret": "arg0", "writes": [{"arg": 0, "offset": 0, "hex": "00000000"}]}
+      }
+    },
+    {
+      "name": "tag_length_three",
+      "args": [],
+      "memory": [{"addr": "@text074", "offset": "0x8", "u32": 9}],
+      "callees": {
+        "0x10042a70": {"name": "CXStr::GetChar_guess", "conv": "thiscall", "args": ["int"],
+                       "ret": [65, 65, 18, 50, 97, 98, 99, 100, 18, 65]}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 451072,
+    "count": 80,
+    "args": [],
+    "memory": [
+      {"addr": "@text074", "offset": "0x8", "type": "int", "choices": [0, 1, 2, 4, 6, 9, 12]},
+      {"addr": "@editview047", "offset": "0x74", "type": "ptr", "choices": ["@text074", "@text074", 0]},
+      {"addr": "0x100C3290", "type": "int", "choices": [1, 2, 3, 4]},
+      {"addr": "@editview047", "offset": "0x224", "type": "int", "choices": [0, 3, 9]}
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "function": "SuiteWndRelRect016_guess::GetScreenRect_guess",
+  "original": "0x1004d2f0",
+  "sources": [
+    "src/Suite/tu_016_CXWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@wnd",
+  "args": [{"name": "out", "type": "ptr"}],
+  "ret": "ptr",
+  "objects": {
+    "wnd": {
+      "size": "0x120",
+      "fill": "random",
+      "init": [{"offset": "0x28", "u32": "@parent"}, {"offset": "0x64", "u32": "0x80"}]
+    },
+    "parent": {
+      "size": "0x120",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@vtbl"}, {"offset": "0x64", "u32": "0x3"}]
+    },
+    "vtbl": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [{"offset": "0xe4", "u32": "@fn57"}]
+    },
+    "fn57": {"size": "0x10", "fill": "zero"},
+    "out": {"size": "0x10", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x1004d1f0": {
+      "name": "GetRelativeRect",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "0a000000140000001e00000028000000"}]
+    },
+    "@fn57": {
+      "name": "Slot57_GetScreenRect",
+      "conv": "thiscall",
+      "args": ["ignore"],
+      "ret": "arg0",
+      "writes": [{"arg": 0, "offset": 0, "hex": "64000000c80000002c01000090010000"}]
+    }
+  },
+  "cases": [
+    {"name": "scrolled parent, style 3", "args": ["@out"]},
+    {"name": "scrolled parent, style 1",  "args": ["@out"],
+     "memory": [{"addr": "@parent", "offset": "0x64", "u32": "0x1"}]},
+    {"name": "scrolled parent, style 2",  "args": ["@out"],
+     "memory": [{"addr": "@parent", "offset": "0x64", "u32": "0x2"}]},
+    {"name": "unscrolled parent", "args": ["@out"],
+     "memory": [{"addr": "@parent", "offset": "0x64", "u32": "0x84"}]},
+    {"name": "no parent", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x28", "u32": "0"}]},
+    {"name": "not a child style (bit 7 clear)", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x64", "u32": "0xffffff7f"}]},
+    {"name": "child style other bits", "args": ["@out"],
+     "memory": [{"addr": "@wnd", "offset": "0x64", "u32": "0xff"}]}
+  ],
+  "fuzz": {
+    "seed": 316144,
+    "count": 120,
+    "args": [{"choices": ["@out"]}],
+    "memory": [
+      {"addr": "@wnd", "offset": "0x64", "type": "u8", "choices": [0, 1, "0x7f", "0x80", "0xc1", "0xff"]},
+      {"addr": "@wnd", "offset": "0x28", "type": "u32", "choices": [0, "@parent"]},
+      {"addr": "@parent", "offset": "0x64", "type": "u8", "choices": [0, 1, 2, 3, 4, "0x80", "0xfc"]},
+      {"addr": "@parent", "offset": "0x10c", "type": "int", "range": [-1000, 1000]},
+      {"addr": "@parent", "offset": "0x114", "type": "int", "range": [-1000, 1000]},
+      {"addr": "@wnd", "offset": "0x3c", "size": 16}
+    ]
+  }
+}

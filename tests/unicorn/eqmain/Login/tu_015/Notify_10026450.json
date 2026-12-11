@@ -1,0 +1,241 @@
+{
+  "function": "ChatEdit_guess::Notify_guess",
+  "original": "0x10026450",
+  "sources": [
+    "src/eqmain/Login/tu_015.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@chatedit",
+  "args": [
+    {
+      "name": "msg_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "chatedit": {
+      "size": "0xb0",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x48", "u32": "@wnd"},
+        {"offset": "0x58", "u32": "@obj58"},
+        {"offset": "0xac", "u32": 0}
+      ]
+    },
+    "obj58": {
+      "size": "0x160",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x15c", "u32": "@ifacevt"}
+      ]
+    },
+    "ifacevt": {
+      "size": "0xbc",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x8c", "u32": "@fn_slot35"},
+        {"offset": "0xb8", "u32": "@fn_slot46"}
+      ]
+    },
+    "fn_slot35": {"size": "0x1", "fill": "zero"},
+    "fn_slot46": {"size": "0x1", "fill": "zero"},
+    "wnd": {
+      "size": "0x11c",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@wndvt"}
+      ]
+    },
+    "wndvt": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [
+        {"offset": "0xfc", "u32": "@fn_slot63"}
+      ]
+    },
+    "fn_slot63": {"size": "0x1", "fill": "zero"},
+    "conn": {"size": "0x18", "fill": "zero"},
+    "listmgr": {"size": "0x4", "fill": "zero"},
+    "node": {"size": "0x8", "fill": "zero"},
+    "entrytext": {"size": "0x20", "fill": "zero"},
+    "linetext": {"size": "0x20", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "0x100f1094", "u32": "@conn"},
+    {"addr": "0x100f108c", "u32": "@listmgr"},
+    {"addr": "0x102e1d34", "u32": 0},
+    {"addr": "0x102e1d40", "size": "0x20", "fill": "zero"},
+    {"addr": "0x102e1d40", "offset": "0x8", "u32": 1}
+  ],
+  "rewrite_aliases": {
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0",
+    "??BCXStr@@QBEPADXZ": "0x10043910",
+    "?SetFocus@CXWnd@@QAEPAU1@XZ": "0x1004e640"
+  },
+  "callees": {
+    "0x10025e50": {"name": "Reset_guess", "conv": "thiscall", "args": [], "ret": "@node"},
+    "0x10025ea0": {"name": "Next_guess", "conv": "thiscall", "args": [], "ret": "@node"},
+    "0x10025ec0": {"name": "At_guess", "conv": "thiscall", "args": ["ptr", "int"], "ret": 0,
+      "writes": [{"arg": 0, "offset": 0, "hex": "401d2e10"}]},
+    "0x10043910": {"name": "CXStr_text", "conv": "thiscall", "args": [], "ret": "@entrytext"},
+    "0x10021060": {"name": "FormatText", "conv": "cdecl",
+      "args": ["ptr", "int", "ptr", "int", "int", "ptr", "ptr"], "ret": "@linetext"},
+    "0x100433c0": {"name": "CXStr_ctor", "conv": "thiscall", "args": ["ptr"], "ret": 0},
+    "0x1004e640": {"name": "SetFocus", "conv": "thiscall", "args": [], "ret": "keep"},
+    "0x100432c0": {"name": "FreeRep", "conv": "thiscall", "args": ["ptr"], "ret": 0},
+    "0x10019380": {"name": "CXStr_dtor", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10035e90": {"name": "Event", "conv": "thiscall", "args": ["int"], "ret": 7},
+    "@fn_slot35": {"name": "Slot35", "conv": "thiscall", "args": [], "ret": 0},
+    "@fn_slot46": {"name": "Slot46", "conv": "thiscall", "args": ["int"], "ret": 1},
+    "@fn_slot63": {"name": "Slot63", "conv": "thiscall", "args": ["ptr"], "ret": 0}
+  },
+  "cases": [
+    {
+      "name": "input_handled",
+      "args": [29],
+      "callees": {"@fn_slot35": {"name": "Slot35", "conv": "thiscall", "args": [], "ret": 1}}
+    },
+    {
+      "name": "input_not_handled",
+      "args": [29],
+      "callees": {
+        "@fn_slot35": {"name": "Slot35", "conv": "thiscall", "args": [], "ret": 1},
+        "@fn_slot46": {"name": "Slot46", "conv": "thiscall", "args": ["int"], "ret": 0}
+      }
+    },
+    {
+      "name": "input_inactive_enter",
+      "args": [28],
+      "callees": {"@fn_slot35": {"name": "Slot35", "conv": "thiscall", "args": [], "ret": 0}}
+    },
+    {
+      "name": "no_input_up_node",
+      "args": [200],
+      "memory": [
+        {"addr": "@chatedit", "offset": "0x58", "u32": 0},
+        {"addr": "@conn", "offset": "0x17", "u8": 1}
+      ]
+    },
+    {
+      "name": "no_input_up_empty",
+      "args": [200],
+      "memory": [
+        {"addr": "@chatedit", "offset": "0x58", "u32": 0},
+        {"addr": "@conn", "offset": "0x17", "u8": 1}
+      ],
+      "callees": {"0x10025e50": {"name": "Reset_guess", "conv": "thiscall", "args": [], "ret": 0}}
+    },
+    {
+      "name": "no_input_down_node",
+      "args": [208],
+      "memory": [
+        {"addr": "@chatedit", "offset": "0x58", "u32": 0},
+        {"addr": "@conn", "offset": "0x17", "u8": 1}
+      ]
+    },
+    {
+      "name": "no_input_down_empty",
+      "args": [208],
+      "memory": [
+        {"addr": "@chatedit", "offset": "0x58", "u32": 0},
+        {"addr": "@conn", "offset": "0x17", "u8": 1}
+      ],
+      "callees": {"0x10025ea0": {"name": "Next_guess", "conv": "thiscall", "args": [], "ret": 0}}
+    },
+    {
+      "name": "no_input_flag_zero_up",
+      "args": [200],
+      "memory": [
+        {"addr": "@chatedit", "offset": "0x58", "u32": 0},
+        {"addr": "@conn", "offset": "0x17", "u8": 0}
+      ]
+    },
+    {
+      "name": "no_input_wnd_null_up",
+      "args": [200],
+      "memory": [
+        {"addr": "@chatedit", "offset": "0x58", "u32": 0},
+        {"addr": "@chatedit", "offset": "0x48", "u32": 0},
+        {"addr": "@conn", "offset": "0x17", "u8": 1}
+      ]
+    },
+    {
+      "name": "no_input_other_message",
+      "args": [207],
+      "memory": [
+        {"addr": "@chatedit", "offset": "0x58", "u32": 0},
+        {"addr": "@conn", "offset": "0x17", "u8": 1}
+      ]
+    },
+    {
+      "name": "ctrl_at_empty",
+      "args": [29],
+      "memory": [
+        {"addr": "@chatedit", "offset": "0x58", "u32": 0},
+        {"addr": "@chatedit", "offset": "0xac", "u32": 5}
+      ],
+      "callees": {"0x10025ec0": {"name": "At_guess", "conv": "thiscall", "args": ["ptr", "int"], "ret": 0,
+        "writes": [{"arg": 0, "offset": 0, "hex": "00000000"}]}}
+    },
+    {
+      "name": "ctrl_at_zero_length",
+      "args": [29],
+      "memory": [
+        {"addr": "@chatedit", "offset": "0x58", "u32": 0},
+        {"addr": "@chatedit", "offset": "0xac", "u32": 5},
+        {"addr": "0x102e1d40", "offset": "0x8", "u32": 0}
+      ]
+    },
+    {
+      "name": "rightctrl_at_text",
+      "args": [157],
+      "memory": [
+        {"addr": "@chatedit", "offset": "0x58", "u32": 0},
+        {"addr": "@chatedit", "offset": "0xac", "u32": 3}
+      ]
+    },
+    {
+      "name": "ctrl_at_text_no_wnd",
+      "args": [29],
+      "memory": [
+        {"addr": "@chatedit", "offset": "0x58", "u32": 0},
+        {"addr": "@chatedit", "offset": "0x48", "u32": 0},
+        {"addr": "@chatedit", "offset": "0xac", "u32": 1}
+      ]
+    },
+    {
+      "name": "ctrl_at_text_flag_zero",
+      "args": [29],
+      "memory": [
+        {"addr": "@chatedit", "offset": "0x58", "u32": 0},
+        {"addr": "@conn", "offset": "0x17", "u8": 0},
+        {"addr": "@chatedit", "offset": "0xac", "u32": 1}
+      ]
+    },
+    {
+      "name": "input_inactive_up",
+      "args": [200],
+      "memory": [
+        {"addr": "@conn", "offset": "0x17", "u8": 1},
+        {"addr": "@chatedit", "offset": "0xac", "u32": 4}
+      ],
+      "callees": {"@fn_slot35": {"name": "Slot35", "conv": "thiscall", "args": [], "ret": 0}}
+    }
+  ],
+  "fuzz": {
+    "seed": 10026451,
+    "count": 120,
+    "args": [
+      {"choices": [0, 1, 9, 15, 28, 29, 30, 156, 157, 158, 199, 200, 201, 207, 208, 209]}
+    ],
+    "memory": [
+      {"addr": "@chatedit", "offset": "0xac", "type": "int", "choices": [-2, -1, 0, 1, 5]},
+      {"addr": "@chatedit", "offset": "0x48", "type": "ptr", "choices": [0, "@wnd"]},
+      {"addr": "@chatedit", "offset": "0x58", "type": "ptr", "choices": [0, "@obj58"]},
+      {"addr": "@conn", "offset": "0x17", "type": "u8", "choices": [0, 1, 2]},
+      {"addr": "0x102e1d40", "offset": "0x8", "type": "int", "choices": [0, 1, 2]}
+    ]
+  }
+}

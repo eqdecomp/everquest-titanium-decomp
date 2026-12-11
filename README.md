@@ -12,19 +12,20 @@
 A decompilation of the EverQuest Titanium client (2005). The goal is readable C++ that behaves exactly like
 the original and, with Visual C++ .NET 2003 (7.1), compiles to the same machine code. The client is three
 binaries: `eqgame.exe` (the game), `eqmain.dll` (login and server select) and `EQGraphicsDX9.dll` (the
-renderer). This repository covers `eqgame.exe`; the two DLLs are not started yet.
+renderer). This repository covers `eqgame.exe` and `eqmain.dll`; `EQGraphicsDX9.dll` is not started yet.
 
 ## Status
 
 | Binary | Functions in scope | Decompiled | Tested by fixtures | Byte-identical |
 |---|---:|---:|---:|---:|
-| `eqgame.exe` | 5,522 | 5,520 (99.9%) | 999 (18.0%) | 4,551 (82.4%) |
-| `eqmain.dll` | 982 | 0 | 0 | 0 |
+| `eqgame.exe` | 8,044 | 7,985 (99.2%) | 1,089 (13.5%) | 6,697 (83.2%) |
+| `eqmain.dll` | 2,731 | 2,673 (97.8%) | 315 (11.5%) | 2,334 (85.4%) |
 | `EQGraphicsDX9.dll` | 3,015 | 0 | 0 | 0 |
 
 - **Functions in scope**: the client's own functions. C runtime, STL and other library code, compiler helpers,
-  data and thunks are not counted, and neither are the D3DX9 library linked into `EQGraphicsDX9.dll`, zlib, or
-  the shared UI and support code (string, logging and file-pack classes) that each binary carries its own copy of.
+  data and thunks are not counted, and neither are the D3DX9 library linked into `EQGraphicsDX9.dll` or zlib.
+  The shared UI and support code (windows, controls, strings, logging, file packs) that `eqgame.exe` and
+  `eqmain.dll` each carry their own copy of is counted in both rows: one source file builds both copies.
 - **Decompiled**: reconstructed source exists (a `// FUNCTION:` annotation).
 - **Tested by fixtures**: a differential fixture in `tests/unicorn/` runs the original and the rewrite side by
   side. This counts the fixtures in this repository, not the result of a particular run.
@@ -43,8 +44,22 @@ Known gaps:
   carry `@early-stop` with a note on what still differs.
 - Many names end in `_guess` (inferred, not taken from symbols) and some functions are still `FUN_<address>`.
 - A few files keep small `__asm` blocks where no C++ form has been found yet.
-- Not included: fixtures that hold client text, and the library code linked into `eqgame.exe` (C runtime,
+- Not included: fixtures that hold client text, and the library code linked into the binaries (C runtime,
   STL, D3DX).
+
+## What's new (December 2026)
+
+Compared with the first release (November 2026):
+
+- **`eqmain.dll`** (login, server select, EULA and news windows) is in: 2,673 of 2,731 functions decompiled,
+  2,334 byte-identical, 315 with fixtures.
+- **Shared UI and support code** (`src/Suite`, `src/SoeLib`): window, control, string and file-pack classes
+  used by both binaries. Each file is checked against both binaries; a function counts as identical only in
+  the binary where it matches.
+- **`eqgame.exe`**: decompiled 5,520 → 7,985 and byte-identical 4,551 → 6,697, fixtures 999 → 1,089. Most of
+  the growth is the shared code above, now counted in scope (5,522 → 8,044).
+- **Readability**: names, local variables and short comments across the new code; UI files are named after
+  their classes where the class is known.
 
 ## How it is checked
 
@@ -69,7 +84,7 @@ against **your own copy** of the client:
 - Not affiliated with or endorsed by Daybreak Game Company or Sony Online Entertainment. EverQuest is a
   trademark of its owners.
 - **This repository contains no game files or assets:** no executables, DLLs, models, textures, sounds, music,
-  archives or data files. Bring your own legally obtained `eqgame.exe`; [BUILDING.md](BUILDING.md) gives the
+  archives or data files. Bring your own legally obtained `eqgame.exe` and `eqmain.dll`; [BUILDING.md](BUILDING.md) gives the
   supported build's SHA-256.
 - It does contain material derived from the client, so that the code can be read and tested: reconstructed
   source, much of which compiles to the original machine code; a few small blocks of inline assembly; client
@@ -83,7 +98,7 @@ against **your own copy** of the client:
 
 ## Quick start (Windows)
 
-You need Python 3.13, git, your own `eqgame.exe` and Visual C++ .NET 2003 (7.1) RTM;
+You need Python 3.13, git, your own `eqgame.exe` and `eqmain.dll` and Visual C++ .NET 2003 (7.1) RTM;
 [BUILDING.md](BUILDING.md) has the details.
 
 ```
@@ -94,7 +109,7 @@ py -3.13 -m venv .venv
 .venv\Scripts\python -m pip install -r eq-titanium\tools\requirements-lock.txt
 ```
 
-Keep the folder name `eq-titanium`. Copy `eqgame.exe` to `C:\eqws\original\titanium\`, set `[toolchain] vc71`
+Keep the folder name `eq-titanium`. Copy `eqgame.exe` and `eqmain.dll` to `C:\eqws\original\titanium\`, set `[toolchain] vc71`
 in `paths.local.ini`, then:
 
 ```
@@ -110,8 +125,12 @@ clone alone tests nothing.
 
 ```
 src/EverQuest/    reconstructed code, one file per estimated object file (tu_NNN_<Name>.cpp)
-src/Suite/        pilot files from the UI library range
+src/eqmain/       eqmain.dll (login and server select)
+src/Suite/        shared UI library code, built into both eqgame.exe and eqmain.dll
+src/SoeLib/       shared support code (strings, logging, file packs), built into both
 include/titanium/ shared declarations, global addresses, CRT markers
+include/eqmain/   eqmain.dll declarations
+include/suite/    shared UI declarations and vtable table (VTABLES.md)
 tests/unicorn/    differential fixtures
 names/            address-to-name list for library code, with source and confidence
 tools/            test harness, compare, permuter, readability and Ghidra scripts
@@ -132,7 +151,7 @@ Documentation:
 
 - **Large functions**: most of the remaining non-identical functions are large.
 - **Names**: confirming `_guess` names and naming the last `FUN_` functions.
-- **`eqmain.dll`, then `EQGraphicsDX9.dll`**: same compiler, same method; not started.
+- **`EQGraphicsDX9.dll`**: same compiler, same method; not started.
 
 ## Contributing
 

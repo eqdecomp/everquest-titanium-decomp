@@ -1,0 +1,120 @@
+{
+  "function": "SuiteFindIniFile101_guess",
+  "original": "0x10096880",
+  "sources": [
+    "src/Suite/tu_101.cpp"
+  ],
+  "conv": "cdecl",
+  "args": [
+    {
+      "name": "file_guess",
+      "type": "cstr"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "slot": {"size": "0x4", "fill": "random", "init": [{"offset": "0x0", "u32": "0x13572468"}]},
+    "ini": {"size": "0x10", "fill": "random"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10096220": {
+      "name": "NodeIndexTable_guess::Find_guess",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": 0
+    },
+    "0x10096ab0": {
+      "name": "SuiteDbgLog101_guess",
+      "conv": "cdecl",
+      "args": ["cstr"],
+      "varargs": "printf",
+      "ret": 0
+    },
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": "@ini"
+    },
+    "0x10097fd0": {
+      "name": "SuiteIniFile101_guess::SuiteIniFile101_guess",
+      "conv": "thiscall",
+      "args": ["cstr", "char"],
+      "ret": "@ini"
+    },
+    "0x100966f0": {
+      "name": "NodeIndexTable_guess::Load_guess",
+      "conv": "thiscall",
+      "args": ["mem:4"],
+      "ret": 1
+    },
+    "0x10097cc0": {
+      "name": "SuiteIniFile101_guess::~SuiteIniFile101_guess",
+      "conv": "thiscall",
+      "args": []
+    },
+    "0x100989a1": {
+      "name": "_free",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993",
+    "??3@YAXPAX@Z": "0x100989a1"
+  },
+  "cases": [
+    {
+      "name": "null name",
+      "args": ["0x0"],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "cached",
+      "args": ["ui_a.ini"],
+      "callees": {"0x10096220": {"name": "Find", "conv": "thiscall", "args": ["cstr"], "ret": "@slot"}},
+      "expect": {"ret": "0x13572468"}
+    },
+    {
+      "name": "parsed and loaded",
+      "args": ["ui_b.ini"]
+    },
+    {
+      "name": "parsed, load fails",
+      "args": ["ui_c.ini"],
+      "callees": {"0x100966f0": {"name": "Load", "conv": "thiscall", "args": ["mem:4"], "ret": 0}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "new fails, load ok",
+      "args": ["ui_d.ini"],
+      "callees": {"0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "new fails, load fails",
+      "args": ["ui_e.ini"],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0},
+        "0x100966f0": {"name": "Load", "conv": "thiscall", "args": ["mem:4"], "ret": 0}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "load returns other nonzero byte",
+      "args": ["x"],
+      "callees": {"0x100966f0": {"name": "Load", "conv": "thiscall", "args": ["mem:4"], "ret": "0xffffff00"}},
+      "expect": {"ret": 0}
+    }
+  ],
+  "fuzz": {
+    "seed": 616576,
+    "count": 100,
+    "args": [
+      {}
+    ],
+    "memory": []
+  }
+}

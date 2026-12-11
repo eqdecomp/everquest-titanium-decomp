@@ -1,0 +1,178 @@
+{
+  "function": "TextIoTable5F3770_guess::Save_guess",
+  "original": "0x005f3770",
+  "sources": [
+    "src/Suite/tu_g133_EQ_TextIO.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@textiotable5f3770",
+  "args": [
+    {
+      "name": "out_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "textiotable5f3770": {
+      "size": "0x13C",
+      "fill": "random"
+    },
+    "out": {
+      "size": "0x14",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x4",
+          "u32": "@buf"
+        }
+      ]
+    },
+    "buf": {
+      "size": "0x400",
+      "fill": "zero"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x005ec030": {
+      "name": "Grow_guess",
+      "conv": "thiscall",
+      "args": [
+        "int"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "open sink at 0, buffer present",
+      "args": [
+        "@out"
+      ],
+      "memory": [
+        {
+          "addr": "@out",
+          "offset": "0x0",
+          "u32": 0
+        },
+        {
+          "addr": "@out",
+          "offset": "0x10",
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "name": "open sink mid-buffer",
+      "args": [
+        "@out"
+      ],
+      "memory": [
+        {
+          "addr": "@out",
+          "offset": "0x0",
+          "u32": 64
+        },
+        {
+          "addr": "@out",
+          "offset": "0x10",
+          "u32": 1000
+        }
+      ]
+    },
+    {
+      "name": "closed sink (pos -1)",
+      "args": [
+        "@out"
+      ],
+      "memory": [
+        {
+          "addr": "@out",
+          "offset": "0x0",
+          "u32": "0xffffffff"
+        },
+        {
+          "addr": "@out",
+          "offset": "0x10",
+          "u32": 32
+        }
+      ]
+    },
+    {
+      "name": "open sink, no buffer",
+      "args": [
+        "@out"
+      ],
+      "memory": [
+        {
+          "addr": "@out",
+          "offset": "0x0",
+          "u32": 0
+        },
+        {
+          "addr": "@out",
+          "offset": "0x4",
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "name": "closed sink, no buffer",
+      "args": [
+        "@out"
+      ],
+      "memory": [
+        {
+          "addr": "@out",
+          "offset": "0x0",
+          "u32": "0xffffffff"
+        },
+        {
+          "addr": "@out",
+          "offset": "0x4",
+          "u32": 0
+        }
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 6240112,
+    "count": 200,
+    "args": [
+      {
+        "choices": [
+          "@out"
+        ]
+      }
+    ],
+    "memory": [
+      {
+        "addr": "@out",
+        "offset": "0x0",
+        "type": "int",
+        "range": [
+          -2,
+          400
+        ]
+      },
+      {
+        "addr": "@out",
+        "offset": "0x4",
+        "type": "ptr",
+        "choices": [
+          "@buf",
+          0
+        ]
+      },
+      {
+        "addr": "@out",
+        "offset": "0x10",
+        "type": "u32",
+        "range": [
+          0,
+          100000
+        ]
+      }
+    ]
+  }
+}

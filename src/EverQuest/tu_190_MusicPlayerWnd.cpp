@@ -215,12 +215,12 @@ struct CComboWnd_guess {
     void Reset_guess();
     // EXTERNAL: TITANIUM 0x0059C8D0 CComboWnd_guess::SetText_guess
     void SetText_guess(CXStr& text);
-    // EXTERNAL: TITANIUM 0x0059C360 CComboWnd_guess::SetCurrent_guess
-    void SetCurrent_guess(const char* text);
+    // EXTERNAL: TITANIUM 0x0059C360 CComboWnd_guess::SetChoice
+    void SetChoice(const char* text);
     // EXTERNAL: TITANIUM 0x0059C3B0 CComboWnd_guess::GetValue_guess
     CXStr GetValue_guess();
-    // EXTERNAL: TITANIUM 0x0059C3A0 CComboWnd_guess::GetCurChoice_guess
-    int GetCurChoice_guess();
+    // EXTERNAL: TITANIUM 0x0059C3A0 CComboWnd_guess::GetCurChoice
+    int GetCurChoice();
 
     char pad_000_guess[0x78];
     CXStr text_078_guess;
@@ -376,7 +376,7 @@ void Handler_guess::UpdateSongList_guess() {
                 state_188_guess->SetText_guess(text);
             }
             const char* value = processor->GetCurrent_guess();
-            state_188_guess->SetCurrent_guess(value);
+            state_188_guess->SetChoice(value);
             state_188_guess->text_078_guess = state_188_guess->GetValue_guess();
             currentSong_0194_guess = value;
         }
@@ -586,7 +586,7 @@ int Handler_guess::WndNotification_guess(CXWnd* sender, int message, void* data)
             return 0;
         }
         if (sender == (CXWnd*)state_188_guess) {
-            g_manager_guess->processor_guess->PlayIndex_guess(state_188_guess->GetCurChoice_guess());
+            g_manager_guess->processor_guess->PlayIndex_guess(state_188_guess->GetCurChoice());
             UpdateSongList_guess();
             return 0;
         }

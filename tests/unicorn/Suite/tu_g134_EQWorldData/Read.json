@@ -1,0 +1,189 @@
+{
+  "function": "CharVBase134_guess::Read_guess",
+  "original": "0x005facf0",
+  "sources": [
+    "src/Suite/tu_g134_EQWorldData.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@charvbase134",
+  "args": [
+    {
+      "name": "reader_guess",
+      "type": "ptr"
+    }
+  ],
+  "ret": "bool",
+  "objects": {
+    "charvbase134": {
+      "size": "0x14c",
+      "fill": "random"
+    },
+    "reader": {
+      "size": "0xc",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@buf"},
+        {"offset": "0x4", "u32": 256},
+        {"offset": "0x8", "u32": 0}
+      ]
+    },
+    "buf": {
+      "size": "0x100",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x005ec250": {
+      "name": "NodeHolder_guess::ReadList_guess",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "ptr"
+      ],
+      "ret": 1
+    },
+    "0x00454f79": {
+      "name": "CharCursor134_guess::ReadString_guess",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "u32"
+      ],
+      "ret": 1
+    }
+  },
+  "coverage_ok": {
+    "005FB094-005FB095": "int3 of the bounds check; the loop condition makes it unreachable"
+  },
+  "cases": [
+    {
+      "name": "full",
+      "args": ["@reader"],
+      "memory": [
+        {"addr": "@reader", "offset": "0x4", "u32": 256},
+        {"addr": "@reader", "offset": "0x8", "u32": 0}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "empty",
+      "args": ["@reader"],
+      "memory": [
+        {"addr": "@reader", "offset": "0x4", "u32": 0},
+        {"addr": "@reader", "offset": "0x8", "u32": 0}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "one-int",
+      "args": ["@reader"],
+      "memory": [
+        {"addr": "@reader", "offset": "0x4", "u32": 4},
+        {"addr": "@reader", "offset": "0x8", "u32": 0}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "before-status-byte",
+      "args": ["@reader"],
+      "memory": [
+        {"addr": "@reader", "offset": "0x4", "u32": 16},
+        {"addr": "@reader", "offset": "0x8", "u32": 0}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "status-byte-only",
+      "args": ["@reader"],
+      "memory": [
+        {"addr": "@reader", "offset": "0x4", "u32": 17},
+        {"addr": "@reader", "offset": "0x8", "u32": 0}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "status-byte-and-f100-short",
+      "args": ["@reader"],
+      "memory": [
+        {"addr": "@reader", "offset": "0x4", "u32": 18},
+        {"addr": "@reader", "offset": "0x8", "u32": 0}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "f100-boundary",
+      "args": ["@reader"],
+      "memory": [
+        {"addr": "@reader", "offset": "0x4", "u32": 21},
+        {"addr": "@reader", "offset": "0x8", "u32": 0}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "position-advance",
+      "args": ["@reader"],
+      "memory": [
+        {"addr": "@reader", "offset": "0x4", "u32": 256},
+        {"addr": "@reader", "offset": "0x8", "u32": 8}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "position-at-end",
+      "args": ["@reader"],
+      "memory": [
+        {"addr": "@reader", "offset": "0x4", "u32": 64},
+        {"addr": "@reader", "offset": "0x8", "u32": 64}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "last-int-boundary",
+      "args": ["@reader"],
+      "memory": [
+        {"addr": "@reader", "offset": "0x4", "u32": 84},
+        {"addr": "@reader", "offset": "0x8", "u32": 0}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "block-complete",
+      "args": ["@reader"],
+      "memory": [
+        {"addr": "@reader", "offset": "0x4", "u32": 116},
+        {"addr": "@reader", "offset": "0x8", "u32": 0}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "list-fails",
+      "args": ["@reader"],
+      "callees": {
+        "0x005ec250": {
+          "name": "NodeHolder_guess::ReadList_guess",
+          "conv": "thiscall",
+          "args": [
+            "ptr",
+            "ptr"
+          ],
+          "ret": 0
+        }
+      },
+      "expect": {"ret": 0}
+    }
+  ],
+  "fuzz": {
+    "seed": 6270192,
+    "count": 100,
+    "args": [
+      {
+        "choices": ["@reader"]
+      }
+    ],
+    "memory": [
+      {"addr": "@reader", "offset": "0x4", "type": "u32", "range": [0, 140]},
+      {"addr": "@reader", "offset": "0x8", "type": "u32", "range": [0, 24]}
+    ]
+  }
+}

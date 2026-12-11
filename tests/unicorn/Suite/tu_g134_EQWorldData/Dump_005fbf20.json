@@ -1,0 +1,136 @@
+{
+  "function": "Derived134_guess::Dump_guess",
+  "original": "0x005fbf20",
+  "sources": [
+    "src/Suite/tu_g134_EQWorldData.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@derived134",
+  "args": [
+    {
+      "name": "buf_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "size_guess",
+      "type": "int"
+    },
+    {
+      "name": "prefix_guess",
+      "type": "cstr"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "derived134": {
+      "size": "0x128c",
+      "fill": "random"
+    },
+    "buf": {
+      "size": "0x100",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "kernel32.dll!GetTickCount": {
+      "name": "GetTickCount",
+      "conv": "stdcall",
+      "args": [],
+      "ret": 1000
+    },
+    "0x0060d5eb": {
+      "name": "_sprintf",
+      "conv": "cdecl",
+      "args": [
+        "u32",
+        "cstr"
+      ],
+      "varargs": "printf",
+      "ret": [3, 7, 1, 12, 5, 9, 2, 17, 4, 11, 6, 13, 8, 15, 10, 19, 14, 3, 21, 2, 5, 7, 1, 9, 4, 6, 3, 8, 2, 10, 11, 5, 13, 7, 1, 4, 9, 6, 12, 3, 2, 8, 14, 5, 7, 3, 1, 6, 2, 4, 3]
+    },
+    "0x005fb670": {
+      "name": "WriteRecords_guess",
+      "conv": "cdecl",
+      "args": [
+        "u32",
+        "mem:4",
+        "u32",
+        "int"
+      ],
+      "writes": [
+        {"arg": 1, "offset": 0, "hex": "34120000"}
+      ]
+    },
+    "0x005ed080": {
+      "name": "AppendCapped134_guess",
+      "conv": "cdecl",
+      "args": [
+        "u32",
+        "mem:4",
+        "u32",
+        "int"
+      ],
+      "writes": [
+        {"arg": 1, "offset": 0, "hex": "78560000"}
+      ]
+    }
+  },
+  "rewrite_aliases": {
+    "_sprintf": "0x0060d5eb"
+  },
+  "cases": [
+    {
+      "name": "prefix, mend timer in the future",
+      "args": ["@buf", 1, "abc"],
+      "memory": [{"addr": "@derived134", "offset": "0x1214", "u32": 1500}]
+    },
+    {
+      "name": "empty prefix, mend timer in the past",
+      "args": ["@buf", 0, ""],
+      "memory": [{"addr": "@derived134", "offset": "0x1214", "u32": 999}]
+    },
+    {
+      "name": "mend timer equal to now",
+      "args": ["@buf", 0, "p"],
+      "memory": [{"addr": "@derived134", "offset": "0x1214", "u32": 1000}]
+    },
+    {
+      "name": "mend timer one past now",
+      "args": ["@buf", 0, "p"],
+      "memory": [{"addr": "@derived134", "offset": "0x1214", "u32": 1001}]
+    },
+    {
+      "name": "mend timer high bit (unsigned compare)",
+      "args": ["@buf", 0, "xy"],
+      "memory": [
+        {"addr": "@derived134", "offset": "0x1214", "u32": "0x80000000"},
+        {"addr": "@derived134", "offset": "0x1194", "u8": 200},
+        {"addr": "@derived134", "offset": "0x119c", "u8": 250},
+        {"addr": "@derived134", "offset": "0x11d0", "u8": 129},
+        {"addr": "@derived134", "offset": "0x11f4", "u8": 200},
+        {"addr": "@derived134", "offset": "0x120c", "u8": 255},
+        {"addr": "@derived134", "offset": "0x120d", "u8": 128}
+      ]
+    }
+  ],
+  "_survivors": "L2461: sep_guess[0] -> sep_guess[1] leaves sep[0] uninitialised; the emulated stack starts zeroed, so it still reads 0",
+  "fuzz": {
+    "seed": 6274848,
+    "count": 60,
+    "args": [
+      {
+        "choices": [
+          "@buf"
+        ]
+      },
+      {},
+      {
+        "choices": ["", "a", "prefix"]
+      }
+    ],
+    "memory": [
+      {"addr": "@derived134", "offset": "0x1214", "type": "u32", "choices": [0, 999, 1000, 1001, 5000, "0xffffffff"]}
+    ]
+  }
+}

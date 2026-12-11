@@ -1,0 +1,91 @@
+{
+  "function": "CTAFrameDrawImpl053_guess::AdjustPieceRect_guess",
+  "original": "0x10071860",
+  "sources": [
+    "src/Suite/tu_053_CTAFrameDraw.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@ctaframedrawimpl053",
+  "args": [
+    {"name": "out_guess", "type": "ptr"},
+    {"name": "frame_guess", "type": "ptr"},
+    {"name": "bucket_guess", "type": "int"}
+  ],
+  "ret": "u32",
+  "objects": {
+    "ctaframedrawimpl053": {"size": "0x48", "fill": "random"},
+    "out": {"size": "0x10", "fill": "random"},
+    "frame": {"size": "0x10", "fill": "random"}
+  },
+  "memory": [
+    {"addr": "@ctaframedrawimpl053", "offset": "0x38", "u32": 3},
+    {"addr": "@ctaframedrawimpl053", "offset": "0x3c", "u32": 5},
+    {"addr": "@ctaframedrawimpl053", "offset": "0x40", "u32": 7},
+    {"addr": "@ctaframedrawimpl053", "offset": "0x44", "u32": 11}
+  ],
+  "callees": {
+    "0x100712c0": {
+      "name": "GetPieceRect",
+      "conv": "thiscall",
+      "args": ["ignore", "ptr", "int"],
+      "ret": 0,
+      "writes": [{"arg": 0, "offset": 0, "hex": "0a000000140000002c01000090010000"}]
+    }
+  },
+  "cases": [
+    {"name": "bucket 0", "args": ["@out", "@frame", 0]},
+    {"name": "bucket 1", "args": ["@out", "@frame", 1]},
+    {"name": "bucket 2", "args": ["@out", "@frame", 2]},
+    {"name": "bucket 3", "args": ["@out", "@frame", 3]},
+    {"name": "bucket 4", "args": ["@out", "@frame", 4]},
+    {"name": "bucket 5", "args": ["@out", "@frame", 5]},
+    {"name": "bucket 6", "args": ["@out", "@frame", 6]},
+    {"name": "bucket 7", "args": ["@out", "@frame", 7]},
+    {"name": "bucket 8", "args": ["@out", "@frame", 8]},
+    {"name": "bucket 9", "args": ["@out", "@frame", 9]},
+    {"name": "bucket 10", "args": ["@out", "@frame", 10]},
+    {"name": "bucket 11", "args": ["@out", "@frame", 11]},
+    {"name": "bucket 12", "args": ["@out", "@frame", 12]},
+    {"name": "bucket -1 (below range)", "args": ["@out", "@frame", -1]},
+    {"name": "bucket 13 (above range)", "args": ["@out", "@frame", 13]},
+    {"name": "bucket 100", "args": ["@out", "@frame", 100]},
+    {
+      "name": "bucket 12, negative rect",
+      "args": ["@out", "@frame", 12],
+      "callees": {
+        "0x100712c0": {
+          "name": "GetPieceRect",
+          "conv": "thiscall",
+          "args": ["ignore", "ptr", "int"],
+          "ret": 0,
+          "writes": [{"arg": 0, "offset": 0, "hex": "ceffffffc4ffffff0700000000000000"}]
+        }
+      }
+    },
+    {
+      "name": "bucket 9, zero margins",
+      "args": ["@out", "@frame", 9],
+      "memory": [
+        {"addr": "@ctaframedrawimpl053", "offset": "0x38", "u32": 0},
+        {"addr": "@ctaframedrawimpl053", "offset": "0x3c", "u32": 0},
+        {"addr": "@ctaframedrawimpl053", "offset": "0x40", "u32": 0},
+        {"addr": "@ctaframedrawimpl053", "offset": "0x44", "u32": 0}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 464992,
+    "count": 200,
+    "args": [
+      {"choices": ["@out"]},
+      {"choices": ["@frame"]},
+      {"range": [-2, 14]}
+    ],
+    "memory": [
+      {"addr": "@ctaframedrawimpl053", "offset": "0x38", "type": "int", "choices": [0, 1, 2, -3, 7, 16, 100, -250, 4096]},
+      {"addr": "@ctaframedrawimpl053", "offset": "0x3c", "type": "int", "choices": [0, 1, 2, -3, 7, 16, 100, -250, 4096]},
+      {"addr": "@ctaframedrawimpl053", "offset": "0x40", "type": "int", "choices": [0, 1, 2, -3, 7, 16, 100, -250, 4096]},
+      {"addr": "@ctaframedrawimpl053", "offset": "0x44", "type": "int", "choices": [0, 1, 2, -3, 7, 16, 100, -250, 4096]}
+    ]
+  }
+}

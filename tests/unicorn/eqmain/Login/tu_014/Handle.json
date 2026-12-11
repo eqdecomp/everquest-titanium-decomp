@@ -1,0 +1,190 @@
+{
+  "function": "IfaceA_guess::Handle_guess",
+  "original": "0x100240e0",
+  "sources": [
+    "src/eqmain/Login/tu_014.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@page+0x15c",
+  "args": [
+    {
+      "name": "param_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "bool",
+  "objects": {
+    "page": {
+      "size": "0x500",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x28",
+          "u32": "@parent"
+        },
+        {
+          "offset": "0x15c",
+          "u32": "@selfvtbl"
+        },
+        {
+          "offset": "0x348",
+          "u32": "@itemvtbl"
+        }
+      ]
+    },
+    "selfvtbl": {
+      "size": "0x88",
+      "fill": "zero",
+      "init": [
+        {
+          "offset": "0x84",
+          "u32": "@fn_self84"
+        }
+      ]
+    },
+    "itemvtbl": {
+      "size": "0x90",
+      "fill": "zero",
+      "init": [
+        {
+          "offset": "0x7c",
+          "u32": "@fn_item7c"
+        },
+        {
+          "offset": "0x8c",
+          "u32": "@fn_item8c"
+        }
+      ]
+    },
+    "fn_item8c": {
+      "size": "0x1",
+      "fill": "zero"
+    },
+    "fn_item7c": {
+      "size": "0x1",
+      "fill": "zero"
+    },
+    "fn_self84": {
+      "size": "0x1",
+      "fill": "zero"
+    },
+    "parent": {
+      "size": "0x10",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x100239c0": {
+      "name": "SetFlag_guess",
+      "conv": "thiscall",
+      "args": [
+        "u8"
+      ]
+    },
+    "0x10028e90": {
+      "name": "parent_A_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "0x100292f0": {
+      "name": "parent_B_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "@fn_item8c": {
+      "name": "item_OnShow_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 1
+    },
+    "@fn_item7c": {
+      "name": "item_slot7c_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    },
+    "@fn_self84": {
+      "name": "self_slot84_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "onshow-true",
+      "args": [
+        1
+      ]
+    },
+    {
+      "name": "onshow-false-parent",
+      "args": [
+        1
+      ],
+      "callees": {
+        "@fn_item8c": {
+          "name": "item_OnShow_guess",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 0
+        }
+      }
+    },
+    {
+      "name": "onshow-false-no-parent",
+      "args": [
+        1
+      ],
+      "memory": [
+        {
+          "addr": "@page",
+          "offset": "0x28",
+          "u32": 0
+        }
+      ],
+      "callees": {
+        "@fn_item8c": {
+          "name": "item_OnShow_guess",
+          "conv": "thiscall",
+          "args": [],
+          "ret": 0
+        }
+      }
+    },
+    {
+      "name": "param-zero",
+      "args": [
+        0
+      ]
+    },
+    {
+      "name": "param-two",
+      "args": [
+        2
+      ]
+    },
+    {
+      "name": "param-negative",
+      "args": [
+        -1
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 147680,
+    "count": 120,
+    "args": [
+      {
+        "range": [
+          -4,
+          6
+        ]
+      }
+    ],
+    "memory": []
+  }
+}

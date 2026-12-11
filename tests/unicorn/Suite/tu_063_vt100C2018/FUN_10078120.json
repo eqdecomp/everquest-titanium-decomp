@@ -1,0 +1,85 @@
+{
+  "function": "ImeOwner063_guess::EnsureImeWindow_guess",
+  "original": "0x10078120",
+  "sources": [
+    "src/Suite/tu_063_vt100C2018.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@owner",
+  "args": [
+    {
+      "name": "base",
+      "type": "int"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "owner": {
+      "size": "0x20",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@cell"},
+        {"offset": "0x8", "u32": "0"}
+      ]
+    },
+    "cell": {"size": "0x20", "fill": "random"},
+    "wnd": {
+      "size": "0x124",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@vtbl"}]
+    },
+    "vtbl": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        {"offset": "0xc0", "u32": "@fn_show"},
+        {"offset": "0xf4", "u32": "@fn_tmpl"}
+      ]
+    },
+    "sidl": {"size": "0x20", "fill": "random"},
+    "fn_show": {"size": "0x10"},
+    "fn_tmpl": {"size": "0x10"}
+  },
+  "memory": [
+    {"addr": "0x102E2874", "u32": "@sidl"}
+  ],
+  "callees": {
+    "0x100542a0": {"name": "Mode_guess", "conv": "thiscall", "args": [], "ret": 3},
+    "0x10077d10": {"name": "Clear_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": "@wnd"},
+    "0x1005d300": {"name": "LabelWnd_ctor", "conv": "thiscall", "args": ["u32", "u32", "mem:16"], "ret": "this"},
+    "0x100433c0": {"name": "CXStr_ctor", "conv": "thiscall", "args": ["cstr"], "ret": "this"},
+    "0x10059d80": {"name": "FindTemplate_guess", "conv": "thiscall", "args": ["ignore"], "ret": "0x5150"},
+    "@fn_tmpl": {"name": "SetTemplate_slot61", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x100432c0": {"name": "CXStr_FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x1005d200": {"name": "Set11E_guess", "conv": "thiscall", "args": ["char"], "ret": 0},
+    "0x10078030": {"name": "UpdateImeConversionStatus_guess", "conv": "thiscall", "args": [], "ret": 0},
+    "@fn_show": {"name": "Show", "conv": "thiscall", "args": ["char", "char"], "ret": 0}
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993"
+  },
+  "cases": [
+    {"name": "null base", "args": [0]},
+    {"name": "mode 2 clears", "args": [5],
+     "callees": {"0x100542a0": {"name": "Mode_guess", "conv": "thiscall", "args": [], "ret": 2}}},
+    {"name": "mode 4 clears", "args": [5],
+     "callees": {"0x100542a0": {"name": "Mode_guess", "conv": "thiscall", "args": [], "ret": 4}}},
+    {"name": "mode 3 creates window", "args": [4660], "expect": {"ret": 0}},
+    {"name": "mode 3 window exists", "args": [-7],
+     "memory": [{"addr": "@owner", "offset": "0x8", "u32": "@wnd"}], "expect": {"ret": 0}},
+    {"name": "mode 3 new fails (both fault on null window)", "args": [1],
+     "callees": {"0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": 0}}}
+  ],
+  "_survivors": "L1261: Show takes (bool, bool); 2 and 1 both convert to true, so the pushed bytes are identical",
+  "fuzz": {
+    "seed": 491808,
+    "count": 100,
+    "args": [
+      {"type": "int", "choices": [0, 1, -1, 2147483647, 42]}
+    ],
+    "memory": [
+      {"addr": "@owner", "offset": "0x8", "type": "u32", "choices": [0, "@wnd"]}
+    ]
+  }
+}

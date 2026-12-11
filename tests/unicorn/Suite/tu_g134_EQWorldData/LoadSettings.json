@@ -1,0 +1,116 @@
+{
+  "function": "Derived134_guess::LoadSettings_guess",
+  "original": "0x005fc6e0",
+  "sources": [
+    "src/Suite/tu_g134_EQWorldData.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@derived134",
+  "args": [
+    {"name": "settings_guess", "type": "ptr"},
+    {"name": "prefix_guess", "type": "cstr"}
+  ],
+  "ret": "bool",
+  "max_insns": 3000000,
+  "objects": {
+    "derived134": {"size": "0x128c", "fill": "random"},
+    "settings": {"size": "0x20", "fill": "random"},
+    "keystr": {"size": "0x10", "fill": "zero"},
+    "t_tint": {"size": "0x40", "fill": "zero"},
+    "t_innate": {"size": "0x40", "fill": "zero"},
+    "t_skill": {"size": "0x40", "fill": "zero"},
+    "t_book": {"size": "0x40", "fill": "zero"},
+    "t_mem": {"size": "0x40", "fill": "zero"}
+  },
+  "memory": [
+    {"addr": "0x0079ac74", "u32": "0x13579bdf"},
+    {"addr": "@keystr", "cstr": "key"},
+    {"addr": "@t_tint", "cstr": "1,2,3,"},
+    {"addr": "@t_innate", "cstr": "4,5,6,7,"},
+    {"addr": "@t_skill", "cstr": "8,9,"},
+    {"addr": "@t_book", "cstr": "10,11,12,"},
+    {"addr": "@t_mem", "cstr": "13,14,15,16,17,"}
+  ],
+  "coverage_ok": {
+    "005FC73B-005FC74E": "CXStr ctor is a stub that cannot write through ECX: the prefix handle is always null here",
+    "005FDA53-005FDA54": "dead int3 bounds check (byte offset < 0x800 by the loop condition)",
+    "005FDA66-005FDA67": "dead int3 bounds check (byte offset < 0x800 by the loop condition)"
+  },
+  "callees": {
+    "0x00571e00": {"name": "CXStr::CXStr", "conv": "thiscall", "args": ["cstr"], "ret": "this"},
+    "0x00572e00": {"name": "CXStr::operator+=", "conv": "thiscall", "args": ["cstr"], "ret": 0},
+    "kernel32.dll!GetTickCount": {"name": "GetTickCount", "conv": "stdcall", "args": [], "ret": 100000},
+    "0x004b1357": {"name": "operator+", "conv": "cdecl", "args": ["ignore", "ignore", "cstr"], "ret": "arg0",
+                   "writes": [{"arg": 0, "offset": 0, "hex": "78563412"}]},
+    "0x00571f70": {"name": "CXStr::operator=", "conv": "thiscall", "args": ["mem:4"], "ret": "this"},
+    "0x00571d00": {"name": "CXStr::FreeRep", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x00572300": {"name": "CXStr::operator char*", "conv": "thiscall", "args": [], "ret": "@keystr"},
+    "0x00609540": {"name": "Settings_guess::GetInt_guess", "conv": "thiscall", "args": ["cstr", "int"],
+                   "ret": ["0x01020301", "0x01020312", "0x01020323", "0x01020334", "0x01020345", "0x01020356",
+                           "0x01020367", "0x01020378", "0x01020389", "0x0102039a", "0x010203ab", "0x010203bc",
+                           "0x010203cd", "0x010203de", "0x010203ef", "0x01020400", "0x01020411", "0x01020422",
+                           "0x01020433", "0x01020444", "0x01020455", "0x01020466", "0x01020477", "0x01020488",
+                           "0x01020499", "0x010204aa", "0x010204bb", "0x010204cc", "0x010204dd", "0x010204ee"]},
+    "0x006095a0": {"name": "Settings_guess::GetLong_guess", "conv": "thiscall", "args": ["cstr", "int"],
+                   "ret": [-11, 22, -33, 44, -55, 66, -77, 88]},
+    "0x006095d0": {"name": "Settings_guess::GetFloat_guess", "conv": "thiscall", "args": ["cstr", "float"],
+                   "ret_float": 1.5},
+    "0x005ed170": {"name": "GetString134_guess", "conv": "cdecl", "args": ["ptr", "cstr", "ptr", "int", "int"]},
+    "0x00609630": {"name": "Settings_guess::Thunk609630_guess", "conv": "thiscall", "args": ["cstr"],
+                   "ret": ["@t_tint", "@t_innate", "@t_skill", "@t_book", "@t_mem"]},
+    "0x005769a0": {"name": "ParseToken132_guess", "conv": "cdecl", "args": ["ptr", "ignore", "int"], "ret": 2},
+    "0x0060e31b": {"name": "atol", "conv": "cdecl", "args": ["ignore"], "ret": [31, 0, -32]},
+    "0x0060e3a3": {"name": "atoi", "conv": "cdecl", "args": ["ignore"], "ret": [41, 0, 42, -43, 0, 44, 45, 0, 46, 47, 0, 48]},
+    "0x005fb6f0": {"name": "LoadRecords_guess", "conv": "cdecl", "args": ["ptr", "cstr", "ptr", "int"]}
+  },
+  "rewrite_aliases": {
+    "_atol": "0x0060e31b"
+  },
+  "cases": [
+    {"name": "lists partly filled", "args": ["@settings", "abc"]},
+    {"name": "empty prefix", "args": ["@settings", ""]},
+    {"name": "all lists missing", "args": ["@settings", "abc"],
+     "callees": {"0x00609630": {"name": "Settings_guess::Thunk609630_guess", "conv": "thiscall", "args": ["cstr"], "ret": 0}}},
+    {"name": "lists empty", "args": ["@settings", "abc"],
+     "memory": [{"addr": "@t_tint", "u8": 0}, {"addr": "@t_innate", "u8": 0}, {"addr": "@t_skill", "u8": 0},
+                {"addr": "@t_book", "u8": 0}, {"addr": "@t_mem", "u8": 0}]},
+    {"name": "token eats nothing: every slot parsed", "args": ["@settings", "abc"],
+     "callees": {"0x005769a0": {"name": "ParseToken132_guess", "conv": "cdecl", "args": ["ptr", "ignore", "int"], "ret": 0}}},
+    {"name": "token eats all at once", "args": ["@settings", "abc"],
+     "callees": {"0x005769a0": {"name": "ParseToken132_guess", "conv": "cdecl", "args": ["ptr", "ignore", "int"], "ret": 50}}},
+    {"name": "token step 1", "args": ["@settings", "abc"],
+     "callees": {"0x005769a0": {"name": "ParseToken132_guess", "conv": "cdecl", "args": ["ptr", "ignore", "int"], "ret": 1}}},
+    {"name": "token step 3 exact end", "args": ["@settings", "abc"],
+     "callees": {"0x005769a0": {"name": "ParseToken132_guess", "conv": "cdecl", "args": ["ptr", "ignore", "int"], "ret": 3}}},
+    {"name": "mixed missing lists", "args": ["@settings", "abc"],
+     "callees": {"0x00609630": {"name": "Settings_guess::Thunk609630_guess", "conv": "thiscall", "args": ["cstr"],
+                                "ret": [0, "@t_innate", 0, "@t_book", 0]}}},
+    {"name": "mixed missing lists 2", "args": ["@settings", "abc"],
+     "callees": {"0x00609630": {"name": "Settings_guess::Thunk609630_guess", "conv": "thiscall", "args": ["cstr"],
+                                "ret": ["@t_tint", 0, "@t_skill", 0, "@t_mem"]}}},
+    {"name": "temp handle null: no release", "args": ["@settings", "abc"],
+     "callees": {"0x004b1357": {"name": "operator+", "conv": "cdecl", "args": ["ignore", "ignore", "cstr"], "ret": "arg0",
+                                "writes": [{"arg": 0, "offset": 0, "hex": "00000000"}]}}},
+    {"name": "atoi all nonzero", "args": ["@settings", "abc"],
+     "callees": {"0x0060e3a3": {"name": "atoi", "conv": "cdecl", "args": ["ignore"], "ret": 9},
+                 "0x005769a0": {"name": "ParseToken132_guess", "conv": "cdecl", "args": ["ptr", "ignore", "int"], "ret": 0}}},
+    {"name": "mend timer wraps", "args": ["@settings", "abc"],
+     "callees": {"kernel32.dll!GetTickCount": {"name": "GetTickCount", "conv": "stdcall", "args": [], "ret": "0xfffffff0"}}}
+  ],
+  "fuzz": {
+    "seed": 6276832,
+    "count": 60,
+    "args": [
+      {"choices": ["@settings"]},
+      {}
+    ],
+    "memory": [
+      {"addr": "@t_tint", "type": "u8", "choices": [0, 49]},
+      {"addr": "@t_tint", "offset": "0x3", "type": "u8", "choices": [0, 49]},
+      {"addr": "@t_innate", "offset": "0x2", "type": "u8", "choices": [0, 49]},
+      {"addr": "@t_skill", "offset": "0x1", "type": "u8", "choices": [0, 49]},
+      {"addr": "@t_book", "offset": "0x4", "type": "u8", "choices": [0, 49]},
+      {"addr": "@t_mem", "offset": "0x5", "type": "u8", "choices": [0, 49]}
+    ]
+  }
+}

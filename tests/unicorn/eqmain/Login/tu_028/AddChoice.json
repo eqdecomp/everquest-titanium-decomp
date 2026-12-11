@@ -1,0 +1,510 @@
+{
+  "function": "LoginPollWnd_guess::AddChoice_guess",
+  "original": "0x10032470",
+  "sources": [
+    "src/eqmain/Login/tu_028.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@pollwnd",
+  "args": [
+    {
+      "name": "entry_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "rect_guess",
+      "type": "ptr"
+    },
+    {
+      "name": "offset_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "pollwnd": {
+      "size": "0x1e8",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x184",
+          "u32": "@area"
+        },
+        {
+          "offset": "0x190",
+          "u32": "@src"
+        }
+      ]
+    },
+    "area": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x0",
+          "u32": "@area_vtbl"
+        },
+        {
+          "offset": "0x3c",
+          "u32": 10
+        },
+        {
+          "offset": "0x40",
+          "u32": 20
+        },
+        {
+          "offset": "0x44",
+          "u32": 300
+        },
+        {
+          "offset": "0x48",
+          "u32": 200
+        }
+      ]
+    },
+    "area_vtbl": {
+      "size": "0x100",
+      "fill": "zero",
+      "init": [
+        {
+          "offset": "0x94",
+          "u32": "@fn_s37"
+        }
+      ]
+    },
+    "fn_s37": {
+      "size": "0x1",
+      "fill": "zero"
+    },
+    "src": {
+      "size": "0x100",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x3c",
+          "u32": 4
+        },
+        {
+          "offset": "0x40",
+          "u32": 8
+        },
+        {
+          "offset": "0x44",
+          "u32": 52
+        },
+        {
+          "offset": "0x48",
+          "u32": 40
+        }
+      ]
+    },
+    "entry": {
+      "size": "0x38",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x4",
+          "u32": 4660
+        },
+        {
+          "offset": "0x20",
+          "u32": "@node1"
+        },
+        {
+          "offset": "0x34",
+          "u32": 0
+        }
+      ]
+    },
+    "node1": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {
+          "offset": "0x0",
+          "u32": "@child_entry1"
+        }
+      ]
+    },
+    "node2": {
+      "size": "0xc",
+      "fill": "zero",
+      "init": [
+        {
+          "offset": "0x0",
+          "u32": "@child_entry2"
+        },
+        {
+          "offset": "0x8",
+          "u32": "@node1"
+        }
+      ]
+    },
+    "child_entry1": {
+      "size": "0x38",
+      "fill": "zero"
+    },
+    "child_entry2": {
+      "size": "0x38",
+      "fill": "zero"
+    },
+    "rect": {
+      "size": "0x10",
+      "fill": "random",
+      "init": [
+        {
+          "offset": "0x0",
+          "u32": 5
+        },
+        {
+          "offset": "0x4",
+          "u32": 10
+        },
+        {
+          "offset": "0x8",
+          "u32": 100
+        },
+        {
+          "offset": "0xc",
+          "u32": 60
+        }
+      ]
+    },
+    "item": {
+      "size": "0x10",
+      "fill": "random"
+    },
+    "child": {
+      "size": "0x184",
+      "fill": "random"
+    },
+    "choice": {
+      "size": "0x254",
+      "fill": "random"
+    },
+    "label": {
+      "size": "0x124",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": [
+        "u32"
+      ],
+      "ret": "@item"
+    },
+    "0x1000a150": {
+      "name": "PollTable_Insert",
+      "conv": "thiscall",
+      "args": [
+        "mem:4",
+        "u32"
+      ]
+    },
+    "0x100318e0": {
+      "name": "Ctl_Make",
+      "conv": "thiscall",
+      "args": [
+        "int",
+        "mem:16",
+        "mem:4",
+        "mem:4"
+      ],
+      "ret": "@child",
+      "writes": [
+        {
+          "arg": 3,
+          "offset": 0,
+          "hex": "14000000"
+        }
+      ]
+    },
+    "0x10031fe0": {
+      "name": "AddLabel",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "mem:16",
+        "mem:4",
+        "mem:4"
+      ],
+      "ret": "@label",
+      "writes": [
+        {
+          "arg": 3,
+          "offset": 0,
+          "hex": "00000000"
+        }
+      ]
+    },
+    "0x10031ae0": {
+      "name": "Owner_Make",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "mem:16",
+        "mem:4",
+        "mem:4"
+      ],
+      "ret": "@choice",
+      "writes": [
+        {
+          "arg": 3,
+          "offset": 0,
+          "hex": "07000000"
+        }
+      ]
+    },
+    "0x10032470": {
+      "name": "AddChoice_self",
+      "conv": "thiscall",
+      "args": [
+        "ptr",
+        "ptr",
+        "int"
+      ]
+    },
+    "@fn_s37": {
+      "name": "S37",
+      "conv": "thiscall",
+      "args": [
+        "int",
+        "int"
+      ],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993"
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": [
+        "@entry",
+        "@rect",
+        1
+      ]
+    },
+    {
+      "name": "null_entry",
+      "args": [
+        0,
+        "@rect",
+        1
+      ]
+    },
+    {
+      "name": "f34_positive_no_children",
+      "args": [
+        "@entry",
+        "@rect",
+        1
+      ],
+      "memory": [
+        {
+          "addr": "@entry",
+          "offset": "0x34",
+          "u32": 1
+        },
+        {
+          "addr": "@entry",
+          "offset": "0x20",
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "name": "f34_positive_children",
+      "args": [
+        "@entry",
+        "@rect",
+        1
+      ],
+      "memory": [
+        {
+          "addr": "@entry",
+          "offset": "0x34",
+          "u32": 5
+        }
+      ]
+    },
+    {
+      "name": "no_children",
+      "args": [
+        "@entry",
+        "@rect",
+        1
+      ],
+      "memory": [
+        {
+          "addr": "@entry",
+          "offset": "0x20",
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "name": "two_children",
+      "args": [
+        "@entry",
+        "@rect",
+        1
+      ],
+      "memory": [
+        {
+          "addr": "@node1",
+          "offset": "0x4",
+          "u32": "@node2"
+        }
+      ]
+    },
+    {
+      "name": "answer_taller_than_question",
+      "args": [
+        "@entry",
+        "@rect",
+        -40
+      ],
+      "callees": {
+        "0x10031fe0": {
+          "name": "AddLabel",
+          "conv": "thiscall",
+          "args": [
+            "ptr",
+            "mem:16",
+            "mem:4",
+            "mem:4"
+          ],
+          "ret": "@label",
+          "writes": [
+            {
+              "arg": 3,
+              "offset": 0,
+              "hex": "32000000"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "coverage_ok": {
+    "100324C5-100324CB": "operator_new returns null: the original stores item->entry through that null pointer, so it faults in the original too; no input reaches this span without a fault",
+    "10032610-10032628": "Next() else-branch (cur == 0 with next != 0): First() and Next() keep next == 0 whenever cur == 0, so a consistent cursor never reaches it"
+  },
+  "fuzz": {
+    "seed": 32470,
+    "count": 150,
+    "args": [
+      {
+        "choices": [
+          0,
+          "@entry"
+        ]
+      },
+      {
+        "choices": [
+          "@rect"
+        ]
+      },
+      {}
+    ],
+    "memory": [
+      {
+        "addr": "@entry",
+        "offset": "0x34",
+        "type": "int",
+        "choices": [
+          -1,
+          0,
+          1,
+          2,
+          5
+        ]
+      },
+      {
+        "addr": "@entry",
+        "offset": "0x20",
+        "type": "u32",
+        "choices": [
+          0,
+          "@node1",
+          "@node2"
+        ]
+      },
+      {
+        "addr": "@node1",
+        "offset": "0x4",
+        "type": "u32",
+        "choices": [
+          0,
+          "@node2"
+        ]
+      },
+      {
+        "addr": "@area",
+        "offset": "0x3c",
+        "type": "int",
+        "range": [-50, 50]
+      },
+      {
+        "addr": "@area",
+        "offset": "0x40",
+        "type": "int",
+        "range": [-50, 50]
+      },
+      {
+        "addr": "@area",
+        "offset": "0x44",
+        "type": "int",
+        "range": [0, 400]
+      },
+      {
+        "addr": "@area",
+        "offset": "0x48",
+        "type": "int",
+        "range": [0, 400]
+      },
+      {
+        "addr": "@src",
+        "offset": "0x3c",
+        "type": "int",
+        "range": [-100, 100]
+      },
+      {
+        "addr": "@src",
+        "offset": "0x44",
+        "type": "int",
+        "range": [-100, 300]
+      },
+      {
+        "addr": "@rect",
+        "offset": "0x0",
+        "type": "int",
+        "range": [-100, 100]
+      },
+      {
+        "addr": "@rect",
+        "offset": "0x4",
+        "type": "int",
+        "range": [-100, 100]
+      },
+      {
+        "addr": "@rect",
+        "offset": "0x8",
+        "type": "int",
+        "range": [-100, 300]
+      },
+      {
+        "addr": "@rect",
+        "offset": "0xc",
+        "type": "int",
+        "range": [-100, 300]
+      }
+    ]
+  }
+}

@@ -2902,8 +2902,8 @@ struct Slot_guess {
 struct Query_guess {
     // EXTERNAL: TITANIUM 0x005ECB20 Query_guess::Check_guess
     int Check_guess(int value_guess);
-    // EXTERNAL: TITANIUM 0x005E3850 Query_guess::Fill_guess
-    void Fill_guess(char* buffer_guess, int size_guess);
+    // EXTERNAL: TITANIUM 0x005E3850 Query_guess::GetItemLinkHash
+    void GetItemLinkHash(char* buffer_guess, int size_guess);
     // EXTERNAL: TITANIUM 0x005E0EC0 Query_guess::Read_guess
     int Read_guess(char* buffer_guess);
     // EXTERNAL: TITANIUM 0x005EC630 Query_guess::GetChild_guess
@@ -2953,7 +2953,7 @@ void Handler_guess::Handle_guess(int first_guess, int second_guess, const char* 
             if (query170_guess->Check_guess(1) == 0) {
                 Target_guess* target_guess = pinstCChatManager_guess->GetActiveChatWindow_guess()->target160_guess;
                 if (target_guess != 0) {
-                    query170_guess->Fill_guess(buffer_guess, 0x400);
+                    query170_guess->GetItemLinkHash(buffer_guess, 0x400);
                     int value_guess = query170_guess->Read_guess(buffer_guess);
                     target_guess->Store_guess(value_guess);
                     target_guess->SetFocus();

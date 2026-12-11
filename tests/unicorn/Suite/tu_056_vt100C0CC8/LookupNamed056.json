@@ -1,0 +1,118 @@
+{
+  "function": "XmlMgr056_guess::LookupNamed056_guess",
+  "original": "0x10072bc0",
+  "sources": [
+    "src/Suite/tu_056_vt100C0CC8.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@xmlmgr056",
+  "args": [
+    {
+      "name": "name_guess",
+      "type": "u32"
+    },
+    {
+      "name": "text_guess",
+      "type": "u32"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "xmlmgr056": {
+      "size": "0x40",
+      "fill": "random"
+    },
+    "rep1": {
+      "size": "0x20",
+      "fill": "random"
+    },
+    "rep2": {
+      "size": "0x20",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x100723a0": {
+      "name": "XmlMgr056_guess::IdOf056_guess",
+      "conv": "thiscall",
+      "args": [
+        "u32"
+      ],
+      "ret": 7
+    },
+    "0x10072460": {
+      "name": "XmlMgr056_guess::FindChild_guess",
+      "conv": "thiscall",
+      "args": [
+        "int",
+        "u32"
+      ],
+      "ret": 3
+    },
+    "0x10072310": {
+      "name": "XmlMgr056_guess::GetXMLData_guess",
+      "conv": "thiscall",
+      "args": [
+        "int",
+        "int"
+      ],
+      "ret": 1234
+    },
+    "0x100432c0": {
+      "name": "CXStr::FreeRep",
+      "conv": "thiscall",
+      "args": [
+        "u32"
+      ],
+      "ret": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "both_strings",
+      "args": ["@rep1", "@rep2"],
+      "memory": [
+        {"addr": "@rep1", "offset": "0x0", "u32": 1},
+        {"addr": "@rep2", "offset": "0x0", "u32": 5}
+      ]
+    },
+    {
+      "name": "both_null",
+      "args": [0, 0]
+    },
+    {
+      "name": "name_only",
+      "args": ["@rep1", 0],
+      "memory": [
+        {"addr": "@rep1", "offset": "0x0", "u32": "0xffffffff"}
+      ]
+    },
+    {
+      "name": "text_only",
+      "args": [0, "@rep2"],
+      "memory": [
+        {"addr": "@rep2", "offset": "0x0", "u32": 2}
+      ]
+    },
+    {
+      "name": "same_rep",
+      "args": ["@rep1", "@rep1"],
+      "memory": [
+        {"addr": "@rep1", "offset": "0x0", "u32": 3}
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 469952,
+    "count": 100,
+    "args": [
+      {"choices": [0, "@rep1", "@rep2"]},
+      {"choices": [0, "@rep1", "@rep2"]}
+    ],
+    "memory": [
+      {"addr": "@rep1", "offset": "0x0", "type": "int", "range": [-3, 100]},
+      {"addr": "@rep2", "offset": "0x0", "type": "int", "range": [-3, 100]}
+    ]
+  }
+}

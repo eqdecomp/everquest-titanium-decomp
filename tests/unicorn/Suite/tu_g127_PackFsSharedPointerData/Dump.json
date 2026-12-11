@@ -1,0 +1,209 @@
+{
+  "function": "PackFsDumpElement_guess::Dump_guess",
+  "original": "0x005dcbe0",
+  "sources": [
+    "src/Suite/tu_g127_PackFsSharedPointerData.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@elem",
+  "args": [
+    {"name": "file", "type": "ptr"},
+    {"name": "depth", "type": "int"}
+  ],
+  "ret": "void",
+  "objects": {
+    "elem": {
+      "size": "0x64",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vt"},
+        {"offset": "0x10", "u32": 1},
+        {"offset": "0x14", "u32": "@c1"},
+        {"offset": "0x18", "u32": "@c2"},
+        {"offset": "0x1c", "u32": "@name"},
+        {"offset": "0x20", "u32": 1},
+        {"offset": "0x60", "u32": "@a1"}
+      ]
+    },
+    "name": {
+      "size": "0x10",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "cstr": "root"}]
+    },
+    "vt": {
+      "size": "0x8",
+      "fill": "zero",
+      "init": [{"offset": "0x4", "u32": "@fn_dump"}]
+    },
+    "a1": {
+      "size": "0x34",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@vt"}]
+    },
+    "a2": {
+      "size": "0x34",
+      "fill": "random",
+      "init": [{"offset": "0x0", "u32": "@vt"}]
+    },
+    "c1": {
+      "size": "0x34",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vt"},
+        {"offset": "0x10", "u32": 4},
+        {"offset": "0x2c", "u32": "@c2"}
+      ]
+    },
+    "c2": {
+      "size": "0x34",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vt"},
+        {"offset": "0x10", "u32": 1},
+        {"offset": "0x2c", "u32": "@c3"}
+      ]
+    },
+    "c3": {
+      "size": "0x34",
+      "fill": "random",
+      "init": [
+        {"offset": "0x0", "u32": "@vt"},
+        {"offset": "0x10", "u32": 4},
+        {"offset": "0x2c", "u32": 0}
+      ]
+    },
+    "file": {
+      "size": "0x100",
+      "fill": "random"
+    },
+    "fn_dump": {"size": "0x1", "fill": "zero"}
+  },
+  "memory": [],
+  "callees": {
+    "0x0060ec45": {
+      "name": "_fprintf",
+      "conv": "cdecl",
+      "args": ["ptr", "cstr"],
+      "varargs": "printf",
+      "ret": 0
+    },
+    "0x005dc470": {
+      "name": "NextAttr",
+      "conv": "thiscall",
+      "args": [],
+      "ret": ["@a2", 0]
+    },
+    "@fn_dump": {
+      "name": "Dump",
+      "conv": "thiscall",
+      "args": ["ptr", "int"],
+      "ret": 0
+    }
+  },
+  "rewrite_aliases": {
+    "_fprintf": "0x0060ec45"
+  },
+  "cases": [
+    {
+      "name": "two attrs, three children, depth 2",
+      "args": ["@file", 2],
+      "memory": [{"addr": "@elem", "offset": "0x18", "u32": "@c3"}]
+    },
+    {
+      "name": "two children ending at c2",
+      "args": ["@file", 1],
+      "memory": [{"addr": "@c2", "offset": "0x2c", "u32": 0}]
+    },
+    {
+      "name": "one attr",
+      "args": ["@file", 1],
+      "callees": {"0x005dc470": {"name": "NextAttr", "conv": "thiscall", "args": [], "ret": 0}}
+    },
+    {
+      "name": "attr list empty (head points to itself)",
+      "args": ["@file", 1],
+      "memory": [{"addr": "@elem", "offset": "0x60", "u32": "@elem+0x34"}]
+    },
+    {
+      "name": "attr list null",
+      "args": ["@file", 1],
+      "memory": [{"addr": "@elem", "offset": "0x60", "u32": 0}]
+    },
+    {
+      "name": "no children",
+      "args": ["@file", 3],
+      "memory": [{"addr": "@elem", "offset": "0x14", "u32": 0}]
+    },
+    {
+      "name": "no children, no text",
+      "args": ["@file", 0],
+      "memory": [
+        {"addr": "@elem", "offset": "0x14", "u32": 0},
+        {"addr": "@elem", "offset": "0x20", "u32": 0}
+      ]
+    },
+    {
+      "name": "single text child",
+      "args": ["@file", 2],
+      "memory": [{"addr": "@elem", "offset": "0x18", "u32": "@c1"}]
+    },
+    {
+      "name": "single text child, no name",
+      "args": ["@file", 2],
+      "memory": [
+        {"addr": "@elem", "offset": "0x18", "u32": "@c1"},
+        {"addr": "@elem", "offset": "0x20", "u32": 0}
+      ]
+    },
+    {
+      "name": "single non-text child",
+      "args": ["@file", 1],
+      "memory": [
+        {"addr": "@elem", "offset": "0x14", "u32": "@c2"},
+        {"addr": "@elem", "offset": "0x18", "u32": "@c2"},
+        {"addr": "@c2", "offset": "0x2c", "u32": 0}
+      ]
+    },
+    {
+      "name": "single child kind 5",
+      "args": ["@file", 1],
+      "memory": [
+        {"addr": "@elem", "offset": "0x18", "u32": "@c1"},
+        {"addr": "@c1", "offset": "0x10", "u32": 5},
+        {"addr": "@c1", "offset": "0x2c", "u32": 0}
+      ]
+    },
+    {
+      "name": "children, no name, depth 0",
+      "args": ["@file", 0],
+      "memory": [{"addr": "@elem", "offset": "0x20", "u32": 0}]
+    },
+    {
+      "name": "children, negative depth",
+      "args": ["@file", -1]
+    },
+    {
+      "name": "single child, negative depth",
+      "args": ["@file", -3],
+      "memory": [{"addr": "@elem", "offset": "0x18", "u32": "@c1"}]
+    }
+  ],
+  "fuzz": {
+    "seed": 6147040,
+    "count": 150,
+    "args": [
+      {"choices": ["@file"]},
+      {"range": [-2, 4]}
+    ],
+    "memory": [
+      {"addr": "@elem", "offset": "0x20", "type": "int", "choices": [0, 1, 7]},
+      {"addr": "@elem", "offset": "0x14", "type": "ptr", "choices": [0, "@c1", "@c2"]},
+      {"addr": "@elem", "offset": "0x18", "type": "ptr", "choices": ["@c1", "@c2", "@c3"]},
+      {"addr": "@elem", "offset": "0x60", "type": "ptr", "choices": [0, "@a1", "@elem+0x34"]},
+      {"addr": "@c1", "offset": "0x10", "type": "int", "choices": [1, 3, 4, 5]},
+      {"addr": "@c1", "offset": "0x2c", "type": "ptr", "choices": [0, "@c2"]},
+      {"addr": "@c2", "offset": "0x10", "type": "int", "choices": [1, 4]},
+      {"addr": "@c2", "offset": "0x2c", "type": "ptr", "choices": [0, "@c3"]}
+    ]
+  }
+}

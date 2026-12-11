@@ -1,0 +1,189 @@
+{
+  "function": "Table40_guess::Process_guess",
+  "original": "0x10017230",
+  "sources": [
+    "src/eqmain/Login/tu_010.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@table40",
+  "args": [
+    {
+      "name": "p",
+      "type": "ptr"
+    }
+  ],
+  "ret": "void",
+  "objects": {
+    "table40": {"size": "0x40", "fill": "zero"},
+    "p": {"size": "0x18", "fill": "zero"},
+    "p1": {
+      "size": "0x18",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x0", "u32": "@s0"},
+        {"offset": "0x4", "u32": "@s0"},
+        {"offset": "0x14", "u32": 1}
+      ]
+    },
+    "s0": {"size": "0xc", "fill": "zero", "init": [{"offset": "0x0", "u32": "@r0"}]},
+    "s1": {"size": "0xc", "fill": "zero", "init": [{"offset": "0x0", "u32": "@r1"}]},
+    "s2": {"size": "0xc", "fill": "zero", "init": [{"offset": "0x0", "u32": "@r2"}]},
+    "r0": {"size": "0x18", "fill": "zero"},
+    "r1": {"size": "0x18", "fill": "zero"},
+    "r2": {"size": "0x18", "fill": "zero"},
+    "n0": {"size": "0xc", "fill": "zero"},
+    "n1": {"size": "0xc", "fill": "zero"},
+    "n2": {"size": "0xc", "fill": "zero"},
+    "n3": {"size": "0xc", "fill": "zero"},
+    "n4": {"size": "0xc", "fill": "zero"},
+    "n5": {"size": "0xc", "fill": "zero"},
+    "n6": {"size": "0xc", "fill": "zero"},
+    "n7": {"size": "0xc", "fill": "zero"}
+  },
+  "memory": [],
+  "callees": {
+    "0x10098993": {
+      "name": "operator_new",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": ["@n0", "@n1", "@n2", "@n3", "@n4", "@n5", "@n6", "@n7"]
+    },
+    "0x100989a1": {
+      "name": "operator_delete",
+      "conv": "cdecl",
+      "args": ["u32"],
+      "ret": 0
+    },
+    "0x1000c820": {
+      "name": "NodeList_guess::RemoveAll_guess",
+      "conv": "thiscall",
+      "args": [],
+      "ret": 0,
+      "writes": [
+        {"addr": "@p", "offset": 0, "hex": "00000000", "call": 0},
+        {"addr": "@p", "offset": 4, "hex": "00000000", "call": 0},
+        {"addr": "@p", "offset": 20, "hex": "00000000", "call": 0}
+      ]
+    },
+    "0x10016f90": {
+      "name": "NodeList_guess::Remove_guess",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "passthrough": true
+    },
+    "kernel32.dll!HeapFree": {
+      "conv": "stdcall",
+      "args": ["ptr", "u32", "ptr"],
+      "ret": 1
+    }
+  },
+  "rewrite_aliases": {
+    "??2@YAPAXI@Z": "0x10098993",
+    "??3@YAXPAX@Z": "0x100989a1"
+  },
+  "coverage_ok": {
+    "10017302-10017319": "the copy walk's cursor is never null with a non-null next node",
+    "1001739D-100173AB": "same unreachable else branch in the sort walk"
+  },
+  "cases": [
+    {
+      "name": "null list",
+      "args": [0]
+    },
+    {
+      "name": "empty list",
+      "args": ["@p"]
+    },
+    {
+      "name": "one node",
+      "args": ["@p"],
+      "memory": [
+        {"addr": "@p", "offset": 0, "u32": "@s0"},
+        {"addr": "@p", "offset": 4, "u32": "@s0"},
+        {"addr": "@p", "offset": 20, "u32": 1},
+        {"addr": "@r0", "offset": 16, "u32": 7}
+      ]
+    },
+    {
+      "name": "two nodes ascending",
+      "args": ["@p"],
+      "memory": [
+        {"addr": "@p", "offset": 0, "u32": "@s0"},
+        {"addr": "@p", "offset": 4, "u32": "@s1"},
+        {"addr": "@p", "offset": 20, "u32": 2},
+        {"addr": "@s0", "offset": 4, "u32": "@s1"},
+        {"addr": "@s1", "offset": 8, "u32": "@s0"},
+        {"addr": "@r0", "offset": 16, "u32": 1},
+        {"addr": "@r1", "offset": 16, "u32": 2}
+      ]
+    },
+    {
+      "name": "two nodes descending",
+      "args": ["@p"],
+      "memory": [
+        {"addr": "@p", "offset": 0, "u32": "@s0"},
+        {"addr": "@p", "offset": 4, "u32": "@s1"},
+        {"addr": "@p", "offset": 20, "u32": 2},
+        {"addr": "@s0", "offset": 4, "u32": "@s1"},
+        {"addr": "@s1", "offset": 8, "u32": "@s0"},
+        {"addr": "@r0", "offset": 16, "u32": 2},
+        {"addr": "@r1", "offset": 16, "u32": 1}
+      ]
+    },
+    {
+      "name": "three nodes middle first",
+      "args": ["@p"],
+      "memory": [
+        {"addr": "@p", "offset": 0, "u32": "@s0"},
+        {"addr": "@p", "offset": 4, "u32": "@s2"},
+        {"addr": "@p", "offset": 20, "u32": 3},
+        {"addr": "@s0", "offset": 4, "u32": "@s1"},
+        {"addr": "@s1", "offset": 4, "u32": "@s2"},
+        {"addr": "@s1", "offset": 8, "u32": "@s0"},
+        {"addr": "@s2", "offset": 8, "u32": "@s1"},
+        {"addr": "@r0", "offset": 16, "u32": 3},
+        {"addr": "@r1", "offset": 16, "u32": 1},
+        {"addr": "@r2", "offset": 16, "u32": 2}
+      ]
+    },
+    {
+      "name": "three nodes equal ranks",
+      "args": ["@p"],
+      "memory": [
+        {"addr": "@p", "offset": 0, "u32": "@s0"},
+        {"addr": "@p", "offset": 4, "u32": "@s2"},
+        {"addr": "@p", "offset": 20, "u32": 3},
+        {"addr": "@s0", "offset": 4, "u32": "@s1"},
+        {"addr": "@s1", "offset": 4, "u32": "@s2"},
+        {"addr": "@s1", "offset": 8, "u32": "@s0"},
+        {"addr": "@s2", "offset": 8, "u32": "@s1"},
+        {"addr": "@r0", "offset": 16, "u32": 5},
+        {"addr": "@r1", "offset": 16, "u32": 5},
+        {"addr": "@r2", "offset": 16, "u32": 5}
+      ]
+    },
+    {
+      "name": "sort node allocation fails",
+      "args": ["@p"],
+      "memory": [
+        {"addr": "@p", "offset": 0, "u32": "@s0"},
+        {"addr": "@p", "offset": 4, "u32": "@s0"},
+        {"addr": "@p", "offset": 20, "u32": 1},
+        {"addr": "@r0", "offset": 16, "u32": 4}
+      ],
+      "callees": {
+        "0x10098993": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": ["@n0", 0]}
+      }
+    }
+  ],
+  "fuzz": {
+    "seed": 94768,
+    "count": 100,
+    "args": [
+      {"choices": ["@p", "@p1"]}
+    ],
+    "memory": [
+      {"addr": "@r0", "offset": 16, "type": "int", "range": [-2, 8]}
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "function": "CButtonWnd_guess::CButtonWnd_guess",
+  "rewrite":"??0CButtonWnd_guess@@QAE@PAUCXWnd@@HPBUBtnRect041_guess@@PBUBtnPoint_guess@@2KKKKKKKKKK@Z",
+  "original": "0x1006a630",
+  "_survivors": "L160: rect_140 is already zeroed by BtnRectZero_guess's constructor (the original also stores 0 there twice), so deleting the second zeroing leaves the same memory",
+  "sources": [
+    "src/Suite/tu_041_CButtonWnd.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@vtbl_100c1570",
+  "args": [
+    {"name": "parent_guess", "type": "ptr"},
+    {"name": "id_guess", "type": "int"},
+    {"name": "rect_guess", "type": "ptr"},
+    {"name": "point1_guess", "type": "ptr"},
+    {"name": "point2_guess", "type": "ptr"},
+    {"name": "color0_guess", "type": "u32"},
+    {"name": "color1_guess", "type": "u32"},
+    {"name": "color2_guess", "type": "u32"},
+    {"name": "color3_guess", "type": "u32"},
+    {"name": "color4_guess", "type": "u32"},
+    {"name": "color5_guess", "type": "u32"},
+    {"name": "color6_guess", "type": "u32"},
+    {"name": "color7_guess", "type": "u32"},
+    {"name": "color8_guess", "type": "u32"},
+    {"name": "color9_guess", "type": "u32"}
+  ],
+  "ret": "ptr",
+  "objects": {
+    "vtbl_100c1570": {"size": "0x180", "fill": "random"},
+    "parent": {"size": "0x11C", "fill": "random"},
+    "rect": {"size": "0x10", "fill": "random"},
+    "point1": {"size": "0x8", "fill": "random"},
+    "point2": {"size": "0x8", "fill": "random"},
+    "mgr": {"size": "0x10", "fill": "random", "init": [{"offset": "0x0", "u32": "@mgrtbl"}]},
+    "mgrtbl": {"size": "0x110", "fill": "random"}
+  },
+  "memory": [
+    {"addr": "0x102E27EC", "u32": "@mgr"}
+  ],
+  "callees": {
+    "0x10050740": {
+      "name": "CXWndCtor041_guess::CXWndCtor041_guess",
+      "conv": "thiscall",
+      "args": ["ptr", "int", "u32", "u32", "u32", "u32"],
+      "ret": "@vtbl_100c1570"
+    }
+  },
+  "cases": [
+    {
+      "name": "typical",
+      "args": ["@parent", 1, "@rect", "@point1", "@point2", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    },
+    {
+      "name": "zeros",
+      "args": ["@parent", 0, "@rect", "@point1", "@point2", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "name": "no parent, distinct colours",
+      "args": [0, -1, "@rect", "@point1", "@point2", 4294967295, 2147483648, 16711680, 65280, 255, 305419896, 2882400171, 1, 4278190080, 3735928559]
+    }
+  ],
+  "fuzz": {
+    "seed": 435760,
+    "count": 100,
+    "args": [
+      {"choices": ["@parent", 0]},
+      {},
+      {"choices": ["@rect"]},
+      {"choices": ["@point1"]},
+      {"choices": ["@point2"]},
+      {}, {}, {}, {}, {}, {}, {}, {}, {}, {}
+    ],
+    "memory": [
+      {"addr": "@mgrtbl", "offset": "0x104", "type": "int", "choices": [0, 1, -1, 305419896]}
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "function": "Utf16ToUtf8_guess",
+  "original": "0x10042fb0",
+  "sources": [
+    "src/SoeLib/tu_009_CXStr.cpp"
+  ],
+  "conv": "cdecl",
+  "args": [
+    {"name": "src_guess", "type": "ptr"},
+    {"name": "dst_guess", "type": "ptr"},
+    {"name": "len_guess", "type": "int"}
+  ],
+  "ret": "int",
+  "objects": {
+    "src": {"size": "0x100", "fill": "random"},
+    "dst": {"size": "0x100", "fill": "random"}
+  },
+  "memory": [
+    {"addr": "@src", "offset": "0x40", "u16": 0}
+  ],
+  "callees": {},
+  "cases": [
+    {"name": "src null", "args": [0, "@dst", 10]},
+    {"name": "dst null", "args": ["@src", 0, 10]},
+    {"name": "len zero", "args": ["@src", "@dst", 0]},
+    {"name": "len negative", "args": ["@src", "@dst", -1]},
+    {"name": "len min int", "args": ["@src", "@dst", -2147483648]},
+    {"name": "empty len 1", "args": ["@src", "@dst", 1],
+     "memory": [{"addr": "@src", "hex": "0000"}]},
+    {"name": "empty len 2", "args": ["@src", "@dst", 2],
+     "memory": [{"addr": "@src", "hex": "0000"}]},
+    {"name": "ascii fits", "args": ["@src", "@dst", 10],
+     "memory": [{"addr": "@src", "hex": "41004200430000"}]},
+    {"name": "ascii exact fit", "args": ["@src", "@dst", 4],
+     "memory": [{"addr": "@src", "hex": "41004200430000"}]},
+    {"name": "ascii nul over", "args": ["@src", "@dst", 3],
+     "memory": [{"addr": "@src", "hex": "41004200430000"}]},
+    {"name": "ascii loop over", "args": ["@src", "@dst", 2],
+     "memory": [{"addr": "@src", "hex": "41004200430000"}]},
+    {"name": "bounds 7f 80", "args": ["@src", "@dst", 20],
+     "memory": [{"addr": "@src", "hex": "7f0080000000"}]},
+    {"name": "bounds 7ff 800", "args": ["@src", "@dst", 20],
+     "memory": [{"addr": "@src", "hex": "ff0700080000"}]},
+    {"name": "two byte e9 3ff", "args": ["@src", "@dst", 20],
+     "memory": [{"addr": "@src", "hex": "e900ff03c1050000"}]},
+    {"name": "three byte", "args": ["@src", "@dst", 20],
+     "memory": [{"addr": "@src", "hex": "ac20ffff00d8fe0f0000"}]},
+    {"name": "three byte overruns", "args": ["@src", "@dst", 2],
+     "memory": [{"addr": "@src", "hex": "ac2041000000"}]},
+    {"name": "two byte overruns", "args": ["@src", "@dst", 1],
+     "memory": [{"addr": "@src", "hex": "e90041000000"}]},
+    {"name": "mixed", "args": ["@src", "@dst", 30],
+     "memory": [{"addr": "@src", "hex": "4100e900ac207f008000ff07000800000000"}]}
+  ],
+  "fuzz": {
+    "seed": 274352,
+    "count": 200,
+    "args": [
+      {"choices": ["@src"]},
+      {"choices": ["@dst"]},
+      {"range": [-2, 50]}
+    ],
+    "memory": [
+      {"addr": "@src", "offset": 0, "type": "u16", "count": 32,
+       "choices": [0, 1, 65, 127, 128, 129, 255, 1023, 2047, 2048, 4660, 32768, 55296, 65535]}
+    ]
+  }
+}

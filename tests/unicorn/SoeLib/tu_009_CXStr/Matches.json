@@ -1,0 +1,212 @@
+{
+  "function": "CXStrMatch_guess::Matches_guess",
+  "original": "0x10043f70",
+  "sources": [
+    "src/SoeLib/tu_009_CXStr.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@cxstrmatch",
+  "args": [
+    {
+      "name": "text_guess",
+      "type": "cstr"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "cxstrmatch": {
+      "size": "0x4",
+      "fill": "zero",
+      "init": [{"offset": "0x0", "u32": "@rep"}]
+    },
+    "rep": {
+      "size": "0x40",
+      "fill": "zero"
+    }
+  },
+  "memory": [
+    {"addr": "@rep", "offset": "0x0", "u32": 1},
+    {"addr": "@rep", "offset": "0x8", "u32": 3},
+    {"addr": "@rep", "offset": "0xc", "u32": 0},
+    {"addr": "@rep", "offset": "0x14", "cstr": "abc"}
+  ],
+  "callees": {
+    "0x100433c0": {
+      "name": "CXStr_ctor_text",
+      "conv": "thiscall",
+      "args": ["cstr"],
+      "ret": "keep"
+    },
+    "0x100438e0": {
+      "name": "SetEncoding",
+      "conv": "thiscall",
+      "args": ["int"],
+      "ret": "keep"
+    },
+    "0x1009b975": {
+      "name": "_wcscmp",
+      "conv": "cdecl",
+      "args": ["ptr", "ptr"],
+      "ret": 0
+    },
+    "0x100432c0": {
+      "name": "CXStr_FreeRep",
+      "conv": "thiscall",
+      "args": ["ptr"],
+      "ret": "keep"
+    }
+  },
+  "rewrite_aliases": {
+    "_wcscmp": "0x1009b975",
+    "??0CXStr@@QAE@PBD@Z": "0x100433c0",
+    "?FreeRep@CXStr@@QAEXPAUCStrRep@@@Z": "0x100432c0"
+  },
+  "cases": [
+    {
+      "name": "null this, null text",
+      "args": ["0x0"],
+      "memory": [{"addr": "@cxstrmatch", "offset": "0x0", "u32": 0}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "null this, empty text",
+      "args": [""],
+      "memory": [{"addr": "@cxstrmatch", "offset": "0x0", "u32": 0}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "null this, text abc",
+      "args": ["abc"],
+      "memory": [{"addr": "@cxstrmatch", "offset": "0x0", "u32": 0}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "ascii empty, null text",
+      "args": ["0x0"],
+      "memory": [{"addr": "@rep", "offset": "0x14", "cstr": ""}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "ascii abc, null text",
+      "args": ["0x0"],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "wide empty, null text",
+      "args": ["0x0"],
+      "memory": [
+        {"addr": "@rep", "offset": "0xc", "u32": 1},
+        {"addr": "@rep", "offset": "0x14", "hex": "0000"}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "wide abc, null text",
+      "args": ["0x0"],
+      "memory": [
+        {"addr": "@rep", "offset": "0xc", "u32": 1},
+        {"addr": "@rep", "offset": "0x14", "hex": "6100620063000000"}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "wide leading zero byte, null text",
+      "args": ["0x0"],
+      "memory": [
+        {"addr": "@rep", "offset": "0xc", "u32": 1},
+        {"addr": "@rep", "offset": "0x14", "hex": "00010000"}
+      ],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "other encoding, null text",
+      "args": ["0x0"],
+      "memory": [{"addr": "@rep", "offset": "0xc", "u32": 2}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "ascii abc equal",
+      "args": ["abc"],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "ascii abc, text differs at third",
+      "args": ["abd"],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "ascii abc, text differs at second",
+      "args": ["axc"],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "ascii abc, text shorter",
+      "args": ["ab"],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "ascii abc, text longer",
+      "args": ["abcd"],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "ascii empty, text empty",
+      "args": [""],
+      "memory": [{"addr": "@rep", "offset": "0x14", "cstr": ""}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "other encoding, text abc",
+      "args": ["abc"],
+      "memory": [{"addr": "@rep", "offset": "0xc", "u32": 2}],
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "wide abc, text abc, wcscmp equal",
+      "args": ["abc"],
+      "memory": [
+        {"addr": "@rep", "offset": "0xc", "u32": 1},
+        {"addr": "@rep", "offset": "0x14", "hex": "6100620063000000"}
+      ],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "wide abc, text abc, wcscmp differs",
+      "args": ["abc"],
+      "memory": [
+        {"addr": "@rep", "offset": "0xc", "u32": 1},
+        {"addr": "@rep", "offset": "0x14", "hex": "6100620063000000"}
+      ],
+      "callees": {
+        "0x1009b975": {"name": "_wcscmp", "conv": "cdecl", "args": ["ptr", "ptr"], "ret": 1}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "wide abc, text abc, wcscmp negative",
+      "args": ["abc"],
+      "memory": [
+        {"addr": "@rep", "offset": "0xc", "u32": 1},
+        {"addr": "@rep", "offset": "0x14", "hex": "6100620063000000"}
+      ],
+      "callees": {
+        "0x1009b975": {"name": "_wcscmp", "conv": "cdecl", "args": ["ptr", "ptr"], "ret": -2}
+      },
+      "expect": {"ret": 0}
+    }
+  ],
+  "fuzz": {
+    "seed": 278384,
+    "count": 150,
+    "args": [
+      {
+        "choices": ["0x0", "", "a", "ab", "abc", "abd", "abcd", "xbc"]
+      }
+    ],
+    "memory": [
+      {"addr": "@cxstrmatch", "type": "ptr", "count": 1, "choices": ["0x0", "@rep"]},
+      {"addr": "@rep", "offset": "0xc", "type": "u32", "choices": [0, 1, 2]},
+      {"addr": "@rep", "offset": "0x14", "type": "u8", "count": 6, "choices": [97, 98, 0]}
+    ]
+  }
+}

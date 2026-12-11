@@ -1,0 +1,323 @@
+{
+  "function": "FfResourceOwner_guess::createReader_guess",
+  "original": "0x00578400",
+  "sources": [
+    "src/SoeLib/tu_g110_FfResourceOwner.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@owner",
+  "args": [
+    {"name": "name_guess", "type": "u32"},
+    {"name": "hash_guess", "type": "int"},
+    {"name": "out_guess", "type": "ptr"}
+  ],
+  "ret": "bool",
+  "max_insns": 5000000,
+  "_ignore_writes_why": "the scripted packfs trace slot holds a pointer to each image's own packfs.cpp literal; the line slots and the count stay compared",
+  "ignore_writes": [["0x0099cc50", "0x0099cc54"], ["0x0099ce48", "0x0099ce4c"]],
+  "objects": {
+    "owner": {"size": "0x10", "fill": "zero"},
+    "out": {"size": "0x10", "fill": "zero"},
+    "reader": {"size": "0x10024", "fill": "zero"},
+    "fn_read": {"size": "0x10", "fill": "zero"},
+    "fn_nop": {"size": "0x10", "fill": "zero"},
+    "fn_dtor": {"size": "0x10", "fill": "zero"},
+    "blockvt": {"size": "0x10", "init": [{"offset": 0, "u32": "@fn_dtor"}]},
+    "txtbl": {"size": "0x10", "init": [{"offset": 0, "u32": "@fn_nop"}]},
+    "name": {
+      "size": "0x10",
+      "init": [
+        {"offset": 0, "u32": "@txtbl"},
+        {"offset": 4, "u32": 100},
+        {"offset": 8, "u32": "@nametext"},
+        {"offset": "0xc", "u32": 4}
+      ]
+    },
+    "nametext": {"size": "0x10", "init": [{"offset": 0, "cstr": "test"}]},
+    "packname": {
+      "size": "0x10",
+      "init": [
+        {"offset": 0, "u32": "@txtbl"},
+        {"offset": 4, "u32": 100},
+        {"offset": 8, "u32": "@packtext"},
+        {"offset": "0xc", "u32": 8}
+      ]
+    },
+    "packtext": {"size": "0x10", "init": [{"offset": 0, "cstr": "pack.pfs"}]},
+    "head1": {"size": "0x20", "fill": "zero", "init": [
+      {"offset": 0, "u32": "@head1"}, {"offset": 4, "u32": "@head1"},
+      {"offset": 8, "u32": "@head1"}, {"offset": "0x1d", "u8": 1}]},
+    "head2": {"size": "0x20", "fill": "zero", "init": [
+      {"offset": 0, "u32": "@head2"}, {"offset": 4, "u32": "@head2"},
+      {"offset": 8, "u32": "@head2"}, {"offset": "0x1d", "u8": 1}]},
+    "head3": {"size": "0x20", "fill": "zero", "init": [
+      {"offset": 0, "u32": "@head3"}, {"offset": 4, "u32": "@head3"},
+      {"offset": 8, "u32": "@head3"}, {"offset": "0x1d", "u8": 1}]},
+    "node1": {"size": "0x20", "fill": "zero", "init": [
+      {"offset": 0, "u32": "@head1"}, {"offset": 4, "u32": "@head1"}, {"offset": 8, "u32": "@head1"},
+      {"offset": "0xc", "u32": 7}, {"offset": "0x14", "u32": "0x1000"}, {"offset": "0x18", "u32": "0x2000"},
+      {"offset": "0x1c", "u8": 1}, {"offset": "0x1d", "u8": 0}]},
+    "node2": {"size": "0x20", "fill": "zero", "init": [
+      {"offset": 0, "u32": "@head2"}, {"offset": 4, "u32": "@head2"}, {"offset": 8, "u32": "@head2"},
+      {"offset": "0xc", "u32": 7}, {"offset": "0x14", "u32": "0x1000"}, {"offset": "0x18", "u32": "0x2000"},
+      {"offset": "0x1c", "u8": 1}, {"offset": "0x1d", "u8": 0}]},
+    "node3": {"size": "0x20", "fill": "zero", "init": [
+      {"offset": 0, "u32": "@head3"}, {"offset": 4, "u32": "@head3"}, {"offset": 8, "u32": "@head3"},
+      {"offset": "0xc", "u32": 7}, {"offset": "0x14", "u32": "0x1000"}, {"offset": "0x18", "u32": "0x2000"},
+      {"offset": "0x1c", "u8": 1}, {"offset": "0x1d", "u8": 0}]},
+    "map1": {"size": "0xc", "fill": "zero", "init": [{"offset": 4, "u32": "@head1"}]},
+    "map2": {"size": "0xc", "fill": "zero", "init": [{"offset": 4, "u32": "@head2"}]},
+    "map3": {"size": "0xc", "fill": "zero", "init": [{"offset": 4, "u32": "@head3"}]},
+    "mapblk1": {"size": "0xc", "init": [{"offset": 0, "u32": "@blockvt"}, {"offset": 4, "u32": 100}, {"offset": 8, "u32": "@map1"}]},
+    "mapblk2": {"size": "0xc", "init": [{"offset": 0, "u32": "@blockvt"}, {"offset": 4, "u32": 100}, {"offset": 8, "u32": "@map2"}]},
+    "mapblk3": {"size": "0xc", "init": [{"offset": 0, "u32": "@blockvt"}, {"offset": 4, "u32": 100}, {"offset": 8, "u32": "@map3"}]},
+    "pack1": {
+      "size": "0x14",
+      "fill": "zero",
+      "init": [
+        {"offset": 0, "u32": "@packname"},
+        {"offset": 8, "u32": "@mapblk1"},
+        {"offset": "0xc", "u32": "@packblk2"},
+        {"offset": "0x10", "u32": 0}
+      ]
+    },
+    "pack2": {
+      "size": "0x14",
+      "fill": "zero",
+      "init": [
+        {"offset": 0, "u32": "@packname"},
+        {"offset": 8, "u32": "@mapblk2"},
+        {"offset": "0xc", "u32": 0},
+        {"offset": "0x10", "u32": "@packblk1"}
+      ]
+    },
+    "pack3": {
+      "size": "0x14",
+      "fill": "zero",
+      "init": [
+        {"offset": 0, "u32": "@packname"},
+        {"offset": 8, "u32": "@mapblk3"},
+        {"offset": "0xc", "u32": 0},
+        {"offset": "0x10", "u32": "@packblk2"}
+      ]
+    },
+    "packblk1": {"size": "0xc", "init": [{"offset": 0, "u32": "@blockvt"}, {"offset": 4, "u32": 100}, {"offset": 8, "u32": "@pack1"}]},
+    "packblk2": {"size": "0xc", "init": [{"offset": 0, "u32": "@blockvt"}, {"offset": 4, "u32": 100}, {"offset": 8, "u32": "@pack2"}]},
+    "packblk3": {"size": "0xc", "init": [{"offset": 0, "u32": "@blockvt"}, {"offset": 4, "u32": 100}, {"offset": 8, "u32": "@pack3"}]}
+  },
+  "memory": [
+    {"addr": "0x0065fd24", "u32": "@fn_read"},
+    {"addr": "0x0065fd28", "u32": "@fn_read"},
+    {"addr": "0x0099ce80", "u32": 0},
+    {"addr": "0x0099ce50", "u32": 0},
+    {"addr": "0x0099cc50", "size": 512, "fill": "zero"}
+  ],
+  "callees": {
+    "0x0061478d": {"name": "_open", "conv": "cdecl", "args": ["ptr", "int"], "ret": [5]},
+    "0x005783b0": {"name": "Owner578_guess::Owner578_guess", "conv": "thiscall", "args": ["int"], "passthrough": true},
+    "0x00611d9d": {"name": "_filelength", "conv": "cdecl", "args": ["int"], "ret": "0x1234"},
+    "0x006143fb": {"name": "_lseek", "conv": "cdecl", "args": ["int", "int", "int"], "ret": 0},
+    "0x0060d071": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": "@reader"},
+    "0x0060d0d5": {"name": "operator_delete", "conv": "cdecl", "args": ["ptr"]},
+    "0x0044b14a": {"name": "SharedString578_guess::SharedString578_guess", "conv": "thiscall", "args": ["ignore"], "passthrough": true},
+    "0x0044ad03": {"name": "SharedTextRef110_guess::Assign_guess", "conv": "thiscall", "args": ["u32"], "passthrough": true},
+    "0x005779b0": {"name": "SharedRef110_guess::Assign_guess", "conv": "thiscall", "args": ["u32"], "passthrough": true},
+    "0x00579fa0": {"name": "Hash110_guess::Hash_guess", "conv": "thiscall", "args": ["ptr", "int"], "ret": ["0x55"]},
+    "@fn_read": {"name": "reader read", "conv": "thiscall", "args": [], "ret": [1]},
+    "@fn_nop": {"name": "block deleting dtor", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "@fn_dtor": {"name": "shared block deleting dtor", "conv": "thiscall", "args": ["u32"], "ret": 0},
+    "0x00577560": {"name": "ReportAllocationError", "conv": "cdecl", "args": ["u32", "cstr", "cstr"], "noreturn": true},
+    "0x005782f0": {"name": "TreeMap20_578_guess::Find_guess", "conv": "thiscall", "args": ["ignore", "mem:4"], "passthrough": true}
+  },
+  "cases": [
+    {
+      "name": "raw: open succeeds, first block reads",
+      "args": ["@name", 7, "@out"],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "raw: null name",
+      "args": [0, 7, "@out"],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "raw: empty name",
+      "args": ["@name", 7, "@out"],
+      "memory": [{"addr": "@name", "offset": "0xc", "u32": 0}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "raw: read returns zero",
+      "args": ["@name", 7, "@out"],
+      "callees": {"@fn_read": {"name": "reader read", "conv": "thiscall", "args": [], "ret": [0]}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "raw: read returns negative",
+      "args": ["@name", 7, "@out"],
+      "callees": {"@fn_read": {"name": "reader read", "conv": "thiscall", "args": [], "ret": [-1]}},
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "raw: log full",
+      "args": ["@name", 7, "@out"],
+      "memory": [{"addr": "0x0099ce50", "u32": 64}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "raw: released holder reaches zero",
+      "args": ["@name", 7, "@out"],
+      "memory": [{"addr": "@name", "offset": 4, "u32": 0}],
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "pack: found in first",
+      "args": ["@name", 7, "@out"],
+      "memory": [
+        {"addr": "0x0099ce80", "u32": "@packblk1"},
+        {"addr": "@head1", "offset": "0x4", "u32": "@node1"}
+      ],
+      "callees": {
+        "0x0061478d": {"name": "_open", "conv": "cdecl", "args": ["ptr", "int"], "ret": [-1, 7]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "pack: found in second, next is set",
+      "args": ["@name", 7, "@out"],
+      "memory": [
+        {"addr": "0x0099ce80", "u32": "@packblk1"},
+        {"addr": "@pack2", "offset": "0xc", "u32": "@packblk3"},
+        {"addr": "@head2", "offset": "0x4", "u32": "@node2"}
+      ],
+      "callees": {
+        "0x0061478d": {"name": "_open", "conv": "cdecl", "args": ["ptr", "int"], "ret": [-1, 7]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "pack: no pack has the key",
+      "args": ["@name", 7, "@out"],
+      "memory": [{"addr": "0x0099ce80", "u32": "@packblk1"}],
+      "callees": {
+        "0x0061478d": {"name": "_open", "conv": "cdecl", "args": ["ptr", "int"], "ret": [-1, 7]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "pack: read fails after construction",
+      "args": ["@name", 7, "@out"],
+      "memory": [
+        {"addr": "0x0099ce80", "u32": "@packblk1"},
+        {"addr": "@head1", "offset": "0x4", "u32": "@node1"}
+      ],
+      "callees": {
+        "0x0061478d": {"name": "_open", "conv": "cdecl", "args": ["ptr", "int"], "ret": [-1, 7]},
+        "@fn_read": {"name": "reader read", "conv": "thiscall", "args": [], "ret": [0]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "hash computed when zero",
+      "args": ["@name", 0, "@out"],
+      "memory": [
+        {"addr": "0x0099ce80", "u32": "@packblk1"},
+        {"addr": "@head1", "offset": "0x4", "u32": "@node1"},
+        {"addr": "@node1", "offset": "0xc", "u32": "0x55"}
+      ],
+      "callees": {
+        "0x0061478d": {"name": "_open", "conv": "cdecl", "args": ["ptr", "int"], "ret": [-1, 7]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "pack: allocation fails and reports",
+      "args": ["@name", 7, "@out"],
+      "memory": [{"addr": "0x0099ce80", "u32": "@packblk1"}],
+      "callees": {
+        "0x0061478d": {"name": "_open", "conv": "cdecl", "args": ["ptr", "int"], "ret": [-1, 7]},
+        "0x0060d071": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": [0]}
+      }
+    },
+    {
+      "name": "raw: allocation fails and reports",
+      "args": ["@name", 7, "@out"],
+      "callees": {
+        "0x0060d071": {"name": "operator_new", "conv": "cdecl", "args": ["u32"], "ret": [0]}
+      }
+    },
+    {
+      "name": "pack: reader name released on failure",
+      "args": ["@name", 7, "@out"],
+      "memory": [
+        {"addr": "0x0099ce80", "u32": "@packblk1"},
+        {"addr": "@head1", "offset": "0x4", "u32": "@node1"},
+        {"addr": "@reader", "offset": "0x10018", "u32": "@name"},
+        {"addr": "@name", "offset": 4, "u32": 1}
+      ],
+      "callees": {
+        "0x0061478d": {"name": "_open", "conv": "cdecl", "args": ["ptr", "int"], "ret": [-1, 7]},
+        "0x0044b14a": {"name": "SharedString578_guess::SharedString578_guess", "conv": "thiscall", "args": ["ignore"], "ret": "keep"},
+        "@fn_read": {"name": "reader read", "conv": "thiscall", "args": [], "ret": [0]}
+      },
+      "expect": {"ret": 0}
+    },
+    {
+      "name": "pack: found first, next holder released",
+      "args": ["@name", 7, "@out"],
+      "memory": [
+        {"addr": "0x0099ce80", "u32": "@packblk1"},
+        {"addr": "@head1", "offset": "0x4", "u32": "@node1"},
+        {"addr": "@packblk2", "offset": 4, "u32": 0}
+      ],
+      "callees": {
+        "0x0061478d": {"name": "_open", "conv": "cdecl", "args": ["ptr", "int"], "ret": [-1, 7]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "pack: found first, cur holder released",
+      "args": ["@name", 7, "@out"],
+      "memory": [
+        {"addr": "0x0099ce80", "u32": "@packblk1"},
+        {"addr": "@head1", "offset": "0x4", "u32": "@node1"},
+        {"addr": "@packblk1", "offset": 4, "u32": 0}
+      ],
+      "callees": {
+        "0x0061478d": {"name": "_open", "conv": "cdecl", "args": ["ptr", "int"], "ret": [-1, 7]}
+      },
+      "expect": {"ret": 1}
+    },
+    {
+      "name": "pack: empty pack name opens a null path",
+      "args": ["@name", 7, "@out"],
+      "memory": [
+        {"addr": "0x0099ce80", "u32": "@packblk1"},
+        {"addr": "@head1", "offset": "0x4", "u32": "@node1"},
+        {"addr": "@packname", "offset": "0xc", "u32": 0}
+      ],
+      "callees": {
+        "0x0061478d": {"name": "_open", "conv": "cdecl", "args": ["ptr", "int"], "ret": [-1, 7]}
+      },
+      "expect": {"ret": 1}
+    }
+  ],
+  "fuzz": {
+    "seed": 5735424,
+    "count": 120,
+    "args": [
+      {"choices": ["@name", 0]},
+      {"choices": [0, 7, -5]},
+      {"choices": ["@out"]}
+    ],
+    "memory": [
+      {"addr": "@name", "offset": "0xc", "type": "u32", "choices": [0, 1, 4, 100]},
+      {"addr": "0x0099ce80", "type": "u32", "choices": [0, "@packblk1"]},
+      {"addr": "0x0099ce50", "type": "u32", "choices": [0, 63, 64]},
+      {"addr": "@pack2", "offset": "0xc", "type": "u32", "choices": [0, "@packblk3"]},
+      {"addr": "@head2", "offset": "0x4", "type": "ptr", "choices": ["@head2", "@node2"], "p": 0.5},
+      {"addr": "@head1", "offset": "0x4", "type": "ptr", "choices": ["@head1", "@node1"], "p": 0.5},
+      {"addr": "@name", "offset": 4, "type": "u32", "choices": [0, 1, 100]}
+    ]
+  }
+}

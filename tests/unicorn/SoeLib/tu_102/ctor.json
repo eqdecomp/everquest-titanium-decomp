@@ -1,0 +1,85 @@
+{
+  "function": "ULogPair102_guess::ULogPair102_guess",
+  "original": "0x100982a0",
+  "sources": [
+    "src/SoeLib/tu_102.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@ulogpair102",
+  "args": [
+    {
+      "name": "first",
+      "type": "cstr"
+    },
+    {
+      "name": "second",
+      "type": "cstr"
+    },
+    {
+      "name": "append",
+      "type": "char"
+    }
+  ],
+  "ret": "ptr",
+  "objects": {
+    "ulogpair102": {
+      "size": "0xC",
+      "fill": "random"
+    }
+  },
+  "memory": [],
+  "callees": {
+    "0x100433c0": {
+      "name": "CXStr::CXStr(const char*)",
+      "conv": "thiscall",
+      "args": [
+        "cstr"
+      ],
+      "ret": 0
+    },
+    "0x10098110": {
+      "name": "ULogFile_guess::Open_guess",
+      "conv": "thiscall",
+      "args": [
+        "cstr",
+        "char"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "append",
+      "args": [
+        "dbg.txt",
+        "other.txt",
+        1
+      ]
+    },
+    {
+      "name": "no_append",
+      "args": [
+        "log.txt",
+        "second",
+        0
+      ]
+    },
+    {
+      "name": "empty",
+      "args": [
+        "",
+        "",
+        0
+      ]
+    }
+  ],
+  "fuzz": {
+    "seed": 623264,
+    "count": 100,
+    "args": [
+      {},
+      {},
+      {}
+    ],
+    "memory": []
+  }
+}

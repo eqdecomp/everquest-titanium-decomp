@@ -1316,8 +1316,8 @@ struct ItemHolder_guess {
 	int id_048;
 	// EXTERNAL: TITANIUM 0x005ECCC0 ItemHolder_guess::GetItemClass_guess
 	int GetItemClass_guess();
-	// EXTERNAL: TITANIUM 0x005EC760 ItemHolder_guess::IsStackable_guess
-	char IsStackable_guess();
+	// EXTERNAL: TITANIUM 0x005EC760 ItemHolder_guess::IsStackable
+	char IsStackable();
 };
 
 #define pinstCXWndManager_guess EQ_GLOBAL(CXWndManager*, 0x0099D3EC)
@@ -1449,7 +1449,7 @@ int CHotButtonWnd_guess::WndNotification(CXWnd* sender, unsigned int message, in
 							int id = -1;
 							if (g_clientCore_guess != 0 && g_clientCore_guess->GetInventorySlot_guess(value) != 0
 								&& g_clientCore_guess->GetInventorySlot_guess(value)->GetItemClass_guess() == 0
-								&& g_clientCore_guess->GetInventorySlot_guess(value)->IsStackable_guess()) {
+								&& g_clientCore_guess->GetInventorySlot_guess(value)->IsStackable()) {
 								id = g_clientCore_guess->GetInventorySlot_guess(value)->id_048;
 							}
 							pinstCCursorAttachment_guess->Attach_guess(((InvSlotWnd_guess*)invSlots_198[i])->value_11c, 8, value, text, id);
@@ -1487,7 +1487,7 @@ int CHotButtonWnd_guess::WndNotification(CXWnd* sender, unsigned int message, in
 						int id = -1;
 						if (g_clientCore_guess != 0 && g_clientCore_guess->GetInventorySlot_guess(value) != 0
 							&& g_clientCore_guess->GetInventorySlot_guess(value)->GetItemClass_guess() == 0
-							&& g_clientCore_guess->GetInventorySlot_guess(value)->IsStackable_guess()) {
+							&& g_clientCore_guess->GetInventorySlot_guess(value)->IsStackable()) {
 							id = g_clientCore_guess->GetInventorySlot_guess(value)->id_048;
 						}
 						CXStr text = ((ItemButton_guess*)sender)->GetText_guess();

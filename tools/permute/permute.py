@@ -746,7 +746,10 @@ def main(argv=None) -> int:
     ap.add_argument("--nearmiss", help="a compare.py --nearmiss file: permute every VA in it")
     ap.add_argument("--match-json", help="a compare.py --match --json file: permute its entries with --status")
     ap.add_argument("--status", default="diff", help="with --match-json (default: diff)")
-    ap.add_argument("--budget", type=float, default=600, help="seconds per function (default 600)")
+    ap.add_argument("--budget", type=float, default=120,
+                    help="seconds per function (default 120: all 9 wins came inside 93 s of ~24 h; give more "
+                         "only to a function that improved). Feed it order_only / block_order rows "
+                         "(compare/first_diff.py) only")
     ap.add_argument("--iters", type=int, default=10 ** 9, help="max candidates per function")
     ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1), help="parallel compiles")
     ap.add_argument("--seed", type=int, default=1)

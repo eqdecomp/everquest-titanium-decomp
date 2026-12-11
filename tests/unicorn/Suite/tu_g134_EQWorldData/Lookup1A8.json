@@ -1,0 +1,104 @@
+{
+  "function": "WorldData134_guess::Lookup1A8_guess",
+  "original": "0x005f6e80",
+  "sources": [
+    "src/Suite/tu_g134_EQWorldData.cpp"
+  ],
+  "conv": "thiscall",
+  "this": "@worlddata134",
+  "args": [
+    {
+      "name": "index_guess",
+      "type": "int"
+    }
+  ],
+  "ret": "int",
+  "objects": {
+    "worlddata134": {
+      "size": "0x1000",
+      "fill": "zero",
+      "init": [
+        {"offset": "0x1c", "u32": "@slot_on"},
+        {"offset": "0x20", "u32": "@slot_on"},
+        {"offset": "0x24", "u32": "@slot_off"},
+        {"offset": "0x28", "u32": 0},
+        {"offset": "0x2c", "u32": "@slot_high"},
+        {"offset": "0x30", "u32": "@slot_exact"},
+        {"offset": "0xfb8", "u32": "@slot_off"},
+        {"offset": "0xfbc", "u32": "@slot_exact"},
+        {"offset": "0xfc0", "u32": "@slot_on"}
+      ]
+    },
+    "slot_on": {
+      "size": "0x200",
+      "fill": "random",
+      "init": [
+        {"offset": "0x198", "u32": "0xffffffff"},
+        {"offset": "0x19c", "u32": 0},
+        {"offset": "0x1a8", "u32": "0x11111111"}
+      ]
+    },
+    "slot_off": {
+      "size": "0x200",
+      "fill": "random",
+      "init": [
+        {"offset": "0x198", "u32": "0xffefffff"},
+        {"offset": "0x19c", "u32": "0xffffffff"},
+        {"offset": "0x1a8", "u32": "0x22222222"}
+      ]
+    },
+    "slot_high": {
+      "size": "0x200",
+      "fill": "random",
+      "init": [
+        {"offset": "0x198", "u32": 0},
+        {"offset": "0x19c", "u32": "0x00100000"},
+        {"offset": "0x1a8", "u32": "0x33333333"}
+      ]
+    },
+    "slot_exact": {
+      "size": "0x200",
+      "fill": "random",
+      "init": [
+        {"offset": "0x198", "u32": "0x00100000"},
+        {"offset": "0x19c", "u32": 0},
+        {"offset": "0x1a8", "u32": "0x44444444"}
+      ]
+    }
+  },
+  "memory": [],
+  "callees": {},
+  "cases": [
+    {"name": "index 0 (slot set, rejected)", "args": [0], "expect": {"ret": 0}},
+    {"name": "index 1 flag on", "args": [1], "expect": {"ret": "0x11111111"}},
+    {"name": "index 2 flag off", "args": [2], "expect": {"ret": 0}},
+    {"name": "index 3 null slot", "args": [3], "expect": {"ret": 0}},
+    {"name": "index 4 bit only in high dword", "args": [4], "expect": {"ret": 0}},
+    {"name": "index 5 exact flag", "args": [5], "expect": {"ret": "0x44444444"}},
+    {"name": "index 999 flag off", "args": [999], "expect": {"ret": 0}},
+    {"name": "index 1000 upper bound", "args": [1000], "expect": {"ret": "0x44444444"}},
+    {"name": "index 1001 above bound", "args": [1001], "expect": {"ret": 0}},
+    {"name": "index 1002", "args": [1002], "expect": {"ret": 0}},
+    {"name": "negative one", "args": [-1], "expect": {"ret": 0}},
+    {"name": "large negative", "args": [-65535], "expect": {"ret": 0}},
+    {"name": "0x10001 masks to 1", "args": [65537], "expect": {"ret": "0x11111111"}},
+    {"name": "0x10000 masks to 0", "args": [65536], "expect": {"ret": 0}},
+    {"name": "0x103E8 masks to 1000", "args": [66536], "expect": {"ret": "0x44444444"}},
+    {"name": "0x103E9 masks to 1001", "args": [66537], "expect": {"ret": 0}},
+    {"name": "0x10005 masks to 5", "args": [65541], "expect": {"ret": "0x44444444"}},
+    {"name": "0x7FFF0001 masks to 1", "args": ["0x7fff0001"], "expect": {"ret": "0x11111111"}},
+    {"name": "negative with low word 1", "args": ["0x80000001"], "expect": {"ret": 0}}
+  ],
+  "fuzz": {
+    "seed": 6254208,
+    "count": 150,
+    "args": [
+      {"choices": [0, 1, 2, 3, 4, 5, 6, 999, 1000, 1001, 1002, -1, 65536, 65537, 65538, 65541, 66536, 66537, 131073, "0x7fff0005", "0x80000005"]}
+    ],
+    "memory": [
+      {"addr": "@slot_on", "offset": "0x198", "type": "u32", "choices": [0, "0x00100000", "0xffefffff", "0xffffffff", "0x00200000", "0x00080000"]},
+      {"addr": "@slot_on", "offset": "0x19c", "type": "u32", "choices": [0, "0x00100000", "0xffffffff"]},
+      {"addr": "@slot_exact", "offset": "0x198", "type": "u32", "choices": [0, "0x00100000", "0x00300000"], "p": 0.5}
+    ]
+  }
+}

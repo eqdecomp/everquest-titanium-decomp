@@ -40,6 +40,14 @@ TUMAP = {
         "rdata_end": 0x0065FCE8,            # first string of the next project (EQpfs): game tables lie below it
         "folder": "EverQuest",
     },
+    # eqmain.dll login code: the same per-object .rdata table (35 hits, 0x100B82BC-0x100BE284). Login strings end
+    # at 0x100BE2AC; libdes and Suite A data follow, and the Suite B / SOE lib strings start at 0x100BFC54.
+    "titanium_eqmain": {
+        "span": (0x10001000, 0x10037F50),
+        "table": (2000, 2500, 3000, 4000, 10000),
+        "rdata_end": 0x100BFC54,
+        "folder": "eqmain/Login",
+    },
 }
 XDATA_TYPES = ("FuncInfo", "UnwindMapEntry", "TryBlockMapEntry", "HandlerType")
 W_FIRST, W_VTABLE, W_ANCHOR, P_BELOW = 1.0, 0.15, 5.0, 2.0
